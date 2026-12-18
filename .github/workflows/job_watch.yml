@@ -1,0 +1,98 @@
+name: Veille Emploi Telegram
+
+on:
+  schedule:
+    # Tous les jours à 08h30 heure de Paris (07h30 UTC)
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+    inputs:
+      group_by:
+        description: "Trier / regrouper par zone géographique ou domaine technique"
+        required: false
+        default: "zone"
+        type: choice
+        options:
+          - "zone"
+          - "domain"
+      domain:
+        description: "Filtrer sur un type d'offre précis"
+        required: false
+        default: "all"
+        type: choice
+        options:
+          - "all"
+          - "simulink"
+          - "controle"
+          - "power"
+          - "energy"
+          - "fat"
+          - "embedded"
+          - "robotics"
+          - "eu"
+      include_seen:
+        description: "Ré-envoyer aussi les offres déjà vues (utile pour un récap trié à la demande)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      dry_run:
+        description: "Test sans envoi Telegram (dry-run)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      always_notify:
+        description: "Envoyer un message même si 0 nouvelle offre"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run job watch
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          ARGS="--group-by ${{ inputs.group_by || 'zone' }} --domain ${{ inputs.domain || 'all' }}"
+          if [ "${{ inputs.include_seen }}" = "true" ]; then
+            ARGS="$ARGS --include-seen"
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run --no-save-state"
+          fi
+          if [ "${{ inputs.always_notify }}" = "true" ]; then
+            ARGS="$ARGS --always-notify"
+          fi
+          python3 watch.py $ARGS
+
+      - name: Commit updated state and web app data
+        if: inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add state/seen_jobs.json docs/jobs.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update seen jobs & web app data [skip ci]"
+            git push
+          fi

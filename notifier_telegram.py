@@ -1,0 +1,400 @@
+"""Telegram Bot API notifier with geographic & domain sorting + clickable hashtags."""
+
+from __future__ import annotations
+
+import html
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+from collections import defaultdict
+
+from sources.models import JobOffer, strip_accents
+
+TELEGRAM_MAX_LEN = 3900
+
+DEFAULT_ZONE_ORDER = [
+    "🏝️ Îles françaises & ZNI",
+    "🌎 Amérique du Nord",
+    "🌏 Asie & Océanie",
+    "🇪🇺 Europe & Institutions",
+    "🌍 Afrique, Moyen-Orient & Autres",
+    "🌐 Remote / International",
+]
+
+DEFAULT_DOMAIN_ORDER = [
+    "🎛️ Contrôle-Commande & Simulink",
+    "⚡ Électronique de Puissance & Moteurs",
+    "🔋 Énergie, BESS, Hydrogène & Solaire",
+    "🧪 Essais Contrôle-Commande & FAT/SAT",
+    "💻 Systèmes Embarqués, Firmware & FPGA",
+    "🤖 Robotique, Drones & Mécatronique",
+    "🇪🇺 Institutions & Recherche UE",
+]
+
+ZONE_RULES: list[tuple[str, tuple[str, ...]]] = [
+    (
+        "🏝️ Îles françaises & ZNI",
+        (
+            "reunion", "guadeloupe", "martinique", "corse", "polynesie",
+            "nouvelle-caledonie", "mayotte", "guyane", "matoury", "cayenne",
+            "fort-de-france", "baie-mahault", "saint-denis", "antilles",
+            "maurice", "mauritius", "malte", "malta", "chypre", "cyprus",
+        ),
+    ),
+    (
+        "🌎 Amérique du Nord",
+        (
+            "etats-unis", "united states", "usa", "(us)", ", us",
+            "canada", "montreal", "toronto", "vancouver", "quebec",
+            "california", "los angeles", "el segundo", "san francisco",
+            "seattle", "new york", "boston", "texas", "austin", "florida",
+            "sarasota", "atlanta", "chicago", "denver", "arizona", "nevada",
+            "north carolina", "michigan", "newark", "palo alto", "sunnyvale",
+            "south san francisco", "redwood", "sparks", "corvallis", "portland",
+            "cambridge, ma", "washington, dc", "dallas", "miami",
+        ),
+    ),
+    (
+        "🌏 Asie & Océanie",
+        (
+            "singapour", "singapore", "japon", "japan", "tokyo", "coree",
+            "korea", "suwon", "seoul", "australie", "australia", "sydney",
+            "melbourne", "brisbane", "nouvelle-zelande", "new zealand",
+            "auckland", "taiwan", "inde", "india", "chine", "china",
+            "malaisie", "malaysia", "vietnam", "thailande", "indonesie",
+            "philippines", "hong kong", "asia", "asie",
+        ),
+    ),
+    (
+        "🇪🇺 Europe & Institutions",
+        (
+            "suisse", "switzerland", "geneva", "geneve", "zurich", "ch",
+            "allemagne", "germany", "munich", "berlin", "cologne", "frankfurt",
+            "belgique", "belgium", "bruxelles", "brussels", "liege", "ottignies",
+            "espagne", "spain", "barcelone", "barcelona", "madrid",
+            "royaume-uni", "united kingdom", "uk", "london", "londres", "manchester", "cambridge",
+            "pays-bas", "netherlands", "amsterdam", "noordwijk",
+            "suede", "sweden", "stockholm", "danemark", "denmark", "norvege", "norway",
+            "finlande", "finland", "italie", "italy", "milan", "frascati", "ispra",
+            "portugal", "porto", "lisbon", "irlande", "ireland", "dublin",
+            "autriche", "austria", "luxembourg", "pologne", "poland", "roumanie",
+            "europe", "ue", "fr", "france",
+        ),
+    ),
+    (
+        "🌍 Afrique, Moyen-Orient & Autres",
+        (
+            "maroc", "casablanca", "tunisie", "tunis", "senegal", "dakar",
+            "afrique", "africa", "rwanda", "ghana", "kenya", "nigeria",
+            "emirats", "dubai", "arabie", "saudi", "qatar", "bresil", "brazil",
+            "mexique", "mexico", "chili", "colombie", "argentine",
+        ),
+    ),
+]
+
+ZONE_HASHTAGS = {
+    "🏝️ Îles françaises & ZNI": "#IlesZNI",
+    "🌎 Amérique du Nord": "#AmeriqueDuNord",
+    "🌏 Asie & Océanie": "#AsieOceanie",
+    "🇪🇺 Europe & Institutions": "#Europe",
+    "🌍 Afrique, Moyen-Orient & Autres": "#AfriqueMO",
+    "🌐 Remote / International": "#Remote",
+}
+
+US_STATE_RE = re.compile(
+    r"(?:,\s*|-\s*)(ca|ny|tx|fl|ga|il|co|wa|ma|nv|az|or|nc|mi|nj|pa|oh|va|ut|md)(?:\b|-|$)",
+    re.I,
+)
+
+# Domain rules: (filter_key, display_label, hashtag, keywords)
+DOMAIN_RULES: list[tuple[str, str, str, tuple[str, ...]]] = [
+    (
+        "simulink",
+        "🎛️ Contrôle-Commande & Simulink",
+        "#Simulink",
+        ("simulink", "matlab", "model-based design", "scade", "kalman", "mpc", "pid", "gnc", "flight control"),
+    ),
+    (
+        "controle",
+        "🎛️ Contrôle-Commande & Simulink",
+        "#ControleCommande",
+        ("controle-commande", "controle commande", "control systems", "control engineer", "controls engineer", "control law", "loi de commande", "automatisme", "automation"),
+    ),
+    (
+        "power",
+        "⚡ Électronique de Puissance & Moteurs",
+        "#ElectroniqueDePuissance",
+        ("power electronics", "electronique de puissance", "power converter", "power converters", "inverter", "onduleur", "motor control", "commande moteur", "electric drive", "powertrain", "mtpa", "pmsm", "synrm", "foc", "power systems"),
+    ),
+    (
+        "energy",
+        "🔋 Énergie, BESS, Hydrogène & Solaire",
+        "#EnergieBESS",
+        ("bess", "energy storage", "stockage", "battery", "batterie", "bms", "fuel cell", "pile a combustible", "pemfc", "hydrogen", "hydrogene", "microgrid", "smart grid", "solaire", "photovoltaique", "mobilite electrique"),
+    ),
+    (
+        "fat",
+        "🧪 Essais Contrôle-Commande & FAT/SAT",
+        "#FAT_Essais",
+        ("fat", "factory acceptance", "recette d'usine", "sat", "hil", "sil", "essais", "commissioning", "mise en service", "validation", "test equipment"),
+    ),
+    (
+        "embedded",
+        "💻 Systèmes Embarqués, Firmware & FPGA",
+        "#Embarque",
+        ("embedded", "systemes embarques", "logiciel embarque", "firmware", "rtos", "fpga", "stm32", "dsp", "c++", "c/c++", "pcb"),
+    ),
+    (
+        "robotics",
+        "🤖 Robotique, Drones & Mécatronique",
+        "#Robotique",
+        ("robotics", "robotique", "ros2", "mechatronics", "mecatronique", "drone", "actuation", "actuator"),
+    ),
+]
+
+
+def classify_zone(offer: JobOffer) -> str:
+    """Assign a human-readable geographic zone to an offer."""
+    if offer.track == "islands":
+        return "🏝️ Îles françaises & ZNI"
+    loc = strip_accents(offer.location)
+    for zone_label, tokens in ZONE_RULES:
+        for tok in tokens:
+            if len(tok) <= 2:
+                if f"({tok})" in loc or f", {tok}" in loc or loc.endswith(f" {tok}"):
+                    return zone_label
+            elif tok in loc:
+                return zone_label
+        if zone_label == "🌎 Amérique du Nord" and US_STATE_RE.search(loc):
+            return zone_label
+    if offer.track == "eu":
+        return "🇪🇺 Europe & Institutions"
+    if "remote" in loc or offer.remote:
+        return "🌐 Remote / International"
+    return "🌍 Afrique, Moyen-Orient & Autres"
+
+
+def classify_domains(offer: JobOffer) -> tuple[str, list[str], set[str]]:
+    """Return (primary_domain_label, clickable_hashtags, matched_filter_keys)."""
+    haystack = strip_accents(
+        " ".join([offer.title, offer.company_tag, offer.summary, " ".join(offer.matched_keywords)])
+    )
+    primary_label = ""
+    hashtags: list[str] = []
+    keys: set[str] = set()
+
+    for key, label, tag, keywords in DOMAIN_RULES:
+        hit = False
+        for kw in keywords:
+            if len(kw) <= 3:
+                if re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", haystack):
+                    hit = True
+                    break
+            elif kw in haystack:
+                hit = True
+                break
+        if hit:
+            keys.add(key)
+            if tag not in hashtags:
+                hashtags.append(tag)
+            if not primary_label:
+                primary_label = label
+
+    if offer.track == "eu":
+        keys.add("eu")
+        if "#EuropeUE" not in hashtags:
+            hashtags.append("#EuropeUE")
+        if not primary_label:
+            primary_label = "🇪🇺 Institutions & Recherche UE"
+
+    if not primary_label:
+        primary_label = "🎛️ Contrôle-Commande & Simulink"
+
+    # Add track + zone hashtags so Telegram search/click works in 1 tap
+    track_tag = {"vie": "#VIE", "islands": "#IlesZNI", "eu": "#EuropeUE", "startups": "#Startup"}.get(offer.track)
+    if track_tag and track_tag not in hashtags:
+        hashtags.append(track_tag)
+    zone_tag = ZONE_HASHTAGS.get(classify_zone(offer))
+    if zone_tag and zone_tag not in hashtags:
+        hashtags.append(zone_tag)
+    if offer.remote and "#Teletravail" not in hashtags:
+        hashtags.append("#Teletravail")
+
+    return primary_label, hashtags, keys
+
+
+def format_offer_card(offer: JobOffer) -> str:
+    """Format a single JobOffer as a clean, scannable Telegram HTML card with clickable hashtags."""
+    title = html.escape(offer.title)
+    company = html.escape(offer.company)
+    location = html.escape(offer.location)
+    url = html.escape(offer.url, quote=True)
+    _, hashtags, _ = classify_domains(offer)
+
+    meta_parts = [f"<b>{company}</b>"]
+    if offer.company_tag:
+        meta_parts.append(html.escape(offer.company_tag))
+    meta_line = " · ".join(meta_parts)
+
+    details = [f"📍 {location}"]
+    if offer.duration_or_contract:
+        details.append(html.escape(offer.duration_or_contract))
+    if offer.compensation:
+        details.append(f"💶 {html.escape(offer.compensation)}")
+    if offer.remote:
+        details.append("🏠 Télétravail")
+
+    lines = [
+        f"{offer.track_label}  <b>[Score {offer.score}]</b>",
+        f'<b><a href="{url}">{title}</a></b>',
+        meta_line,
+        " | ".join(details),
+    ]
+    if offer.matched_keywords:
+        kws = ", ".join(html.escape(k) for k in offer.matched_keywords[:6])
+        lines.append(f"🔧 <i>{kws}</i>")
+    if offer.warnings:
+        warns = ", ".join(html.escape(w) for w in offer.warnings)
+        lines.append(f"⚠️ <i>{warns}</i>")
+    if hashtags:
+        lines.append(" ".join(hashtags[:7]))
+
+    return "\n".join(lines)
+
+
+def build_telegram_messages(
+    offers: list[JobOffer],
+    header: str,
+    group_by: str = "zone",
+    zone_order: list[str] | None = None,
+    domain_order: list[str] | None = None,
+) -> list[str]:
+    """Group offers by geographic zone OR technical domain and pack into Telegram chunks."""
+    if not offers:
+        return []
+
+    grouped: dict[str, list[JobOffer]] = defaultdict(list)
+    if group_by == "domain":
+        for offer in offers:
+            dom, _, _ = classify_domains(offer)
+            grouped[dom].append(offer)
+        order = list(domain_order or DEFAULT_DOMAIN_ORDER)
+    else:
+        for offer in offers:
+            grouped[classify_zone(offer)].append(offer)
+        order = list(zone_order or DEFAULT_ZONE_ORDER)
+
+    for k in grouped:
+        if k not in order:
+            order.append(k)
+
+    blocks: list[str] = []
+    for group_name in order:
+        group_offers = grouped.get(group_name)
+        if not group_offers:
+            continue
+        group_offers.sort(key=lambda o: (-o.score, strip_accents(o.location)))
+        blocks.append(f"━━ <b>{html.escape(group_name)} ({len(group_offers)})</b> ━━")
+        for offer in group_offers:
+            blocks.append(format_offer_card(offer))
+
+    messages: list[str] = []
+    current = header.strip() + "\n\n"
+    for block in blocks:
+        sep = "\n\n" if current and not current.endswith("\n\n") else ""
+        if len(current) + len(sep) + len(block) > TELEGRAM_MAX_LEN:
+            if current.strip():
+                messages.append(current.strip())
+            current = block
+        else:
+            current += sep + block
+
+    if current.strip():
+        messages.append(current.strip())
+    return messages
+
+
+def send_telegram_message(
+    token: str,
+    chat_id: str,
+    text_html: str,
+    timeout: int = 15,
+    app_url: str | None = None,
+) -> None:
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    body_obj: dict[str, object] = {
+        "chat_id": chat_id,
+        "text": text_html,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+    }
+    if app_url:
+        body_obj["reply_markup"] = {
+            "inline_keyboard": [[
+                {
+                    "text": "📱 Ouvrir NewLife (Récentes · Trier · Favoris)",
+                    "web_app": {"url": app_url},
+                }
+            ]]
+        }
+    payload = json.dumps(body_obj).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+        if not data.get("ok"):
+            raise RuntimeError(f"Erreur Telegram API: {data}")
+
+
+def notify_offers(
+    offers: list[JobOffer],
+    header: str,
+    dry_run: bool = False,
+    group_by: str = "zone",
+    zone_order: list[str] | None = None,
+    domain_order: list[str] | None = None,
+    app_url: str | None = None,
+) -> int:
+    messages = build_telegram_messages(
+        offers,
+        header=header,
+        group_by=group_by,
+        zone_order=zone_order,
+        domain_order=domain_order,
+    )
+    if not messages:
+        return 0
+
+    if dry_run:
+        print("\n" + "=" * 60)
+        print("MODE DRY-RUN — Aperçu des messages Telegram :")
+        print("=" * 60)
+        for i, msg in enumerate(messages, 1):
+            print(f"\n--- Message {i}/{len(messages)} ({len(msg)} chars) ---\n")
+            print(msg)
+        return len(messages)
+
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        raise RuntimeError(
+            "Variables TELEGRAM_BOT_TOKEN et TELEGRAM_CHAT_ID requises (ou lancer avec --dry-run)."
+        )
+
+    sent = 0
+    for idx, msg in enumerate(messages):
+        is_last = idx == len(messages) - 1
+        try:
+            send_telegram_message(token, chat_id, msg, app_url=(app_url if is_last else None))
+            sent += 1
+            time.sleep(0.6)
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="ignore")
+            raise RuntimeError(f"Telegram HTTP {exc.code}: {body}") from exc
+    return sent

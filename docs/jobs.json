@@ -1,0 +1,2402 @@
+{
+  "generated_at": "2026-12-18T07:27:44.614496+00:00",
+  "count": 71,
+  "jobs": [
+    {
+      "uid": "startups:wttj:ece5d5a4-815d-449e-9a0c-794e48fc31f1",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "Power Electronics Engineer",
+      "company": "CesiumAstro",
+      "company_tag": "Startup / PME (365p)",
+      "location": "El Segundo (US)",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "power",
+        "simulink"
+      ],
+      "hashtags": [
+        "#Simulink",
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/cesiumastro/jobs/power-electronics-engineer_el-segundo_n7o5xbvp",
+      "score": 122,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "power electronics",
+        "power converter",
+        "power converters",
+        "modeling"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:wttj:9b593e13-87d4-4ecb-bcb7-7e67f7a8df90",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "Software Engineer (Firmware)",
+      "company": "Harbinger Motors",
+      "company_tag": "Startup / PME (336p)",
+      "location": "Garden Grove, CA (US)",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "embedded",
+        "fat",
+        "power",
+        "simulink"
+      ],
+      "hashtags": [
+        "#Simulink",
+        "#ControleCommande",
+        "#ElectroniqueDePuissance",
+        "#FAT_Essais",
+        "#Embarque",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/harbinger-motors/jobs/software-engineer-firmware_garden-grove-ca_ytbpqw4s",
+      "score": 122,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "control systems",
+        "power electronics",
+        "motor control",
+        "pid",
+        "hil",
+        "simulation"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:wttj:3af5d63f-e37e-46cb-a47d-bdf7d6a18360",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "Firmware Engineer (Bare-Metal / Real-Time Operating System)",
+      "company": "Harbinger Motors",
+      "company_tag": "Startup / PME (336p)",
+      "location": "Garden Grove, CA (US)",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "embedded",
+        "fat",
+        "power",
+        "simulink"
+      ],
+      "hashtags": [
+        "#Simulink",
+        "#ControleCommande",
+        "#ElectroniqueDePuissance",
+        "#FAT_Essais",
+        "#Embarque",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/harbinger-motors/jobs/firmware-engineer-bare-metal-real-time-operating-system_garden-grove-ca_jjhovty7",
+      "score": 118,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "control systems",
+        "motor control",
+        "pid",
+        "hil",
+        "simulation",
+        "embedded"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:wttj:a9aa08fc-065d-4ae4-adcc-1ee979b81586",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "HIL Test / Automation Engineer",
+      "company": "Nimble Robotics",
+      "company_tag": "Startup / PME (305p)",
+      "location": "San Francisco (US)",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "embedded",
+        "fat",
+        "simulink"
+      ],
+      "hashtags": [
+        "#Simulink",
+        "#ControleCommande",
+        "#FAT_Essais",
+        "#Embarque",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/nimble-robotics/jobs/hil-test-automation-engineer_san-francisco_uomyfnbz",
+      "score": 106,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "hil",
+        "simulation",
+        "embedded",
+        "firmware"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:244629",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Ingénieur Projet Automatisme H/F (H/F)",
+      "company": "SEGITEC FRANCE",
+      "company_tag": "Startup / TPE (8p)",
+      "location": "TUNIS, TUNISIE",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "fat"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#FAT_Essais",
+        "#VIE",
+        "#AfriqueMO"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/244629",
+      "score": 103,
+      "compensation": "1 743 €/mois",
+      "remote": false,
+      "duration_or_contract": "V.I.E 12 mois",
+      "matched_keywords": [
+        "controle-commande",
+        "fat",
+        "essais",
+        "instrumentation",
+        "automatisme",
+        "sat"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:wttj:24b92f0b-d945-4abb-8cbd-1ce20d8d7ace",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "Power Electronics Engineer",
+      "company": "Electric Hydrogen",
+      "company_tag": "Startup / PME (355p)",
+      "location": "San Jose (US)",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "embedded",
+        "power",
+        "simulink"
+      ],
+      "hashtags": [
+        "#Simulink",
+        "#ElectroniqueDePuissance",
+        "#Embarque",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/electric-hydrogen/jobs/power-electronics-engineer_san-jose_xyw4uz7y",
+      "score": 98,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "simulink",
+        "power electronics",
+        "modeling",
+        "simulation",
+        "firmware",
+        "electrical engineering"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:redwoodmaterials:6003203004",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Redwood Materials)",
+      "title": "Embedded Software Engineer – Power Electronics, Energy Storage",
+      "company": "Redwood Materials",
+      "company_tag": "Scale-up Batteries / Énergie",
+      "location": "San Francisco, California, United States",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "embedded",
+        "energy",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#EnergieBESS",
+        "#Embarque",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6003203004?gh_jid=6003203004",
+      "score": 95,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "energy storage",
+        "embedded",
+        "embedded software"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:249083",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Product Development Engineer (H/F)",
+      "company": "S E A T VENTILATION",
+      "company_tag": "Startup / TPE (13p)",
+      "location": "SARASOTA -FL-, ETATS-UNIS",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "embedded",
+        "fat",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#FAT_Essais",
+        "#Embarque",
+        "#Robotique",
+        "#VIE",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/249083",
+      "score": 90,
+      "compensation": "4 269 €/mois",
+      "remote": false,
+      "duration_or_contract": "V.I.E 18 mois",
+      "matched_keywords": [
+        "controle-commande",
+        "r&d",
+        "firmware",
+        "mecatronique",
+        "python",
+        "essais"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:wttj:ae4b43c0-187e-453c-9d4a-e19ee4a43e67",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "Embedded Software Engineer",
+      "company": "Array Labs",
+      "company_tag": "Startup / PME (38p)",
+      "location": "Redwood City (US)",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "embedded",
+        "simulink"
+      ],
+      "hashtags": [
+        "#Simulink",
+        "#Embarque",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/array-labs/jobs/embedded-software-engineer_redwood-city_trn2whuq",
+      "score": 88,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "gnc",
+        "flight control",
+        "embedded",
+        "embedded software",
+        "rtos",
+        "fpga"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:wttj:a1f7e770-f731-46c0-b7f6-81d88ac97bb9",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "Software Engineer (Controls (C++))",
+      "company": "Kodiak Robotics",
+      "company_tag": "Startup / PME (300p)",
+      "location": "Mountain View, CA (US)",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "embedded",
+        "robotics",
+        "simulink"
+      ],
+      "hashtags": [
+        "#Simulink",
+        "#Embarque",
+        "#Robotique",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/kodiak-robotics/jobs/software-engineer-controls-c_mountain-view-ca_j43ehc35",
+      "score": 87,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "embedded",
+        "robotics",
+        "c++",
+        "python"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:redwoodmaterials:5737875004",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Redwood Materials)",
+      "title": "Power Electronics Controls Engineer, Energy Storage",
+      "company": "Redwood Materials",
+      "company_tag": "Scale-up Batteries / Énergie",
+      "location": "San Francisco, California, United States",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "energy",
+        "power"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#ElectroniqueDePuissance",
+        "#EnergieBESS",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/5737875004?gh_jid=5737875004",
+      "score": 82,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "controls engineer",
+        "power electronics",
+        "energy storage"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:249574",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Field Service Engineer Automation (H/F)",
+      "company": "PACK'R",
+      "company_tag": "PME / Scale-up (174p)",
+      "location": "SINGAPOUR, SINGAPOUR",
+      "zone": "🌏 Asie & Océanie",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "fat",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#FAT_Essais",
+        "#Robotique",
+        "#VIE",
+        "#AsieOceanie",
+        "#Teletravail"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/249574",
+      "score": 77,
+      "compensation": "4 064 €/mois",
+      "remote": true,
+      "duration_or_contract": "V.I.E 12 mois",
+      "matched_keywords": [
+        "mechatronics",
+        "automation",
+        "commissioning"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:248658",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "VIE – Chargé(e) d'affaires Électricité CFO/CFA (H/F) – Casablanca (Maroc)",
+      "company": "STENA",
+      "company_tag": "Startup / TPE (26p)",
+      "location": "CASABLANCA, MAROC",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "🔋 Énergie, BESS, Hydrogène & Solaire",
+      "domain_keys": [
+        "energy",
+        "fat"
+      ],
+      "hashtags": [
+        "#EnergieBESS",
+        "#FAT_Essais",
+        "#VIE",
+        "#AfriqueMO"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/248658",
+      "score": 76,
+      "compensation": "1 963 €/mois",
+      "remote": false,
+      "duration_or_contract": "V.I.E 12 mois",
+      "matched_keywords": [
+        "bess",
+        "electrotechnique",
+        "photovoltaique",
+        "essais"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5315189007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Chassis Electronics Architect, Vehicle Dynamics Control Systems",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "Newark, CA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "power"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5315189007?gh_jid=5315189007",
+      "score": 72,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "control systems",
+        "power electronics",
+        "powertrain"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:ashby:helsing:421b29c4-5181-4923-b2d0-1d9bd79d9bcc",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Helsing)",
+      "title": "Flight Control Systems Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "simulink"
+      ],
+      "hashtags": [
+        "#Simulink",
+        "#ControleCommande",
+        "#Startup",
+        "#Europe",
+        "#Teletravail"
+      ],
+      "url": "https://jobs.ashbyhq.com/Helsing/421b29c4-5181-4923-b2d0-1d9bd79d9bcc",
+      "score": 68,
+      "compensation": "",
+      "remote": true,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "control systems",
+        "flight control"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:ashby:helsing:ca3c6ab4-5965-42a7-ae9a-337820e49c8a",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Helsing)",
+      "title": "GNC Flight Controls Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Washington, DC",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "simulink"
+      ],
+      "hashtags": [
+        "#Simulink",
+        "#ControleCommande",
+        "#Startup",
+        "#AmeriqueDuNord",
+        "#Teletravail"
+      ],
+      "url": "https://jobs.ashbyhq.com/Helsing/ca3c6ab4-5965-42a7-ae9a-337820e49c8a",
+      "score": 68,
+      "compensation": "",
+      "remote": true,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "controls engineer",
+        "gnc"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:249465",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Assistant(e) Chef de projet technique – Robotique mobile & automatisme industriel (H/F)",
+      "company": "ISITEC INTERNATIONAL",
+      "company_tag": "Startup / TPE (35p)",
+      "location": "CHICAGO -IL-, ETATS-UNIS",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "fat",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#FAT_Essais",
+        "#Robotique",
+        "#VIE",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/249465",
+      "score": 67,
+      "compensation": "3 814 €/mois",
+      "remote": false,
+      "duration_or_contract": "V.I.E 12 mois",
+      "matched_keywords": [
+        "robotique",
+        "automatisme",
+        "mise en service"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:wttj:3279cdb3-ea50-4cc8-92bb-7137946ad17f",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "Systems Engineer (Electro-Optical Payload Electronics & Integration)",
+      "company": "Turion Space",
+      "company_tag": "Startup / PME (164p)",
+      "location": "Irvine (US)",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "embedded",
+        "simulink"
+      ],
+      "hashtags": [
+        "#Simulink",
+        "#Embarque",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/turion-space/jobs/systems-engineer-electro-optical-payload-electronics-integration_irvine_xcxjxo7e",
+      "score": 67,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "matlab",
+        "modeling",
+        "embedded",
+        "firmware",
+        "rtos",
+        "fpga"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5227876007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Manufacturing Engineer II, Inverter",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "Phoenix, AZ",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5227876007?gh_jid=5227876007",
+      "score": 67,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "inverter",
+        "powertrain"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:244770",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Commissioning Engineer - Automation & Robotics (H/F)",
+      "company": "SILEANE",
+      "company_tag": "PME / Scale-up (144p)",
+      "location": "ATLANTA -GA-, ETATS-UNIS",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "fat",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#FAT_Essais",
+        "#Robotique",
+        "#VIE",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/244770",
+      "score": 66,
+      "compensation": "3 069 €/mois",
+      "remote": false,
+      "duration_or_contract": "V.I.E 18 mois",
+      "matched_keywords": [
+        "r&d",
+        "robotics",
+        "robotique",
+        "mechatronics",
+        "electrical engineering",
+        "automation"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "eu:cern:744000167688736",
+      "track": "eu",
+      "track_label": "🇪🇺 Europe & Recherche",
+      "source": "CERN",
+      "title": "Junior Automation & Controls Engineer (SY-EPC-CCS-2026-285-GRAE)",
+      "company": "CERN",
+      "company_tag": "Recherche Internationale (Entry Level)",
+      "location": "Geneva, ch",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "eu"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#EuropeUE",
+        "#Europe"
+      ],
+      "url": "https://jobs.smartrecruiters.com/CERN/744000167688736",
+      "score": 65,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full-time",
+      "matched_keywords": [
+        "controls engineer",
+        "automation"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:flyzipline:7807663003",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Zipline)",
+      "title": "Test Equipment Design Engineer, Battery and Power Electronics",
+      "company": "Zipline",
+      "company_tag": "Scale-up Drones / Robotique",
+      "location": "South San Francisco, California, USA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "energy",
+        "fat",
+        "power",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#EnergieBESS",
+        "#FAT_Essais",
+        "#Robotique",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.zipline.com/open-roles/7807663003?gh_jid=7807663003",
+      "score": 64,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "robotique",
+        "battery"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5240782007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Robotics Engineer, PWT",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "King Abdullah Economic City, 02",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "power",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Robotique",
+        "#Startup",
+        "#AfriqueMO"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5240782007?gh_jid=5240782007",
+      "score": 63,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "robotics",
+        "powertrain"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:4975699007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Purple Teaming Engineer - Embedded Security",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "Riyadh, Saudi Arabia",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "embedded",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Embarque",
+        "#Startup",
+        "#AfriqueMO"
+      ],
+      "url": "https://lucidmotors.com/careers/search/4975699007?gh_jid=4975699007",
+      "score": 63,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "embedded",
+        "powertrain"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:249363",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Ingénieur Maintenance Industrielle H/F (H/F)",
+      "company": "ROUTIN",
+      "company_tag": "PME / Scale-up (172p)",
+      "location": "EAST HANOVER - NJ-, ETATS-UNIS",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🧪 Essais Contrôle-Commande & FAT/SAT",
+      "domain_keys": [
+        "fat"
+      ],
+      "hashtags": [
+        "#FAT_Essais",
+        "#VIE",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/249363",
+      "score": 62,
+      "compensation": "4 269 €/mois",
+      "remote": false,
+      "duration_or_contract": "V.I.E 18 mois",
+      "matched_keywords": [
+        "fat",
+        "essais",
+        "sat",
+        "mise en service"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5295334007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Mechanical Engineer II, HV Battery Pack",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "Casa Grande, AZ",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "energy",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#EnergieBESS",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5295334007?gh_jid=5295334007",
+      "score": 59,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "powertrain",
+        "battery"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5213600007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "HV Battery Integration Engineer II",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "King Abdullah Economic City, 02",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "energy",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#EnergieBESS",
+        "#Startup",
+        "#AfriqueMO"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5213600007?gh_jid=5213600007",
+      "score": 59,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "powertrain",
+        "battery"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5213736007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Technical Specialist, Battery Safety",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "Newark, CA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "energy",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#EnergieBESS",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5213736007?gh_jid=5213736007",
+      "score": 59,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "powertrain",
+        "battery"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5093940007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "ADAS/AD Simulation Engineer - Tools",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "Southfield, MI",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5093940007?gh_jid=5093940007",
+      "score": 59,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "simulation",
+        "powertrain"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5214146007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Hardware Engineer, Low-Voltage ECUs",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "Newark, CA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5214146007?gh_jid=5214146007",
+      "score": 58,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "powertrain",
+        "hardware"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:ashby:helsing:66bb16a3-c8bd-42da-9f59-341828b71409",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Helsing)",
+      "title": "GNC Hardware & Sensors Engineer (Fixed-Wing)",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Washington, DC",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "simulink"
+      ],
+      "hashtags": [
+        "#Simulink",
+        "#Startup",
+        "#AmeriqueDuNord",
+        "#Teletravail"
+      ],
+      "url": "https://jobs.ashbyhq.com/Helsing/66bb16a3-c8bd-42da-9f59-341828b71409",
+      "score": 54,
+      "compensation": "",
+      "remote": true,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "gnc",
+        "hardware"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:246724",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Solutions Engineer (H/F)",
+      "company": "ATEME",
+      "company_tag": "ETI (341p)",
+      "location": "DENVER -CO-, ETATS-UNIS",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#VIE",
+        "#AmeriqueDuNord",
+        "#Teletravail"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/246724",
+      "score": 53,
+      "compensation": "3 430 €/mois",
+      "remote": true,
+      "duration_or_contract": "V.I.E 18 mois",
+      "matched_keywords": [
+        "r&d",
+        "python",
+        "automation"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:flyzipline:7848909003",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Zipline)",
+      "title": "Embedded Software Engineer, Validation",
+      "company": "Zipline",
+      "company_tag": "Scale-up Drones / Robotique",
+      "location": "Ann Arbor, Michigan, USA; South San Francisco, California, USA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🧪 Essais Contrôle-Commande & FAT/SAT",
+      "domain_keys": [
+        "embedded",
+        "fat",
+        "robotics"
+      ],
+      "hashtags": [
+        "#FAT_Essais",
+        "#Embarque",
+        "#Robotique",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.zipline.com/open-roles/7848909003?gh_jid=7848909003",
+      "score": 52,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "embedded",
+        "embedded software",
+        "robotique"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:wttj:45950386-77fd-4880-8602-b104cef4ca4f",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "Robotics Engineer (Actuation)",
+      "company": "Apptronik",
+      "company_tag": "Startup / PME (284p)",
+      "location": "Austin (US)",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "domain_keys": [
+        "embedded",
+        "robotics"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Robotique",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/apptronik/jobs/robotics-engineer-actuation_austin_omcfk3ff",
+      "score": 52,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "r&d",
+        "modeling",
+        "simulation",
+        "embedded",
+        "firmware",
+        "robotics"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5213750007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Validation Engineer, Power Electronics Validation",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "Newark, CA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "fat",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#FAT_Essais",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5213750007?gh_jid=5213750007",
+      "score": 52,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "powertrain"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:249797",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Ingénieur Performance Industrielle (H/F)",
+      "company": "FLEURY MICHON",
+      "company_tag": "PME / Scale-up (189p)",
+      "location": "RIGAUD -QC, CANADA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🧪 Essais Contrôle-Commande & FAT/SAT",
+      "domain_keys": [
+        "fat"
+      ],
+      "hashtags": [
+        "#FAT_Essais",
+        "#VIE",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/249797",
+      "score": 52,
+      "compensation": "2 649 €/mois",
+      "remote": false,
+      "duration_or_contract": "V.I.E 24 mois",
+      "matched_keywords": [
+        "r&d",
+        "essais",
+        "mise en service"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:flyzipline:7989547003",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Zipline)",
+      "title": "Embedded Firmware Engineer",
+      "company": "Zipline",
+      "company_tag": "Scale-up Drones / Robotique",
+      "location": "South San Francisco, California, USA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "domain_keys": [
+        "embedded",
+        "robotics"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Robotique",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.zipline.com/open-roles/7989547003?gh_jid=7989547003",
+      "score": 52,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "embedded",
+        "firmware",
+        "robotique"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:ashby:physicalintelligence:c8f9e9aa-8801-4916-9b1f-2c0bd5f072f9",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Physical Intelligence)",
+      "title": "Controls Engineer",
+      "company": "Physical Intelligence",
+      "company_tag": "Startup IA & Robotique",
+      "location": "San Francisco",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#Robotique",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://jobs.ashbyhq.com/physicalintelligence/c8f9e9aa-8801-4916-9b1f-2c0bd5f072f9",
+      "score": 51,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "controls engineer",
+        "robotique"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:redwoodmaterials:6270638004",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Redwood Materials)",
+      "title": "Power Systems Engineeer, Energy Storage BoP",
+      "company": "Redwood Materials",
+      "company_tag": "Scale-up Batteries / Énergie",
+      "location": "San Francisco, California, United States",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "energy",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#EnergieBESS",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6270638004?gh_jid=6270638004",
+      "score": 51,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "energy storage",
+        "power systems"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:flyzipline:8040746003",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Zipline)",
+      "title": "Controls Engineer, Production Equipment",
+      "company": "Zipline",
+      "company_tag": "Scale-up Drones / Robotique",
+      "location": "South San Francisco, California, USA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#Robotique",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.zipline.com/open-roles/8040746003?gh_jid=8040746003",
+      "score": 51,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "controls engineer",
+        "robotique"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:249158",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Customer Support Engineer (F/M) - International Corporate Volunteering (VIE) - Dallas (USA) (H/F)",
+      "company": "HGH SYSTEMES INFRAROUGES",
+      "company_tag": "PME / Scale-up (84p)",
+      "location": "DALLAS -TX-, ETATS-UNIS",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🧪 Essais Contrôle-Commande & FAT/SAT",
+      "domain_keys": [
+        "fat"
+      ],
+      "hashtags": [
+        "#FAT_Essais",
+        "#VIE",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/249158",
+      "score": 47,
+      "compensation": "3 814 €/mois",
+      "remote": false,
+      "duration_or_contract": "V.I.E 18 mois",
+      "matched_keywords": [
+        "commissioning",
+        "space",
+        "hardware"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:4838843007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Lean Systems Engineer",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "King Abdullah Economic City, 02",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AfriqueMO"
+      ],
+      "url": "https://lucidmotors.com/careers/search/4838843007?gh_jid=4838843007",
+      "score": 46,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "powertrain"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5212773007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Mechanical Engineer, E-Motor/Dyno",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "King Abdullah Economic City, 02",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AfriqueMO"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5212773007?gh_jid=5212773007",
+      "score": 46,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "powertrain"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "islands:wttj:a9c9ed1f-366f-4a1d-b999-3acff8c0cc58",
+      "track": "islands",
+      "track_label": "🏝️ Îles & ZNI",
+      "source": "Welcome to the Jungle",
+      "title": "Expert(e) Système Numérique de Contrôle-Commande F/H",
+      "company": "EDF",
+      "company_tag": "190000p",
+      "location": "Matoury (Guyane)",
+      "zone": "🏝️ Îles françaises & ZNI",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#IlesZNI"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/edf/jobs/expert-systeme-numerique-de-controle-commande-f-h_paris",
+      "score": 46,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "controle-commande",
+        "controle commande"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:244518",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Operations Engineer (H/F)",
+      "company": "ESPORT NEWCO",
+      "company_tag": "Startup / TPE (25p)",
+      "location": "NEW YORK -NY-, ETATS-UNIS",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#VIE",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/244518",
+      "score": 46,
+      "compensation": "5 089 €/mois",
+      "remote": false,
+      "duration_or_contract": "V.I.E 18 mois",
+      "matched_keywords": [
+        "python",
+        "automation"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5277815007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Engineer, Drive Unit Test & Validation",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "Newark, CA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "fat",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#FAT_Essais",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5277815007?gh_jid=5277815007",
+      "score": 46,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "powertrain"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5242880007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Perception Software Engineer, Autonomous Driving",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "Newark, CA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5242880007?gh_jid=5242880007",
+      "score": 46,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "powertrain"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:lucidmotors:5315211007",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Lucid Motors)",
+      "title": "Technical Specialist, Vehicle Motion Controls Architecture",
+      "company": "Lucid Motors",
+      "company_tag": "EV / Powertrain & Power Electronics",
+      "location": "Newark, CA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://lucidmotors.com/careers/search/5315211007?gh_jid=5315211007",
+      "score": 46,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "powertrain"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:247506",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Ingénieur R&D Application et Systèmes - Contrôleurs tactiles (H/F)",
+      "company": "STMICROELECTRONICS (GRENOBLE 2) SAS",
+      "company_tag": "Grand Groupe",
+      "location": "SUWON, COREE DU SUD",
+      "zone": "🌏 Asie & Océanie",
+      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#VIE",
+        "#AsieOceanie"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/247506",
+      "score": 46,
+      "compensation": "2 500 €/mois",
+      "remote": false,
+      "duration_or_contract": "V.I.E 24 mois",
+      "matched_keywords": [
+        "r&d",
+        "systemes embarques",
+        "firmware",
+        "python"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:ashby:helsing:d83387b1-8a4b-40a2-813e-d110afadc338",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Helsing)",
+      "title": "Guidance, Navigation & Control Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "London",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#Startup",
+        "#Europe",
+        "#Teletravail"
+      ],
+      "url": "https://jobs.ashbyhq.com/Helsing/d83387b1-8a4b-40a2-813e-d110afadc338",
+      "score": 44,
+      "compensation": "",
+      "remote": true,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "control engineer"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:ashby:helsing:ccb495df-47fe-4ae1-b923-f0e91b191d22",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Helsing)",
+      "title": "Guidance, Navigation, & Control Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#Startup",
+        "#Europe",
+        "#Teletravail"
+      ],
+      "url": "https://jobs.ashbyhq.com/Helsing/ccb495df-47fe-4ae1-b923-f0e91b191d22",
+      "score": 44,
+      "compensation": "",
+      "remote": true,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "control engineer"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:ashby:helsing:88a0b95c-fe69-439f-9bea-16587318984e",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Helsing)",
+      "title": "Power Electronics Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Washington, DC",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AmeriqueDuNord",
+        "#Teletravail"
+      ],
+      "url": "https://jobs.ashbyhq.com/Helsing/88a0b95c-fe69-439f-9bea-16587318984e",
+      "score": 44,
+      "compensation": "",
+      "remote": true,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "vie:249564",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "VIE Proposal Engineer (H/F)",
+      "company": "WAGA ENERGY",
+      "company_tag": "PME / Scale-up (204p)",
+      "location": "PHILADELPHIE -PA-, ETATS-UNIS",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🧪 Essais Contrôle-Commande & FAT/SAT",
+      "domain_keys": [
+        "fat"
+      ],
+      "hashtags": [
+        "#FAT_Essais",
+        "#VIE",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/249564",
+      "score": 43,
+      "compensation": "3 714 €/mois",
+      "remote": false,
+      "duration_or_contract": "V.I.E 18 mois",
+      "matched_keywords": [
+        "modeling",
+        "commissioning"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:figureai:4698860006",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Figure AI)",
+      "title": "Firmware Integration Engineer, Asia",
+      "company": "Figure AI",
+      "company_tag": "Startup Robotique Humanoïde",
+      "location": "Asia",
+      "zone": "🌏 Asie & Océanie",
+      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "domain_keys": [
+        "embedded",
+        "robotics"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Robotique",
+        "#Startup",
+        "#AsieOceanie"
+      ],
+      "url": "https://job-boards.greenhouse.io/figureai/jobs/4698860006",
+      "score": 42,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "firmware",
+        "robotique"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:ashby:helsing:cd8c6aef-cc96-433d-83f6-ab551b18824d",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Helsing)",
+      "title": "Flight Control Software Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "simulink"
+      ],
+      "hashtags": [
+        "#Simulink",
+        "#Startup",
+        "#Europe",
+        "#Teletravail"
+      ],
+      "url": "https://jobs.ashbyhq.com/Helsing/cd8c6aef-cc96-433d-83f6-ab551b18824d",
+      "score": 42,
+      "compensation": "",
+      "remote": true,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "flight control"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:ashby:physicalintelligence:f6bee7a7-57ae-4ec1-9276-ae3bcbdc7327",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Physical Intelligence)",
+      "title": "Robotics Software Engineer",
+      "company": "Physical Intelligence",
+      "company_tag": "Startup IA & Robotique",
+      "location": "San Francisco",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
+      "domain_keys": [
+        "robotics"
+      ],
+      "hashtags": [
+        "#Robotique",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://jobs.ashbyhq.com/physicalintelligence/f6bee7a7-57ae-4ec1-9276-ae3bcbdc7327",
+      "score": 42,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "robotics",
+        "robotique"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:ashby:physicalintelligence:567d620f-7600-4e35-9edd-f41ed4db45ce",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Physical Intelligence)",
+      "title": "Forward Deployed Robotics Engineer",
+      "company": "Physical Intelligence",
+      "company_tag": "Startup IA & Robotique",
+      "location": "San Francisco",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
+      "domain_keys": [
+        "robotics"
+      ],
+      "hashtags": [
+        "#Robotique",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://jobs.ashbyhq.com/physicalintelligence/567d620f-7600-4e35-9edd-f41ed4db45ce",
+      "score": 42,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "robotics",
+        "robotique"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:ashby:physicalintelligence:50f00992-a6c4-480b-a000-2efba5283379",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Physical Intelligence)",
+      "title": "Embedded Engineer",
+      "company": "Physical Intelligence",
+      "company_tag": "Startup IA & Robotique",
+      "location": "San Francisco",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "domain_keys": [
+        "embedded",
+        "robotics"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Robotique",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://jobs.ashbyhq.com/physicalintelligence/50f00992-a6c4-480b-a000-2efba5283379",
+      "score": 42,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "embedded",
+        "robotique"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:flyzipline:8040744003",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Zipline)",
+      "title": "Mechatronics Engineer, Production Equipment",
+      "company": "Zipline",
+      "company_tag": "Scale-up Drones / Robotique",
+      "location": "South San Francisco, California, USA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
+      "domain_keys": [
+        "robotics"
+      ],
+      "hashtags": [
+        "#Robotique",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.zipline.com/open-roles/8040744003?gh_jid=8040744003",
+      "score": 42,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "robotique",
+        "mechatronics"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:flyzipline:8040738003",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Zipline)",
+      "title": "Mechatronics Engineer, Production Test",
+      "company": "Zipline",
+      "company_tag": "Scale-up Drones / Robotique",
+      "location": "South San Francisco, California, USA",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
+      "domain_keys": [
+        "robotics"
+      ],
+      "hashtags": [
+        "#Robotique",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.zipline.com/open-roles/8040738003?gh_jid=8040738003",
+      "score": 42,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "robotique",
+        "mechatronics"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:ashby:helsing:3ae90b86-a426-467c-8f99-82131eae497b",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Helsing)",
+      "title": "Simulation Engineer - Space",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Berlin",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [],
+      "hashtags": [
+        "#Startup",
+        "#Europe",
+        "#Teletravail"
+      ],
+      "url": "https://jobs.ashbyhq.com/Helsing/3ae90b86-a426-467c-8f99-82131eae497b",
+      "score": 41,
+      "compensation": "",
+      "remote": true,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "simulation",
+        "space"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:redwoodmaterials:6270637004",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Redwood Materials)",
+      "title": "Power Systems Engineer, Hardware in the Loop",
+      "company": "Redwood Materials",
+      "company_tag": "Scale-up Batteries / Énergie",
+      "location": "San Francisco, California, United States",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "energy",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#EnergieBESS",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6270637004?gh_jid=6270637004",
+      "score": 41,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power systems",
+        "hardware"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:redwoodmaterials:5992301004",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Redwood Materials)",
+      "title": "Substation Protection and Control Engineer , EPC",
+      "company": "Redwood Materials",
+      "company_tag": "Scale-up Batteries / Énergie",
+      "location": "Carson City, NV",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "energy"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#EnergieBESS",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/5992301004?gh_jid=5992301004",
+      "score": 38,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "control engineer"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "eu:cern:744000167370349",
+      "track": "eu",
+      "track_label": "🇪🇺 Europe & Recherche",
+      "source": "CERN",
+      "title": "RF Power Control Engineer (SY-RF-CS-2026-280-GRAE)",
+      "company": "CERN",
+      "company_tag": "Recherche Internationale (Entry Level)",
+      "location": "Geneva, ch",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "eu"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#EuropeUE",
+        "#Europe"
+      ],
+      "url": "https://jobs.smartrecruiters.com/CERN/744000167370349",
+      "score": 38,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full-time",
+      "matched_keywords": [
+        "control engineer"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:redwoodmaterials:6226240004",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Redwood Materials)",
+      "title": "Controls Engineer",
+      "company": "Redwood Materials",
+      "company_tag": "Scale-up Batteries / Énergie",
+      "location": "McCarran, NV",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "energy"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#EnergieBESS",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6226240004?gh_jid=6226240004",
+      "score": 38,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "controls engineer"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:redwoodmaterials:5653431004",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Redwood Materials)",
+      "title": "Substation Protection and Control Engineer, EPC",
+      "company": "Redwood Materials",
+      "company_tag": "Scale-up Batteries / Énergie",
+      "location": "McCarran, NV",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "energy"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#EnergieBESS",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/5653431004?gh_jid=5653431004",
+      "score": 38,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "control engineer"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:redwoodmaterials:5992300004",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Redwood Materials)",
+      "title": "Substation Protection and Control Engineer, EPC",
+      "company": "Redwood Materials",
+      "company_tag": "Scale-up Batteries / Énergie",
+      "location": "San Francisco, California, United States",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Contrôle-Commande & Simulink",
+      "domain_keys": [
+        "controle",
+        "energy"
+      ],
+      "hashtags": [
+        "#ControleCommande",
+        "#EnergieBESS",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/5992300004?gh_jid=5992300004",
+      "score": 38,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "control engineer"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "eu:cern:744000166900869",
+      "track": "eu",
+      "track_label": "🇪🇺 Europe & Recherche",
+      "source": "CERN",
+      "title": "FPGA & Embedded Systems Engineer (BE-CEM-EDL-2026-191-GRAP)",
+      "company": "CERN",
+      "company_tag": "Recherche Internationale (Entry Level)",
+      "location": "Geneva, ch",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "domain_keys": [
+        "embedded",
+        "eu"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#EuropeUE",
+        "#Europe"
+      ],
+      "url": "https://jobs.smartrecruiters.com/CERN/744000166900869",
+      "score": 33,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full-time",
+      "matched_keywords": [
+        "embedded",
+        "fpga"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "islands:sunzil:responsable-detudes-photovoltaiques-btob-8baf39",
+      "track": "islands",
+      "track_label": "🏝️ Îles & ZNI",
+      "source": "Sunzil",
+      "title": "Responsable detudes photovoltaiques btob",
+      "company": "Sunzil",
+      "company_tag": "PME Énergie Insulaire",
+      "location": "Antilles / La Réunion / NC",
+      "zone": "🏝️ Îles françaises & ZNI",
+      "primary_domain": "🔋 Énergie, BESS, Hydrogène & Solaire",
+      "domain_keys": [
+        "energy"
+      ],
+      "hashtags": [
+        "#EnergieBESS",
+        "#IlesZNI"
+      ],
+      "url": "https://careers.werecruit.io/fr/sunzil/offres/responsable-detudes-photovoltaiques-btob-8baf39",
+      "score": 27,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "CDI",
+      "matched_keywords": [
+        "solaire",
+        "photovoltaique"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "eu:cern:744000162453369",
+      "track": "eu",
+      "track_label": "🇪🇺 Europe & Recherche",
+      "source": "CERN",
+      "title": "Power Electronics Engineer (Pulsed Power) (SY-ABT-PPG-2026-225-LD)",
+      "company": "CERN",
+      "company_tag": "Recherche Internationale (Not Applicable)",
+      "location": "Geneva, ch",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "⚡ Électronique de Puissance & Moteurs",
+      "domain_keys": [
+        "eu",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#EuropeUE",
+        "#Europe"
+      ],
+      "url": "https://jobs.smartrecruiters.com/CERN/744000162453369",
+      "score": 26,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Contract",
+      "matched_keywords": [
+        "power electronics"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "eu:esa:1466003433",
+      "track": "eu",
+      "track_label": "🇪🇺 Europe & Recherche",
+      "source": "ESA",
+      "title": "PCB Materials and Manufacturing Engineer",
+      "company": "ESA",
+      "company_tag": "Agence Européenne (ESA)",
+      "location": "Noordwijk",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "domain_keys": [
+        "embedded",
+        "eu"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#EuropeUE",
+        "#Europe"
+      ],
+      "url": "https://jobs.esa.int/job/Noordwijk-PCB-Materials-and-Manufacturing-Engineer/1466003433/",
+      "score": 25,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "space",
+        "aerospace",
+        "pcb"
+      ],
+      "warnings": [],
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    }
+  ]
+}

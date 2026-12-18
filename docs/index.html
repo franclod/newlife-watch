@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NewLife — Tableau de bord Emploi</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --border: #263554;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --red: #f87171;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand .sub {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+    .pill-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Top Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 9px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #08101f;
+    }
+    .tab-count {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(8, 16, 31, 0.18);
+      color: #08101f;
+    }
+
+    /* Filter Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 14px;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 560px) {
+      .search-row { grid-template-columns: 1fr; }
+    }
+    input[type="search"], select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      outline: none;
+      width: 100%;
+    }
+    input[type="search"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+    .filter-group {
+      margin-top: 10px;
+    }
+    .filter-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.79rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+    .chip.domain.selected {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: #ede9fe;
+    }
+    .chip.remote.selected {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #dcfce7;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .reset-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      gap: 11px;
+    }
+    .section-head {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 6px 2px 2px;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      transition: border-color 0.15s;
+    }
+    .card:hover { border-color: #3b527f; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-badges-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+    .badge.new { background: var(--green-soft); color: #86efac; border-color: rgba(34,197,94,0.4); }
+    .badge.score { background: var(--accent-soft); color: #7dd3fc; border-color: rgba(56,189,248,0.4); }
+    .badge.remote { background: var(--green-soft); color: #86efac; border-color: rgba(34,197,94,0.35); }
+    .badge.warn { background: rgba(248,113,113,0.14); color: #fca5a5; border-color: rgba(248,113,113,0.35); }
+    .badge.dom { background: var(--purple-soft); color: #ddd6fe; border-color: rgba(167,139,250,0.35); }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .card-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .card-title a:hover { color: var(--accent); text-decoration: underline; }
+    .card-meta {
+      margin-top: 5px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+    .card-meta span { color: var(--muted); }
+    .card-loc {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 9px;
+    }
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(38, 53, 84, 0.7);
+    }
+    .action-left {
+      display: flex;
+      gap: 6px;
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #cbd5e1;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn.fav-on {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: #fde68a;
+    }
+    .icon-btn.hide-btn:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+    .open-btn {
+      background: var(--accent);
+      color: #08101f;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 13px;
+      border-radius: 9px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .empty {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>🚀 NewLife — Veille Emploi</h1>
+        <div class="sub" id="updatedAt">Chargement des offres…</div>
+      </div>
+      <div class="pill-stat" id="totalPill">0 offres</div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="recent" role="tab">
+        🆕 Récentes <span class="tab-count" id="cntRecent">0</span>
+      </button>
+      <button class="tab-btn" data-tab="explore" role="tab">
+        🔎 Explorer <span class="tab-count" id="cntExplore">0</span>
+      </button>
+      <button class="tab-btn" data-tab="favorites" role="tab">
+        ⭐ Favoris <span class="tab-count" id="cntFav">0</span>
+      </button>
+    </nav>
+
+    <!-- Tab 1: Récentes controls -->
+    <section id="recentControls" class="panel">
+      <div class="filter-label">
+        <span>Période de découverte</span>
+        <span id="recentSubtitle">Triées par date d'apparition</span>
+      </div>
+      <div class="chips" id="recentPeriodChips">
+        <button class="chip selected" data-days="2">Dernières 48h</button>
+        <button class="chip" data-days="7">7 derniers jours</button>
+        <button class="chip" data-days="30">30 derniers jours</button>
+        <button class="chip" data-days="9999">Toutes les actives</button>
+      </div>
+    </section>
+
+    <!-- Tab 2: Explorer & Trier multi-critères -->
+    <section id="exploreControls" class="panel" style="display:none;">
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="Rechercher (Simulink, CERN, BESS, Californie, Singapour…)" />
+        <select id="sortSelect" aria-label="Trier par">
+          <option value="score">Trier : Meilleur score</option>
+          <option value="date">Trier : Plus récentes</option>
+          <option value="zone">Trier : Par lieu / zone</option>
+          <option value="domain">Trier : Par domaine</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label"><span>📍 Lieu / Zone géographique</span></div>
+        <div class="chips" id="zoneChips"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label"><span>🔧 Type de travail / Domaine (cumulable)</span></div>
+        <div class="chips" id="domainChips"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label"><span>🧭 Piste & options</span></div>
+        <div class="chips" id="trackChips">
+          <button class="chip" data-track="vie">🌍 V.I.E</button>
+          <button class="chip" data-track="islands">🏝️ Îles & ZNI</button>
+          <button class="chip" data-track="eu">🇪🇺 Europe & Recherche</button>
+          <button class="chip" data-track="startups">🚀 Startups</button>
+          <button class="chip remote" id="remoteChip">🏠 Télétravail</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <span id="exploreCountLabel">0 offre correspondante</span>
+        <button class="reset-btn" id="resetFiltersBtn">Réinitialiser les filtres</button>
+      </div>
+    </section>
+
+    <!-- Tab 3: Favoris info -->
+    <section id="favControls" class="panel" style="display:none;">
+      <div class="toolbar" style="margin-top:0; padding-top:0; border-top:none;">
+        <span>Tes offres mises de côté (sauvegardées sur cet appareil).</span>
+        <button class="reset-btn" id="restoreHiddenBtn">Réafficher les offres masquées (<span id="hiddenCount">0</span>)</button>
+      </div>
+    </section>
+
+    <main id="results" class="cards"></main>
+  </div>
+
+  <!-- Optional inline data fallback for standalone preview -->
+  <script id="inline-data" type="application/json">__INLINE_DATA__</script>
+
+  <script>
+    // Init Telegram WebApp if opened inside Telegram
+    if (window.Telegram && window.Telegram.WebApp) {
+      try {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      } catch (e) {}
+    }
+
+    const DOMAIN_DEFS = [
+      { key: "simulink", label: "🎛️ Simulink / MATLAB" },
+      { key: "controle", label: "🎛️ Contrôle-Commande" },
+      { key: "power", label: "⚡ Électronique de puissance" },
+      { key: "energy", label: "🔋 Énergie / BESS / H2" },
+      { key: "fat", label: "🧪 FAT / Essais" },
+      { key: "embedded", label: "💻 Embarqué / Firmware" },
+      { key: "robotics", label: "🤖 Robotique / Drones" },
+      { key: "eu", label: "🇪🇺 Institutions UE / CERN / ESA" }
+    ];
+
+    const state = {
+      tab: "recent",
+      recentDays: 2,
+      search: "",
+      sort: "score",
+      selectedZones: new Set(),
+      selectedDomains: new Set(),
+      selectedTracks: new Set(),
+      remoteOnly: false,
+      favorites: new Set(JSON.parse(localStorage.getItem("nl_favs") || "[]")),
+      hidden: new Set(JSON.parse(localStorage.getItem("nl_hidden") || "[]")),
+      jobs: [],
+      generatedAt: ""
+    };
+
+    function persistLocal() {
+      localStorage.setItem("nl_favs", JSON.stringify([...state.favorites]));
+      localStorage.setItem("nl_hidden", JSON.stringify([...state.hidden]));
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function daysAgo(iso) {
+      if (!iso) return 999;
+      const ms = Date.now() - new Date(iso).getTime();
+      return Math.max(0, ms / 86400000);
+    }
+
+    function formatAge(iso) {
+      if (!iso) return "";
+      const d = daysAgo(iso);
+      if (d < 1) return "Aujourd'hui";
+      if (d < 2) return "Hier";
+      return `Il y a ${Math.floor(d)} j`;
+    }
+
+    function buildFilterChips() {
+      const zones = [...new Set(state.jobs.map(j => j.zone).filter(Boolean))];
+      const zoneWrap = document.getElementById("zoneChips");
+      zoneWrap.innerHTML = zones.map(z => {
+        const count = state.jobs.filter(j => j.zone === z && !state.hidden.has(j.uid)).length;
+        const sel = state.selectedZones.has(z) ? "selected" : "";
+        return `<button class="chip ${sel}" data-zone="${esc(z)}">${esc(z)} (${count})</button>`;
+      }).join("");
+      zoneWrap.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const z = btn.dataset.zone;
+          state.selectedZones.has(z) ? state.selectedZones.delete(z) : state.selectedZones.add(z);
+          buildFilterChips();
+          render();
+        });
+      });
+
+      const domWrap = document.getElementById("domainChips");
+      domWrap.innerHTML = DOMAIN_DEFS.map(d => {
+        const count = state.jobs.filter(j => (j.domain_keys || []).includes(d.key) && !state.hidden.has(j.uid)).length;
+        const sel = state.selectedDomains.has(d.key) ? "selected" : "";
+        return `<button class="chip domain ${sel}" data-dom="${d.key}">${d.label} (${count})</button>`;
+      }).join("");
+      domWrap.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.dom;
+          state.selectedDomains.has(k) ? state.selectedDomains.delete(k) : state.selectedDomains.add(k);
+          buildFilterChips();
+          render();
+        });
+      });
+    }
+
+    function getRecentJobs() {
+      const visible = state.jobs.filter(j => !state.hidden.has(j.uid));
+      let list = visible.filter(j => daysAgo(j.first_seen) <= state.recentDays);
+      if (list.length === 0 && state.recentDays < 9999) {
+        // Keep empty message informative instead of hiding everything unexpectedly
+      }
+      return list.sort((a, b) => new Date(b.first_seen || 0) - new Date(a.first_seen || 0) || b.score - a.score);
+    }
+
+    function getExploreJobs() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.jobs.filter(j => {
+        if (state.hidden.has(j.uid)) return false;
+        if (state.selectedZones.size && !state.selectedZones.has(j.zone)) return false;
+        if (state.selectedTracks.size && !state.selectedTracks.has(j.track)) return false;
+        if (state.remoteOnly && !j.remote) return false;
+        if (state.selectedDomains.size) {
+          const keys = j.domain_keys || [];
+          const hit = [...state.selectedDomains].some(k => keys.includes(k));
+          if (!hit) return false;
+        }
+        if (q) {
+          const hay = [j.title, j.company, j.location, j.zone, j.primary_domain, j.company_tag, ...(j.matched_keywords || [])].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === "date") {
+        list.sort((a, b) => new Date(b.first_seen || 0) - new Date(a.first_seen || 0) || b.score - a.score);
+      } else if (state.sort === "zone") {
+        list.sort((a, b) => (a.zone || "").localeCompare(b.zone || "") || b.score - a.score);
+      } else if (state.sort === "domain") {
+        list.sort((a, b) => (a.primary_domain || "").localeCompare(b.primary_domain || "") || b.score - a.score);
+      } else {
+        list.sort((a, b) => b.score - a.score);
+      }
+      return list;
+    }
+
+    function getFavoriteJobs() {
+      return state.jobs
+        .filter(j => state.favorites.has(j.uid))
+        .sort((a, b) => b.score - a.score);
+    }
+
+    function renderCard(j) {
+      const isNew = daysAgo(j.first_seen) <= 2;
+      const isFav = state.favorites.has(j.uid);
+      const age = formatAge(j.first_seen);
+      const meta = [j.duration_or_contract, j.compensation].filter(Boolean).join(" · ");
+      const kws = (j.matched_keywords || []).slice(0, 5).map(k => `<span class="badge">${esc(k)}</span>`).join("");
+      const warns = (j.warnings || []).map(w => `<span class="badge warn">⚠️ ${esc(w)}</span>`).join("");
+
+      return `
+        <article class="card">
+          <div class="card-badges-top">
+            ${isNew ? `<span class="badge new">🆕 ${esc(age)}</span>` : (age ? `<span class="badge">${esc(age)}</span>` : "")}
+            <span class="badge score">Score ${j.score}</span>
+            <span class="badge">${esc(j.track_label)}</span>
+            <span class="badge dom">${esc(j.primary_domain)}</span>
+            ${j.remote ? `<span class="badge remote">🏠 Télétravail</span>` : ""}
+          </div>
+          <h3 class="card-title"><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3>
+          <div class="card-meta"><strong>${esc(j.company)}</strong> ${j.company_tag ? `<span>· ${esc(j.company_tag)}</span>` : ""}</div>
+          <div class="card-loc">
+            <span>📍 ${esc(j.location)}</span>
+            ${meta ? `<span>💶 ${esc(meta)}</span>` : ""}
+          </div>
+          <div class="card-tags">${kws}${warns}</div>
+          <div class="card-actions">
+            <div class="action-left">
+              <button class="icon-btn ${isFav ? "fav-on" : ""}" data-fav="${esc(j.uid)}">${isFav ? "⭐ Enregistrée" : "☆ Favori"}</button>
+              <button class="icon-btn hide-btn" data-hide="${esc(j.uid)}" title="Masquer cette offre">✕</button>
+            </div>
+            <a class="open-btn" href="${esc(j.url)}" target="_blank" rel="noopener">Voir l'offre ↗</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const recentList = getRecentJobs();
+      const exploreList = getExploreJobs();
+      const favList = getFavoriteJobs();
+      const visibleTotal = state.jobs.filter(j => !state.hidden.has(j.uid)).length;
+
+      document.getElementById("totalPill").textContent = `${visibleTotal} offres`;
+      document.getElementById("cntRecent").textContent = recentList.length;
+      document.getElementById("cntExplore").textContent = exploreList.length;
+      document.getElementById("cntFav").textContent = favList.length;
+      document.getElementById("hiddenCount").textContent = state.hidden.size;
+      document.getElementById("exploreCountLabel").textContent = `${exploreList.length} offre(s) correspondante(s)`;
+
+      document.getElementById("recentControls").style.display = state.tab === "recent" ? "" : "none";
+      document.getElementById("exploreControls").style.display = state.tab === "explore" ? "" : "none";
+      document.getElementById("favControls").style.display = state.tab === "favorites" ? "" : "none";
+
+      const container = document.getElementById("results");
+      let list = state.tab === "recent" ? recentList : (state.tab === "explore" ? exploreList : favList);
+
+      if (!list.length) {
+        const msg = state.tab === "favorites"
+          ? "Aucun favori pour l'instant. Clique sur <strong>☆ Favori</strong> sur une offre pour la garder de côté !"
+          : "Aucune offre ne correspond à ces filtres. Essaie d'élargir la période ou les critères.";
+        container.innerHTML = `<div class="empty">${msg}</div>`;
+        return;
+      }
+
+      // Add visual group headers when sorting by zone or domain in Explorer tab
+      let htmlOut = "";
+      if (state.tab === "explore" && (state.sort === "zone" || state.sort === "domain")) {
+        let lastGroup = null;
+        for (const j of list) {
+          const g = state.sort === "zone" ? j.zone : j.primary_domain;
+          if (g !== lastGroup) {
+            htmlOut += `<div class="section-head">${esc(g)}</div>`;
+            lastGroup = g;
+          }
+          htmlOut += renderCard(j);
+        }
+      } else {
+        htmlOut = list.map(renderCard).join("");
+      }
+
+      container.innerHTML = htmlOut;
+
+      container.querySelectorAll("[data-fav]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const uid = btn.dataset.fav;
+          state.favorites.has(uid) ? state.favorites.delete(uid) : state.favorites.add(uid);
+          persistLocal();
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-hide]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const uid = btn.dataset.hide;
+          state.hidden.add(uid);
+          state.favorites.delete(uid);
+          persistLocal();
+          buildFilterChips();
+          render();
+        });
+      });
+    }
+
+    // Bind static UI controls
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.tab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.querySelectorAll("#recentPeriodChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#recentPeriodChips .chip").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.recentDays = Number(btn.dataset.days);
+        render();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    document.querySelectorAll("#trackChips [data-track]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.track;
+        if (state.selectedTracks.has(t)) {
+          state.selectedTracks.delete(t);
+          btn.classList.remove("selected");
+        } else {
+          state.selectedTracks.add(t);
+          btn.classList.add("selected");
+        }
+        render();
+      });
+    });
+
+    document.getElementById("remoteChip").addEventListener("click", e => {
+      state.remoteOnly = !state.remoteOnly;
+      e.target.classList.toggle("selected", state.remoteOnly);
+      render();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state.search = "";
+      state.sort = "score";
+      state.selectedZones.clear();
+      state.selectedDomains.clear();
+      state.selectedTracks.clear();
+      state.remoteOnly = false;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "score";
+      document.querySelectorAll("#trackChips .chip").forEach(b => b.classList.remove("selected"));
+      buildFilterChips();
+      render();
+    });
+
+    document.getElementById("restoreHiddenBtn").addEventListener("click", () => {
+      state.hidden.clear();
+      persistLocal();
+      buildFilterChips();
+      render();
+    });
+
+    async function boot() {
+      let data = null;
+      const inlineEl = document.getElementById("inline-data");
+      if (inlineEl && inlineEl.textContent && !inlineEl.textContent.includes("__INLINE_DATA__")) {
+        try { data = JSON.parse(inlineEl.textContent); } catch (e) {}
+      }
+      if (!data) {
+        const resp = await fetch("./jobs.json?v=" + Date.now());
+        data = await resp.json();
+      }
+      state.jobs = data.jobs || [];
+      state.generatedAt = data.generated_at || "";
+      const dt = state.generatedAt ? new Date(state.generatedAt).toLocaleString("fr-FR", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" }) : "";
+      document.getElementById("updatedAt").textContent = dt ? `Mis à jour le ${dt} · Hors Senior` : "Offres actives · Hors Senior";
+      buildFilterChips();
+      render();
+    }
+
+    boot().catch(err => {
+      document.getElementById("results").innerHTML = `<div class="empty">Impossible de charger les offres (${esc(err.message)}).</div>`;
+    });
+  </script>
+</body>
+</html>
