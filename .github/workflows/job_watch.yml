@@ -69,6 +69,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run backend anti-regression tests
+        run: |
+          pip install --quiet pytest
+          pytest -q
+
       - name: Run job watch
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

@@ -127,7 +127,8 @@ DOMAIN_RULES: list[tuple[str, str, str, tuple[str, ...]]] = [
             "commande vectorielle", "field oriented control", "foc", "synrm", "pmsm", "bldc",
             "electric drive", "loi de commande", "lois de commande", "control law",
             "control theory", "automatic control", "pid", "mpc", "lqr", "kalman",
-            "state-space", "gnc", "flight control", "vehicle dynamics", "hil", "sil",
+            "state-space", "gnc", "flight control", "vehicle dynamics", "hil",
+            "hardware-in-the-loop", "hardware in the loop", "sil",
         ),
     ),
     (
@@ -154,7 +155,8 @@ DOMAIN_RULES: list[tuple[str, str, str, tuple[str, ...]]] = [
         "📐 Modélisation & R&D Physique",
         "#ModelisationRD",
         (
-            "modelisation", "modeling", "modelling", "elements finis", "finite element",
+            "modelisation", "modeling", "modelling", "simulation engineer",
+            "elements finis", "finite element",
             "cfd", "research scientist", "ingenieur de recherche", "plecs", "psim",
             "modelica", "dymola", "amesim", "signal processing", "traitement du signal",
         ),
@@ -286,6 +288,20 @@ def format_offer_card(offer: JobOffer) -> str:
     return "\n".join(lines)
 
 
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def utf16_len(text: str) -> int:
+    """Count UTF-16 code units as Telegram Bot API does for message length limits."""
+    return len(text.encode("utf-16-le")) // 2
+
+
+def utf16_visible_len(html_text: str) -> int:
+    """Count UTF-16 code units of visible text after Telegram parses HTML entities."""
+    plain = html.unescape(_HTML_TAG_RE.sub("", html_text))
+    return utf16_len(plain)
+
+
 def build_telegram_messages(
     offers: list[JobOffer],
     header: str,
@@ -293,7 +309,7 @@ def build_telegram_messages(
     zone_order: list[str] | None = None,
     domain_order: list[str] | None = None,
 ) -> list[str]:
-    """Group offers by geographic zone OR technical domain and pack into Telegram chunks."""
+    """Group offers by geographic zone OR technical domain and pack into Telegram chunks (UTF-16 safe)."""
     if not offers:
         return []
 
@@ -326,12 +342,13 @@ def build_telegram_messages(
     current = header.strip() + "\n\n"
     for block in blocks:
         sep = "\n\n" if current and not current.endswith("\n\n") else ""
-        if len(current) + len(sep) + len(block) > TELEGRAM_MAX_LEN:
+        candidate = current + sep + block
+        if utf16_visible_len(candidate) > TELEGRAM_MAX_LEN:
             if current.strip():
                 messages.append(current.strip())
             current = block
         else:
-            current += sep + block
+            current = candidate
 
     if current.strip():
         messages.append(current.strip())
@@ -344,7 +361,12 @@ def send_telegram_message(
     text_html: str,
     timeout: int = 15,
     app_url: str | None = None,
+    max_retries: int = 3,
+    sleep_fn=time.sleep,
 ) -> None:
+    """Send an HTML Telegram message with HTTP 429 retry_after handling and token redaction."""
+    from sources.http_client import redact_secrets
+
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     body_obj: dict[str, object] = {
         "chat_id": chat_id,
@@ -362,15 +384,43 @@ def send_telegram_message(
             ]]
         }
     payload = json.dumps(body_obj).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-        if not data.get("ok"):
-            raise RuntimeError(f"Erreur Telegram API: {data}")
+
+    attempt = 0
+    while True:
+        attempt += 1
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                if not data.get("ok"):
+                    raise RuntimeError(f"Erreur Telegram API: {redact_secrets(str(data))}")
+                return
+        except urllib.error.HTTPError as exc:
+            body_txt = exc.read().decode("utf-8", errors="ignore")
+            if exc.code == 429 and attempt < max_retries:
+                wait_s = 2.0
+                try:
+                    err_json = json.loads(body_txt)
+                    ra = err_json.get("parameters", {}).get("retry_after")
+                    if ra is not None:
+                        wait_s = float(ra) + 0.5
+                except Exception:
+                    pass
+                sleep_fn(min(wait_s, 60.0))
+                continue
+            if exc.code in (500, 502, 503, 504) and attempt < max_retries:
+                sleep_fn(1.5 * attempt)
+                continue
+            raise RuntimeError(f"Telegram HTTP {exc.code}: {redact_secrets(body_txt)}") from None
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if attempt < max_retries:
+                sleep_fn(1.5 * attempt)
+                continue
+            raise RuntimeError(f"Telegram network error: {redact_secrets(str(exc))}") from None
 
 
 def notify_offers(
@@ -397,7 +447,7 @@ def notify_offers(
         print("MODE DRY-RUN — Aperçu des messages Telegram :")
         print("=" * 60)
         for i, msg in enumerate(messages, 1):
-            print(f"\n--- Message {i}/{len(messages)} ({len(msg)} chars) ---\n")
+            print(f"\n--- Message {i}/{len(messages)} ({utf16_visible_len(msg)} UTF-16 units) ---\n")
             print(msg)
         return len(messages)
 
@@ -411,11 +461,9 @@ def notify_offers(
     sent = 0
     for idx, msg in enumerate(messages):
         is_last = idx == len(messages) - 1
-        try:
-            send_telegram_message(token, chat_id, msg, app_url=(app_url if is_last else None))
-            sent += 1
-            time.sleep(0.6)
-        except urllib.error.HTTPError as exc:
-            body = exc.read().decode("utf-8", errors="ignore")
-            raise RuntimeError(f"Telegram HTTP {exc.code}: {body}") from exc
+        send_telegram_message(token, chat_id, msg, app_url=(app_url if is_last else None))
+        sent += 1
+        if not is_last:
+            # Respect Telegram's ~1 message/second per-chat flood guidance
+            time.sleep(1.05)
     return sent

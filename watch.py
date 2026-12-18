@@ -22,6 +22,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from concurrent.futures import ThreadPoolExecutor
+
 from notifier_telegram import (
     DEFAULT_DOMAIN_ORDER,
     DEFAULT_ZONE_ORDER,
@@ -32,6 +34,7 @@ from notifier_telegram import (
 )
 from sources.eu_institutions import fetch_eu_institution_offers
 from sources.islands_zni import fetch_island_offers
+from sources.matcher import US_ITAR_OR_DEFENSE_COMPANIES, compute_compatibility
 from sources.models import JobOffer, strip_accents
 from sources.scorer import ProfileScorer
 from sources.startups_tech import fetch_startup_offers
@@ -91,145 +94,26 @@ def export_markdown_by_zone(
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-US_ITAR_OR_DEFENSE_COMPANIES = (
-    "cesiumastro", "impulse space", "e-space", "turion space",
-    "leolabs", "chaos industries", "radiant nuclear", "anduril",
-    "shield ai", "saronic", "archer",
-)
-
-
-def compute_compatibility(
-    o: JobOffer,
-    zone: str,
-    dom_keys: set[str],
-) -> tuple[int, list[str]]:
-    """Estimate realistic match & hiring probability (0-96%) from CV profile + eligibility."""
-    reasons: list[str] = []
-    title_low = strip_accents(o.title)
-    comp_low = strip_accents(o.company)
-    tag_low = strip_accents(o.company_tag)
-    loc_low = strip_accents(o.location)
-
-    # 1. Direct CV skill fit (up to 45 pts) — STRICT separation between Automatique (Control Theory) and PLC!
-    cv_pts = 0
-    cv_hits: list[str] = []
-    if "auto_simulink" in dom_keys:
-        cv_pts += 26
-        cv_hits.append("Automatique / Simulink")
-    if "power" in dom_keys:
-        cv_pts += 24
-        cv_hits.append("Élec. de puissance")
-    if "embedded" in dom_keys:
-        cv_pts += 16
-        cv_hits.append("Embarqué / C++")
-    if "modeling" in dom_keys:
-        cv_pts += 15
-        cv_hits.append("Modélisation R&D")
-    if "energy" in dom_keys:
-        cv_pts += 14
-        cv_hits.append("Énergie / PEMFC / BESS")
-    if "robotics" in dom_keys:
-        cv_pts += 12
-        cv_hits.append("Robotique / Mécatronique")
-    if "plc_islands" in dom_keys:
-        # Only kept on French islands/ZNI as realistic lever of current job (never scored as Control Theory!)
-        cv_pts += 16
-        cv_hits.append("Automatisme / Armoires (ZNI)")
-    cv_pts = min(cv_pts, 45)
-    if cv_hits:
-        reasons.append(f"✓ CV : {' + '.join(cv_hits[:2])}")
-
-    # 2. Visa / administrative accessibility (up to 30 pts, or negative for US ITAR/H-1B)
-    visa_pts = 0
-    if o.track == "islands":
-        visa_pts = 30
-        reasons.append("✓ Territoire FR (0 visa)")
-    elif o.track == "vie":
-        visa_pts = 28
-        reasons.append("✓ V.I.E (visa géré Business France)")
-    elif o.track == "eu":
-        visa_pts = 26
-        reasons.append("✓ État membre UE / Recherche (0 visa)")
-    elif zone == "🇪🇺 Europe & Institutions":
-        visa_pts = 24
-        reasons.append("✓ Europe (accès facile)")
-    elif any(c in loc_low for c in ("canada", "montreal", "toronto", "australie", "australia", "brisbane", "sydney", "singapour", "singapore", "uk", "london")):
-        visa_pts = 10
-        reasons.append("~ Visa requis (PVT / sponsor possible)")
-    elif zone == "🌎 Amérique du Nord":
-        if any(k in comp_low for k in US_ITAR_OR_DEFENSE_COMPANIES) or ("helsing" in comp_low and "washington" in loc_low):
-            visa_pts = -24
-            reasons.append("⚠️ Visa US + ITAR probable")
-        else:
-            visa_pts = -12
-            reasons.append("⚠️ Visa US (H-1B difficile junior)")
-    elif "saudi" in loc_low or "arabie" in loc_low or "king abdullah" in loc_low:
-        visa_pts = -6
-        reasons.append("~ Expatriation locale (sélectif)")
-    else:
-        visa_pts = 8
-
-    # 3. Seniority / Early-career fit (up to 15 pts)
-    if (
-        o.track == "vie"
-        or "entry level" in tag_low
-        or any(w in title_low for w in ("junior", "graduate", "grae", "grap", "ygt", "entry"))
-    ):
-        level_pts = 15
-        reasons.append("✓ Niveau Jeune Ingénieur")
-    elif " ii" in title_low or "expert" in title_low:
-        level_pts = 4
-    else:
-        level_pts = 10
-
-    # 4. Missing CV skill gaps (HONEST reality check!)
-    gap_pts = 0
-    full_low = strip_accents(f"{o.title} {o.summary} {' '.join(o.matched_keywords)}")
-    if any(w in title_low for w in ("fpga", "vhdl", "verilog", "asic", "rtl")):
-        gap_pts -= 34
-        reasons.append("⚠️ Exige FPGA/VHDL (absent du CV)")
-    if any(w in title_low for w in ("rf ", "radio frequency", "microwave", "antenna")):
-        gap_pts -= 30
-        reasons.append("⚠️ Exige RF/Hyperfréquences (absent du CV)")
-    if any(w in title_low for w in ("pcb", "hardware reliability", "hardware engineer")) and "power" not in dom_keys and "auto_simulink" not in dom_keys:
-        gap_pts -= 24
-        reasons.append("⚠️ Exige Hardware/PCB pur (hors CV)")
-    if any(w in full_low for w in ("mecanique des fluides", "turbomachines", "ventilateurs", "cooling", "refrigeration", "solidworks")) and "auto_simulink" not in dom_keys and "power" not in dom_keys:
-        gap_pts -= 38
-        reasons.append("⚠️ Profil Mécanique/Fluides (hors CV)")
-    if ("firmware" in title_low or "bare-metal" in title_low) and "auto_simulink" not in dom_keys and "power" not in dom_keys:
-        gap_pts -= 16
-        reasons.append("⚠️ Firmware bas niveau pur (hors cœur CV)")
-
-    # 5. Languages & company accessibility (up to 10 pts, penalty on unmastered languages)
-    extra_pts = 0
-    if o.warnings:
-        extra_pts -= 22 * len(o.warnings)
-        reasons.append(f"⚠️ {', '.join(o.warnings)}")
-    else:
-        extra_pts += 6
-
-    if any(w in tag_low for w in ("startup", "tpe", "pme", "scale-up")):
-        extra_pts += 4
-
-    # Small technical-score nudge (0-4 pts) to break ties cleanly
-    nudge = min(4, max(0, (o.score - 30) // 20))
-    chance = max(12, min(95, cv_pts + visa_pts + level_pts + gap_pts + extra_pts + nudge))
-    return int(chance), reasons[:4]
-
-
 def export_web_app_json(
     offers: list[JobOffer],
     seen: dict[str, str],
     path: Path,
 ) -> None:
-    """Write structured JSON feed for the multi-tab NewLife web app / Telegram Mini App."""
+    """Write structured JSON feed (schema v2) for the multi-tab NewLife Mini App."""
     now_iso = datetime.now(timezone.utc).isoformat()
     payload_jobs = []
+    by_track: dict[str, int] = defaultdict(int)
+    by_zone: dict[str, int] = defaultdict(int)
+    top_match_70 = 0
+
     for o in sorted(offers, key=lambda x: (-x.score, strip_accents(x.location))):
         primary_dom, hashtags, dom_keys = classify_domains(o)
         zone = classify_zone(o)
         chance_pct, fit_reasons = compute_compatibility(o, zone, dom_keys)
+        by_track[o.track] += 1
+        by_zone[zone] += 1
+        if chance_pct >= 70:
+            top_match_70 += 1
         payload_jobs.append({
             "uid": o.uid,
             "track": o.track,
@@ -255,8 +139,19 @@ def export_web_app_json(
             "first_seen": seen.get(o.uid, now_iso),
         })
     path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "schema_version": 2,
+        "generated_at": now_iso,
+        "count": len(payload_jobs),
+        "stats": {
+            "by_track": dict(sorted(by_track.items())),
+            "by_zone": dict(sorted(by_zone.items())),
+            "top_match_70_plus": top_match_70,
+        },
+        "jobs": payload_jobs,
+    }
     path.write_text(
-        json.dumps({"generated_at": now_iso, "count": len(payload_jobs), "jobs": payload_jobs}, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
@@ -373,17 +268,24 @@ def main() -> int:
     all_offers: list[JobOffer] = []
     errors: list[str] = []
 
-    for key, label, fn in connectors:
-        if not tracks_enabled.get(key, True):
-            continue
-        try:
-            found = fn(config, scorer)
-            print(f"[OK] {label}: {len(found)} offres pertinentes trouvées.")
-            all_offers.extend(found)
-        except Exception as exc:
-            msg = f"{label}: {exc}"
-            print(f"[WARN] Erreur source {msg}", file=sys.stderr)
-            errors.append(msg)
+    active_connectors = [
+        (key, label, fn) for key, label, fn in connectors if tracks_enabled.get(key, True)
+    ]
+
+    with ThreadPoolExecutor(max_workers=max(1, len(active_connectors))) as pool:
+        futures = [
+            (label, pool.submit(fn, config, scorer))
+            for _, label, fn in active_connectors
+        ]
+        for label, fut in futures:
+            try:
+                found = fut.result()
+                print(f"[OK] {label}: {len(found)} offres pertinentes trouvées.")
+                all_offers.extend(found)
+            except Exception as exc:
+                msg = f"{label}: {exc}"
+                print(f"[WARN] Erreur source {msg}", file=sys.stderr)
+                errors.append(msg)
 
     # Deduplicate by uid and optionally filter by technical domain
     unique_by_uid: dict[str, JobOffer] = {}
