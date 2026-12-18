@@ -121,7 +121,7 @@ def compute_compatibility(
         cv_hits.append("Élec. de puissance")
     if "embedded" in dom_keys:
         cv_pts += 16
-        cv_hits.append("Embarqué / FPGA")
+        cv_hits.append("Embarqué / C++")
     if "modeling" in dom_keys:
         cv_pts += 15
         cv_hits.append("Modélisation R&D")
@@ -182,7 +182,26 @@ def compute_compatibility(
     else:
         level_pts = 10
 
-    # 4. Languages & company accessibility (up to 10 pts, penalty on unmastered languages)
+    # 4. Missing CV skill gaps (HONEST reality check!)
+    gap_pts = 0
+    full_low = strip_accents(f"{o.title} {o.summary} {' '.join(o.matched_keywords)}")
+    if any(w in title_low for w in ("fpga", "vhdl", "verilog", "asic", "rtl")):
+        gap_pts -= 34
+        reasons.append("⚠️ Exige FPGA/VHDL (absent du CV)")
+    if any(w in title_low for w in ("rf ", "radio frequency", "microwave", "antenna")):
+        gap_pts -= 30
+        reasons.append("⚠️ Exige RF/Hyperfréquences (absent du CV)")
+    if any(w in title_low for w in ("pcb", "hardware reliability", "hardware engineer")) and "power" not in dom_keys and "auto_simulink" not in dom_keys:
+        gap_pts -= 24
+        reasons.append("⚠️ Exige Hardware/PCB pur (hors CV)")
+    if any(w in full_low for w in ("mecanique des fluides", "turbomachines", "ventilateurs", "cooling", "refrigeration", "solidworks")) and "auto_simulink" not in dom_keys and "power" not in dom_keys:
+        gap_pts -= 38
+        reasons.append("⚠️ Profil Mécanique/Fluides (hors CV)")
+    if ("firmware" in title_low or "bare-metal" in title_low) and "auto_simulink" not in dom_keys and "power" not in dom_keys:
+        gap_pts -= 16
+        reasons.append("⚠️ Firmware bas niveau pur (hors cœur CV)")
+
+    # 5. Languages & company accessibility (up to 10 pts, penalty on unmastered languages)
     extra_pts = 0
     if o.warnings:
         extra_pts -= 22 * len(o.warnings)
@@ -195,7 +214,7 @@ def compute_compatibility(
 
     # Small technical-score nudge (0-4 pts) to break ties cleanly
     nudge = min(4, max(0, (o.score - 30) // 20))
-    chance = max(15, min(96, cv_pts + visa_pts + level_pts + extra_pts + nudge))
+    chance = max(12, min(95, cv_pts + visa_pts + level_pts + gap_pts + extra_pts + nudge))
     return int(chance), reasons[:4]
 
 

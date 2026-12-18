@@ -158,6 +158,15 @@
       "projet automatisme", "production equipment", "substation protection",
       "industrial control systems", "plc-based", "controle-commande industriel"
     ],
+    "off_discipline_keywords": [
+      "cooling", "refrigeration", "refrigerants", "cryogenic",
+      "thermal modeling", "thermal-hydraulics", "hydraulique thermique",
+      "mecanique des fluides", "fluid mechanics", "turbomachines", "ventilateurs",
+      "geothermal", "subsurface", "weld residual stress", "structural integrity",
+      "elements finis", "finite element", "abaqus", "rotomoulage", "plastic injection",
+      "klystron", "microwave", "antenna", "pcb materials", "packaging microelectronique",
+      "mechanical design"
+    ],
     "false_positive_phrases": [
       "pas de conception de cartes electroniques ni de firmware",
       "moteur de croissance",
@@ -205,6 +214,8 @@
       "projet automatisme", "automaticien", "manufacturing engineer",
       "substation protection", "production equipment", "coordinateur",
       "full-stack", "fullstack", "front office", "front-office",
+      "cooling", "thermal", "geothermal", "elements finis", "hydraulique thermique",
+      "mechanical engineer", "mechanical design", "rf engineer", "pcb materials",
       "security officer", "nurse", "doctor", "lawyer", "driver", "receptionist"
     ]
   },
@@ -260,6 +271,8 @@
   "startups": {
     "min_score": 36,
     "greenhouse_boards": [
+      {"name": "Isar Aerospace", "slug": "isaraerospace", "tag": "Scale-up Spatial EU (Munich)"},
+      {"name": "Marvel Fusion", "slug": "marvelfusion", "tag": "Startup Fusion EU (Munich)"},
       {"name": "Zipline", "slug": "flyzipline", "tag": "Scale-up Drones / Robotique"},
       {"name": "Wing", "slug": "wing", "tag": "Drones / Autonomie"},
       {"name": "Redwood Materials", "slug": "redwoodmaterials", "tag": "Scale-up Batteries / Énergie"},
@@ -269,8 +282,17 @@
       {"name": "Archer Aviation", "slug": "archer", "tag": "Scale-up eVTOL"}
     ],
     "ashby_boards": [
-      {"name": "Physical Intelligence", "slug": "physicalintelligence", "tag": "Startup IA & Robotique"},
-      {"name": "Helsing", "slug": "helsing", "tag": "Scale-up Deeptech EU"}
+      {"name": "The Exploration Company", "slug": "the-exploration-company", "tag": "Scale-up Spatial EU"},
+      {"name": "Proxima Fusion", "slug": "proxima-fusion", "tag": "Startup Fusion EU (Munich)"},
+      {"name": "Helsing", "slug": "helsing", "tag": "Scale-up Deeptech EU"},
+      {"name": "1X Robotics", "slug": "1x", "tag": "Startup Robotique (Norvège/US)"},
+      {"name": "Wayve", "slug": "wayve", "tag": "Scale-up Autonomie (Londres)"},
+      {"name": "Base Power", "slug": "base-power", "tag": "Startup Stockage BESS"},
+      {"name": "Physical Intelligence", "slug": "physicalintelligence", "tag": "Startup IA & Robotique"}
+    ],
+    "lever_boards": [
+      {"name": "ANYbotics", "slug": "anybotics", "tag": "Scale-up Robotique (Zurich)"},
+      {"name": "Waabi", "slug": "waabi", "tag": "Startup Autonomie (Toronto)"}
     ]
   }
 }

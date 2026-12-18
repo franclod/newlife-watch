@@ -1,4 +1,4 @@
-"""Shared profile keyword scorer with strict Control Theory vs Industrial PLC separation."""
+"""Shared profile keyword scorer with strict discipline and PLC filtering."""
 
 from __future__ import annotations
 
@@ -13,6 +13,9 @@ class ProfileScorer:
         self.core = [(k, int(w), compile_kw(k)) for k, w in scoring_cfg["core_keywords"].items()]
         self.adj = [(k, int(w), compile_kw(k)) for k, w in scoring_cfg["adjacent_keywords"].items()]
         self.plc = [(k, compile_kw(k)) for k in scoring_cfg.get("plc_automation_keywords", [])]
+        self.off_discipline = [
+            (k, compile_kw(k)) for k in scoring_cfg.get("off_discipline_keywords", [])
+        ]
         self.strip_phrases = [strip_accents(p) for p in scoring_cfg.get("false_positive_phrases", [])]
         self.exclude_title = [compile_kw(k) for k in scoring_cfg.get("exclude_title_keywords", [])]
         self.lang_patterns = [
@@ -28,9 +31,13 @@ class ProfileScorer:
         return any(p.search(t) for p in self.exclude_title)
 
     def detect_plc_signals(self, title: str, body: str = "") -> list[str]:
-        """Detect industrial PLC / electrical cabinet / commissioning / I&C automation signals."""
         full_norm = strip_accents(f"{title}\n{body}")
         return [k for k, pat in self.plc if pat.search(full_norm)]
+
+    def detect_off_discipline(self, title: str, body: str = "") -> list[str]:
+        """Detect mechanical/thermal/fluid/geothermal/RF/structural roles outside electrical/control CV."""
+        full_norm = strip_accents(f"{title}\n{body}")
+        return [k for k, pat in self.off_discipline if pat.search(full_norm)]
 
     def score_text(
         self,
@@ -61,13 +68,24 @@ class ProfileScorer:
 
         tech_score = min(core_score, 75) + min(adj_score, 40)
 
-        # Penalize industrial PLC / cabinet / commissioning roles when searching for Control Theory / R&D
         if penalize_plc:
             plc_hits = self.detect_plc_signals(title, body)
             if plc_hits:
-                # Heavy penalty if PLC signals appear without strong Control Theory / Power Electronics core
-                penalty = 28 if core_score < 25 else 14
-                tech_score -= penalty
+                tech_score -= 30 if core_score < 28 else 16
+
+        # Heavily penalize thermal/cooling/fluid-mechanics/mechanical/geothermal/RF roles
+        off_hits = self.detect_off_discipline(title, body)
+        if off_hits:
+            has_strong_elec_ctrl = any(
+                k in matched
+                for k in (
+                    "simulink", "motor control", "commande moteur", "mtpa", "mtpv",
+                    "foc", "power electronics", "electronique de puissance",
+                    "power converter", "inverter", "pemfc", "fuel cell", "gnc", "flight control",
+                )
+            )
+            if not has_strong_elec_ctrl:
+                tech_score -= 45
 
         warnings: list[str] = []
         for label, pat in self.lang_patterns:

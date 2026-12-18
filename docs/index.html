@@ -528,8 +528,8 @@
     <section id="matchControls" class="panel" style="display:none;">
       <p class="panel-desc">Classées selon ton <strong>CV R&amp;D</strong> (Automatique / Commande Moteur / Simulink, Électronique de puissance, Embarqué, Modélisation) et tes <strong>chances réelles</strong> (V.I.E, FR/ZNI, UE/CERN vs visa US). L'automatisme industriel (PLC/armoires) est strictement séparé.</p>
       <div class="chips" id="matchThresholdChips">
-        <button class="chip selected" data-min="75">Très fortes (≥ 75%)</button>
-        <button class="chip" data-min="60">Bonnes (≥ 60%)</button>
+        <button class="chip selected" data-min="70">Très fortes (≥ 70%)</button>
+        <button class="chip" data-min="55">Bonnes (≥ 55%)</button>
         <button class="chip" data-min="0">Toutes</button>
       </div>
     </section>
@@ -626,7 +626,7 @@
     const state = {
       tab: "recent",
       recentDays: 2,
-      matchMin: 75,
+      matchMin: 70,
       search: "",
       sort: "chance",
       filtersOpen: true,
@@ -668,8 +668,8 @@
 
     function matchStyle(pct) {
       const v = Number(pct || 0);
-      if (v >= 75) return { cls: "high", color: "#067647" };
-      if (v >= 60) return { cls: "mid", color: "#111827" };
+      if (v >= 70) return { cls: "high", color: "#067647" };
+      if (v >= 55) return { cls: "mid", color: "#111827" };
       return { cls: "low", color: "#b54708" };
     }
 
@@ -866,7 +866,7 @@
         return;
       }
 
-      const showFit = state.tab === "match" || state.tab === "favorites";
+      const showFit = state.tab === "match" || state.tab === "favorites" || (state.tab === "explore" && state.sort === "chance");
       let htmlOut = "";
       if (state.tab === "explore" && (state.sort === "zone" || state.sort === "domain")) {
         let lastGroup = null;
