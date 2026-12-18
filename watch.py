@@ -113,11 +113,25 @@ def compute_compatibility(
     # 1. Direct CV skill fit (up to 45 pts)
     cv_pts = 0
     cv_hits: list[str] = []
-    if "simulink" in dom_keys or "controle" in dom_keys:
+    kw_set = {strip_accents(k) for k in o.matched_keywords}
+    has_real_control = bool(
+        "simulink" in dom_keys
+        or any(k in kw_set for k in ("controle-commande", "controle commande", "control systems", "control engineer", "controls engineer", "control law", "loi de commande", "automatisme", "pid", "mpc", "kalman", "gnc", "flight control"))
+    )
+    has_power = bool(
+        "power" in dom_keys
+        or "-epc-" in title_low
+        or "rf power" in title_low
+        or "pulsed power" in title_low
+    )
+    if has_real_control:
         cv_pts += 22
         cv_hits.append("Contrôle / Simulink")
-    if "power" in dom_keys:
-        cv_pts += 20
+    elif "controle" in dom_keys:
+        cv_pts += 10
+        cv_hits.append("Automatisation")
+    if has_power:
+        cv_pts += 22
         cv_hits.append("Élec. de puissance")
     if "fat" in dom_keys:
         cv_pts += 15
