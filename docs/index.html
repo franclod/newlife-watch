@@ -16,7 +16,7 @@
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.14);
       --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.14);
+      --green-soft: rgba(34, 197, 94, 0.15);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.15);
       --purple: #a78bfa;
@@ -36,44 +36,44 @@
     .app {
       max-width: 980px;
       margin: 0 auto;
-      padding: 14px 14px 24px;
+      padding: 14px 12px 24px;
     }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .brand h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
     .brand .sub {
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       margin-top: 2px;
     }
     .pill-stat {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--accent);
       font-weight: 600;
       white-space: nowrap;
     }
 
-    /* Top Tabs */
+    /* 4-Tab Sticky Bar */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       background: var(--surface);
       padding: 5px;
       border-radius: 13px;
@@ -89,32 +89,36 @@
       background: transparent;
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.84rem;
-      padding: 9px 6px;
+      font-size: 0.76rem;
+      padding: 8px 4px;
       border-radius: 9px;
       cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 2px;
       transition: all 0.15s ease;
+    }
+    @media (min-width: 560px) {
+      .tab-btn { flex-direction: row; font-size: 0.84rem; gap: 6px; padding: 9px 6px; }
     }
     .tab-btn.active {
       background: var(--accent);
       color: #08101f;
     }
     .tab-count {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       padding: 1px 6px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
     }
     .tab-btn.active .tab-count {
-      background: rgba(8, 16, 31, 0.18);
+      background: rgba(8, 16, 31, 0.2);
       color: #08101f;
     }
 
-    /* Filter Panel */
+    /* Panels */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -141,12 +145,8 @@
       outline: none;
       width: 100%;
     }
-    input[type="search"]:focus, select:focus {
-      border-color: var(--accent);
-    }
-    .filter-group {
-      margin-top: 10px;
-    }
+    input[type="search"]:focus, select:focus { border-color: var(--accent); }
+    .filter-group { margin-top: 10px; }
     .filter-label {
       font-size: 0.74rem;
       text-transform: uppercase;
@@ -156,6 +156,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .chips {
       display: flex;
@@ -185,7 +186,7 @@
       border-color: var(--purple);
       color: #ede9fe;
     }
-    .chip.remote.selected {
+    .chip.remote.selected, .chip.good.selected {
       background: var(--green-soft);
       border-color: var(--green);
       color: #dcfce7;
@@ -214,19 +215,13 @@
     .reset-btn:hover { color: var(--text); border-color: var(--accent); }
 
     /* Cards */
-    .cards {
-      display: grid;
-      gap: 11px;
-    }
+    .cards { display: grid; gap: 11px; }
     .section-head {
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--accent);
       padding: 6px 2px 2px;
       margin-top: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
     .card {
       background: var(--surface);
@@ -236,17 +231,12 @@
       transition: border-color 0.15s;
     }
     .card:hover { border-color: #3b527f; }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
     .card-badges-top {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
+      align-items: center;
     }
     .badge {
       font-size: 0.72rem;
@@ -262,6 +252,9 @@
     .badge.remote { background: var(--green-soft); color: #86efac; border-color: rgba(34,197,94,0.35); }
     .badge.warn { background: rgba(248,113,113,0.14); color: #fca5a5; border-color: rgba(248,113,113,0.35); }
     .badge.dom { background: var(--purple-soft); color: #ddd6fe; border-color: rgba(167,139,250,0.35); }
+    .badge.chance-high { background: rgba(34,197,94,0.2); color: #86efac; border-color: rgba(34,197,94,0.55); }
+    .badge.chance-mid { background: var(--accent-soft); color: #7dd3fc; border-color: rgba(56,189,248,0.45); }
+    .badge.chance-low { background: var(--amber-soft); color: #fde68a; border-color: rgba(245,158,11,0.4); }
 
     .card-title {
       margin: 0;
@@ -270,16 +263,9 @@
       color: var(--text);
       line-height: 1.3;
     }
-    .card-title a {
-      color: inherit;
-      text-decoration: none;
-    }
+    .card-title a { color: inherit; text-decoration: none; }
     .card-title a:hover { color: var(--accent); text-decoration: underline; }
-    .card-meta {
-      margin-top: 5px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-    }
+    .card-meta { margin-top: 5px; font-size: 0.84rem; color: #cbd5e1; }
     .card-meta span { color: var(--muted); }
     .card-loc {
       margin-top: 4px;
@@ -289,6 +275,46 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+
+    /* Compatibility explanation box */
+    .fit-box {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid rgba(38, 53, 84, 0.85);
+    }
+    .fit-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .fit-bar-track {
+      flex: 1;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fit-bar-fill { height: 100%; border-radius: 999px; }
+    .fit-reasons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .fit-reason {
+      font-size: 0.73rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: #cbd5e1;
+    }
+    .fit-reason.ok { color: #bbf7d0; background: rgba(34,197,94,0.12); }
+    .fit-reason.warn { color: #fecaca; background: rgba(248,113,113,0.14); }
+
     .card-tags {
       display: flex;
       flex-wrap: wrap;
@@ -304,10 +330,7 @@
       padding-top: 10px;
       border-top: 1px solid rgba(38, 53, 84, 0.7);
     }
-    .action-left {
-      display: flex;
-      gap: 6px;
-    }
+    .action-left { display: flex; gap: 6px; }
     .icon-btn {
       border: 1px solid var(--border);
       background: var(--bg);
@@ -323,10 +346,7 @@
       border-color: var(--amber);
       color: #fde68a;
     }
-    .icon-btn.hide-btn:hover {
-      border-color: var(--red);
-      color: var(--red);
-    }
+    .icon-btn.hide-btn:hover { border-color: var(--red); color: var(--red); }
     .open-btn {
       background: var(--accent);
       color: #08101f;
@@ -359,21 +379,24 @@
 
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="recent" role="tab">
-        🆕 Récentes <span class="tab-count" id="cntRecent">0</span>
+        <span>🆕 Récentes</span> <span class="tab-count" id="cntRecent">0</span>
+      </button>
+      <button class="tab-btn" data-tab="match" role="tab">
+        <span>🎯 Top Match</span> <span class="tab-count" id="cntMatch">0</span>
       </button>
       <button class="tab-btn" data-tab="explore" role="tab">
-        🔎 Explorer <span class="tab-count" id="cntExplore">0</span>
+        <span>🔎 Explorer</span> <span class="tab-count" id="cntExplore">0</span>
       </button>
       <button class="tab-btn" data-tab="favorites" role="tab">
-        ⭐ Favoris <span class="tab-count" id="cntFav">0</span>
+        <span>⭐ Favoris</span> <span class="tab-count" id="cntFav">0</span>
       </button>
     </nav>
 
-    <!-- Tab 1: Récentes controls -->
+    <!-- Tab 1: Récentes -->
     <section id="recentControls" class="panel">
       <div class="filter-label">
         <span>Période de découverte</span>
-        <span id="recentSubtitle">Triées par date d'apparition</span>
+        <span>Triées par date d'apparition</span>
       </div>
       <div class="chips" id="recentPeriodChips">
         <button class="chip selected" data-days="2">Dernières 48h</button>
@@ -383,12 +406,28 @@
       </div>
     </section>
 
-    <!-- Tab 2: Explorer & Trier multi-critères -->
+    <!-- Tab 2: Top Match (CV + Chances d'être pris) -->
+    <section id="matchControls" class="panel" style="display:none;">
+      <div class="filter-label">
+        <span>🎯 Classement réaliste selon ton CV &amp; tes chances d'être pris</span>
+      </div>
+      <div style="font-size:0.81rem; color:var(--muted); margin-bottom:10px;">
+        Combine <strong>adéquation CV</strong> (Contrôle-Commande, Simulink, Puissance, PEMFC, FAT/Essais, Embarqué), <strong>accès visa / éligibilité</strong> (V.I.E, FR/ZNI, UE/CERN/ESA vs visa US/ITAR), <strong>niveau junior</strong> et <strong>langues</strong>.
+      </div>
+      <div class="chips" id="matchThresholdChips">
+        <button class="chip good selected" data-min="75">🔥 Très fortes chances (≥ 75%)</button>
+        <button class="chip" data-min="60">👍 Bonnes chances (≥ 60%)</button>
+        <button class="chip" data-min="0">Toutes (triées par %)</button>
+      </div>
+    </section>
+
+    <!-- Tab 3: Explorer & Trier multi-critères -->
     <section id="exploreControls" class="panel" style="display:none;">
       <div class="search-row">
-        <input id="searchInput" type="search" placeholder="Rechercher (Simulink, CERN, BESS, Californie, Singapour…)" />
+        <input id="searchInput" type="search" placeholder="Rechercher (Simulink, CERN, BESS, Singapour, Floride…)" />
         <select id="sortSelect" aria-label="Trier par">
-          <option value="score">Trier : Meilleur score</option>
+          <option value="chance">Trier : 🎯 Chance d'être pris</option>
+          <option value="score">Trier : Score technique</option>
           <option value="date">Trier : Plus récentes</option>
           <option value="zone">Trier : Par lieu / zone</option>
           <option value="domain">Trier : Par domaine</option>
@@ -406,11 +445,11 @@
       </div>
 
       <div class="filter-group">
-        <div class="filter-label"><span>🧭 Piste & options</span></div>
+        <div class="filter-label"><span>🧭 Piste &amp; options</span></div>
         <div class="chips" id="trackChips">
           <button class="chip" data-track="vie">🌍 V.I.E</button>
-          <button class="chip" data-track="islands">🏝️ Îles & ZNI</button>
-          <button class="chip" data-track="eu">🇪🇺 Europe & Recherche</button>
+          <button class="chip" data-track="islands">🏝️ Îles &amp; ZNI</button>
+          <button class="chip" data-track="eu">🇪🇺 Europe &amp; Recherche</button>
           <button class="chip" data-track="startups">🚀 Startups</button>
           <button class="chip remote" id="remoteChip">🏠 Télétravail</button>
         </div>
@@ -422,22 +461,20 @@
       </div>
     </section>
 
-    <!-- Tab 3: Favoris info -->
+    <!-- Tab 4: Favoris -->
     <section id="favControls" class="panel" style="display:none;">
       <div class="toolbar" style="margin-top:0; padding-top:0; border-top:none;">
         <span>Tes offres mises de côté (sauvegardées sur cet appareil).</span>
-        <button class="reset-btn" id="restoreHiddenBtn">Réafficher les offres masquées (<span id="hiddenCount">0</span>)</button>
+        <button class="reset-btn" id="restoreHiddenBtn">Réafficher les masquées (<span id="hiddenCount">0</span>)</button>
       </div>
     </section>
 
     <main id="results" class="cards"></main>
   </div>
 
-  <!-- Optional inline data fallback for standalone preview -->
   <script id="inline-data" type="application/json">__INLINE_DATA__</script>
 
   <script>
-    // Init Telegram WebApp if opened inside Telegram
     if (window.Telegram && window.Telegram.WebApp) {
       try {
         window.Telegram.WebApp.ready();
@@ -459,8 +496,9 @@
     const state = {
       tab: "recent",
       recentDays: 2,
+      matchMin: 75,
       search: "",
-      sort: "score",
+      sort: "chance",
       selectedZones: new Set(),
       selectedDomains: new Set(),
       selectedTracks: new Set(),
@@ -482,8 +520,7 @@
 
     function daysAgo(iso) {
       if (!iso) return 999;
-      const ms = Date.now() - new Date(iso).getTime();
-      return Math.max(0, ms / 86400000);
+      return Math.max(0, (Date.now() - new Date(iso).getTime()) / 86400000);
     }
 
     function formatAge(iso) {
@@ -492,6 +529,13 @@
       if (d < 1) return "Aujourd'hui";
       if (d < 2) return "Hier";
       return `Il y a ${Math.floor(d)} j`;
+    }
+
+    function chanceMeta(pct) {
+      const val = Number(pct || 0);
+      if (val >= 75) return { cls: "chance-high", color: "#22c55e", label: `🎯 ${val}% match` };
+      if (val >= 60) return { cls: "chance-mid", color: "#38bdf8", label: `🎯 ${val}% match` };
+      return { cls: "chance-low", color: "#f59e0b", label: `🎯 ${val}% match` };
     }
 
     function buildFilterChips() {
@@ -528,12 +572,15 @@
     }
 
     function getRecentJobs() {
-      const visible = state.jobs.filter(j => !state.hidden.has(j.uid));
-      let list = visible.filter(j => daysAgo(j.first_seen) <= state.recentDays);
-      if (list.length === 0 && state.recentDays < 9999) {
-        // Keep empty message informative instead of hiding everything unexpectedly
-      }
-      return list.sort((a, b) => new Date(b.first_seen || 0) - new Date(a.first_seen || 0) || b.score - a.score);
+      return state.jobs
+        .filter(j => !state.hidden.has(j.uid) && daysAgo(j.first_seen) <= state.recentDays)
+        .sort((a, b) => new Date(b.first_seen || 0) - new Date(a.first_seen || 0) || (b.chance_pct || 0) - (a.chance_pct || 0));
+    }
+
+    function getTopMatchJobs() {
+      return state.jobs
+        .filter(j => !state.hidden.has(j.uid) && (j.chance_pct || 0) >= state.matchMin)
+        .sort((a, b) => (b.chance_pct || 0) - (a.chance_pct || 0) || b.score - a.score);
     }
 
     function getExploreJobs() {
@@ -545,8 +592,7 @@
         if (state.remoteOnly && !j.remote) return false;
         if (state.selectedDomains.size) {
           const keys = j.domain_keys || [];
-          const hit = [...state.selectedDomains].some(k => keys.includes(k));
-          if (!hit) return false;
+          if (![...state.selectedDomains].some(k => keys.includes(k))) return false;
         }
         if (q) {
           const hay = [j.title, j.company, j.location, j.zone, j.primary_domain, j.company_tag, ...(j.matched_keywords || [])].join(" ").toLowerCase();
@@ -555,12 +601,14 @@
         return true;
       });
 
-      if (state.sort === "date") {
-        list.sort((a, b) => new Date(b.first_seen || 0) - new Date(a.first_seen || 0) || b.score - a.score);
+      if (state.sort === "chance") {
+        list.sort((a, b) => (b.chance_pct || 0) - (a.chance_pct || 0) || b.score - a.score);
+      } else if (state.sort === "date") {
+        list.sort((a, b) => new Date(b.first_seen || 0) - new Date(a.first_seen || 0) || (b.chance_pct || 0) - (a.chance_pct || 0));
       } else if (state.sort === "zone") {
-        list.sort((a, b) => (a.zone || "").localeCompare(b.zone || "") || b.score - a.score);
+        list.sort((a, b) => (a.zone || "").localeCompare(b.zone || "") || (b.chance_pct || 0) - (a.chance_pct || 0));
       } else if (state.sort === "domain") {
-        list.sort((a, b) => (a.primary_domain || "").localeCompare(b.primary_domain || "") || b.score - a.score);
+        list.sort((a, b) => (a.primary_domain || "").localeCompare(b.primary_domain || "") || (b.chance_pct || 0) - (a.chance_pct || 0));
       } else {
         list.sort((a, b) => b.score - a.score);
       }
@@ -570,22 +618,38 @@
     function getFavoriteJobs() {
       return state.jobs
         .filter(j => state.favorites.has(j.uid))
-        .sort((a, b) => b.score - a.score);
+        .sort((a, b) => (b.chance_pct || 0) - (a.chance_pct || 0) || b.score - a.score);
     }
 
-    function renderCard(j) {
+    function renderCard(j, showFitDetails) {
       const isNew = daysAgo(j.first_seen) <= 2;
       const isFav = state.favorites.has(j.uid);
       const age = formatAge(j.first_seen);
+      const cm = chanceMeta(j.chance_pct);
       const meta = [j.duration_or_contract, j.compensation].filter(Boolean).join(" · ");
       const kws = (j.matched_keywords || []).slice(0, 5).map(k => `<span class="badge">${esc(k)}</span>`).join("");
       const warns = (j.warnings || []).map(w => `<span class="badge warn">⚠️ ${esc(w)}</span>`).join("");
 
+      const reasonsHtml = (j.fit_reasons || []).map(r => {
+        const cls = r.startsWith("✓") ? "ok" : (r.startsWith("⚠") ? "warn" : "");
+        return `<span class="fit-reason ${cls}">${esc(r)}</span>`;
+      }).join("");
+
+      const fitBox = showFitDetails && j.chance_pct != null ? `
+        <div class="fit-box">
+          <div class="fit-bar-row">
+            <span style="color:${cm.color}">Compatibilité CV &amp; chances : ${j.chance_pct}%</span>
+            <div class="fit-bar-track"><div class="fit-bar-fill" style="width:${j.chance_pct}%; background:${cm.color};"></div></div>
+          </div>
+          <div class="fit-reasons">${reasonsHtml}</div>
+        </div>
+      ` : "";
+
       return `
         <article class="card">
           <div class="card-badges-top">
+            ${j.chance_pct != null ? `<span class="badge ${cm.cls}">${cm.label}</span>` : ""}
             ${isNew ? `<span class="badge new">🆕 ${esc(age)}</span>` : (age ? `<span class="badge">${esc(age)}</span>` : "")}
-            <span class="badge score">Score ${j.score}</span>
             <span class="badge">${esc(j.track_label)}</span>
             <span class="badge dom">${esc(j.primary_domain)}</span>
             ${j.remote ? `<span class="badge remote">🏠 Télétravail</span>` : ""}
@@ -596,6 +660,7 @@
             <span>📍 ${esc(j.location)}</span>
             ${meta ? `<span>💶 ${esc(meta)}</span>` : ""}
           </div>
+          ${fitBox}
           <div class="card-tags">${kws}${warns}</div>
           <div class="card-actions">
             <div class="action-left">
@@ -610,33 +675,38 @@
 
     function render() {
       const recentList = getRecentJobs();
+      const matchList = getTopMatchJobs();
       const exploreList = getExploreJobs();
       const favList = getFavoriteJobs();
       const visibleTotal = state.jobs.filter(j => !state.hidden.has(j.uid)).length;
 
       document.getElementById("totalPill").textContent = `${visibleTotal} offres`;
       document.getElementById("cntRecent").textContent = recentList.length;
+      document.getElementById("cntMatch").textContent = matchList.length;
       document.getElementById("cntExplore").textContent = exploreList.length;
       document.getElementById("cntFav").textContent = favList.length;
       document.getElementById("hiddenCount").textContent = state.hidden.size;
       document.getElementById("exploreCountLabel").textContent = `${exploreList.length} offre(s) correspondante(s)`;
 
       document.getElementById("recentControls").style.display = state.tab === "recent" ? "" : "none";
+      document.getElementById("matchControls").style.display = state.tab === "match" ? "" : "none";
       document.getElementById("exploreControls").style.display = state.tab === "explore" ? "" : "none";
       document.getElementById("favControls").style.display = state.tab === "favorites" ? "" : "none";
 
       const container = document.getElementById("results");
-      let list = state.tab === "recent" ? recentList : (state.tab === "explore" ? exploreList : favList);
+      let list = state.tab === "recent" ? recentList
+        : (state.tab === "match" ? matchList
+        : (state.tab === "explore" ? exploreList : favList));
 
       if (!list.length) {
         const msg = state.tab === "favorites"
           ? "Aucun favori pour l'instant. Clique sur <strong>☆ Favori</strong> sur une offre pour la garder de côté !"
-          : "Aucune offre ne correspond à ces filtres. Essaie d'élargir la période ou les critères.";
+          : "Aucune offre ne correspond à ce filtre. Essaie d'élargir le seuil ou la période.";
         container.innerHTML = `<div class="empty">${msg}</div>`;
         return;
       }
 
-      // Add visual group headers when sorting by zone or domain in Explorer tab
+      const showFit = state.tab === "match" || state.tab === "favorites" || state.sort === "chance";
       let htmlOut = "";
       if (state.tab === "explore" && (state.sort === "zone" || state.sort === "domain")) {
         let lastGroup = null;
@@ -646,10 +716,10 @@
             htmlOut += `<div class="section-head">${esc(g)}</div>`;
             lastGroup = g;
           }
-          htmlOut += renderCard(j);
+          htmlOut += renderCard(j, showFit);
         }
       } else {
-        htmlOut = list.map(renderCard).join("");
+        htmlOut = list.map(j => renderCard(j, showFit)).join("");
       }
 
       container.innerHTML = htmlOut;
@@ -675,7 +745,6 @@
       });
     }
 
-    // Bind static UI controls
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -690,6 +759,15 @@
         document.querySelectorAll("#recentPeriodChips .chip").forEach(b => b.classList.remove("selected"));
         btn.classList.add("selected");
         state.recentDays = Number(btn.dataset.days);
+        render();
+      });
+    });
+
+    document.querySelectorAll("#matchThresholdChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#matchThresholdChips .chip").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.matchMin = Number(btn.dataset.min);
         render();
       });
     });
@@ -726,13 +804,13 @@
 
     document.getElementById("resetFiltersBtn").addEventListener("click", () => {
       state.search = "";
-      state.sort = "score";
+      state.sort = "chance";
       state.selectedZones.clear();
       state.selectedDomains.clear();
       state.selectedTracks.clear();
       state.remoteOnly = false;
       document.getElementById("searchInput").value = "";
-      document.getElementById("sortSelect").value = "score";
+      document.getElementById("sortSelect").value = "chance";
       document.querySelectorAll("#trackChips .chip").forEach(b => b.classList.remove("selected"));
       buildFilterChips();
       render();

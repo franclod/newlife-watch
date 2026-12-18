@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T07:27:44.614496+00:00",
+  "generated_at": "2026-12-18T08:12:01.835728+00:00",
   "count": 71,
   "jobs": [
     {
@@ -25,6 +25,11 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/cesiumastro/jobs/power-electronics-engineer_el-segundo_n7o5xbvp",
       "score": 122,
+      "chance_pct": 42,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Élec. de puissance",
+        "⚠️ Visa US + ITAR probable"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -68,6 +73,11 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/harbinger-motors/jobs/software-engineer-firmware_garden-grove-ca_ytbpqw4s",
       "score": 122,
+      "chance_pct": 57,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Élec. de puissance",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -111,6 +121,11 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/harbinger-motors/jobs/firmware-engineer-bare-metal-real-time-operating-system_garden-grove-ca_jjhovty7",
       "score": 118,
+      "chance_pct": 57,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Élec. de puissance",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -152,6 +167,11 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/nimble-robotics/jobs/hil-test-automation-engineer_san-francisco_uomyfnbz",
       "score": 106,
+      "chance_pct": 56,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + FAT / Essais",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -189,6 +209,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/244629",
       "score": 103,
+      "chance_pct": 93,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + FAT / Essais",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "1 743 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 12 mois",
@@ -228,6 +254,11 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/electric-hydrogen/jobs/power-electronics-engineer_san-jose_xyw4uz7y",
       "score": 98,
+      "chance_pct": 56,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Élec. de puissance",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -267,6 +298,11 @@
       ],
       "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6003203004?gh_jid=6003203004",
       "score": 95,
+      "chance_pct": 56,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + Énergie / PEMFC / BESS",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -306,6 +342,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249083",
       "score": 90,
+      "chance_pct": 96,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + FAT / Essais",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "4 269 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 18 mois",
@@ -343,6 +385,11 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/array-labs/jobs/embedded-software-engineer_redwood-city_trn2whuq",
       "score": 88,
+      "chance_pct": 44,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Embarqué / C++",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -382,6 +429,11 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/kodiak-robotics/jobs/software-engineer-controls-c_mountain-view-ca_j43ehc35",
       "score": 87,
+      "chance_pct": 54,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Embarqué / C++",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -421,6 +473,11 @@
       ],
       "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/5737875004?gh_jid=5737875004",
       "score": 82,
+      "chance_pct": 55,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Élec. de puissance",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -458,6 +515,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249574",
       "score": 77,
+      "chance_pct": 96,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + FAT / Essais",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "4 064 €/mois",
       "remote": true,
       "duration_or_contract": "V.I.E 12 mois",
@@ -492,6 +555,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/248658",
       "score": 76,
+      "chance_pct": 84,
+      "fit_reasons": [
+        "✓ CV : FAT / Essais + Énergie / PEMFC / BESS",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "1 963 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 12 mois",
@@ -527,6 +596,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5315189007?gh_jid=5315189007",
       "score": 72,
+      "chance_pct": 48,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Élec. de puissance",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -562,6 +636,11 @@
       ],
       "url": "https://jobs.ashbyhq.com/Helsing/421b29c4-5181-4923-b2d0-1d9bd79d9bcc",
       "score": 68,
+      "chance_pct": 67,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink",
+        "✓ Europe (accès facile)"
+      ],
       "compensation": "",
       "remote": true,
       "duration_or_contract": "",
@@ -596,6 +675,11 @@
       ],
       "url": "https://jobs.ashbyhq.com/Helsing/ca3c6ab4-5965-42a7-ae9a-337820e49c8a",
       "score": 68,
+      "chance_pct": 19,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink",
+        "⚠️ Visa US + ITAR probable"
+      ],
       "compensation": "",
       "remote": true,
       "duration_or_contract": "",
@@ -631,6 +715,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249465",
       "score": 67,
+      "chance_pct": 96,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + FAT / Essais",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "3 814 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 12 mois",
@@ -665,6 +755,11 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/turion-space/jobs/systems-engineer-electro-optical-payload-electronics-integration_irvine_xcxjxo7e",
       "score": 67,
+      "chance_pct": 31,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Embarqué / C++",
+        "⚠️ Visa US + ITAR probable"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -700,6 +795,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5227876007?gh_jid=5227876007",
       "score": 67,
+      "chance_pct": 19,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -736,6 +836,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/244770",
       "score": 66,
+      "chance_pct": 96,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + FAT / Essais",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "3 069 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 18 mois",
@@ -772,6 +878,12 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000167688736",
       "score": 65,
+      "chance_pct": 70,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink",
+        "✓ État membre UE / Recherche (0 visa)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -809,6 +921,11 @@
       ],
       "url": "https://www.zipline.com/open-roles/7807663003?gh_jid=7807663003",
       "score": 64,
+      "chance_pct": 54,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + FAT / Essais",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -843,6 +960,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5240782007?gh_jid=5240782007",
       "score": 63,
+      "chance_pct": 41,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + Robotique / Mécatronique",
+        "~ Expatriation locale (sélectif)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -877,6 +999,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/4975699007?gh_jid=4975699007",
       "score": 63,
+      "chance_pct": 43,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + Embarqué / C++",
+        "~ Expatriation locale (sélectif)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -909,6 +1036,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249363",
       "score": 62,
+      "chance_pct": 69,
+      "fit_reasons": [
+        "✓ CV : FAT / Essais",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "4 269 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 18 mois",
@@ -944,6 +1077,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5295334007?gh_jid=5295334007",
       "score": 59,
+      "chance_pct": 33,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + Énergie / PEMFC / BESS",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -978,6 +1116,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5213600007?gh_jid=5213600007",
       "score": 59,
+      "chance_pct": 39,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + Énergie / PEMFC / BESS",
+        "~ Expatriation locale (sélectif)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1012,6 +1155,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5213736007?gh_jid=5213736007",
       "score": 59,
+      "chance_pct": 39,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + Énergie / PEMFC / BESS",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1044,6 +1192,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5093940007?gh_jid=5093940007",
       "score": 59,
+      "chance_pct": 25,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1076,6 +1229,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5214146007?gh_jid=5214146007",
       "score": 58,
+      "chance_pct": 25,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1109,6 +1267,11 @@
       ],
       "url": "https://jobs.ashbyhq.com/Helsing/66bb16a3-c8bd-42da-9f59-341828b71409",
       "score": 54,
+      "chance_pct": 19,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink",
+        "⚠️ Visa US + ITAR probable"
+      ],
       "compensation": "",
       "remote": true,
       "duration_or_contract": "",
@@ -1141,6 +1304,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/246724",
       "score": 53,
+      "chance_pct": 72,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "3 430 €/mois",
       "remote": true,
       "duration_or_contract": "V.I.E 18 mois",
@@ -1177,6 +1346,11 @@
       ],
       "url": "https://www.zipline.com/open-roles/7848909003?gh_jid=7848909003",
       "score": 52,
+      "chance_pct": 46,
+      "fit_reasons": [
+        "✓ CV : FAT / Essais + Embarqué / C++",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1211,6 +1385,11 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/apptronik/jobs/robotics-engineer-actuation_austin_omcfk3ff",
       "score": 52,
+      "chance_pct": 31,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -1248,6 +1427,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5213750007?gh_jid=5213750007",
       "score": 52,
+      "chance_pct": 40,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + FAT / Essais",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1279,6 +1463,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249797",
       "score": 52,
+      "chance_pct": 69,
+      "fit_reasons": [
+        "✓ CV : FAT / Essais",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "2 649 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 24 mois",
@@ -1313,6 +1503,11 @@
       ],
       "url": "https://www.zipline.com/open-roles/7989547003?gh_jid=7989547003",
       "score": 52,
+      "chance_pct": 31,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1347,6 +1542,11 @@
       ],
       "url": "https://jobs.ashbyhq.com/physicalintelligence/c8f9e9aa-8801-4916-9b1f-2c0bd5f072f9",
       "score": 51,
+      "chance_pct": 41,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Robotique / Mécatronique",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1380,6 +1580,11 @@
       ],
       "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6270638004?gh_jid=6270638004",
       "score": 51,
+      "chance_pct": 43,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + Énergie / PEMFC / BESS",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1413,6 +1618,11 @@
       ],
       "url": "https://www.zipline.com/open-roles/8040746003?gh_jid=8040746003",
       "score": 51,
+      "chance_pct": 41,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Robotique / Mécatronique",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1444,6 +1654,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249158",
       "score": 47,
+      "chance_pct": 68,
+      "fit_reasons": [
+        "✓ CV : FAT / Essais",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "3 814 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 18 mois",
@@ -1476,6 +1692,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/4838843007?gh_jid=4838843007",
       "score": 46,
+      "chance_pct": 30,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance",
+        "~ Expatriation locale (sélectif)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1507,6 +1728,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5212773007?gh_jid=5212773007",
       "score": 46,
+      "chance_pct": 30,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance",
+        "~ Expatriation locale (sélectif)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1537,6 +1763,11 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/edf/jobs/expert-systeme-numerique-de-controle-commande-f-h_paris",
       "score": 46,
+      "chance_pct": 62,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink",
+        "✓ Territoire FR (0 visa)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -1568,6 +1799,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/244518",
       "score": 46,
+      "chance_pct": 75,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "5 089 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 18 mois",
@@ -1601,6 +1838,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5277815007?gh_jid=5277815007",
       "score": 46,
+      "chance_pct": 39,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + FAT / Essais",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1632,6 +1874,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5242880007?gh_jid=5242880007",
       "score": 46,
+      "chance_pct": 24,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1663,6 +1910,11 @@
       ],
       "url": "https://lucidmotors.com/careers/search/5315211007?gh_jid=5315211007",
       "score": 46,
+      "chance_pct": 24,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1694,6 +1946,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/247506",
       "score": 46,
+      "chance_pct": 61,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "2 500 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 24 mois",
@@ -1728,6 +1986,11 @@
       ],
       "url": "https://jobs.ashbyhq.com/Helsing/d83387b1-8a4b-40a2-813e-d110afadc338",
       "score": 44,
+      "chance_pct": 66,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink",
+        "✓ Europe (accès facile)"
+      ],
       "compensation": "",
       "remote": true,
       "duration_or_contract": "",
@@ -1759,6 +2022,11 @@
       ],
       "url": "https://jobs.ashbyhq.com/Helsing/ccb495df-47fe-4ae1-b923-f0e91b191d22",
       "score": 44,
+      "chance_pct": 66,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink",
+        "✓ Europe (accès facile)"
+      ],
       "compensation": "",
       "remote": true,
       "duration_or_contract": "",
@@ -1790,6 +2058,11 @@
       ],
       "url": "https://jobs.ashbyhq.com/Helsing/88a0b95c-fe69-439f-9bea-16587318984e",
       "score": 44,
+      "chance_pct": 16,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance",
+        "⚠️ Visa US + ITAR probable"
+      ],
       "compensation": "",
       "remote": true,
       "duration_or_contract": "",
@@ -1820,6 +2093,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249564",
       "score": 43,
+      "chance_pct": 68,
+      "fit_reasons": [
+        "✓ CV : FAT / Essais",
+        "✓ V.I.E (visa géré Business France)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "3 714 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 18 mois",
@@ -1853,6 +2132,10 @@
       ],
       "url": "https://job-boards.greenhouse.io/figureai/jobs/4698860006",
       "score": 42,
+      "chance_pct": 50,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++ + Robotique / Mécatronique"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1885,6 +2168,11 @@
       ],
       "url": "https://jobs.ashbyhq.com/Helsing/cd8c6aef-cc96-433d-83f6-ab551b18824d",
       "score": 42,
+      "chance_pct": 66,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink",
+        "✓ Europe (accès facile)"
+      ],
       "compensation": "",
       "remote": true,
       "duration_or_contract": "",
@@ -1915,6 +2203,11 @@
       ],
       "url": "https://jobs.ashbyhq.com/physicalintelligence/f6bee7a7-57ae-4ec1-9276-ae3bcbdc7327",
       "score": 42,
+      "chance_pct": 18,
+      "fit_reasons": [
+        "✓ CV : Robotique / Mécatronique",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1946,6 +2239,11 @@
       ],
       "url": "https://jobs.ashbyhq.com/physicalintelligence/567d620f-7600-4e35-9edd-f41ed4db45ce",
       "score": 42,
+      "chance_pct": 18,
+      "fit_reasons": [
+        "✓ CV : Robotique / Mécatronique",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1979,6 +2277,11 @@
       ],
       "url": "https://jobs.ashbyhq.com/physicalintelligence/50f00992-a6c4-480b-a000-2efba5283379",
       "score": 42,
+      "chance_pct": 30,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2010,6 +2313,11 @@
       ],
       "url": "https://www.zipline.com/open-roles/8040744003?gh_jid=8040744003",
       "score": 42,
+      "chance_pct": 18,
+      "fit_reasons": [
+        "✓ CV : Robotique / Mécatronique",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2041,6 +2349,11 @@
       ],
       "url": "https://www.zipline.com/open-roles/8040738003?gh_jid=8040738003",
       "score": 42,
+      "chance_pct": 18,
+      "fit_reasons": [
+        "✓ CV : Robotique / Mécatronique",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2070,6 +2383,10 @@
       ],
       "url": "https://jobs.ashbyhq.com/Helsing/3ae90b86-a426-467c-8f99-82131eae497b",
       "score": 41,
+      "chance_pct": 44,
+      "fit_reasons": [
+        "✓ Europe (accès facile)"
+      ],
       "compensation": "",
       "remote": true,
       "duration_or_contract": "",
@@ -2103,6 +2420,11 @@
       ],
       "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6270637004?gh_jid=6270637004",
       "score": 41,
+      "chance_pct": 42,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + Énergie / PEMFC / BESS",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2136,6 +2458,11 @@
       ],
       "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/5992301004?gh_jid=5992301004",
       "score": 38,
+      "chance_pct": 44,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Énergie / PEMFC / BESS",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2167,6 +2494,12 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000167370349",
       "score": 38,
+      "chance_pct": 69,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink",
+        "✓ État membre UE / Recherche (0 visa)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -2199,6 +2532,11 @@
       ],
       "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6226240004?gh_jid=6226240004",
       "score": 38,
+      "chance_pct": 44,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Énergie / PEMFC / BESS",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2231,6 +2569,11 @@
       ],
       "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/5653431004?gh_jid=5653431004",
       "score": 38,
+      "chance_pct": 44,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Énergie / PEMFC / BESS",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2263,6 +2606,11 @@
       ],
       "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/5992300004?gh_jid=5992300004",
       "score": 38,
+      "chance_pct": 44,
+      "fit_reasons": [
+        "✓ CV : Contrôle / Simulink + Énergie / PEMFC / BESS",
+        "⚠️ Visa US (H-1B difficile junior)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2294,6 +2642,12 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000166900869",
       "score": 33,
+      "chance_pct": 59,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++",
+        "✓ État membre UE / Recherche (0 visa)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -2324,6 +2678,11 @@
       ],
       "url": "https://careers.werecruit.io/fr/sunzil/offres/responsable-detudes-photovoltaiques-btob-8baf39",
       "score": 27,
+      "chance_pct": 64,
+      "fit_reasons": [
+        "✓ CV : Énergie / PEMFC / BESS",
+        "✓ Territoire FR (0 visa)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "CDI",
@@ -2356,6 +2715,11 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000162453369",
       "score": 26,
+      "chance_pct": 62,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance",
+        "✓ État membre UE / Recherche (0 visa)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Contract",
@@ -2387,6 +2751,11 @@
       ],
       "url": "https://jobs.esa.int/job/Noordwijk-PCB-Materials-and-Manufacturing-Engineer/1466003433/",
       "score": 25,
+      "chance_pct": 54,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++",
+        "✓ État membre UE / Recherche (0 visa)"
+      ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",

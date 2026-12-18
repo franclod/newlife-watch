@@ -91,6 +91,110 @@ def export_markdown_by_zone(
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+US_ITAR_OR_DEFENSE_COMPANIES = (
+    "cesiumastro", "impulse space", "e-space", "turion space",
+    "leolabs", "chaos industries", "radiant nuclear", "anduril",
+    "shield ai", "saronic", "archer",
+)
+
+
+def compute_compatibility(
+    o: JobOffer,
+    zone: str,
+    dom_keys: set[str],
+) -> tuple[int, list[str]]:
+    """Estimate realistic match & hiring probability (0-96%) from CV profile + eligibility."""
+    reasons: list[str] = []
+    title_low = strip_accents(o.title)
+    comp_low = strip_accents(o.company)
+    tag_low = strip_accents(o.company_tag)
+    loc_low = strip_accents(o.location)
+
+    # 1. Direct CV skill fit (up to 45 pts)
+    cv_pts = 0
+    cv_hits: list[str] = []
+    if "simulink" in dom_keys or "controle" in dom_keys:
+        cv_pts += 22
+        cv_hits.append("Contrôle / Simulink")
+    if "power" in dom_keys:
+        cv_pts += 20
+        cv_hits.append("Élec. de puissance")
+    if "fat" in dom_keys:
+        cv_pts += 15
+        cv_hits.append("FAT / Essais")
+    if "energy" in dom_keys:
+        cv_pts += 14
+        cv_hits.append("Énergie / PEMFC / BESS")
+    if "embedded" in dom_keys:
+        cv_pts += 12
+        cv_hits.append("Embarqué / C++")
+    if "robotics" in dom_keys:
+        cv_pts += 10
+        cv_hits.append("Robotique / Mécatronique")
+    cv_pts = min(cv_pts, 45)
+    if cv_hits:
+        reasons.append(f"✓ CV : {' + '.join(cv_hits[:2])}")
+
+    # 2. Visa / administrative accessibility (up to 30 pts, or negative for US ITAR/H-1B)
+    visa_pts = 0
+    if o.track == "islands":
+        visa_pts = 30
+        reasons.append("✓ Territoire FR (0 visa)")
+    elif o.track == "vie":
+        visa_pts = 28
+        reasons.append("✓ V.I.E (visa géré Business France)")
+    elif o.track == "eu":
+        visa_pts = 26
+        reasons.append("✓ État membre UE / Recherche (0 visa)")
+    elif zone == "🇪🇺 Europe & Institutions":
+        visa_pts = 24
+        reasons.append("✓ Europe (accès facile)")
+    elif any(c in loc_low for c in ("canada", "montreal", "toronto", "australie", "australia", "brisbane", "sydney", "singapour", "singapore", "uk", "london")):
+        visa_pts = 10
+        reasons.append("~ Visa requis (PVT / sponsor possible)")
+    elif zone == "🌎 Amérique du Nord":
+        if any(k in comp_low for k in US_ITAR_OR_DEFENSE_COMPANIES) or ("helsing" in comp_low and "washington" in loc_low):
+            visa_pts = -24
+            reasons.append("⚠️ Visa US + ITAR probable")
+        else:
+            visa_pts = -12
+            reasons.append("⚠️ Visa US (H-1B difficile junior)")
+    elif "saudi" in loc_low or "arabie" in loc_low or "king abdullah" in loc_low:
+        visa_pts = -6
+        reasons.append("~ Expatriation locale (sélectif)")
+    else:
+        visa_pts = 8
+
+    # 3. Seniority / Early-career fit (up to 15 pts)
+    if (
+        o.track == "vie"
+        or "entry level" in tag_low
+        or any(w in title_low for w in ("junior", "graduate", "grae", "grap", "ygt", "entry"))
+    ):
+        level_pts = 15
+        reasons.append("✓ Niveau Jeune Ingénieur")
+    elif " ii" in title_low or "expert" in title_low:
+        level_pts = 4
+    else:
+        level_pts = 10
+
+    # 4. Languages & company accessibility (up to 10 pts, penalty on unmastered languages)
+    extra_pts = 0
+    if o.warnings:
+        extra_pts -= 22 * len(o.warnings)
+        reasons.append(f"⚠️ {', '.join(o.warnings)}")
+    else:
+        extra_pts += 6
+
+    if any(w in tag_low for w in ("startup", "tpe", "pme", "scale-up")):
+        extra_pts += 4
+
+    # Small technical-score nudge (0-4 pts) to break ties cleanly
+    nudge = min(4, max(0, (o.score - 30) // 20))
+    chance = max(15, min(96, cv_pts + visa_pts + level_pts + extra_pts + nudge))
+    return int(chance), reasons[:4]
+
+
 def export_web_app_json(
     offers: list[JobOffer],
     seen: dict[str, str],
@@ -101,6 +205,8 @@ def export_web_app_json(
     payload_jobs = []
     for o in sorted(offers, key=lambda x: (-x.score, strip_accents(x.location))):
         primary_dom, hashtags, dom_keys = classify_domains(o)
+        zone = classify_zone(o)
+        chance_pct, fit_reasons = compute_compatibility(o, zone, dom_keys)
         payload_jobs.append({
             "uid": o.uid,
             "track": o.track,
@@ -110,12 +216,14 @@ def export_web_app_json(
             "company": o.company,
             "company_tag": o.company_tag,
             "location": o.location,
-            "zone": classify_zone(o),
+            "zone": zone,
             "primary_domain": primary_dom,
             "domain_keys": sorted(dom_keys),
             "hashtags": hashtags,
             "url": o.url,
             "score": o.score,
+            "chance_pct": chance_pct,
+            "fit_reasons": fit_reasons,
             "compensation": o.compensation,
             "remote": o.remote,
             "duration_or_contract": o.duration_or_contract,
