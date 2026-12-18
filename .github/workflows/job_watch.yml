@@ -21,13 +21,13 @@ on:
         type: choice
         options:
           - "all"
-          - "simulink"
-          - "controle"
+          - "auto_simulink"
           - "power"
-          - "energy"
-          - "fat"
           - "embedded"
+          - "modeling"
           - "robotics"
+          - "energy"
+          - "plc_islands"
           - "eu"
       include_seen:
         description: "Ré-envoyer aussi les offres déjà vues (utile pour un récap trié à la demande)"

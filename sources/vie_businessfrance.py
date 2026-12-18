@@ -105,10 +105,21 @@ def fetch_vie_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[JobO
         org_pres = o.get("organizationPresentation") or ""
         body = f"{desc}\n{prof}\n{org_pres}"
 
-        tech_score, matched, lang_warnings = scorer.score_text(title, body)
-        if tech_score < 16:
+        plc_hits = scorer.detect_plc_signals(title, body)
+        tech_score, matched, lang_warnings = scorer.score_text(title, body, penalize_plc=True)
+        # Exclude industrial PLC / electrical cabinet / commissioning V.I.E roles
+        if plc_hits and not any(
+            k in matched
+            for k in (
+                "simulink", "matlab", "model-based design", "scade", "motor control",
+                "commande moteur", "power electronics", "electronique de puissance",
+                "power converter", "inverter", "pemfc", "fuel cell", "fpga", "mpc", "kalman",
+            )
+        ):
             continue
-        if not ENG_TITLE_RE.search(strip_accents(title)) and tech_score < 32:
+        if tech_score < 22:
+            continue
+        if not ENG_TITLE_RE.search(strip_accents(title)) and tech_score < 36:
             continue
 
         country = clean_ws(o.get("countryName") or "")

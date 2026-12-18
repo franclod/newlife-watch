@@ -526,7 +526,7 @@
 
     <!-- Onglet 2 : Top Match -->
     <section id="matchControls" class="panel" style="display:none;">
-      <p class="panel-desc">Classées selon ton <strong>CV</strong> (Contrôle, Simulink, Puissance, FAT/Essais, Énergie) et tes <strong>chances réelles</strong> (V.I.E, FR/ZNI, UE/CERN vs visa US).</p>
+      <p class="panel-desc">Classées selon ton <strong>CV R&amp;D</strong> (Automatique / Commande Moteur / Simulink, Électronique de puissance, Embarqué, Modélisation) et tes <strong>chances réelles</strong> (V.I.E, FR/ZNI, UE/CERN vs visa US). L'automatisme industriel (PLC/armoires) est strictement séparé.</p>
       <div class="chips" id="matchThresholdChips">
         <button class="chip selected" data-min="75">Très fortes (≥ 75%)</button>
         <button class="chip" data-min="60">Bonnes (≥ 60%)</button>
@@ -606,14 +606,14 @@
     }
 
     const DOMAIN_DEFS = [
-      { key: "simulink", label: "Simulink / MATLAB" },
-      { key: "controle", label: "Contrôle-Commande" },
+      { key: "auto_simulink", label: "Automatique / Commande Moteur / Simulink" },
       { key: "power", label: "Électronique de puissance" },
-      { key: "energy", label: "Énergie / BESS / H2" },
-      { key: "fat", label: "FAT / Essais" },
-      { key: "embedded", label: "Embarqué / Firmware" },
-      { key: "robotics", label: "Robotique / Drones" },
-      { key: "eu", label: "Institutions UE / CERN" }
+      { key: "embedded", label: "Embarqué / Firmware / FPGA" },
+      { key: "modeling", label: "Modélisation & R&D Physique" },
+      { key: "robotics", label: "Robotique & Mécatronique" },
+      { key: "energy", label: "Énergie / BESS / Hydrogène" },
+      { key: "plc_islands", label: "Automatisme / Armoires (Îles ZNI)" },
+      { key: "eu", label: "Institutions UE / CERN / ESA" }
     ];
 
     const TRACK_CLEAN = {

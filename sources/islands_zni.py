@@ -90,7 +90,14 @@ def fetch_island_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[J
             if not ENG_OR_ENERGY_RE.search(strip_accents(title)):
                 continue
 
-            tech_score, matched, warnings = scorer.score_text(title, body)
+            tech_score, matched, warnings = scorer.score_text(title, body, penalize_plc=False)
+            # On French islands/ZNI, also allow SNCC / automatisme industriel / armoires roles
+            # (clearly tagged as plc_islands, never confused with Simulink / motor control!)
+            t_norm = strip_accents(f"{title} {body}")
+            if any(k in t_norm for k in ("controle-commande", "controle commande", "sncc", "automatisme", "scada")):
+                if "automatisme zni" not in matched:
+                    matched.append("automatisme zni")
+                tech_score = max(tech_score, 32)
             if tech_score < min_score:
                 continue
 

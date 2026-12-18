@@ -110,41 +110,31 @@ def compute_compatibility(
     tag_low = strip_accents(o.company_tag)
     loc_low = strip_accents(o.location)
 
-    # 1. Direct CV skill fit (up to 45 pts)
+    # 1. Direct CV skill fit (up to 45 pts) — STRICT separation between Automatique (Control Theory) and PLC!
     cv_pts = 0
     cv_hits: list[str] = []
-    kw_set = {strip_accents(k) for k in o.matched_keywords}
-    has_real_control = bool(
-        "simulink" in dom_keys
-        or any(k in kw_set for k in ("controle-commande", "controle commande", "control systems", "control engineer", "controls engineer", "control law", "loi de commande", "automatisme", "pid", "mpc", "kalman", "gnc", "flight control"))
-    )
-    has_power = bool(
-        "power" in dom_keys
-        or "-epc-" in title_low
-        or "rf power" in title_low
-        or "pulsed power" in title_low
-    )
-    if has_real_control:
-        cv_pts += 22
-        cv_hits.append("Contrôle / Simulink")
-    elif "controle" in dom_keys:
-        cv_pts += 10
-        cv_hits.append("Automatisation")
-    if has_power:
-        cv_pts += 22
+    if "auto_simulink" in dom_keys:
+        cv_pts += 26
+        cv_hits.append("Automatique / Simulink")
+    if "power" in dom_keys:
+        cv_pts += 24
         cv_hits.append("Élec. de puissance")
-    if "fat" in dom_keys:
+    if "embedded" in dom_keys:
+        cv_pts += 16
+        cv_hits.append("Embarqué / FPGA")
+    if "modeling" in dom_keys:
         cv_pts += 15
-        cv_hits.append("FAT / Essais")
+        cv_hits.append("Modélisation R&D")
     if "energy" in dom_keys:
         cv_pts += 14
         cv_hits.append("Énergie / PEMFC / BESS")
-    if "embedded" in dom_keys:
-        cv_pts += 12
-        cv_hits.append("Embarqué / C++")
     if "robotics" in dom_keys:
-        cv_pts += 10
+        cv_pts += 12
         cv_hits.append("Robotique / Mécatronique")
+    if "plc_islands" in dom_keys:
+        # Only kept on French islands/ZNI as realistic lever of current job (never scored as Control Theory!)
+        cv_pts += 16
+        cv_hits.append("Automatisme / Armoires (ZNI)")
     cv_pts = min(cv_pts, 45)
     if cv_hits:
         reasons.append(f"✓ CV : {' + '.join(cv_hits[:2])}")
@@ -321,9 +311,9 @@ def main() -> int:
     )
     parser.add_argument(
         "--domain",
-        choices=["all", "simulink", "controle", "power", "energy", "fat", "embedded", "robotics", "eu"],
+        choices=["all", "auto_simulink", "power", "embedded", "modeling", "robotics", "energy", "plc_islands", "eu"],
         default="all",
-        help="Filtrer sur un domaine technique précis (ex: simulink, controle, power, energy, fat, embedded, robotics).",
+        help="Filtrer sur un domaine technique précis.",
     )
     parser.add_argument(
         "--tracks",

@@ -25,13 +25,13 @@ DEFAULT_ZONE_ORDER = [
 ]
 
 DEFAULT_DOMAIN_ORDER = [
-    "🎛️ Contrôle-Commande & Simulink",
-    "⚡ Électronique de Puissance & Moteurs",
-    "🔋 Énergie, BESS, Hydrogène & Solaire",
-    "🧪 Essais Contrôle-Commande & FAT/SAT",
+    "🎛️ Automatique / Commande Moteur / Simulink",
+    "⚡ Électronique de Puissance & Convertisseurs",
     "💻 Systèmes Embarqués, Firmware & FPGA",
+    "📐 Modélisation & R&D Physique",
     "🤖 Robotique, Drones & Mécatronique",
-    "🇪🇺 Institutions & Recherche UE",
+    "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
+    "🔌 Automatisme Industriel / Armoires (Îles & ZNI)",
 ]
 
 ZONE_RULES: list[tuple[str, tuple[str, ...]]] = [
@@ -109,49 +109,71 @@ US_STATE_RE = re.compile(
     re.I,
 )
 
-# Domain rules: (filter_key, display_label, hashtag, keywords)
+# Strict engineering domain rules: Automatique/Control Theory is NEVER mixed with PLC/Armoires!
 DOMAIN_RULES: list[tuple[str, str, str, tuple[str, ...]]] = [
     (
-        "simulink",
-        "🎛️ Contrôle-Commande & Simulink",
-        "#Simulink",
-        ("simulink", "matlab", "model-based design", "scade", "kalman", "mpc", "pid", "gnc", "flight control"),
+        "plc_islands",
+        "🔌 Automatisme Industriel / Armoires (Îles & ZNI)",
+        "#AutomatismeArmoires",
+        ("automatisme zni", "sncc", "plc", "siemens s7", "tia portal", "scada", "armoire electrique"),
     ),
     (
-        "controle",
-        "🎛️ Contrôle-Commande & Simulink",
-        "#ControleCommande",
-        ("controle-commande", "controle commande", "control systems", "control engineer", "controls engineer", "control law", "loi de commande", "automatisme", "automation"),
+        "auto_simulink",
+        "🎛️ Automatique / Commande Moteur / Simulink",
+        "#AutomatiqueSimulink",
+        (
+            "simulink", "matlab", "model-based design", "mbd", "scade",
+            "commande moteur", "motor control", "mtpa", "mtpv", "flux weakening",
+            "commande vectorielle", "field oriented control", "foc", "synrm", "pmsm", "bldc",
+            "electric drive", "loi de commande", "lois de commande", "control law",
+            "control theory", "automatic control", "pid", "mpc", "lqr", "kalman",
+            "state-space", "gnc", "flight control", "vehicle dynamics", "hil", "sil",
+        ),
     ),
     (
         "power",
-        "⚡ Électronique de Puissance & Moteurs",
+        "⚡ Électronique de Puissance & Convertisseurs",
         "#ElectroniqueDePuissance",
-        ("power electronics", "electronique de puissance", "power converter", "power converters", "inverter", "onduleur", "motor control", "commande moteur", "electric drive", "powertrain", "mtpa", "pmsm", "synrm", "foc", "power systems"),
-    ),
-    (
-        "energy",
-        "🔋 Énergie, BESS, Hydrogène & Solaire",
-        "#EnergieBESS",
-        ("bess", "energy storage", "stockage", "battery", "batterie", "bms", "fuel cell", "pile a combustible", "pemfc", "hydrogen", "hydrogene", "microgrid", "smart grid", "solaire", "photovoltaique", "mobilite electrique"),
-    ),
-    (
-        "fat",
-        "🧪 Essais Contrôle-Commande & FAT/SAT",
-        "#FAT_Essais",
-        ("fat", "factory acceptance", "recette d'usine", "sat", "hil", "sil", "essais", "commissioning", "mise en service", "validation", "test equipment"),
+        (
+            "power electronics", "electronique de puissance", "power converter",
+            "power converters", "convertisseur de puissance", "pulsed power",
+            "inverter", "onduleur", "dc/dc", "ac/dc", "powertrain", "bms", "battery management",
+        ),
     ),
     (
         "embedded",
         "💻 Systèmes Embarqués, Firmware & FPGA",
         "#Embarque",
-        ("embedded", "systemes embarques", "logiciel embarque", "firmware", "rtos", "fpga", "stm32", "dsp", "c++", "c/c++", "pcb"),
+        (
+            "embedded", "embedded software", "logiciel embarque", "systemes embarques",
+            "firmware", "rtos", "bare-metal", "fpga", "vhdl", "verilog", "dsp", "stm32", "pcb",
+        ),
+    ),
+    (
+        "modeling",
+        "📐 Modélisation & R&D Physique",
+        "#ModelisationRD",
+        (
+            "modelisation", "modeling", "modelling", "elements finis", "finite element",
+            "cfd", "research scientist", "ingenieur de recherche", "plecs", "psim",
+            "modelica", "dymola", "amesim", "signal processing", "traitement du signal",
+        ),
     ),
     (
         "robotics",
         "🤖 Robotique, Drones & Mécatronique",
         "#Robotique",
-        ("robotics", "robotique", "ros2", "mechatronics", "mecatronique", "drone", "actuation", "actuator"),
+        ("robotics", "robotique", "ros2", "mechatronics", "mecatronique", "actuation", "actuator"),
+    ),
+    (
+        "energy",
+        "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
+        "#EnergieBESS",
+        (
+            "bess", "energy storage", "stockage d'energie", "microgrid", "smart grid",
+            "fuel cell", "pile a combustible", "pemfc", "hydrogen", "hydrogene",
+            "mobilite electrique", "electric vehicle", "solaire", "photovoltaique",
+        ),
     ),
 ]
 
@@ -211,9 +233,8 @@ def classify_domains(offer: JobOffer) -> tuple[str, list[str], set[str]]:
             primary_label = "🇪🇺 Institutions & Recherche UE"
 
     if not primary_label:
-        primary_label = "🎛️ Contrôle-Commande & Simulink"
+        primary_label = "📐 Modélisation & R&D Physique"
 
-    # Add track + zone hashtags so Telegram search/click works in 1 tap
     track_tag = {"vie": "#VIE", "islands": "#IlesZNI", "eu": "#EuropeUE", "startups": "#Startup"}.get(offer.track)
     if track_tag and track_tag not in hashtags:
         hashtags.append(track_tag)
