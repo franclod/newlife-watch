@@ -3,617 +3,934 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>NewLife — Offres Emploi</title>
+  <title>NewLife — Veille Ingénieur</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #f6f6f7;
+      --canvas: #f7f7f5;
       --surface: #ffffff;
-      --surface-subtle: #f1f2f4;
-      --border: #e4e6ea;
-      --border-strong: #cfd4dc;
-      --text: #111827;
-      --text-secondary: #4b5563;
-      --text-muted: #6b7280;
-      --ink: #111827;
-      --green-bg: #ecfdf3;
-      --green-text: #067647;
-      --green-border: #abefc6;
-      --amber-bg: #fffaeb;
-      --amber-text: #b54708;
-      --amber-border: #fedf89;
-      --red-bg: #fef3f2;
-      --red-text: #b42318;
-      --red-border: #fecdca;
-      --radius: 14px;
+      --surface-hover: #fafaf8;
+      --surface-muted: #f1f0ec;
+      --line: #e8e6e1;
+      --line-strong: #d4d1c9;
+
+      --ink: #181816;
+      --ink-secondary: #52524c;
+      --ink-muted: #66655f;
+
+      --accent: #136647;
+      --accent-soft: #edf7f2;
+      --accent-line: #bfe3d2;
+
+      --caution: #9a5306;
+      --caution-soft: #fef6ec;
+
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+
+      --fav: #9a5306;
+      --fav-soft: #fef6ec;
+      --fav-line: #f6d5a8;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    html {
+      background: var(--canvas);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
       font-size: 15px;
-      line-height: 1.5;
-      padding-bottom: 64px;
+      line-height: 1.48;
       -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
     }
 
-    .app {
-      max-width: 820px;
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Chrome */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 740px;
       margin: 0 auto;
-      padding: 16px 14px 32px;
+      padding: 12px 16px 0;
     }
 
-    /* Header */
-    header {
+    .header-row {
       display: flex;
-      justify-content: space-between;
       align-items: baseline;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
-    }
-    .brand h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--text);
-    }
-    .brand .sub {
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      margin-top: 2px;
-    }
-    .total-pill {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
+      margin-bottom: 10px;
     }
 
-    /* Sticky Tab Bar */
+    .brand {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .updated {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Underline Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: var(--surface);
-      padding: 5px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
-      position: sticky;
-      top: 8px;
-      z-index: 30;
-      margin-bottom: 16px;
+      gap: 2px;
     }
+
     .tab-btn {
-      border: none;
+      position: relative;
+      border: 0;
       background: transparent;
-      color: var(--text-secondary);
-      font-weight: 600;
-      font-size: 0.8rem;
-      padding: 9px 4px;
-      border-radius: 9px;
+      padding: 9px 4px 11px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-muted);
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      transition: background 0.15s, color 0.15s;
+      gap: 5px;
+      transition: color 150ms var(--ease);
     }
-    @media (min-width: 540px) {
-      .tab-btn {
-        flex-direction: row;
-        font-size: 0.88rem;
-        gap: 6px;
-        padding: 10px 8px;
-      }
+
+    .tab-btn:hover {
+      color: var(--ink);
     }
-    .tab-btn.active {
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 0;
+      height: 2px;
       background: var(--ink);
-      color: #ffffff;
+      border-radius: 2px 2px 0 0;
     }
+
     .tab-count {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-    }
-    .tab-btn.active .tab-count {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Filter Panels */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
-    .panel-desc {
-      margin: 0 0 10px;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-    .search-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-    @media (max-width: 560px) {
-      .search-row { grid-template-columns: 1fr; }
-    }
-    input[type="search"], select {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
-      font-family: inherit;
-      outline: none;
-      width: 100%;
-    }
-    input[type="search"]:focus, select:focus {
-      background: var(--surface);
-      border-color: var(--ink);
+    .tab-btn[aria-selected="true"] .tab-count {
+      color: var(--ink-secondary);
+      font-weight: 600;
     }
 
-    .filters-toggle {
-      margin-top: 10px;
-      width: 100%;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.86rem;
-      padding: 9px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* Main Container */
+    .shell {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
     }
-    .filters-body {
-      margin-top: 12px;
+
+    /* Compact Control Strip */
+    .controls {
+      margin-bottom: 14px;
     }
-    .filters-body.collapsed {
+
+    .controls[hidden] {
       display: none;
     }
 
-    .filter-group {
-      margin-top: 12px;
-    }
-    .filter-group:first-child { margin-top: 0; }
-    .filter-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 7px;
+    .segmented-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .chips {
-      display: flex;
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       flex-wrap: wrap;
-      gap: 7px;
     }
-    .chip {
-      border: 1px solid var(--border-strong);
+
+    .pill-btn {
+      border: 1px solid var(--line-strong);
       background: var(--surface);
-      color: var(--text);
+      color: var(--ink-secondary);
       border-radius: 999px;
       padding: 6px 12px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      font-family: inherit;
+      line-height: 1.2;
       cursor: pointer;
-      transition: all 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
     }
-    .chip:hover { border-color: var(--ink); }
-    .chip.selected {
+
+    .pill-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .pill-btn[aria-pressed="true"] {
       background: var(--ink);
       border-color: var(--ink);
       color: #ffffff;
-      font-weight: 600;
     }
 
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-    .link-btn {
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.84rem;
-      text-decoration: underline;
-      cursor: pointer;
-      padding: 4px 2px;
+    .pill-btn .pill-n {
+      font-size: 0.74rem;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Section Header */
-    .section-head {
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-      padding: 10px 2px 4px;
+    .meta-note {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Job Cards */
-    .cards {
+    /* Explore Controls */
+    .explore-bar {
       display: grid;
-      gap: 12px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-    .card-kicker {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .new-dot {
-      color: var(--green-text);
-      background: var(--green-bg);
-      border: 1px solid var(--green-border);
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-    .match-pill {
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      border: 1px solid var(--border);
-    }
-    .match-pill.high {
-      background: var(--green-bg);
-      color: var(--green-text);
-      border-color: var(--green-border);
-    }
-    .match-pill.mid {
-      background: var(--surface-subtle);
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-    .match-pill.low {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--text);
-    }
-    .card-title a {
-      color: inherit;
-      text-decoration: none;
-    }
-    .card-title a:hover { text-decoration: underline; }
-
-    .card-company {
-      margin-top: 6px;
-      font-size: 0.92rem;
-      color: var(--text);
-      font-weight: 600;
-    }
-    .card-company span {
-      font-weight: 400;
-      color: var(--text-secondary);
-    }
-
-    .card-info {
-      margin-top: 5px;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-    }
-    .remote-txt {
-      color: var(--green-text);
-      font-weight: 600;
-    }
-
-    /* Clean Compatibility Strip */
-    .fit-strip {
-      margin-top: 12px;
-      padding: 10px 12px;
-      background: var(--bg);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .fit-bar-track {
-      height: 5px;
-      background: #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-    .fit-bar-fill { height: 100%; border-radius: 999px; }
-    .fit-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .fit-item {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 7px;
-    }
-    .fit-item.ok {
-      color: var(--green-text);
-      background: var(--green-bg);
-      border-color: var(--green-border);
-    }
-    .fit-item.warn {
-      color: var(--red-text);
-      background: var(--red-bg);
-      border-color: var(--red-border);
-    }
-
-    /* Minimal Tags */
-    .tags-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 11px;
-    }
-    .tag {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      background: var(--surface-subtle);
-      padding: 3px 9px;
-      border-radius: 7px;
-    }
-    .tag.warn {
-      background: var(--red-bg);
-      color: var(--red-text);
-    }
-
-    /* Actions */
-    .card-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      grid-template-columns: 1fr auto auto;
       gap: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 560px) {
+      .explore-bar {
+        grid-template-columns: 1fr auto;
+      }
+      .sort-wrap {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .search-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-field svg {
+      position: absolute;
+      left: 11px;
+      width: 15px;
+      height: 15px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input,
+    .sort-select {
+      width: 100%;
+      height: 38px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--ink);
+      transition: border-color 140ms var(--ease);
+    }
+
+    .search-input {
+      padding: 0 12px 0 34px;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .sort-select {
+      padding: 0 28px 0 10px;
+      cursor: pointer;
+    }
+
+    .search-input:focus,
+    .sort-select:focus {
+      border-color: var(--ink);
+      outline: none;
+    }
+
+    .filter-toggle {
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .filter-toggle:hover {
+      border-color: var(--ink);
+    }
+
+    .filter-toggle.has-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .filter-toggle svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .filter-drawer {
+      margin-top: 10px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+    }
+
+    .filter-drawer[hidden] {
+      display: none;
+    }
+
+    .filter-section + .filter-section {
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
     }
-    .action-left { display: flex; gap: 8px; }
-    .btn-secondary {
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
+
+    .filter-label {
+      font-size: 0.74rem;
       font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
     }
-    .btn-secondary.fav-on {
-      background: var(--amber-bg);
-      border-color: var(--amber-border);
-      color: var(--amber-text);
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    .btn-ghost {
-      border: 1px solid transparent;
+
+    .filter-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .text-action {
+      border: 0;
       background: transparent;
-      color: var(--text-muted);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.84rem;
+      padding: 4px 2px;
+      font-size: 0.82rem;
       font-weight: 500;
-      font-family: inherit;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
       cursor: pointer;
     }
-    .btn-ghost:hover { color: var(--red-text); background: var(--red-bg); }
-    .btn-primary {
-      background: var(--ink);
-      color: #ffffff;
+
+    .text-action:hover {
+      color: var(--accent);
+    }
+
+    /* Section Group Heading */
+    .group-head {
+      margin: 18px 2px 8px;
+      font-size: 0.76rem;
       font-weight: 600;
-      font-size: 0.86rem;
-      padding: 9px 15px;
-      border-radius: 10px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .group-head:first-child {
+      margin-top: 2px;
+    }
+
+    /* Flattened Offer Sheet */
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .offer {
+      padding: 16px 18px;
+      transition: background 140ms var(--ease);
+    }
+
+    .offer + .offer {
+      border-top: 1px solid var(--line);
+    }
+
+    @media (hover: hover) {
+      .offer:hover {
+        background: var(--surface-hover);
+      }
+    }
+
+    .offer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .offer-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: -0.012em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .offer-title a {
       text-decoration: none;
+    }
+
+    .offer-title a:hover {
+      text-decoration: underline;
+    }
+
+    .new-indicator {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      vertical-align: 2px;
+      margin-right: 6px;
+    }
+
+    .score {
+      flex-shrink: 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+      padding: 2px 8px;
+      border-radius: 6px;
       white-space: nowrap;
     }
-    .btn-primary:hover { opacity: 0.9; }
 
-    .empty {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-secondary);
+    .score.high {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .score.mid {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .score.low {
+      background: var(--caution-soft);
+      color: var(--caution);
+    }
+
+    .offer-facts {
+      margin-top: 5px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px 0;
+    }
+
+    .fact-company {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .fact-sep {
+      margin: 0 7px;
+      color: var(--line-strong);
+      user-select: none;
+    }
+
+    .fact-remote {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Inline Fit Reasons (zero nested box) */
+    .reasons {
+      margin: 9px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+    }
+
+    .reason {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: var(--ink-secondary);
+    }
+
+    .reason svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .reason.ok {
+      color: var(--accent);
+    }
+
+    .reason.warn {
+      color: var(--danger);
+      font-weight: 500;
+    }
+
+    /* Quiet Keywords */
+    .meta-tokens {
+      margin-top: 9px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .token {
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      background: var(--surface-muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .token.warn {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Quiet Action Row */
+    .offer-actions {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .actions-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: -8px;
+    }
+
+    .act-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .act-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .act-btn:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .act-btn.is-fav {
+      background: var(--fav-soft);
+      border-color: var(--fav-line);
+      color: var(--fav);
+    }
+
+    .act-btn.is-hide:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 140ms var(--ease);
+    }
+
+    .open-link:hover {
+      opacity: 0.88;
+    }
+
+    .open-link svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Empty & Error States */
+    .state-box {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      font-size: 0.92rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .state-title {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .state-desc {
+      margin: 0 auto 16px;
+      max-width: 38ch;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .state-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .state-btn:hover {
+      border-color: var(--ink);
+    }
+
+    /* Skeleton Loader */
+    .skel-row {
+      padding: 18px;
+    }
+
+    .skel-row + .skel-row {
+      border-top: 1px solid var(--line);
+    }
+
+    .skel-line {
+      height: 12px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      animation: pulse 1.3s ease-in-out infinite;
+    }
+
+    .skel-line.title { width: 68%; height: 16px; margin-bottom: 10px; }
+    .skel-line.sub { width: 46%; margin-bottom: 10px; }
+    .skel-line.meta { width: 32%; height: 10px; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    /* Undo Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(24, 24, 22, 0.18);
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+      z-index: 50;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast button {
+      border: 0;
+      background: transparent;
+      color: #8ee2bd;
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .topbar-inner { padding: 10px 12px 0; }
+      .shell { padding: 12px 12px 24px; }
+      .offer { padding: 15px 14px; }
+      .tab-btn { font-size: 0.8rem; gap: 3px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="brand">
-        <h1>NewLife</h1>
-        <div class="sub" id="updatedAt">Chargement…</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="header-row">
+        <h1 class="brand">NewLife</h1>
+        <span class="updated" id="updatedAt">Synchronisation…</span>
       </div>
-      <div class="total-pill" id="totalPill">0 offres</div>
-    </header>
+      <nav class="tabs" role="tablist" aria-label="Vues des offres">
+        <button class="tab-btn" data-tab="recent" role="tab" aria-selected="true" aria-controls="results">
+          <span>Récentes</span><span class="tab-count" id="cntRecent">0</span>
+        </button>
+        <button class="tab-btn" data-tab="match" role="tab" aria-selected="false" aria-controls="results">
+          <span>Top Match</span><span class="tab-count" id="cntMatch">0</span>
+        </button>
+        <button class="tab-btn" data-tab="explore" role="tab" aria-selected="false" aria-controls="results">
+          <span>Explorer</span><span class="tab-count" id="cntExplore">0</span>
+        </button>
+        <button class="tab-btn" data-tab="favorites" role="tab" aria-selected="false" aria-controls="results">
+          <span>Favoris</span><span class="tab-count" id="cntFav">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="recent" role="tab">
-        <span>Récentes</span>
-        <span class="tab-count" id="cntRecent">0</span>
-      </button>
-      <button class="tab-btn" data-tab="match" role="tab">
-        <span>Top Match</span>
-        <span class="tab-count" id="cntMatch">0</span>
-      </button>
-      <button class="tab-btn" data-tab="explore" role="tab">
-        <span>Explorer</span>
-        <span class="tab-count" id="cntExplore">0</span>
-      </button>
-      <button class="tab-btn" data-tab="favorites" role="tab">
-        <span>Favoris</span>
-        <span class="tab-count" id="cntFav">0</span>
-      </button>
-    </nav>
-
+  <div class="shell">
     <!-- Onglet 1 : Récentes -->
-    <section id="recentControls" class="panel">
-      <p class="panel-desc">Dernières offres détectées, classées de la plus récente à la plus ancienne.</p>
-      <div class="chips" id="recentPeriodChips">
-        <button class="chip selected" data-days="2">48 heures</button>
-        <button class="chip" data-days="7">7 jours</button>
-        <button class="chip" data-days="30">30 jours</button>
-        <button class="chip" data-days="9999">Toutes</button>
+    <section id="recentControls" class="controls" aria-label="Période">
+      <div class="segmented-row">
+        <div class="segmented" id="recentPeriodChips">
+          <button class="pill-btn" data-days="2" aria-pressed="true" type="button">48 h</button>
+          <button class="pill-btn" data-days="7" aria-pressed="false" type="button">7 jours</button>
+          <button class="pill-btn" data-days="30" aria-pressed="false" type="button">30 jours</button>
+          <button class="pill-btn" data-days="9999" aria-pressed="false" type="button">Toutes</button>
+        </div>
+        <span class="meta-note" id="recentMeta"></span>
       </div>
     </section>
 
     <!-- Onglet 2 : Top Match -->
-    <section id="matchControls" class="panel" style="display:none;">
-      <p class="panel-desc">Classées selon ton <strong>CV R&amp;D</strong> (Automatique / Commande Moteur / Simulink, Électronique de puissance, Embarqué, Modélisation) et tes <strong>chances réelles</strong> (V.I.E, FR/ZNI, UE/CERN vs visa US). L'automatisme industriel (PLC/armoires) est strictement séparé.</p>
-      <div class="chips" id="matchThresholdChips">
-        <button class="chip selected" data-min="70">Très fortes (≥ 70%)</button>
-        <button class="chip" data-min="55">Bonnes (≥ 55%)</button>
-        <button class="chip" data-min="0">Toutes</button>
+    <section id="matchControls" class="controls" aria-label="Seuil de compatibilité" hidden>
+      <div class="segmented-row">
+        <div class="segmented" id="matchThresholdChips">
+          <button class="pill-btn" data-min="70" aria-pressed="true" type="button">≥ 70 %</button>
+          <button class="pill-btn" data-min="55" aria-pressed="false" type="button">≥ 55 %</button>
+          <button class="pill-btn" data-min="0" aria-pressed="false" type="button">Toutes</button>
+        </div>
+        <span class="meta-note">CV R&amp;D · Chances réelles</span>
       </div>
     </section>
 
-    <!-- Onglet 3 : Explorer & Trier -->
-    <section id="exploreControls" class="panel" style="display:none;">
-      <div class="search-row">
-        <input id="searchInput" type="search" placeholder="Rechercher un mot-clé, une ville, une boîte…" />
-        <select id="sortSelect" aria-label="Trier par">
-          <option value="chance">Tri : Meilleures chances</option>
-          <option value="score">Tri : Score technique</option>
-          <option value="date">Tri : Plus récentes</option>
-          <option value="zone">Tri : Par lieu</option>
-          <option value="domain">Tri : Par domaine</option>
-        </select>
+    <!-- Onglet 3 : Explorer -->
+    <section id="exploreControls" class="controls" aria-label="Recherche et filtres" hidden>
+      <div class="explore-bar">
+        <div class="search-field">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.75"/><path d="m13.5 13.5 3.5 3.5"/>
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Poste, boîte, ville, Simulink…" aria-label="Rechercher une offre" />
+        </div>
+        <button class="filter-toggle" id="filtersToggleBtn" type="button" aria-expanded="false" aria-controls="filtersBody">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 5h14M6 10h8M8.5 15h3"/>
+          </svg>
+          <span id="filtersToggleText">Filtres</span>
+        </button>
+        <div class="sort-wrap">
+          <select id="sortSelect" class="sort-select" aria-label="Trier par">
+            <option value="chance">Tri : Meilleures chances</option>
+            <option value="score">Tri : Score technique</option>
+            <option value="date">Tri : Plus récentes</option>
+            <option value="zone">Tri : Par zone</option>
+            <option value="domain">Tri : Par domaine</option>
+          </select>
+        </div>
       </div>
 
-      <button class="filters-toggle" id="filtersToggleBtn" type="button">
-        <span id="filtersToggleText">Filtres (Lieu, Domaine, Contrat, Télétravail)</span>
-        <span id="filtersChevron">▾</span>
-      </button>
-
-      <div class="filters-body" id="filtersBody">
-        <div class="filter-group">
-          <div class="filter-label">Lieu / Zone</div>
-          <div class="chips" id="zoneChips"></div>
+      <div class="filter-drawer" id="filtersBody" hidden>
+        <div class="filter-section">
+          <p class="filter-label">Zone</p>
+          <div class="chip-wrap" id="zoneChips"></div>
         </div>
-
-        <div class="filter-group">
-          <div class="filter-label">Type de travail (cumulable)</div>
-          <div class="chips" id="domainChips"></div>
+        <div class="filter-section">
+          <p class="filter-label">Domaine</p>
+          <div class="chip-wrap" id="domainChips"></div>
         </div>
-
-        <div class="filter-group">
-          <div class="filter-label">Piste &amp; télétravail</div>
-          <div class="chips" id="trackChips">
-            <button class="chip" data-track="vie">V.I.E</button>
-            <button class="chip" data-track="islands">Îles &amp; ZNI</button>
-            <button class="chip" data-track="eu">Europe / CERN / ESA</button>
-            <button class="chip" data-track="startups">Startups</button>
-            <button class="chip" id="remoteChip">Télétravail uniquement</button>
+        <div class="filter-section">
+          <p class="filter-label">Piste &amp; format</p>
+          <div class="chip-wrap" id="trackChips">
+            <button class="pill-btn" data-track="vie" aria-pressed="false" type="button">V.I.E</button>
+            <button class="pill-btn" data-track="islands" aria-pressed="false" type="button">Îles &amp; ZNI</button>
+            <button class="pill-btn" data-track="eu" aria-pressed="false" type="button">Europe / CERN / ESA</button>
+            <button class="pill-btn" data-track="startups" aria-pressed="false" type="button">Startups</button>
+            <button class="pill-btn" id="remoteChip" aria-pressed="false" type="button">Télétravail</button>
           </div>
         </div>
       </div>
 
-      <div class="toolbar">
-        <span id="exploreCountLabel">0 offre</span>
-        <button class="link-btn" id="resetFiltersBtn" type="button">Tout réinitialiser</button>
+      <div class="filter-footer" id="exploreFooter">
+        <span id="exploreCountLabel" class="meta-note">0 offre</span>
+        <button class="text-action" id="resetFiltersBtn" type="button" hidden>Réinitialiser</button>
       </div>
     </section>
 
     <!-- Onglet 4 : Favoris -->
-    <section id="favControls" class="panel" style="display:none;">
-      <div class="toolbar" style="margin-top:0; padding-top:0; border-top:none;">
-        <span>Offres enregistrées sur cet appareil.</span>
-        <button class="link-btn" id="restoreHiddenBtn" type="button">Réafficher les masquées (<span id="hiddenCount">0</span>)</button>
+    <section id="favControls" class="controls" aria-label="Gestion des favoris" hidden>
+      <div class="segmented-row">
+        <span class="meta-note">Enregistrées sur cet appareil</span>
+        <button class="text-action" id="restoreHiddenBtn" type="button" hidden>
+          Réafficher les masquées (<span id="hiddenCount">0</span>)
+        </button>
       </div>
     </section>
 
-    <main id="results" class="cards"></main>
+    <main id="results" role="tabpanel" aria-live="polite">
+      <div class="sheet" aria-busy="true" aria-label="Chargement des offres">
+        <div class="skel-row"><div class="skel-line title"></div><div class="skel-line sub"></div><div class="skel-line meta"></div></div>
+        <div class="skel-row"><div class="skel-line title"></div><div class="skel-line sub"></div><div class="skel-line meta"></div></div>
+        <div class="skel-row"><div class="skel-line title"></div><div class="skel-line sub"></div><div class="skel-line meta"></div></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="undoToast" role="status" aria-live="polite">
+    <span>Offre masquée</span>
+    <button id="undoHideBtn" type="button">Annuler</button>
   </div>
 
   <script id="inline-data" type="application/json">__INLINE_DATA__</script>
 
   <script>
-    // Sync Telegram Mini App chrome with our crisp light background
     if (window.Telegram && window.Telegram.WebApp) {
       try {
         window.Telegram.WebApp.ready();
         window.Telegram.WebApp.expand();
-        window.Telegram.WebApp.setHeaderColor("#f6f6f7");
-        window.Telegram.WebApp.setBackgroundColor("#f6f6f7");
+        window.Telegram.WebApp.setHeaderColor("#ffffff");
+        window.Telegram.WebApp.setBackgroundColor("#f7f7f5");
       } catch (e) {}
     }
 
+    const ICONS = {
+      check: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>`,
+      warn: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.2v3.6M8 11.5h.01"/><path d="M7.13 2.5a1 1 0 0 1 1.74 0l5.2 9.1A1 1 0 0 1 13.2 13H2.8a1 1 0 0 1-.87-1.4z"/></svg>`,
+      star: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2.2 1.78 3.6 3.97.58-2.88 2.8.68 3.95L8 11.27 4.45 13.13l.68-3.95-2.88-2.8 3.97-.58z"/></svg>`,
+      starFilled: `<svg viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="m8 2.2 1.78 3.6 3.97.58-2.88 2.8.68 3.95L8 11.27 4.45 13.13l.68-3.95-2.88-2.8 3.97-.58z"/></svg>`,
+      hide: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 2.5 13.5 13.5M6.7 6.7a2 2 0 0 0 2.6 2.6"/><path d="M4.3 4.8C2.8 5.9 1.8 7.4 1.5 8c.9 1.8 3.2 4 6.5 4 1.2 0 2.3-.3 3.2-.8M6.6 4.1c.5-.1.9-.1 1.4-.1 3.3 0 5.6 2.2 6.5 4-.4.8-1 1.6-1.8 2.3"/></svg>`,
+      external: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h6v6M12.5 3.5l-8 8"/></svg>`
+    };
+
     const DOMAIN_DEFS = [
-      { key: "auto_simulink", label: "Automatique / Commande Moteur / Simulink" },
-      { key: "power", label: "Électronique de puissance" },
-      { key: "embedded", label: "Embarqué / Firmware / FPGA" },
-      { key: "modeling", label: "Modélisation & R&D Physique" },
-      { key: "robotics", label: "Robotique & Mécatronique" },
-      { key: "energy", label: "Énergie / BESS / Hydrogène" },
-      { key: "plc_islands", label: "Automatisme / Armoires (Îles ZNI)" },
-      { key: "eu", label: "Institutions UE / CERN / ESA" }
+      { key: "auto_simulink", label: "Automatique / Simulink" },
+      { key: "power", label: "Élec. de puissance" },
+      { key: "embedded", label: "Embarqué / Firmware" },
+      { key: "modeling", label: "Modélisation R&D" },
+      { key: "robotics", label: "Robotique" },
+      { key: "energy", label: "Énergie / BESS / H2" },
+      { key: "plc_islands", label: "Automatisme (Îles ZNI)" },
+      { key: "eu", label: "UE / CERN / ESA" }
     ];
 
     const TRACK_CLEAN = {
@@ -623,19 +940,28 @@
       startups: "Startup"
     };
 
+    const CONTRACT_MAP = {
+      "full_time": "Temps plein",
+      "full-time": "Temps plein",
+      "contract": "Contrat",
+      "permanent": "CDI"
+    };
+
     const state = {
       tab: "recent",
       recentDays: 2,
       matchMin: 70,
       search: "",
       sort: "chance",
-      filtersOpen: true,
+      filtersOpen: false,
       selectedZones: new Set(),
       selectedDomains: new Set(),
       selectedTracks: new Set(),
       remoteOnly: false,
       favorites: new Set(JSON.parse(localStorage.getItem("nl_favs") || "[]")),
       hidden: new Set(JSON.parse(localStorage.getItem("nl_hidden") || "[]")),
+      lastHiddenUid: null,
+      toastTimer: null,
       jobs: [],
       generatedAt: ""
     };
@@ -646,11 +972,36 @@
     }
 
     function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
     }
 
-    function cleanEmojiLabel(str) {
-      return String(str || "").replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\s]+/u, "").trim();
+    function stripLeadingSymbols(str) {
+      return String(str || "")
+        .replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F✓✔⚠!\s]+/u, "")
+        .trim();
+    }
+
+    function formatContract(raw) {
+      if (!raw) return "";
+      const key = String(raw).trim().toLowerCase();
+      return CONTRACT_MAP[key] || String(raw).trim();
+    }
+
+    function formatLocation(raw) {
+      if (!raw) return "";
+      let s = String(raw).trim();
+      s = s.replace(/,\s*([a-z]{2})\b/g, (_, cc) => `, ${cc.toUpperCase()}`);
+      if (s.length > 5 && s === s.toUpperCase() && /[A-ZÀ-Ÿ]/.test(s)) {
+        const keepUpper = new Set(["US", "UK", "FR", "CH", "CA", "EU", "UE", "NC", "DE", "NL", "ES", "IT", "BE"]);
+        s = s.toLowerCase().replace(/\b[\p{L}]+\b/gu, w => {
+          const up = w.toUpperCase();
+          if (keepUpper.has(up)) return up;
+          return w.charAt(0).toUpperCase() + w.slice(1);
+        });
+      }
+      return s;
     }
 
     function daysAgo(iso) {
@@ -663,22 +1014,35 @@
       const d = daysAgo(iso);
       if (d < 1) return "Aujourd'hui";
       if (d < 2) return "Hier";
-      return `Il y a ${Math.floor(d)} j`;
+      return `${Math.floor(d)} j`;
     }
 
-    function matchStyle(pct) {
+    function scoreClass(pct) {
       const v = Number(pct || 0);
-      if (v >= 70) return { cls: "high", color: "#067647" };
-      if (v >= 55) return { cls: "mid", color: "#111827" };
-      return { cls: "low", color: "#b54708" };
+      if (v >= 70) return "high";
+      if (v >= 55) return "mid";
+      return "low";
     }
 
-    function updateFilterToggleSummary() {
-      const activeCount = state.selectedZones.size + state.selectedDomains.size + state.selectedTracks.size + (state.remoteOnly ? 1 : 0);
-      const label = activeCount > 0 ? `Filtres (${activeCount} actif${activeCount > 1 ? "s" : ""})` : "Filtres (Lieu, Domaine, Contrat)";
-      document.getElementById("filtersToggleText").textContent = label;
-      document.getElementById("filtersChevron").textContent = state.filtersOpen ? "▴" : "▾";
-      document.getElementById("filtersBody").classList.toggle("collapsed", !state.filtersOpen);
+    function activeFilterCount() {
+      return state.selectedZones.size
+        + state.selectedDomains.size
+        + state.selectedTracks.size
+        + (state.remoteOnly ? 1 : 0);
+    }
+
+    function syncFilterChrome() {
+      const n = activeFilterCount();
+      const btn = document.getElementById("filtersToggleBtn");
+      const txt = document.getElementById("filtersToggleText");
+      const body = document.getElementById("filtersBody");
+      const resetBtn = document.getElementById("resetFiltersBtn");
+
+      txt.textContent = n > 0 ? `Filtres (${n})` : "Filtres";
+      btn.classList.toggle("has-active", n > 0);
+      btn.setAttribute("aria-expanded", String(state.filtersOpen));
+      body.hidden = !state.filtersOpen;
+      resetBtn.hidden = (n === 0 && !state.search.trim());
     }
 
     function buildFilterChips() {
@@ -686,10 +1050,10 @@
       const zoneWrap = document.getElementById("zoneChips");
       zoneWrap.innerHTML = zones.map(z => {
         const count = state.jobs.filter(j => j.zone === z && !state.hidden.has(j.uid)).length;
-        const sel = state.selectedZones.has(z) ? "selected" : "";
-        return `<button class="chip ${sel}" data-zone="${esc(z)}">${esc(cleanEmojiLabel(z))} (${count})</button>`;
+        const pressed = state.selectedZones.has(z);
+        return `<button class="pill-btn" data-zone="${esc(z)}" aria-pressed="${pressed}" type="button">${esc(stripLeadingSymbols(z))} <span class="pill-n">${count}</span></button>`;
       }).join("");
-      zoneWrap.querySelectorAll(".chip").forEach(btn => {
+      zoneWrap.querySelectorAll(".pill-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const z = btn.dataset.zone;
           state.selectedZones.has(z) ? state.selectedZones.delete(z) : state.selectedZones.add(z);
@@ -701,10 +1065,10 @@
       const domWrap = document.getElementById("domainChips");
       domWrap.innerHTML = DOMAIN_DEFS.map(d => {
         const count = state.jobs.filter(j => (j.domain_keys || []).includes(d.key) && !state.hidden.has(j.uid)).length;
-        const sel = state.selectedDomains.has(d.key) ? "selected" : "";
-        return `<button class="chip ${sel}" data-dom="${d.key}">${d.label} (${count})</button>`;
+        const pressed = state.selectedDomains.has(d.key);
+        return `<button class="pill-btn" data-dom="${d.key}" aria-pressed="${pressed}" type="button">${d.label} <span class="pill-n">${count}</span></button>`;
       }).join("");
-      domWrap.querySelectorAll(".chip").forEach(btn => {
+      domWrap.querySelectorAll(".pill-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const k = btn.dataset.dom;
           state.selectedDomains.has(k) ? state.selectedDomains.delete(k) : state.selectedDomains.add(k);
@@ -713,7 +1077,7 @@
         });
       });
 
-      updateFilterToggleSummary();
+      syncFilterChrome();
     }
 
     function getRecentJobs() {
@@ -730,7 +1094,7 @@
 
     function getExploreJobs() {
       const q = state.search.trim().toLowerCase();
-      let list = state.jobs.filter(j => {
+      const list = state.jobs.filter(j => {
         if (state.hidden.has(j.uid)) return false;
         if (state.selectedZones.size && !state.selectedZones.has(j.zone)) return false;
         if (state.selectedTracks.size && !state.selectedTracks.has(j.track)) return false;
@@ -740,7 +1104,10 @@
           if (![...state.selectedDomains].some(k => keys.includes(k))) return false;
         }
         if (q) {
-          const hay = [j.title, j.company, j.location, j.zone, j.primary_domain, j.company_tag, ...(j.matched_keywords || [])].join(" ").toLowerCase();
+          const hay = [
+            j.title, j.company, j.location, j.zone, j.primary_domain, j.company_tag,
+            ...(j.matched_keywords || [])
+          ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -751,9 +1118,9 @@
       } else if (state.sort === "date") {
         list.sort((a, b) => new Date(b.first_seen || 0) - new Date(a.first_seen || 0) || (b.chance_pct || 0) - (a.chance_pct || 0));
       } else if (state.sort === "zone") {
-        list.sort((a, b) => cleanEmojiLabel(a.zone).localeCompare(cleanEmojiLabel(b.zone)) || (b.chance_pct || 0) - (a.chance_pct || 0));
+        list.sort((a, b) => stripLeadingSymbols(a.zone).localeCompare(stripLeadingSymbols(b.zone)) || (b.chance_pct || 0) - (a.chance_pct || 0));
       } else if (state.sort === "domain") {
-        list.sort((a, b) => cleanEmojiLabel(a.primary_domain).localeCompare(cleanEmojiLabel(b.primary_domain)) || (b.chance_pct || 0) - (a.chance_pct || 0));
+        list.sort((a, b) => stripLeadingSymbols(a.primary_domain).localeCompare(stripLeadingSymbols(b.primary_domain)) || (b.chance_pct || 0) - (a.chance_pct || 0));
       } else {
         list.sort((a, b) => b.score - a.score);
       }
@@ -766,70 +1133,129 @@
         .sort((a, b) => (b.chance_pct || 0) - (a.chance_pct || 0) || b.score - a.score);
     }
 
-    function renderCard(j, showFitDetails) {
+    function renderOffer(j, showAllReasons) {
       const isNew = daysAgo(j.first_seen) <= 2;
       const isFav = state.favorites.has(j.uid);
-      const age = formatAge(j.first_seen);
-      const ms = matchStyle(j.chance_pct);
-      const trackTxt = TRACK_CLEAN[j.track] || cleanEmojiLabel(j.track_label);
-      const domTxt = cleanEmojiLabel(j.primary_domain);
-      const meta = [j.duration_or_contract, j.compensation].filter(Boolean).join(" · ");
+      const trackTxt = TRACK_CLEAN[j.track] || stripLeadingSymbols(j.track_label);
+      const locTxt = formatLocation(j.location);
+      const contractTxt = formatContract(j.duration_or_contract);
+      const ageTxt = formatAge(j.first_seen);
 
-      const tags = [domTxt, ...(j.matched_keywords || []).slice(0, 3)]
-        .filter((v, idx, arr) => v && arr.indexOf(v) === idx)
-        .slice(0, 4)
-        .map(k => `<span class="tag">${esc(k)}</span>`)
-        .join("");
-      const warns = (j.warnings || []).map(w => `<span class="tag warn">${esc(w)}</span>`).join("");
+      const facts = [];
+      facts.push(`<span class="fact-company">${esc(j.company)}</span>`);
+      if (locTxt) facts.push(`<span>${esc(locTxt)}</span>`);
+      if (trackTxt) facts.push(`<span>${esc(trackTxt)}</span>`);
+      if (contractTxt && contractTxt !== "Temps plein") facts.push(`<span>${esc(contractTxt)}</span>`);
+      if (j.compensation) facts.push(`<span>${esc(j.compensation)}</span>`);
+      if (j.remote) facts.push(`<span class="fact-remote">Télétravail</span>`);
+      if (ageTxt) facts.push(`<span>${esc(ageTxt)}</span>`);
 
-      let fitHtml = "";
-      if (showFitDetails && j.chance_pct != null) {
-        const items = (j.fit_reasons || []).map(r => {
-          const cls = r.startsWith("✓") ? "ok" : (r.startsWith("⚠") ? "warn" : "");
-          return `<span class="fit-item ${cls}">${esc(r)}</span>`;
+      const rawReasons = j.fit_reasons || [];
+      const visibleReasons = showAllReasons
+        ? rawReasons
+        : rawReasons.filter(r => r.startsWith("⚠"));
+
+      let reasonsHtml = "";
+      if (visibleReasons.length) {
+        const items = visibleReasons.map(r => {
+          const isWarn = r.startsWith("⚠");
+          const isOk = r.startsWith("✓");
+          const cls = isWarn ? "warn" : (isOk ? "ok" : "");
+          const icon = isWarn ? ICONS.warn : (isOk ? ICONS.check : "");
+          return `<li class="reason ${cls}">${icon}<span>${esc(stripLeadingSymbols(r))}</span></li>`;
         }).join("");
-        fitHtml = `
-          <div class="fit-strip">
-            <div class="fit-bar-track"><div class="fit-bar-fill" style="width:${j.chance_pct}%; background:${ms.color};"></div></div>
-            <div class="fit-list">${items}</div>
+        reasonsHtml = `<ul class="reasons">${items}</ul>`;
+      }
+
+      const titleLower = String(j.title || "").toLowerCase();
+      const domTxt = stripLeadingSymbols(j.primary_domain);
+      const kwFiltered = (j.matched_keywords || [])
+        .filter(k => k && !titleLower.includes(k.toLowerCase()))
+        .slice(0, 2);
+      const tokens = [domTxt, ...kwFiltered]
+        .filter((v, idx, arr) => v && arr.indexOf(v) === idx)
+        .slice(0, 3)
+        .map(k => `<span class="token">${esc(k)}</span>`)
+        .join("");
+      const warns = (j.warnings || [])
+        .map(w => `<span class="token warn">${esc(stripLeadingSymbols(w))}</span>`)
+        .join("");
+
+      return `
+        <article class="offer">
+          <div class="offer-head">
+            <h2 class="offer-title">
+              ${isNew ? `<span class="new-indicator" title="Détectée récemment" aria-label="Nouveau"></span>` : ""}<a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
+            </h2>
+            ${j.chance_pct != null ? `<span class="score ${scoreClass(j.chance_pct)}" title="Compatibilité estimée">${j.chance_pct}&nbsp;%</span>` : ""}
+          </div>
+
+          <div class="offer-facts">${facts.join(`<span class="fact-sep" aria-hidden="true">·</span>`)}</div>
+
+          ${reasonsHtml}
+
+          ${(tokens || warns) ? `<div class="meta-tokens">${tokens}${warns}</div>` : ""}
+
+          <div class="offer-actions">
+            <div class="actions-left">
+              <button class="act-btn ${isFav ? "is-fav" : ""}" data-fav="${esc(j.uid)}" aria-pressed="${isFav}" type="button">
+                ${isFav ? ICONS.starFilled : ICONS.star}<span>${isFav ? "Enregistrée" : "Favori"}</span>
+              </button>
+              <button class="act-btn is-hide" data-hide="${esc(j.uid)}" type="button">
+                ${ICONS.hide}<span>Masquer</span>
+              </button>
+            </div>
+            <a class="open-link" href="${esc(j.url)}" target="_blank" rel="noopener">
+              <span>Voir l'offre</span>${ICONS.external}
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function showUndoToast(uid) {
+      state.lastHiddenUid = uid;
+      const toast = document.getElementById("undoToast");
+      toast.classList.add("visible");
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        toast.classList.remove("visible");
+      }, 4200);
+    }
+
+    function renderEmpty() {
+      if (state.tab === "favorites") {
+        return `
+          <div class="state-box">
+            <p class="state-title">Aucun favori enregistré</p>
+            <p class="state-desc">Appuie sur Favori sur une offre pour la retrouver ici à tout moment.</p>
           </div>
         `;
       }
-
+      if (state.tab === "recent" && state.recentDays < 9999) {
+        return `
+          <div class="state-box">
+            <p class="state-title">Aucune offre sur cette période</p>
+            <p class="state-desc">Aucune nouvelle offre détectée sur les ${state.recentDays === 2 ? "48 dernières heures" : state.recentDays + " derniers jours"}.</p>
+            <button class="state-btn" id="expandPeriodBtn" type="button">Afficher toutes les offres</button>
+          </div>
+        `;
+      }
+      if (state.tab === "match" && state.matchMin > 0) {
+        return `
+          <div class="state-box">
+            <p class="state-title">Aucune offre au-dessus de ${state.matchMin} %</p>
+            <p class="state-desc">Élargis le seuil pour consulter les autres offres compatibles avec ton CV.</p>
+            <button class="state-btn" id="lowerThresholdBtn" type="button">Voir dès 55 %</button>
+          </div>
+        `;
+      }
       return `
-        <article class="card">
-          <div class="card-top">
-            <div class="card-kicker">
-              ${isNew ? `<span class="new-dot">Nouveau</span>` : ""}
-              <span>${esc(trackTxt)}${age ? ` · ${esc(age)}` : ""}</span>
-            </div>
-            ${j.chance_pct != null ? `<span class="match-pill ${ms.cls}">${j.chance_pct}% match</span>` : ""}
-          </div>
-
-          <h3 class="card-title"><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3>
-
-          <div class="card-company">
-            ${esc(j.company)} ${j.company_tag ? `<span>· ${esc(j.company_tag)}</span>` : ""}
-          </div>
-
-          <div class="card-info">
-            <span>📍 ${esc(j.location)}</span>
-            ${meta ? `<span>${esc(meta)}</span>` : ""}
-            ${j.remote ? `<span class="remote-txt">✓ Télétravail</span>` : ""}
-          </div>
-
-          ${fitHtml}
-
-          <div class="tags-row">${tags}${warns}</div>
-
-          <div class="card-actions">
-            <div class="action-left">
-              <button class="btn-secondary ${isFav ? "fav-on" : ""}" data-fav="${esc(j.uid)}" type="button">${isFav ? "★ Enregistrée" : "☆ Favori"}</button>
-              <button class="btn-ghost" data-hide="${esc(j.uid)}" type="button">Masquer</button>
-            </div>
-            <a class="btn-primary" href="${esc(j.url)}" target="_blank" rel="noopener">Voir l'offre ↗</a>
-          </div>
-        </article>
+        <div class="state-box">
+          <p class="state-title">Aucune offre ne correspond</p>
+          <p class="state-desc">Aucun poste actif pour cette combinaison de filtres.</p>
+          <button class="state-btn" id="emptyResetBtn" type="button">Réinitialiser les filtres</button>
+        </div>
       `;
     }
 
@@ -838,51 +1264,88 @@
       const matchList = getTopMatchJobs();
       const exploreList = getExploreJobs();
       const favList = getFavoriteJobs();
-      const visibleTotal = state.jobs.filter(j => !state.hidden.has(j.uid)).length;
 
-      document.getElementById("totalPill").textContent = `${visibleTotal} offres`;
       document.getElementById("cntRecent").textContent = recentList.length;
       document.getElementById("cntMatch").textContent = matchList.length;
       document.getElementById("cntExplore").textContent = exploreList.length;
       document.getElementById("cntFav").textContent = favList.length;
-      document.getElementById("hiddenCount").textContent = state.hidden.size;
+
+      document.getElementById("recentMeta").textContent = `${recentList.length} offre${recentList.length > 1 ? "s" : ""}`;
       document.getElementById("exploreCountLabel").textContent = `${exploreList.length} offre${exploreList.length > 1 ? "s" : ""}`;
 
-      document.getElementById("recentControls").style.display = state.tab === "recent" ? "" : "none";
-      document.getElementById("matchControls").style.display = state.tab === "match" ? "" : "none";
-      document.getElementById("exploreControls").style.display = state.tab === "explore" ? "" : "none";
-      document.getElementById("favControls").style.display = state.tab === "favorites" ? "" : "none";
+      const restoreBtn = document.getElementById("restoreHiddenBtn");
+      document.getElementById("hiddenCount").textContent = state.hidden.size;
+      restoreBtn.hidden = state.hidden.size === 0;
+
+      document.getElementById("recentControls").hidden = state.tab !== "recent";
+      document.getElementById("matchControls").hidden = state.tab !== "match";
+      document.getElementById("exploreControls").hidden = state.tab !== "explore";
+      document.getElementById("favControls").hidden = state.tab !== "favorites";
+
+      syncFilterChrome();
 
       const container = document.getElementById("results");
-      let list = state.tab === "recent" ? recentList
-        : (state.tab === "match" ? matchList
-        : (state.tab === "explore" ? exploreList : favList));
+      const list = state.tab === "recent" ? recentList
+        : state.tab === "match" ? matchList
+        : state.tab === "explore" ? exploreList
+        : favList;
 
       if (!list.length) {
-        const msg = state.tab === "favorites"
-          ? "Aucun favori pour l'instant. Appuie sur <strong>☆ Favori</strong> sur une offre pour la garder de côté."
-          : "Aucune offre ne correspond à ces critères. Essaie d'élargir le filtre ou la période.";
-        container.innerHTML = `<div class="empty">${msg}</div>`;
+        container.innerHTML = renderEmpty();
+        const expandBtn = document.getElementById("expandPeriodBtn");
+        if (expandBtn) {
+          expandBtn.addEventListener("click", () => {
+            state.recentDays = 9999;
+            document.querySelectorAll("#recentPeriodChips .pill-btn").forEach(b => {
+              b.setAttribute("aria-pressed", String(Number(b.dataset.days) === 9999));
+            });
+            render();
+          });
+        }
+        const lowerBtn = document.getElementById("lowerThresholdBtn");
+        if (lowerBtn) {
+          lowerBtn.addEventListener("click", () => {
+            state.matchMin = 55;
+            document.querySelectorAll("#matchThresholdChips .pill-btn").forEach(b => {
+              b.setAttribute("aria-pressed", String(Number(b.dataset.min) === 55));
+            });
+            render();
+          });
+        }
+        const resetBtn = document.getElementById("emptyResetBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", resetAllFilters);
+        }
         return;
       }
 
-      const showFit = state.tab === "match" || state.tab === "favorites" || (state.tab === "explore" && state.sort === "chance");
-      let htmlOut = "";
-      if (state.tab === "explore" && (state.sort === "zone" || state.sort === "domain")) {
-        let lastGroup = null;
-        for (const j of list) {
-          const g = cleanEmojiLabel(state.sort === "zone" ? j.zone : j.primary_domain);
-          if (g !== lastGroup) {
-            htmlOut += `<div class="section-head">${esc(g)}</div>`;
-            lastGroup = g;
-          }
-          htmlOut += renderCard(j, showFit);
-        }
-      } else {
-        htmlOut = list.map(j => renderCard(j, showFit)).join("");
-      }
+      const showAllReasons = state.tab === "match"
+        || state.tab === "favorites"
+        || (state.tab === "explore" && state.sort === "chance");
 
-      container.innerHTML = htmlOut;
+      if (state.tab === "explore" && (state.sort === "zone" || state.sort === "domain")) {
+        const groups = [];
+        let curKey = null;
+        let curItems = [];
+        for (const j of list) {
+          const g = stripLeadingSymbols(state.sort === "zone" ? j.zone : j.primary_domain) || "Autres";
+          if (g !== curKey) {
+            if (curItems.length) groups.push({ title: curKey, items: curItems });
+            curKey = g;
+            curItems = [j];
+          } else {
+            curItems.push(j);
+          }
+        }
+        if (curItems.length) groups.push({ title: curKey, items: curItems });
+
+        container.innerHTML = groups.map(grp => `
+          <div class="group-head">${esc(grp.title)} (${grp.items.length})</div>
+          <div class="sheet">${grp.items.map(j => renderOffer(j, showAllReasons)).join("")}</div>
+        `).join("");
+      } else {
+        container.innerHTML = `<div class="sheet">${list.map(j => renderOffer(j, showAllReasons)).join("")}</div>`;
+      }
 
       container.querySelectorAll("[data-fav]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -901,32 +1364,48 @@
           persistLocal();
           buildFilterChips();
           render();
+          showUndoToast(uid);
         });
       });
     }
 
+    function resetAllFilters() {
+      state.search = "";
+      state.sort = "chance";
+      state.selectedZones.clear();
+      state.selectedDomains.clear();
+      state.selectedTracks.clear();
+      state.remoteOnly = false;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "chance";
+      document.querySelectorAll("#trackChips .pill-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+      buildFilterChips();
+      render();
+    }
+
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+        document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
         state.tab = btn.dataset.tab;
         render();
+        window.scrollTo({ top: 0, behavior: "instant" });
       });
     });
 
-    document.querySelectorAll("#recentPeriodChips .chip").forEach(btn => {
+    document.querySelectorAll("#recentPeriodChips .pill-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#recentPeriodChips .chip").forEach(b => b.classList.remove("selected"));
-        btn.classList.add("selected");
+        document.querySelectorAll("#recentPeriodChips .pill-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
         state.recentDays = Number(btn.dataset.days);
         render();
       });
     });
 
-    document.querySelectorAll("#matchThresholdChips .chip").forEach(btn => {
+    document.querySelectorAll("#matchThresholdChips .pill-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#matchThresholdChips .chip").forEach(b => b.classList.remove("selected"));
-        btn.classList.add("selected");
+        document.querySelectorAll("#matchThresholdChips .pill-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
         state.matchMin = Number(btn.dataset.min);
         render();
       });
@@ -934,7 +1413,7 @@
 
     document.getElementById("filtersToggleBtn").addEventListener("click", () => {
       state.filtersOpen = !state.filtersOpen;
-      updateFilterToggleSummary();
+      syncFilterChrome();
     });
 
     document.getElementById("searchInput").addEventListener("input", e => {
@@ -950,38 +1429,21 @@
     document.querySelectorAll("#trackChips [data-track]").forEach(btn => {
       btn.addEventListener("click", () => {
         const t = btn.dataset.track;
-        if (state.selectedTracks.has(t)) {
-          state.selectedTracks.delete(t);
-          btn.classList.remove("selected");
-        } else {
-          state.selectedTracks.add(t);
-          btn.classList.add("selected");
-        }
-        updateFilterToggleSummary();
+        const on = !state.selectedTracks.has(t);
+        if (on) state.selectedTracks.add(t);
+        else state.selectedTracks.delete(t);
+        btn.setAttribute("aria-pressed", String(on));
         render();
       });
     });
 
     document.getElementById("remoteChip").addEventListener("click", e => {
       state.remoteOnly = !state.remoteOnly;
-      e.target.classList.toggle("selected", state.remoteOnly);
-      updateFilterToggleSummary();
+      e.currentTarget.setAttribute("aria-pressed", String(state.remoteOnly));
       render();
     });
 
-    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-      state.search = "";
-      state.sort = "chance";
-      state.selectedZones.clear();
-      state.selectedDomains.clear();
-      state.selectedTracks.clear();
-      state.remoteOnly = false;
-      document.getElementById("searchInput").value = "";
-      document.getElementById("sortSelect").value = "chance";
-      document.querySelectorAll("#trackChips .chip").forEach(b => b.classList.remove("selected"));
-      buildFilterChips();
-      render();
-    });
+    document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
 
     document.getElementById("restoreHiddenBtn").addEventListener("click", () => {
       state.hidden.clear();
@@ -990,11 +1452,17 @@
       render();
     });
 
+    document.getElementById("undoHideBtn").addEventListener("click", () => {
+      if (!state.lastHiddenUid) return;
+      state.hidden.delete(state.lastHiddenUid);
+      state.lastHiddenUid = null;
+      document.getElementById("undoToast").classList.remove("visible");
+      persistLocal();
+      buildFilterChips();
+      render();
+    });
+
     async function boot() {
-      // Collapse detailed filters by default on narrow mobile screens so offers are visible immediately
-      if (window.innerWidth < 600) {
-        state.filtersOpen = false;
-      }
       let data = null;
       const inlineEl = document.getElementById("inline-data");
       if (inlineEl && inlineEl.textContent && !inlineEl.textContent.includes("__INLINE_DATA__")) {
@@ -1002,20 +1470,27 @@
       }
       if (!data) {
         const resp = await fetch("./jobs.json?v=" + Date.now());
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         data = await resp.json();
       }
       state.jobs = data.jobs || [];
       state.generatedAt = data.generated_at || "";
       const dt = state.generatedAt
-        ? new Date(state.generatedAt).toLocaleString("fr-FR", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" })
+        ? new Date(state.generatedAt).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
         : "";
-      document.getElementById("updatedAt").textContent = dt ? `Mis à jour le ${dt} · Hors Senior` : "Offres actives · Hors Senior";
+      document.getElementById("updatedAt").textContent = dt ? `Màj ${dt}` : "Hors Senior";
       buildFilterChips();
       render();
     }
 
     boot().catch(err => {
-      document.getElementById("results").innerHTML = `<div class="empty">Impossible de charger les offres (${esc(err.message)}).</div>`;
+      document.getElementById("results").innerHTML = `
+        <div class="state-box">
+          <p class="state-title">Impossible de charger les offres</p>
+          <p class="state-desc">${esc(err.message)}. Vérifie ta connexion et réessaie.</p>
+          <button class="state-btn" type="button" onclick="location.reload()">Réessayer</button>
+        </div>
+      `;
     });
   </script>
 </body>
