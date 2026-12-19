@@ -790,13 +790,15 @@
     ]
   },
   "startups:wttj:e52a8557-05b0-456a-8b7b-0985ae5e2e60": {
-    "fp": "625442185611a3af",
+    "fp": "f729d185e69c9ecc",
     "keep": false,
-    "chance_pct": 22,
-    "domain_key": "embedded",
-    "summary_fr": "Hardware avionique (3+ ans PCB + FPGA/SoC).",
+    "chance_pct": 20,
+    "domain_key": "power",
+    "summary_fr": "Conception et validation de matériel avionique et de cartes PCB haute vitesse pour systèmes spatiaux.",
     "fit_reasons": [
-      "⚠️ Exige PCB + FPGA/SoC + Visa UK"
+      "⚠️ Exige 3+ ans d'expérience et un niveau mid-level",
+      "⚠️ Demande de l'expérience en FPGA/SoC et design de PCB complexe",
+      "⚠️ Localisation à Londres avec contraintes de visa UK pour un junior UE"
     ]
   },
   "startups:gh:agilerobotsse:5006103101": {
@@ -897,6 +899,18 @@
     "summary_fr": "Dessin de plans électriques BT, câbles et reprographie au CERN.",
     "fit_reasons": [
       "⚠️ Schémas / Câbles BT"
+    ]
+  },
+  "startups:wttj:4f16eb08-f545-4c88-86f9-abdb738c909e": {
+    "fp": "73257769be819434",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "robotics",
+    "summary_fr": "Développement des capacités de téléopération et de contrôle en temps réel pour robots humanoïdes.",
+    "fit_reasons": [
+      "✓ Bonnes bases en automatique, modélisation et traitement du signal",
+      "✓ Poste ouvert aux profils juniors passionnés par la robotique",
+      "⚠️ Localisation à Londres (GB) impliquant des démarches de visa"
     ]
   }
 }
