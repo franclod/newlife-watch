@@ -1,0 +1,902 @@
+{
+  "vie:247728": {
+    "fp": "5ec71e58d31a0c0a",
+    "keep": true,
+    "chance_pct": 92,
+    "domain_key": "power",
+    "summary_fr": "Ingénieur mobilité électrique (batteries, moteurs, électronique embarquée) en scale-up à Barcelone. V.I.E 12 mois avec visa géré par Business France.",
+    "fit_reasons": [
+      "✓ CV : Élec. de puissance + Embarqué",
+      "✓ V.I.E Barcelone (visa géré)",
+      "✓ Niveau Jeune Ingénieur"
+    ]
+  },
+  "eu:cern:744000162453369": {
+    "fp": "3cd4358e7c4fef19",
+    "keep": true,
+    "chance_pct": 84,
+    "domain_key": "power",
+    "summary_fr": "Conception et modélisation de systèmes d'électronique de puissance impulsionnelle (pulsed power) pour accélérateurs au CERN à Genève.",
+    "fit_reasons": [
+      "✓ CV : Élec. de puissance + Modélisation R&D",
+      "✓ CERN / Suisse (0 visa UE)",
+      "⚠️ Processus très sélectif"
+    ]
+  },
+  "startups:gh:helsing:4972086101": {
+    "fp": "64dc8cbb93c3d721",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "modeling",
+    "summary_fr": "Modélisation physique et simulation de plateformes aériennes (dynamique, validation SIL/HIL) avec les équipes GNC à Munich.",
+    "fit_reasons": [
+      "✓ CV : Modélisation Simulink + HIL/SIL",
+      "✓ Munich (0 visa UE) · Scale-up jeune",
+      "⚠️ Secteur défense"
+    ]
+  },
+  "startups:gh:helsing:4813822101": {
+    "fp": "6c660f56139a166c",
+    "keep": true,
+    "chance_pct": 81,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Vérification et validation (V&V) de systèmes aériens sous Simulink/MATLAB/SCADE avec bancs HIL/SIL à Munich.",
+    "fit_reasons": [
+      "✓ CV : Simulink + SCADE + HIL/SIL",
+      "✓ Munich (0 visa UE) · Télétravail partiel",
+      "⚠️ Secteur défense"
+    ]
+  },
+  "startups:gh:helsing:5057072101": {
+    "fp": "52e702d6b99096c5",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de logiciels de commandes de vol fly-by-wire (C/C++ temps réel, V&V, interface matériel) à Munich.",
+    "fit_reasons": [
+      "✓ CV : Commande + C/C++ + Avionique",
+      "✓ Munich (0 visa UE)",
+      "⚠️ Normes DO-178C / défense"
+    ]
+  },
+  "startups:ashby:proxima-fusion:3b6020ad-676c-4a8a-86e9-577be4aaa850": {
+    "fp": "1d97f4bc42d9d49f",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "power",
+    "summary_fr": "Conception de convertisseurs d'électronique de puissance pour centrale à fusion stellarator chez Proxima Fusion à Zurich.",
+    "fit_reasons": [
+      "✓ CV : Élec. de puissance + Modélisation",
+      "✓ Zurich (0 visa UE) · Deeptech fusion",
+      "⚠️ Très forte sélectivité technique"
+    ]
+  },
+  "startups:ashby:proxima-fusion:3d6717f6-c50b-45fb-8752-d9e8134d242f": {
+    "fp": "1153c17eb4daf8f6",
+    "keep": true,
+    "chance_pct": 76,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Architecture et logiciel embarqué temps réel pour la commande de convertisseurs de puissance (MCU/DSP/FPGA) à Zurich.",
+    "fit_reasons": [
+      "✓ CV : Commande + Élec. de puissance + C/C++",
+      "✓ Zurich (0 visa UE)",
+      "⚠️ FPGA/DSP appréciés"
+    ]
+  },
+  "startups:gh:agilerobotsse:5033606101": {
+    "fp": "50bf6dd2cb2bcec6",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Lois de commande locomotion robotique (couple/impédance) de la simulation au matériel réel à Munich.",
+    "fit_reasons": [
+      "✓ CV : Automatique / Modélisation + C++",
+      "✓ Munich (0 visa UE) · Robotique",
+      "⚠️ Mention RL en plus de la commande classique"
+    ]
+  },
+  "startups:ashby:flink:4cc7f9eb-d49e-44a4-941f-e28da95d4a4f": {
+    "fp": "59650ab40271a2c8",
+    "keep": true,
+    "chance_pct": 74,
+    "domain_key": "robotics",
+    "summary_fr": "Algorithmes de commande robotique (stabilité, contact, pilotes capteurs) chez Flink Robotics (ETH Zurich).",
+    "fit_reasons": [
+      "✓ CV : Automatique / Stabilité + C++",
+      "✓ Zurich (0 visa UE) · Petite startup jeune"
+    ]
+  },
+  "startups:gh:helsing:4972255101": {
+    "fp": "f355d76de7cb7f9c",
+    "keep": true,
+    "chance_pct": 73,
+    "domain_key": "modeling",
+    "summary_fr": "Environnements de simulation et modélisation physique pour systèmes spatiaux chez Helsing (Munich/Berlin).",
+    "fit_reasons": [
+      "✓ CV : Modélisation physique + Simulation",
+      "✓ Allemagne (0 visa UE)",
+      "⚠️ Secteur défense / spatial"
+    ]
+  },
+  "startups:gh:helsing:4743310101": {
+    "fp": "d2a4db86846dd58f",
+    "keep": true,
+    "chance_pct": 72,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Architecture système et exigences pour commandes de vol fly-by-wire (MBSE, ARP4754/DO-178C) à Munich.",
+    "fit_reasons": [
+      "✓ CV : Systèmes avioniques + Commande",
+      "✓ Munich (0 visa UE)",
+      "⚠️ Plus orienté système/normes que R&D pure"
+    ]
+  },
+  "startups:gh:isaraerospace:5072269101": {
+    "fp": "570335c4f6f37b43",
+    "keep": true,
+    "chance_pct": 72,
+    "domain_key": "embedded",
+    "summary_fr": "Logiciel embarqué critique (Flight Safety System), unit/HIL testing pour le lanceur Spectrum près de Munich.",
+    "fit_reasons": [
+      "✓ CV : Embarqué critique + HIL/SIL",
+      "✓ Munich (0 visa UE) · Spatial",
+      "⚠️ Interface FPGA/GNC"
+    ]
+  },
+  "startups:gh:helsing:4741219101": {
+    "fp": "106c389606fe3b8d",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Plateforme de vérification et validation (V&V / SIL / HIL) pour systèmes aériens autonomes à Berlin ou Munich.",
+    "fit_reasons": [
+      "✓ CV : V&V + HIL/SIL + Simulation",
+      "✓ Allemagne (0 visa UE)",
+      "⚠️ Stack logicielle Rust demandée"
+    ]
+  },
+  "startups:ashby:wayve:0cb8d0c9-a6e1-448c-a242-bbaff41d53af": {
+    "fp": "f28f19d08cb4f186",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Conception et réglage des lois de commande véhicule (dynamique, powertrain, actionneurs) chez Wayve à Londres.",
+    "fit_reasons": [
+      "✓ CV : Automatique / Dynamique / Powertrain",
+      "~ Visa UK requis (Skilled Worker)"
+    ]
+  },
+  "startups:gh:agilerobotsse:4991117101": {
+    "fp": "5efb9ae0052a5e98",
+    "keep": true,
+    "chance_pct": 69,
+    "domain_key": "robotics",
+    "summary_fr": "Développement logiciel C++ de commande de bras robotique (mono-moteur au multi-corps) à Munich.",
+    "fit_reasons": [
+      "✓ CV : Commande moteur + C++",
+      "✓ Munich (0 visa UE) · Robotique"
+    ]
+  },
+  "startups:gh:agilerobotsse:4964785101": {
+    "fp": "65381f60f034fe20",
+    "keep": true,
+    "chance_pct": 68,
+    "domain_key": "robotics",
+    "summary_fr": "Outils logiciels et bancs de test automatisés (HIL/SIL/simulation) pour robots physiques à Munich.",
+    "fit_reasons": [
+      "✓ CV : Python + Bancs de test + HIL/SIL",
+      "✓ Munich (0 visa UE)"
+    ]
+  },
+  "startups:ashby:the-exploration-company:a6f7e9a8-3ce1-4e49-8547-2c047ec83d4f": {
+    "fp": "5cf639035bd24473",
+    "keep": true,
+    "chance_pct": 67,
+    "domain_key": "modeling",
+    "summary_fr": "Conception de bancs de tests électriques spatiaux (EGSE / LabVIEW / NI VeriStand / HIL) à Munich.",
+    "fit_reasons": [
+      "✓ CV : Bancs d'essais + HIL + Élec.",
+      "✓ Munich (0 visa UE) · Scale-up spatiale",
+      "⚠️ Exige LabVIEW / VeriStand"
+    ]
+  },
+  "startups:ashby:the-exploration-company:0c733a1f-ea25-4a0f-be39-d69dfc72c9a3": {
+    "fp": "7177044313ad9101",
+    "keep": true,
+    "chance_pct": 66,
+    "domain_key": "modeling",
+    "summary_fr": "Ingénieur systèmes MBSE pour le vaisseau spatial (architecture, exigences et vérification) à Munich.",
+    "fit_reasons": [
+      "✓ CV : Modélisation système + Spatial",
+      "✓ Munich (0 visa UE)",
+      "⚠️ Moins de commande/puissance pure"
+    ]
+  },
+  "startups:gh:helsing:4981556101": {
+    "fp": "8385ed9613c65152",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "modeling",
+    "summary_fr": "Simulation temps réel 3D pour validation SIL d'agents autonomes (Berlin, Londres, Munich, Paris ou Stockholm).",
+    "fit_reasons": [
+      "✓ CV : Simulation / SIL",
+      "✓ Paris / Europe (0 visa UE) · Télétravail",
+      "⚠️ Orienté moteur 3D / Rust / CUDA"
+    ]
+  },
+  "startups:gh:helsing:4972262101": {
+    "fp": "451639fa7c7c557a",
+    "keep": true,
+    "chance_pct": 64,
+    "domain_key": "modeling",
+    "summary_fr": "Ingénieur systèmes spatiaux (architecture, interfaces et performances mission) à Munich ou Berlin.",
+    "fit_reasons": [
+      "✓ CV : Ingénierie systèmes + Aéro",
+      "✓ Allemagne (0 visa UE)",
+      "⚠️ Moins technique en commande/puissance"
+    ]
+  },
+  "startups:gh:agilerobotsse:5057377101": {
+    "fp": "5058061fc560f4ba",
+    "keep": true,
+    "chance_pct": 63,
+    "domain_key": "embedded",
+    "summary_fr": "Plateforme logicielle robotique (middleware, ROS 2, Linux temps réel) supportant la commande à Munich.",
+    "fit_reasons": [
+      "✓ CV : C/C++ + Embarqué",
+      "✓ Munich (0 visa UE)",
+      "⚠️ Profil infrastructure Linux/ROS2"
+    ]
+  },
+  "startups:gh:agilerobotsse:5057293101": {
+    "fp": "9c9f222701011841",
+    "keep": true,
+    "chance_pct": 63,
+    "domain_key": "embedded",
+    "summary_fr": "Optimisation runtime et passerelle matériel/logiciel pour robots mobiles chez Agile Robots à Munich.",
+    "fit_reasons": [
+      "✓ CV : C/C++ + Embarqué",
+      "✓ Munich (0 visa UE)"
+    ]
+  },
+  "startups:gh:agilerobotsse:4990806101": {
+    "fp": "1b5989d5eb22a2bd",
+    "keep": true,
+    "chance_pct": 62,
+    "domain_key": "robotics",
+    "summary_fr": "Algorithmes de planification de mouvement (motion planning) pour robot humanoïde à Munich.",
+    "fit_reasons": [
+      "✓ CV : Mathématiques / Commande / C++",
+      "✓ Munich (0 visa UE)",
+      "⚠️ Motion planning avancé"
+    ]
+  },
+  "startups:ashby:flink:77afb4f9-92b4-4e00-a003-276074931972": {
+    "fp": "ecc60abcc1af4618",
+    "keep": true,
+    "chance_pct": 62,
+    "domain_key": "power",
+    "summary_fr": "Conception électrique de sous-systèmes robotiques (concept à série) chez Flink Robotics (ETH Zurich).",
+    "fit_reasons": [
+      "✓ CV : Électrotechnique / Intégration",
+      "✓ Zurich (0 visa UE) · Petite startup",
+      "⚠️ Dimension PCB/série"
+    ]
+  },
+  "startups:ashby:proxima-fusion:0186dc7c-d6b1-44e0-aa35-dee6536eac78": {
+    "fp": "545e2672acf1b2b2",
+    "keep": true,
+    "chance_pct": 61,
+    "domain_key": "modeling",
+    "summary_fr": "Plateforme logicielle de simulation physique chez Proxima Fusion à Munich.",
+    "fit_reasons": [
+      "✓ CV : Simulation / Python / C++",
+      "✓ Munich (0 visa UE) · Fusion",
+      "⚠️ Orienté software engineering"
+    ]
+  },
+  "startups:gh:helsing:5035676101": {
+    "fp": "56e4b69d05aa6fd0",
+    "keep": true,
+    "chance_pct": 60,
+    "domain_key": "auto_simulink",
+    "summary_fr": "V&V et intégration logiciel/système aérien (scénarios simulation et conformité) à Munich.",
+    "fit_reasons": [
+      "✓ CV : V&V + Simulation + Aéro",
+      "✓ Munich (0 visa UE)",
+      "⚠️ Orientation DO-178C / défense"
+    ]
+  },
+  "startups:lever:verkor:73d085ce-758d-4610-bb8b-a583414f51c9": {
+    "fp": "7a6f476b379c3573",
+    "keep": true,
+    "chance_pct": 60,
+    "domain_key": "energy",
+    "summary_fr": "Ingénieur essais et caractérisation batteries (2 ans d'XP ou apprentissage) chez Verkor à Grenoble.",
+    "fit_reasons": [
+      "✓ CV : Systèmes énergie / Bancs d'essais",
+      "✓ France / Scale-up batteries",
+      "⚠️ 2 ans XP demandés"
+    ]
+  },
+  "startups:personio:kreiosspace.jobs.personio.com:2758581": {
+    "fp": "7774715b485b91fe",
+    "keep": true,
+    "chance_pct": 59,
+    "domain_key": "power",
+    "summary_fr": "Convertisseurs DC/DC haute tension pour propulsion spatiale électrique chez Kreios Space en Espagne.",
+    "fit_reasons": [
+      "✓ CV : Élec. de puissance / Convertisseurs",
+      "✓ Espagne (0 visa UE) · Petite startup",
+      "⚠️ Demande 3+ ans XP + PCB"
+    ]
+  },
+  "vie:247506": {
+    "fp": "8d05450d8003a03a",
+    "keep": true,
+    "chance_pct": 59,
+    "domain_key": "embedded",
+    "summary_fr": "V.I.E R&D application/systèmes sur contrôleurs tactiles (C, Python, débogage matériel) chez STMicroelectronics à Suwon.",
+    "fit_reasons": [
+      "✓ CV : C/Python + Systèmes embarqués",
+      "✓ V.I.E Corée du Sud (visa géré)",
+      "⚠️ Grand groupe + 3 ans XP (stages inclus)"
+    ]
+  },
+  "startups:arbeitnow:junior-embedded-software-engineer-platform-karlsruhe-baden-wurttemberg-munchen-bavaria-338074": {
+    "fp": "adb975a74fcdd168",
+    "keep": true,
+    "chance_pct": 58,
+    "domain_key": "embedded",
+    "summary_fr": "Ingénieur logiciel embarqué junior (plateforme drone/contre-drone) chez Alpine Eagle à Munich ou Karlsruhe.",
+    "fit_reasons": [
+      "✓ CV : Embarqué + C/C++ · Poste Junior",
+      "✓ Allemagne (0 visa UE)",
+      "⚠️ Secteur défense"
+    ]
+  },
+  "startups:ashby:proxima-fusion:a262be92-190d-4ec9-8464-6d24c19cf1d3": {
+    "fp": "dd917edeb4bd99c4",
+    "keep": true,
+    "chance_pct": 58,
+    "domain_key": "power",
+    "summary_fr": "Circuits électroniques intégrés pour convertisseurs (gate drivers, mesures, alims) chez Proxima Fusion à Zurich.",
+    "fit_reasons": [
+      "✓ CV : Élec. de puissance",
+      "✓ Zurich (0 visa UE)",
+      "⚠️ Forte composante PCB/hardware"
+    ]
+  },
+  "startups:ashby:inbolt.com:3b0b6b21-5d07-428d-ae00-251d8bae5036": {
+    "fp": "69008b5d15884b1f",
+    "keep": true,
+    "chance_pct": 57,
+    "domain_key": "robotics",
+    "summary_fr": "Déploiement et intégration de solutions de guidage robotique temps réel chez Inbolt à Paris (hybride).",
+    "fit_reasons": [
+      "✓ CV : Robotique / Intégration · Télétravail",
+      "✓ Paris (0 visa UE) · Petite startup",
+      "⚠️ Orienté déploiement client"
+    ]
+  },
+  "startups:gh:agilerobotsse:4964871101": {
+    "fp": "abcf4c6c2033ec85",
+    "keep": true,
+    "chance_pct": 57,
+    "domain_key": "power",
+    "summary_fr": "Architecture électrique de robot humanoïde (puissance, commande actionneurs, capteurs) à Munich.",
+    "fit_reasons": [
+      "✓ CV : Élec. puissance + Actionneurs",
+      "✓ Munich (0 visa UE)",
+      "⚠️ Exige schémas/PCB avancés"
+    ]
+  },
+  "startups:gh:agilerobotsse:4964803101": {
+    "fp": "127d393d133946b9",
+    "keep": true,
+    "chance_pct": 56,
+    "domain_key": "power",
+    "summary_fr": "Électronique pour prototypes robotiques (moteurs, drivers, capteurs, PCB) chez Agile Robots à Munich.",
+    "fit_reasons": [
+      "✓ CV : Moteurs + Élec. de puissance",
+      "✓ Munich (0 visa UE)",
+      "⚠️ Forte part PCB/production"
+    ]
+  },
+  "startups:gh:agilerobotsse:4964849101": {
+    "fp": "80c649ccb2a58d31",
+    "keep": true,
+    "chance_pct": 55,
+    "domain_key": "embedded",
+    "summary_fr": "Bancs et logiciels de test électronique pour prototypes robotiques à Munich.",
+    "fit_reasons": [
+      "✓ CV : Bancs de test + Électronique",
+      "✓ Munich (0 visa UE)",
+      "⚠️ Orienté test hardware"
+    ]
+  },
+  "startups:gh:agilerobotsse:4964805101": {
+    "fp": "da38f1da54598e21",
+    "keep": true,
+    "chance_pct": 54,
+    "domain_key": "embedded",
+    "summary_fr": "Essais sécurité produit et CEM sur robots physiques chez Agile Robots à Munich.",
+    "fit_reasons": [
+      "✓ CV : Rigueur essais / labo",
+      "✓ Munich (0 visa UE)",
+      "⚠️ Orienté conformité CEM / sécurité"
+    ]
+  },
+  "startups:gh:rocketlab:8016268003": {
+    "fp": "7231206501d8dac6",
+    "keep": true,
+    "chance_pct": 54,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Algorithmes GNC (guidage, navigation et commande) pour la fusée Electron chez Rocket Lab à Auckland (NZ).",
+    "fit_reasons": [
+      "✓ CV : Automatique / Simulation",
+      "⚠️ Demande 3+ ans XP aéro + Visa NZ"
+    ]
+  },
+  "startups:gh:rocketlab:7776990003": {
+    "fp": "7c7103e509b81ea2",
+    "keep": true,
+    "chance_pct": 52,
+    "domain_key": "embedded",
+    "summary_fr": "Architecture et qualification avionique (Flight Termination System) chez Rocket Lab à Auckland (NZ).",
+    "fit_reasons": [
+      "✓ CV : Avionique + Validation",
+      "⚠️ Visa NZ requis (exigences/test)"
+    ]
+  },
+  "startups:ashby:flink:24c15600-6ad2-4283-ae84-2abfcdfdd4e0": {
+    "fp": "0953db117e853cf6",
+    "keep": true,
+    "chance_pct": 52,
+    "domain_key": "robotics",
+    "summary_fr": "Intégration matériel/robotique sur site européen chez Flink Robotics (Zurich) avec déplacements.",
+    "fit_reasons": [
+      "✓ CV : Mécatronique + Robotique",
+      "✓ Zurich (0 visa UE)",
+      "⚠️ Déplacements terrain fréquents"
+    ]
+  },
+  "startups:arbeitnow:robotics-calibration-engineer-zurich-251404": {
+    "fp": "7bd0d0991ca66860",
+    "keep": true,
+    "chance_pct": 51,
+    "domain_key": "modeling",
+    "summary_fr": "Modélisation mathématique et calibration expérimentale de capteurs robotiques chez CDDS AG à Zurich.",
+    "fit_reasons": [
+      "✓ CV : Maths / Modélisation / Essais",
+      "✓ Zurich (0 visa UE)",
+      "⚠️ 2+ ans XP vision/calibration"
+    ]
+  },
+  "startups:gh:helsing:4924433101": {
+    "fp": "cd413319a9dd9eca",
+    "keep": true,
+    "chance_pct": 50,
+    "domain_key": "embedded",
+    "summary_fr": "Développement électronique embarquée pour systèmes autonomes chez Helsing à Londres ou Oxford.",
+    "fit_reasons": [
+      "✓ CV : Électronique / Systèmes",
+      "⚠️ Visa UK requis + hardware/PCB"
+    ]
+  },
+  "startups:gh:helsing:4972029101": {
+    "fp": "93f2abe38c6b4501",
+    "keep": true,
+    "chance_pct": 50,
+    "domain_key": "embedded",
+    "summary_fr": "Développement électronique embarquée pour systèmes autonomes chez Helsing à Munich.",
+    "fit_reasons": [
+      "✓ CV : Électronique / Systèmes",
+      "✓ Munich (0 visa UE)",
+      "⚠️ Orientation hardware/PCB"
+    ]
+  },
+  "startups:gh:auterion:8781495002": {
+    "fp": "6157ae0244a330e8",
+    "keep": true,
+    "chance_pct": 49,
+    "domain_key": "robotics",
+    "summary_fr": "Conception mécatronique et intégration électronique de drones autonomes chez Auterion à Munich.",
+    "fit_reasons": [
+      "✓ CV : Mécatronique / Drones",
+      "✓ Munich (0 visa UE)",
+      "⚠️ Orientation méca/DFM/défense"
+    ]
+  },
+  "islands:wttj:a9c9ed1f-366f-4a1d-b999-3acff8c0cc58": {
+    "fp": "8fcecfafa7238bbd",
+    "keep": true,
+    "chance_pct": 48,
+    "domain_key": "plc_islands",
+    "summary_fr": "Système numérique de contrôle-commande (SNCC) sur centrale EDF à Matoury (Guyane). Piste Îles/ZNI uniquement.",
+    "fit_reasons": [
+      "✓ Territoire FR / ZNI (0 visa)",
+      "✓ Exp. contrôle-commande / essais",
+      "⚠️ Automatisme industriel (pas Simulink)"
+    ]
+  },
+  "startups:arbeitnow:electrical-engineer-zurich-175035": {
+    "fp": "b2f2579e48e0f0b6",
+    "keep": true,
+    "chance_pct": 48,
+    "domain_key": "power",
+    "summary_fr": "Conception de cartes électroniques analogiques/puissance (Altium/KiCad) pour robotique à Zurich.",
+    "fit_reasons": [
+      "✓ CV : Élec. de puissance",
+      "✓ Zurich (0 visa UE)",
+      "⚠️ Exige expérience PCB confirmée"
+    ]
+  },
+  "startups:arbeitnow:iot-embedded-systems-engineer-bern-25128": {
+    "fp": "9941d00f1338dd37",
+    "keep": true,
+    "chance_pct": 46,
+    "domain_key": "embedded",
+    "summary_fr": "Logiciel embarqué IoT (microcontrôleurs / Linux) et revue PCB à Berne (Suisse).",
+    "fit_reasons": [
+      "✓ CV : Embarqué / MCU",
+      "✓ Suisse (0 visa UE)",
+      "⚠️ Plus orienté IoT/produit série"
+    ]
+  },
+  "startups:gh:rocketlab:8223058003": {
+    "fp": "cd2487ca0a7917a0",
+    "keep": true,
+    "chance_pct": 45,
+    "domain_key": "power",
+    "summary_fr": "Conception hardware avionique (contrôleurs moteurs turbopompes, batteries HT) à Auckland (NZ).",
+    "fit_reasons": [
+      "✓ CV : Commande moteur / Élec. puissance",
+      "⚠️ Exige 3+ ans hardware + Visa NZ"
+    ]
+  },
+  "startups:personio:reflex-aerospace-gmbh.jobs.personio.de:2321273": {
+    "fp": "e8ffc4ff829d21a0",
+    "keep": true,
+    "chance_pct": 45,
+    "domain_key": "power",
+    "summary_fr": "Système électrique de puissance satellite (EPS) chez Reflex Aerospace à Berlin (fiche complète à vérifier).",
+    "fit_reasons": [
+      "✓ CV : Élec. de puissance / Spatial",
+      "✓ Berlin (0 visa UE) · Petite startup",
+      "⚠️ Description XML vide"
+    ]
+  },
+  "eu:cern:744000165992699": {
+    "fp": "1f0e0c8719b2ed89",
+    "keep": true,
+    "chance_pct": 32,
+    "domain_key": "embedded",
+    "summary_fr": "Développement FPGA pour les systèmes de synchronisation magnétique B-train au CERN (Genève).",
+    "fit_reasons": [
+      "✓ CERN / Suisse (0 visa UE)",
+      "⚠️ Exige FPGA/VHDL (absent du CV)"
+    ]
+  },
+  "startups:ashby:proxima-fusion:ebcaf0e7-3def-4b9b-b627-7ea07675cda4": {
+    "fp": "d710c56005e873de",
+    "keep": true,
+    "chance_pct": 30,
+    "domain_key": "embedded",
+    "summary_fr": "Instrumentation embarquée haut débit (FPGA Zynq, LVDS, SerDes, White Rabbit) à Munich.",
+    "fit_reasons": [
+      "✓ Munich (0 visa UE)",
+      "⚠️ Exige FPGA/MPSoC/haut débit (absent du CV)"
+    ]
+  },
+  "eu:cern:744000166900869": {
+    "fp": "857a2246ae689d76",
+    "keep": true,
+    "chance_pct": 28,
+    "domain_key": "embedded",
+    "summary_fr": "Maintenance et évolution des blocs FPGA White Rabbit (PTP Core) au CERN à Genève.",
+    "fit_reasons": [
+      "✓ CERN / Suisse (0 visa UE)",
+      "⚠️ Exige FPGA/VHDL (absent du CV)"
+    ]
+  },
+  "startups:gh:helsing:4741571101": {
+    "fp": "0d24211e9250b05f",
+    "keep": false,
+    "chance_pct": 28,
+    "domain_key": "embedded",
+    "summary_fr": "Intégration d'agents RL (Python) dans un runtime Rust — hors profil automatique/puissance.",
+    "fit_reasons": [
+      "⚠️ Exige Rust + Reinforcement Learning (hors CV)"
+    ]
+  },
+  "startups:gh:helsing:4995351101": {
+    "fp": "13eff302484261e3",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "modeling",
+    "summary_fr": "Contrôle d'armement (ACS) — hors cœur CV.",
+    "fit_reasons": [
+      "⚠️ Armement / Défense pure"
+    ]
+  },
+  "startups:gh:helsing:4995372101": {
+    "fp": "a8c66d5284f755d9",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "modeling",
+    "summary_fr": "V&V système d'armement (ACS) — hors cœur CV.",
+    "fit_reasons": [
+      "⚠️ Armement / Défense pure"
+    ]
+  },
+  "startups:gh:helsing:4902679101": {
+    "fp": "c24bee4d95b02611",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "modeling",
+    "summary_fr": "Guerre électronique (EW) — hors CV.",
+    "fit_reasons": [
+      "⚠️ Guerre électronique (EW) hors CV"
+    ]
+  },
+  "startups:gh:helsing:5040262101": {
+    "fp": "7897a3ae4efa5e6c",
+    "keep": false,
+    "chance_pct": 15,
+    "domain_key": "eu",
+    "summary_fr": "Conformité juridique Export Control / ITAR — non technique.",
+    "fit_reasons": [
+      "⚠️ Poste juridique/conformité"
+    ]
+  },
+  "startups:lever:verkor:10a57e22-18e4-4567-aea5-7bed017a43b9": {
+    "fp": "6a55a255e8aa8044",
+    "keep": false,
+    "chance_pct": 22,
+    "domain_key": "power",
+    "summary_fr": "Spécialiste électronique batteries exigeant 5+ ans d'XP.",
+    "fit_reasons": [
+      "⚠️ Exige 5+ ans d'expérience (Senior)"
+    ]
+  },
+  "startups:personio:kreiosspace.jobs.personio.com:2706119": {
+    "fp": "553a00500aeb1e68",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "power",
+    "summary_fr": "Ingénieur RF et amplificateurs plasma — hors CV.",
+    "fit_reasons": [
+      "⚠️ RF / Plasma / Hyperfréquences"
+    ]
+  },
+  "startups:personio:ienai-space-personio.jobs.personio.com:2702868": {
+    "fp": "d4f840c1a335e750",
+    "keep": false,
+    "chance_pct": 18,
+    "domain_key": "modeling",
+    "summary_fr": "Conception fluidique propulsion ionique — hors CV.",
+    "fit_reasons": [
+      "⚠️ Mécanique des fluides (hors CV)"
+    ]
+  },
+  "startups:gh:rocketlab:8225237003": {
+    "fp": "a34059dfdaf43999",
+    "keep": false,
+    "chance_pct": 24,
+    "domain_key": "modeling",
+    "summary_fr": "Propulsion électrique & fluidique (3+ ans XP requis).",
+    "fit_reasons": [
+      "⚠️ Fluidique + 3+ ans XP + Visa NZ"
+    ]
+  },
+  "startups:gh:rocketlab:7989768003": {
+    "fp": "edef654013eb8aed",
+    "keep": false,
+    "chance_pct": 15,
+    "domain_key": "modeling",
+    "summary_fr": "Systèmes mécaniques et thermofluide Neutron.",
+    "fit_reasons": [
+      "⚠️ Mécanique / Thermofluide"
+    ]
+  },
+  "startups:gh:rocketlab:8007422003": {
+    "fp": "c021a126b67d7c4e",
+    "keep": false,
+    "chance_pct": 15,
+    "domain_key": "modeling",
+    "summary_fr": "Gestion de configuration et changements.",
+    "fit_reasons": [
+      "⚠️ Configuration / Documentation"
+    ]
+  },
+  "startups:gh:isaraerospace:5075436101": {
+    "fp": "3650d8078d584af5",
+    "keep": false,
+    "chance_pct": 18,
+    "domain_key": "modeling",
+    "summary_fr": "Production d'équipements de combustion fusée.",
+    "fit_reasons": [
+      "⚠️ Combustion / Mécanique industrielle"
+    ]
+  },
+  "startups:arbeitnow:working-student-cost-control-data-analysis-all-genders-berlin-318023": {
+    "fp": "76e49f8c6adac6aa",
+    "keep": false,
+    "chance_pct": 12,
+    "domain_key": "energy",
+    "summary_fr": "Working Student en contrôle de coûts.",
+    "fit_reasons": [
+      "⚠️ Working Student + Finance"
+    ]
+  },
+  "startups:arbeitnow:working-student-hardware-engineering-uas-propulsion-power-all-genders-310357": {
+    "fp": "91556f7bc5c3b1fc",
+    "keep": false,
+    "chance_pct": 15,
+    "domain_key": "power",
+    "summary_fr": "Working Student hardware UAS.",
+    "fit_reasons": [
+      "⚠️ Working Student"
+    ]
+  },
+  "startups:arbeitnow:uav-robotics-integration-field-engineer-hardware-erding-269358": {
+    "fp": "e01af35ca7b052ed",
+    "keep": false,
+    "chance_pct": 22,
+    "domain_key": "robotics",
+    "summary_fr": "Poste Senior précisé dans le corps de l'annonce.",
+    "fit_reasons": [
+      "⚠️ Poste Senior"
+    ]
+  },
+  "startups:arbeitnow:systems-engineer-mbse-munich-479685": {
+    "fp": "d89f0be22b95f7a7",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "modeling",
+    "summary_fr": "Doublon exact de The Exploration Company (Ashby).",
+    "fit_reasons": [
+      "⚠️ Doublon"
+    ]
+  },
+  "startups:arbeitnow:research-engineer-robotics-paris-143465": {
+    "fp": "9810220bef4eb2b3",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "robotics",
+    "summary_fr": "Recherche Deep Learning robotique chez Mistral AI.",
+    "fit_reasons": [
+      "⚠️ Deep Learning / IA générative"
+    ]
+  },
+  "startups:arbeitnow:ew-network-embedded-software-engineer-all-genders-berlin-94741": {
+    "fp": "3dac2765746d872b",
+    "keep": false,
+    "chance_pct": 18,
+    "domain_key": "embedded",
+    "summary_fr": "Guerre électronique (EW) défense.",
+    "fit_reasons": [
+      "⚠️ Guerre électronique (EW)"
+    ]
+  },
+  "startups:arbeitnow:softwareentwickler-embedded-systems-dresden-6891": {
+    "fp": "b7cd74b932e1bd00",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Offre en allemand pour cabinet de recrutement.",
+    "fit_reasons": [
+      "⚠️ Allemand courant requis"
+    ]
+  },
+  "startups:wttj:e52a8557-05b0-456a-8b7b-0985ae5e2e60": {
+    "fp": "625442185611a3af",
+    "keep": false,
+    "chance_pct": 22,
+    "domain_key": "embedded",
+    "summary_fr": "Hardware avionique (3+ ans PCB + FPGA/SoC).",
+    "fit_reasons": [
+      "⚠️ Exige PCB + FPGA/SoC + Visa UK"
+    ]
+  },
+  "startups:gh:agilerobotsse:5006103101": {
+    "fp": "313c493f871c4b99",
+    "keep": false,
+    "chance_pct": 15,
+    "domain_key": "robotics",
+    "summary_fr": "Data Engineering pour modèles IA robotiques.",
+    "fit_reasons": [
+      "⚠️ Data Engineering / IA"
+    ]
+  },
+  "startups:gh:agilerobotsse:4964795101": {
+    "fp": "4cec18e05b190f8d",
+    "keep": false,
+    "chance_pct": 18,
+    "domain_key": "robotics",
+    "summary_fr": "Vision 2D/3D pour robotique industrielle.",
+    "fit_reasons": [
+      "⚠️ Computer Vision 2D/3D"
+    ]
+  },
+  "startups:gh:agilerobotsse:5060222101": {
+    "fp": "cf1dfa6db3e402ce",
+    "keep": false,
+    "chance_pct": 18,
+    "domain_key": "robotics",
+    "summary_fr": "Modèles Vision-Language-Action (VLA).",
+    "fit_reasons": [
+      "⚠️ Deep Learning / VLA"
+    ]
+  },
+  "startups:gh:agilerobotsse:4964869101": {
+    "fp": "b4e06df31a096e9d",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "plc_islands",
+    "summary_fr": "Schémas électriques industriels en allemand + 40 % voyages.",
+    "fit_reasons": [
+      "⚠️ Allemand + schémas industriels hors ZNI"
+    ]
+  },
+  "startups:ashby:inbolt.com:7baf7020-c40a-4a25-ab45-8dff56811609": {
+    "fp": "baa3dce46edf60ae",
+    "keep": false,
+    "chance_pct": 15,
+    "domain_key": "robotics",
+    "summary_fr": "Déploiement Japon exigeant japonais courant.",
+    "fit_reasons": [
+      "⚠️ Japonais courant obligatoire"
+    ]
+  },
+  "startups:ashby:wayve:f4e9b0b3-f7c2-42d7-a9ed-67548a5b8073": {
+    "fp": "d9717ee7d87ab6ef",
+    "keep": false,
+    "chance_pct": 28,
+    "domain_key": "embedded",
+    "summary_fr": "Logiciel embarqué automobile en Israël.",
+    "fit_reasons": [
+      "⚠️ Hors cible Europe / V.I.E"
+    ]
+  },
+  "eu:cern:744000166308589": {
+    "fp": "accbedf278f61b1a",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "modeling",
+    "summary_fr": "Simulation Monte Carlo de vide ultra-poussé (MolFlow) au CERN.",
+    "fit_reasons": [
+      "⚠️ Physique du vide / Monte Carlo"
+    ]
+  },
+  "eu:cern:744000164960189": {
+    "fp": "e92d71cefb3a7c83",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "plc_islands",
+    "summary_fr": "Installation et maintenance de câblage électrique au CERN.",
+    "fit_reasons": [
+      "⚠️ Câblage / Installation électrique"
+    ]
+  },
+  "eu:cern:744000167093689": {
+    "fp": "9f23f77ddebd71a9",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "modeling",
+    "summary_fr": "Dynamique de faisceau et systèmes RF FCC-ee au CERN.",
+    "fit_reasons": [
+      "⚠️ Physique accélérateur / RF"
+    ]
+  },
+  "eu:cern:744000166961966": {
+    "fp": "a5d3643fb3c21141",
+    "keep": false,
+    "chance_pct": 18,
+    "domain_key": "plc_islands",
+    "summary_fr": "Dessin de plans électriques BT, câbles et reprographie au CERN.",
+    "fit_reasons": [
+      "⚠️ Schémas / Câbles BT"
+    ]
+  }
+}
