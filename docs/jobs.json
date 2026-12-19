@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T15:49:56.604009+00:00",
-  "count": 51,
+  "generated_at": "2026-12-19T15:53:15.436029+00:00",
+  "count": 53,
   "stats": {
     "by_track": {
       "eu": 3,
       "islands": 1,
-      "startups": 45,
+      "startups": 47,
       "vie": 2
     },
     "by_zone": {
-      "🇪🇺 Europe & Institutions": 46,
+      "🇪🇺 Europe & Institutions": 48,
       "🌏 Asie & Océanie": 4,
       "🏝️ Îles françaises & ZNI": 1
     },
@@ -1823,6 +1823,93 @@
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
+      "uid": "startups:wttj:e52a8557-05b0-456a-8b7b-0985ae5e2e60",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "Avionics Hardware Engineer",
+      "company": "Lodestar",
+      "company_tag": "Startup / PME (13p)",
+      "location": "London (GB)",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/lodestar/jobs/avionics-hardware-engineer_london_4t2pxe63",
+      "score": 52,
+      "chance_pct": 12,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++",
+        "~ Visa UK requis (Skilled Worker)",
+        "⚠️ Exige FPGA/VHDL (détecté dans la fiche)",
+        "⚠️ Exige Hardware/PCB pur (hors CV)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "simulation",
+        "fpga",
+        "space",
+        "hardware",
+        "pcb"
+      ],
+      "warnings": [],
+      "desc_chars": 4070,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:wttj:4f16eb08-f545-4c88-86f9-abdb738c909e",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "Software Control Teleoperation Engineer",
+      "company": "Humanoid",
+      "company_tag": "Startup / PME (250p)",
+      "location": "London (GB)",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
+      "domain_keys": [
+        "robotics"
+      ],
+      "hashtags": [
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/humanoid-1/jobs/software-control-teleoperation-engineer_london_hzwbsno2",
+      "score": 52,
+      "chance_pct": 43,
+      "fit_reasons": [
+        "✓ CV : Robotique / Mécatronique",
+        "~ Visa UK requis (Skilled Worker)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "simulation",
+        "robotics",
+        "ros2",
+        "c++",
+        "python",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 5778,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
       "uid": "startups:ashby:proxima-fusion:0186dc7c-d6b1-44e0-aa35-dee6536eac78",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -2084,7 +2171,7 @@
         "c/c++"
       ],
       "warnings": [],
-      "desc_chars": 5095,
+      "desc_chars": 5073,
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
