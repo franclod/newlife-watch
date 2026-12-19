@@ -1,18 +1,18 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T15:13:21.696100+00:00",
-  "count": 99,
+  "generated_at": "2026-12-19T15:20:56.103680+00:00",
+  "count": 98,
   "stats": {
     "by_track": {
       "eu": 7,
       "islands": 1,
-      "startups": 89,
+      "startups": 88,
       "vie": 2
     },
     "by_zone": {
       "🇪🇺 Europe & Institutions": 31,
       "🌍 Afrique, Moyen-Orient & Autres": 2,
-      "🌎 Amérique du Nord": 61,
+      "🌎 Amérique du Nord": 60,
       "🌏 Asie & Océanie": 1,
       "🌐 Remote / International": 3,
       "🏝️ Îles françaises & ZNI": 1
@@ -20,136 +20,6 @@
     "top_match_70_plus": 21
   },
   "jobs": [
-    {
-      "uid": "startups:ashby:helsing:d5f1b517-3b04-48de-8362-8218079b7c1a",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Simulation Engineer",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Berlin",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/d5f1b517-3b04-48de-8362-8218079b7c1a",
-      "score": 133,
-      "chance_pct": 89,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "✓ Europe (accès facile)"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "vehicle dynamics",
-        "hil",
-        "hardware-in-the-loop",
-        "sil"
-      ],
-      "warnings": [],
-      "desc_chars": 8664,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:ashby:helsing:d2f363fd-96d8-4d4f-8a79-ab5195a4056a",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Simulation Engineer",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/d2f363fd-96d8-4d4f-8a79-ab5195a4056a",
-      "score": 133,
-      "chance_pct": 89,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "✓ Europe (accès facile)"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "gnc",
-        "vehicle dynamics",
-        "hardware-in-the-loop",
-        "modelling"
-      ],
-      "warnings": [],
-      "desc_chars": 7876,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:ashby:helsing:d9f9847a-cec6-47c3-b0e0-b76c7f5a18fd",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Systems Engineer V&V - Air",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Startup",
-        "#Europe",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/d9f9847a-cec6-47c3-b0e0-b76c7f5a18fd",
-      "score": 133,
-      "chance_pct": 74,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "✓ Europe (accès facile)"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "scade",
-        "hil",
-        "hardware in the loop",
-        "sil"
-      ],
-      "warnings": [],
-      "desc_chars": 7967,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
     {
       "uid": "startups:lever:waabi:902e1045-bae3-4200-98be-d0116e019cf6",
       "track": "startups",
@@ -198,88 +68,47 @@
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
     },
     {
-      "uid": "startups:ashby:helsing:ca3c6ab4-5965-42a7-ae9a-337820e49c8a",
+      "uid": "startups:gh:helsing:4981556101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "GNC Flight Controls Engineer",
+      "source": "Greenhouse (Helsing)",
+      "title": "Simulation Engineer",
       "company": "Helsing",
       "company_tag": "Scale-up Deeptech EU",
-      "location": "Washington, DC",
-      "zone": "🌎 Amérique du Nord",
+      "location": "Berlin; London; Munich; Paris; Stockholm",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
-        "auto_simulink"
+        "auto_simulink",
+        "modeling"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
+        "#ModelisationRD",
         "#Startup",
-        "#AmeriqueDuNord",
-        "#Teletravail"
+        "#Europe"
       ],
-      "url": "https://jobs.ashbyhq.com/Helsing/ca3c6ab4-5965-42a7-ae9a-337820e49c8a",
-      "score": 133,
-      "chance_pct": 24,
+      "url": "https://helsing.ai/jobs/4981556101?gh_jid=4981556101",
+      "score": 127,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "⚠️ Visa US + ITAR / Sans sponsorship"
+        "✓ CV : Automatique / Simulink + Modélisation R&D",
+        "~ Visa UK requis (Skilled Worker)"
       ],
       "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
+      "remote": false,
+      "duration_or_contract": "",
       "matched_keywords": [
         "simulink",
         "matlab",
-        "control theory",
-        "gnc",
-        "flight control",
-        "lqr"
+        "vehicle dynamics",
+        "hil",
+        "hardware-in-the-loop",
+        "sil"
       ],
       "warnings": [],
-      "desc_chars": 6090,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:ashby:helsing:66bb16a3-c8bd-42da-9f59-341828b71409",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "GNC Hardware & Sensors Engineer (Fixed-Wing)",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Washington, DC",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Startup",
-        "#AmeriqueDuNord",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/66bb16a3-c8bd-42da-9f59-341828b71409",
-      "score": 133,
-      "chance_pct": 24,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "⚠️ Visa US + ITAR / Sans sponsorship"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "gnc",
-        "flight control",
-        "kalman",
-        "hil"
-      ],
-      "warnings": [],
-      "desc_chars": 7088,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+      "desc_chars": 8616,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:wttj:ece5d5a4-815d-449e-9a0c-794e48fc31f1",
@@ -413,6 +242,90 @@
       "warnings": [],
       "desc_chars": 1986,
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:4972086101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Simulation Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "modeling"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#ModelisationRD",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://helsing.ai/jobs/4972086101?gh_jid=4972086101",
+      "score": 127,
+      "chance_pct": 89,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Modélisation R&D",
+        "✓ Europe (accès facile)"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "gnc",
+        "vehicle dynamics",
+        "hardware-in-the-loop",
+        "modelling"
+      ],
+      "warnings": [],
+      "desc_chars": 7892,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:4813822101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Systems Engineer V&V - Air",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://helsing.ai/jobs/4813822101?gh_jid=4813822101",
+      "score": 127,
+      "chance_pct": 74,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink",
+        "✓ Europe (accès facile)"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "scade",
+        "hil",
+        "hardware in the loop",
+        "sil"
+      ],
+      "warnings": [],
+      "desc_chars": 7981,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:ashby:1x:4cb3ef10-8755-4050-b5f1-309591626d1c",
@@ -728,6 +641,88 @@
       "warnings": [],
       "desc_chars": 6702,
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:5078192101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "GNC Flight Controls Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Washington, DC",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://helsing.ai/jobs/5078192101?gh_jid=5078192101",
+      "score": 127,
+      "chance_pct": 24,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink",
+        "⚠️ Visa US + ITAR / Sans sponsorship"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "control theory",
+        "gnc",
+        "flight control",
+        "lqr"
+      ],
+      "warnings": [],
+      "desc_chars": 6089,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:5080876101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "GNC Hardware & Sensors Engineer (Fixed-Wing)",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Washington, DC",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://helsing.ai/jobs/5080876101?gh_jid=5080876101",
+      "score": 127,
+      "chance_pct": 24,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink",
+        "⚠️ Visa US + ITAR / Sans sponsorship"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "gnc",
+        "flight control",
+        "kalman",
+        "hil"
+      ],
+      "warnings": [],
+      "desc_chars": 7077,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:ashby:physicalintelligence:c8f9e9aa-8801-4916-9b1f-2c0bd5f072f9",
@@ -1098,52 +1093,6 @@
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
     },
     {
-      "uid": "startups:ashby:helsing:b6dd70bb-aa1c-4789-b0db-80fc8fb061fe",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Software Engineer - Autonomous Air Systems",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Berlin",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#Europe",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/b6dd70bb-aa1c-4789-b0db-80fc8fb061fe",
-      "score": 112,
-      "chance_pct": 93,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "flight control",
-        "hil",
-        "hardware-in-the-loop",
-        "embedded",
-        "robotics",
-        "c++"
-      ],
-      "warnings": [],
-      "desc_chars": 8435,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
       "uid": "startups:gh:lucidmotors:5213600007",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -1232,50 +1181,6 @@
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
-      "uid": "startups:ashby:helsing:cd8c6aef-cc96-433d-83f6-ab551b18824d",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Flight Control Software Engineer",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Startup",
-        "#Europe",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/cd8c6aef-cc96-433d-83f6-ab551b18824d",
-      "score": 108,
-      "chance_pct": 89,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "gnc",
-        "flight control",
-        "embedded",
-        "embedded software",
-        "c++",
-        "c/c++"
-      ],
-      "warnings": [],
-      "desc_chars": 4557,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
       "uid": "startups:gh:flyzipline:7809118003",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -1322,55 +1227,56 @@
       "first_seen": "2026-12-18T16:19:33.411827+00:00"
     },
     {
-      "uid": "startups:ashby:helsing:cdce4f7f-3442-4118-913a-1764a8362fb0",
+      "uid": "startups:gh:helsing:4741571101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Software Engineer - Autonomous Air System V&V",
+      "source": "Greenhouse (Helsing)",
+      "title": "Software Engineer - Autonomous Air Systems",
       "company": "Helsing",
       "company_tag": "Scale-up Deeptech EU",
-      "location": "Berlin",
+      "location": "Berlin; Munich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
+        "embedded",
         "robotics"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
+        "#Embarque",
         "#Robotique",
         "#Startup",
-        "#Europe",
-        "#Teletravail"
+        "#Europe"
       ],
-      "url": "https://jobs.ashbyhq.com/Helsing/cdce4f7f-3442-4118-913a-1764a8362fb0",
-      "score": 102,
-      "chance_pct": 85,
+      "url": "https://helsing.ai/jobs/4741571101?gh_jid=4741571101",
+      "score": 106,
+      "chance_pct": 92,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Robotique / Mécatronique",
+        "✓ CV : Automatique / Simulink + Embarqué / C++",
         "✓ Europe (accès facile)"
       ],
       "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
+      "remote": false,
+      "duration_or_contract": "",
       "matched_keywords": [
+        "flight control",
         "hil",
         "hardware-in-the-loop",
-        "sil",
-        "simulation",
+        "embedded",
         "robotics",
-        "python"
+        "c++"
       ],
       "warnings": [],
-      "desc_chars": 9281,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
+      "desc_chars": 8438,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
-      "uid": "startups:ashby:helsing:cb4b5ade-3ef3-4d6d-998d-a8a4966a7db6",
+      "uid": "startups:gh:helsing:5057072101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Systems Engineer V&V, Software & System Integration (Air Domain)",
+      "source": "Greenhouse (Helsing)",
+      "title": "Flight Control Software Engineer",
       "company": "Helsing",
       "company_tag": "Scale-up Deeptech EU",
       "location": "Munich",
@@ -1378,39 +1284,35 @@
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "embedded",
-        "modeling"
+        "embedded"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
         "#Embarque",
-        "#ModelisationRD",
         "#Startup",
-        "#Europe",
-        "#Teletravail"
+        "#Europe"
       ],
-      "url": "https://jobs.ashbyhq.com/Helsing/cb4b5ade-3ef3-4d6d-998d-a8a4966a7db6",
+      "url": "https://helsing.ai/jobs/5057072101?gh_jid=5057072101",
       "score": 102,
-      "chance_pct": 84,
+      "chance_pct": 89,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)",
-        "⚠️ Demande 4+ ans d'XP dans la fiche"
+        "✓ Europe (accès facile)"
       ],
       "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
+      "remote": false,
+      "duration_or_contract": "",
       "matched_keywords": [
-        "hil",
-        "hardware-in-the-loop",
-        "sil",
-        "modelling",
-        "simulation",
-        "embedded"
+        "gnc",
+        "flight control",
+        "embedded",
+        "embedded software",
+        "c++",
+        "c/c++"
       ],
       "warnings": [],
-      "desc_chars": 7814,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
+      "desc_chars": 4592,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:ashby:proxima-fusion:3b6020ad-676c-4a8a-86e9-577be4aaa850",
@@ -1458,11 +1360,54 @@
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
     },
     {
-      "uid": "startups:ashby:helsing:453e0a8c-2b4d-48ee-a067-3547e73bab51",
+      "uid": "startups:gh:helsing:4741219101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Systems Engineer - Armament Control System",
+      "source": "Greenhouse (Helsing)",
+      "title": "Software Engineer - Autonomous Air System V&V",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Berlin; Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "robotics"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://helsing.ai/jobs/4741219101?gh_jid=4741219101",
+      "score": 96,
+      "chance_pct": 85,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "hil",
+        "hardware-in-the-loop",
+        "sil",
+        "simulation",
+        "robotics",
+        "python"
+      ],
+      "warnings": [],
+      "desc_chars": 9258,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:5035676101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Systems Engineer V&V, Software & System Integration (Air Domain)",
       "company": "Helsing",
       "company_tag": "Scale-up Deeptech EU",
       "location": "Munich",
@@ -1478,115 +1423,30 @@
         "#Embarque",
         "#ModelisationRD",
         "#Startup",
-        "#Europe",
-        "#Teletravail"
+        "#Europe"
       ],
-      "url": "https://jobs.ashbyhq.com/Helsing/453e0a8c-2b4d-48ee-a067-3547e73bab51",
-      "score": 100,
-      "chance_pct": 92,
+      "url": "https://helsing.ai/jobs/5035676101?gh_jid=5035676101",
+      "score": 96,
+      "chance_pct": 84,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ Europe (accès facile)",
+        "⚠️ Demande 4+ ans d'XP dans la fiche"
       ],
       "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
+      "remote": false,
+      "duration_or_contract": "",
       "matched_keywords": [
-        "simulink",
-        "matlab",
+        "hil",
+        "hardware-in-the-loop",
+        "sil",
         "modelling",
         "simulation",
-        "embedded",
-        "aerospace"
-      ],
-      "warnings": [],
-      "desc_chars": 4497,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:ashby:helsing:88a0b95c-fe69-439f-9bea-16587318984e",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Power Electronics Engineer",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Washington, DC",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AmeriqueDuNord",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/88a0b95c-fe69-439f-9bea-16587318984e",
-      "score": 98,
-      "chance_pct": 21,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance",
-        "⚠️ Visa US + ITAR / Sans sponsorship"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "power electronics",
-        "battery management",
-        "power systems",
-        "battery",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 6935,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:ashby:helsing:7185dde9-5198-44a7-85e3-a5f97b213144",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Firmware Engineer",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Washington, DC",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
         "embedded"
       ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Startup",
-        "#AmeriqueDuNord",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/7185dde9-5198-44a7-85e3-a5f97b213144",
-      "score": 98,
-      "chance_pct": 39,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "⚠️ Visa US + ITAR / Sans sponsorship"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "gnc",
-        "hardware in the loop",
-        "embedded",
-        "embedded software",
-        "firmware",
-        "rtos"
-      ],
       "warnings": [],
-      "desc_chars": 5458,
-      "first_seen": "2026-12-18T16:19:33.411827+00:00"
+      "desc_chars": 7816,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:ashby:proxima-fusion:ebcaf0e7-3def-4b9b-b627-7ea07675cda4",
@@ -1674,6 +1534,51 @@
       "warnings": [],
       "desc_chars": 2647,
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:4995351101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Systems Engineer - Armament Control System",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "embedded",
+        "modeling"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Embarque",
+        "#ModelisationRD",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://helsing.ai/jobs/4995351101?gh_jid=4995351101",
+      "score": 94,
+      "chance_pct": 92,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Embarqué / C++",
+        "✓ Europe (accès facile)"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "modelling",
+        "simulation",
+        "embedded",
+        "aerospace"
+      ],
+      "warnings": [],
+      "desc_chars": 4530,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:lever:waabi:bfe20894-5899-41b5-8cf7-c9f1469d18b7",
@@ -1811,48 +1716,6 @@
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
     },
     {
-      "uid": "startups:ashby:helsing:984a8560-72e8-48c3-a10b-3bf372350ce2",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Systems Engineer - Armament Control System Testing",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Startup",
-        "#Europe",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/984a8560-72e8-48c3-a10b-3bf372350ce2",
-      "score": 93,
-      "chance_pct": 73,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "✓ Europe (accès facile)"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "hil",
-        "hardware-in-the-loop",
-        "sil",
-        "aerospace"
-      ],
-      "warnings": [],
-      "desc_chars": 4666,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
       "uid": "startups:gh:lucidmotors:5277815007",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -1939,49 +1802,87 @@
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
     },
     {
-      "uid": "startups:gh:wing:8614956002",
+      "uid": "startups:gh:helsing:5078211101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Wing)",
-      "title": "Hardware-in-the-loop Simulation Engineer",
-      "company": "Wing",
-      "company_tag": "Drones / Autonomie",
-      "location": "Palo Alto, California",
+      "source": "Greenhouse (Helsing)",
+      "title": "Firmware Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Washington, DC",
       "zone": "🌎 Amérique du Nord",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "embedded",
-        "modeling"
+        "embedded"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
         "#Embarque",
-        "#ModelisationRD",
         "#Startup",
         "#AmeriqueDuNord"
       ],
-      "url": "https://wing.com/careers/8614956002?gh_jid=8614956002",
-      "score": 90,
-      "chance_pct": 52,
+      "url": "https://helsing.ai/jobs/5078211101?gh_jid=5078211101",
+      "score": 92,
+      "chance_pct": 39,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "⚠️ Visa US + ITAR / Sans sponsorship"
       ],
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
       "matched_keywords": [
-        "hil",
-        "hardware-in-the-loop",
-        "r&d",
-        "modeling",
-        "simulation",
-        "embedded"
+        "gnc",
+        "hardware in the loop",
+        "embedded",
+        "embedded software",
+        "firmware",
+        "rtos"
       ],
       "warnings": [],
-      "desc_chars": 4577,
-      "first_seen": "2026-12-18T16:19:33.411827+00:00"
+      "desc_chars": 5475,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:5017322101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Power Electronics Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Washington, DC",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://helsing.ai/jobs/5017322101?gh_jid=5017322101",
+      "score": 92,
+      "chance_pct": 21,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance",
+        "⚠️ Visa US + ITAR / Sans sponsorship"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "battery management",
+        "power systems",
+        "battery",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 6948,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:wttj:3279cdb3-ea50-4cc8-92bb-7137946ad17f",
@@ -2027,6 +1928,47 @@
       "warnings": [],
       "desc_chars": 2379,
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:4995372101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Systems Engineer - Armament Control System Testing",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://helsing.ai/jobs/4995372101?gh_jid=4995372101",
+      "score": 87,
+      "chance_pct": 72,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink",
+        "✓ Europe (accès facile)"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "hil",
+        "hardware-in-the-loop",
+        "sil",
+        "aerospace"
+      ],
+      "warnings": [],
+      "desc_chars": 4701,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:gh:lucidmotors:5214146007",
@@ -2341,50 +2283,6 @@
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
     },
     {
-      "uid": "startups:ashby:helsing:3ae90b86-a426-467c-8f99-82131eae497b",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Simulation Engineer - Space",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Berlin",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/3ae90b86-a426-467c-8f99-82131eae497b",
-      "score": 76,
-      "chance_pct": 87,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "✓ Europe (accès facile)"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "hardware-in-the-loop",
-        "modelling",
-        "simulation",
-        "c++",
-        "python",
-        "rust"
-      ],
-      "warnings": [],
-      "desc_chars": 6272,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
       "uid": "startups:gh:lucidmotors:5240782007",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -2567,6 +2465,49 @@
       "first_seen": "2026-12-18T16:19:33.411827+00:00"
     },
     {
+      "uid": "startups:gh:helsing:4972255101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Simulation Engineer - Space",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Munich - Berlin",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "modeling"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#ModelisationRD",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://helsing.ai/jobs/4972255101?gh_jid=4972255101",
+      "score": 70,
+      "chance_pct": 87,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Modélisation R&D",
+        "✓ Europe (accès facile)"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "hardware-in-the-loop",
+        "modelling",
+        "simulation",
+        "c++",
+        "python",
+        "rust"
+      ],
+      "warnings": [],
+      "desc_chars": 6304,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
+    },
+    {
       "uid": "startups:ashby:the-exploration-company:0c733a1f-ea25-4a0f-be39-d69dfc72c9a3",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -2654,46 +2595,6 @@
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
     },
     {
-      "uid": "startups:ashby:helsing:a53eb6a3-5880-41c9-bb2e-6dde104dbb34",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Systems Engineer",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Washington, DC",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Startup",
-        "#AmeriqueDuNord",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/a53eb6a3-5880-41c9-bb2e-6dde104dbb34",
-      "score": 70,
-      "chance_pct": 22,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "⚠️ Visa US + ITAR / Sans sponsorship"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "hardware-in-the-loop",
-        "hardware in the loop",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 7727,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
       "uid": "startups:ashby:the-exploration-company:a6f7e9a8-3ce1-4e49-8547-2c047ec83d4f",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -2737,6 +2638,45 @@
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
     },
     {
+      "uid": "startups:gh:helsing:5028875101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Systems Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Washington, DC",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://helsing.ai/jobs/5028875101?gh_jid=5028875101",
+      "score": 64,
+      "chance_pct": 21,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink",
+        "⚠️ Visa US + ITAR / Sans sponsorship"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "hardware-in-the-loop",
+        "hardware in the loop",
+        "aerospace",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 7728,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
+    },
+    {
       "uid": "startups:lever:waabi:959696fa-1891-42a5-bc5d-5651f327f29b",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -2776,90 +2716,6 @@
       "warnings": [],
       "desc_chars": 5518,
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
-    },
-    {
-      "uid": "startups:ashby:helsing:de118eb1-ace7-4b39-9054-66be1e7488a7",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Systems Engineer (EW)",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Startup",
-        "#Europe",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/de118eb1-ace7-4b39-9054-66be1e7488a7",
-      "score": 60,
-      "chance_pct": 87,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "sil",
-        "embedded",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 6945,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:ashby:helsing:0b156783-5809-4925-99c9-d1377498d158",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Systems Engineer - Space",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Berlin",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/0b156783-5809-4925-99c9-d1377498d158",
-      "score": 58,
-      "chance_pct": 60,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D",
-        "✓ Europe (accès facile)"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "modeling",
-        "c++",
-        "python",
-        "rust",
-        "space",
-        "satellite"
-      ],
-      "warnings": [],
-      "desc_chars": 6153,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
     },
     {
       "uid": "startups:ashby:wayve:f4e9b0b3-f7c2-42d7-a9ed-67548a5b8073",
@@ -3023,42 +2879,45 @@
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
     },
     {
-      "uid": "startups:ashby:helsing:421b29c4-5181-4923-b2d0-1d9bd79d9bcc",
+      "uid": "startups:gh:helsing:4902679101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Flight Control Systems Engineer",
+      "source": "Greenhouse (Helsing)",
+      "title": "Systems Engineer (EW)",
       "company": "Helsing",
       "company_tag": "Scale-up Deeptech EU",
       "location": "Munich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
-        "auto_simulink"
+        "auto_simulink",
+        "embedded"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
+        "#Embarque",
         "#Startup",
-        "#Europe",
-        "#Teletravail"
+        "#Europe"
       ],
-      "url": "https://jobs.ashbyhq.com/Helsing/421b29c4-5181-4923-b2d0-1d9bd79d9bcc",
-      "score": 55,
-      "chance_pct": 71,
+      "url": "https://helsing.ai/jobs/4902679101?gh_jid=4902679101",
+      "score": 54,
+      "chance_pct": 87,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
+        "✓ CV : Automatique / Simulink + Embarqué / C++",
         "✓ Europe (accès facile)"
       ],
       "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
+      "remote": false,
+      "duration_or_contract": "",
       "matched_keywords": [
-        "flight control",
+        "sil",
+        "embedded",
+        "aerospace",
         "hardware"
       ],
       "warnings": [],
-      "desc_chars": 4375,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+      "desc_chars": 6899,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:ashby:base-power:2fd9d020-3f75-4ea1-bdd7-1fb5d7723ebc",
@@ -3265,6 +3124,47 @@
       "warnings": [],
       "desc_chars": 4866,
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:4972262101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Systems Engineer - Space",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Munich - Berlin",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "modeling"
+      ],
+      "hashtags": [
+        "#ModelisationRD",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://helsing.ai/jobs/4972262101?gh_jid=4972262101",
+      "score": 52,
+      "chance_pct": 60,
+      "fit_reasons": [
+        "✓ CV : Modélisation R&D",
+        "✓ Europe (accès facile)"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "modeling",
+        "c++",
+        "python",
+        "rust",
+        "space",
+        "satellite"
+      ],
+      "warnings": [],
+      "desc_chars": 6185,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:lever:waabi:d6e94165-fb89-4dee-b83a-01310cbf8464",
@@ -3722,14 +3622,51 @@
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
     },
     {
-      "uid": "startups:ashby:helsing:a55527d5-e57d-421e-bbfd-b201ab30930d",
+      "uid": "startups:gh:helsing:4743310101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Specialist Export Control / ITAR",
+      "source": "Greenhouse (Helsing)",
+      "title": "Flight Control Systems Engineer",
       "company": "Helsing",
       "company_tag": "Scale-up Deeptech EU",
       "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://helsing.ai/jobs/4743310101?gh_jid=4743310101",
+      "score": 49,
+      "chance_pct": 70,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink",
+        "✓ Europe (accès facile)"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "flight control",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 4412,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:5040262101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Specialist Export Control / ITAR",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Berlin; London, England, United Kingdom; Munich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
       "domain_keys": [
@@ -3738,19 +3675,18 @@
       "hashtags": [
         "#Embarque",
         "#Startup",
-        "#Europe",
-        "#Teletravail"
+        "#Europe"
       ],
-      "url": "https://jobs.ashbyhq.com/Helsing/a55527d5-e57d-421e-bbfd-b201ab30930d",
-      "score": 48,
-      "chance_pct": 60,
+      "url": "https://helsing.ai/jobs/5040262101?gh_jid=5040262101",
+      "score": 42,
+      "chance_pct": 46,
       "fit_reasons": [
         "✓ CV : Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "~ Visa UK requis (Skilled Worker)"
       ],
       "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
+      "remote": false,
+      "duration_or_contract": "",
       "matched_keywords": [
         "dsp",
         "aerospace",
@@ -3758,45 +3694,7 @@
       ],
       "warnings": [],
       "desc_chars": 7399,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:ashby:helsing:8dd66e03-4252-43f6-b0be-2fcae9c588cb",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Helsing)",
-      "title": "Systems Engineer - Weapon Integration",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/Helsing/8dd66e03-4252-43f6-b0be-2fcae9c588cb",
-      "score": 42,
-      "chance_pct": 59,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D",
-        "✓ Europe (accès facile)"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "modelling",
-        "simulation"
-      ],
-      "warnings": [],
-      "desc_chars": 4490,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:lever:waabi:c4309c3b-91a3-4415-b53b-2993937c88ce",
@@ -4134,6 +4032,43 @@
       "warnings": [],
       "desc_chars": 3177,
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:4995343101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Systems Engineer - Weapon Integration",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "modeling"
+      ],
+      "hashtags": [
+        "#ModelisationRD",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://helsing.ai/jobs/4995343101?gh_jid=4995343101",
+      "score": 36,
+      "chance_pct": 59,
+      "fit_reasons": [
+        "✓ CV : Modélisation R&D",
+        "✓ Europe (accès facile)"
+      ],
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "modelling",
+        "simulation"
+      ],
+      "warnings": [],
+      "desc_chars": 4527,
+      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "islands:wttj:a9c9ed1f-366f-4a1d-b999-3acff8c0cc58",

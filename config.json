@@ -277,10 +277,10 @@
   "startups": {
     "min_score": 36,
     "greenhouse_boards": [
+      {"name": "Helsing", "slug": "helsing", "tag": "Scale-up Deeptech EU"},
       {"name": "Isar Aerospace", "slug": "isaraerospace", "tag": "Scale-up Spatial EU (Munich)"},
       {"name": "Marvel Fusion", "slug": "marvelfusion", "tag": "Startup Fusion EU (Munich)"},
       {"name": "Zipline", "slug": "flyzipline", "tag": "Scale-up Drones / Robotique"},
-      {"name": "Wing", "slug": "wing", "tag": "Drones / Autonomie"},
       {"name": "Redwood Materials", "slug": "redwoodmaterials", "tag": "Scale-up Batteries / Énergie"},
       {"name": "Figure AI", "slug": "figureai", "tag": "Startup Robotique Humanoïde"},
       {"name": "Agility Robotics", "slug": "agilityrobotics", "tag": "Startup Robotique"},
@@ -290,7 +290,6 @@
     "ashby_boards": [
       {"name": "The Exploration Company", "slug": "the-exploration-company", "tag": "Scale-up Spatial EU"},
       {"name": "Proxima Fusion", "slug": "proxima-fusion", "tag": "Startup Fusion EU (Munich)"},
-      {"name": "Helsing", "slug": "helsing", "tag": "Scale-up Deeptech EU"},
       {"name": "1X Robotics", "slug": "1x", "tag": "Startup Robotique (Norvège/US)"},
       {"name": "Wayve", "slug": "wayve", "tag": "Scale-up Autonomie (Londres)"},
       {"name": "Base Power", "slug": "base-power", "tag": "Startup Stockage BESS"},
