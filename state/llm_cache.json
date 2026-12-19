@@ -343,15 +343,15 @@
     ]
   },
   "startups:arbeitnow:junior-embedded-software-engineer-platform-karlsruhe-baden-wurttemberg-munchen-bavaria-338074": {
-    "fp": "adb975a74fcdd168",
+    "fp": "099b6c9871a14cb8",
     "keep": true,
-    "chance_pct": 58,
+    "chance_pct": 82,
     "domain_key": "embedded",
-    "summary_fr": "Ingénieur logiciel embarqué junior (plateforme drone/contre-drone) chez Alpine Eagle à Munich ou Karlsruhe.",
+    "summary_fr": "Développement et maintenance d'images Linux embarquées et d'outils en C/C++ et Python.",
     "fit_reasons": [
-      "✓ CV : Embarqué + C/C++ · Poste Junior",
-      "✓ Allemagne (0 visa UE)",
-      "⚠️ Secteur défense"
+      "✓ Poste junior idéal pour un jeune diplômé en génie électrique",
+      "✓ Maîtrise de C/C++, Python et environnement Linux",
+      "✓ Mentorat et cadre formateur parfait pour débuter en R&D européenne"
     ]
   },
   "startups:ashby:proxima-fusion:a262be92-190d-4ec9-8464-6d24c19cf1d3": {
@@ -532,15 +532,15 @@
     ]
   },
   "startups:arbeitnow:iot-embedded-systems-engineer-bern-25128": {
-    "fp": "9941d00f1338dd37",
-    "keep": true,
-    "chance_pct": 46,
+    "fp": "d606fabd4ee781ee",
+    "keep": false,
+    "chance_pct": 40,
     "domain_key": "embedded",
-    "summary_fr": "Logiciel embarqué IoT (microcontrôleurs / Linux) et revue PCB à Berne (Suisse).",
+    "summary_fr": "Développement de systèmes IoT et microcontrôleurs, gestion du firmware et revue de design PCB.",
     "fit_reasons": [
-      "✓ CV : Embarqué / MCU",
-      "✓ Suisse (0 visa UE)",
-      "⚠️ Plus orienté IoT/produit série"
+      "✓ Bonnes bases en microcontrôleurs (STM32, ARM) et C/C++",
+      "⚠️ Exige plusieurs années d'expérience pratique confirmée en développement IoT",
+      "⚠️ Demande la maîtrise de l'allemand professionnel (fluent in German)"
     ]
   },
   "startups:gh:rocketlab:8223058003": {
@@ -780,13 +780,15 @@
     ]
   },
   "startups:arbeitnow:softwareentwickler-embedded-systems-dresden-6891": {
-    "fp": "b7cd74b932e1bd00",
-    "keep": false,
-    "chance_pct": 20,
+    "fp": "5680a13273639da2",
+    "keep": true,
+    "chance_pct": 72,
     "domain_key": "embedded",
-    "summary_fr": "Offre en allemand pour cabinet de recrutement.",
+    "summary_fr": "Conception d'architectures logicielles et de systèmes embarqués distribués en C/C++ et Python.",
     "fit_reasons": [
-      "⚠️ Allemand courant requis"
+      "✓ Profil diplômé en génie électrique parfaitement ciblé",
+      "✓ Compétences validées en C/C++ et Python pour l'embarqué",
+      "⚠️ Expérience demandée idéalement mais poste ouvert aux juniors motivés"
     ]
   },
   "startups:wttj:e52a8557-05b0-456a-8b7b-0985ae5e2e60": {
@@ -911,6 +913,980 @@
       "✓ Bonnes bases en automatique, modélisation et traitement du signal",
       "✓ Poste ouvert aux profils juniors passionnés par la robotique",
       "⚠️ Localisation à Londres (GB) impliquant des démarches de visa"
+    ]
+  },
+  "startups:arbeitnow:instrumentation-development-embedded-engineer-munich-458897": {
+    "fp": "53a3801e87ffc136",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "embedded",
+    "summary_fr": "Développement de systèmes FPGA haute vitesse pour la protection de matériel de fusion nucléaire.",
+    "fit_reasons": [
+      "✓ Solide formation en génie électrique et systèmes embarqués",
+      "⚠️ Exige une maîtrise approfondie des FPGA et du code HDL (VHDL/Verilog), inexpérimenté sur ce point"
+    ]
+  },
+  "startups:adzuna:de:5945972492": {
+    "fp": "c04f48de46ae871a",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Ingénierie des systèmes de commande de vol pour technologies de défense hypersoniques en Europe.",
+    "fit_reasons": [
+      "✓ Solides bases en automatique et théorie de la commande",
+      "⚠️ Intitulé très laconique orienté défense/aérospatiale militaire avancée",
+      "⚠️ Manque de détails sur les compétences logicielles ou de simulation exactes requises"
+    ]
+  },
+  "startups:adzuna:de:5862344618": {
+    "fp": "653910f1245f941f",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Conception, modélisation et simulation de lois de commande de vol pour drones de nouvelle génération (UAV).",
+    "fit_reasons": [
+      "✓ Adéquation parfaite avec le profil en Automatique et modélisation / simulation",
+      "✓ Utilisation directe de compétences en théorie de la commande et régulateurs",
+      "✓ Idéal pour un profil junior passionné par la simulation et les algorithmes de vol"
+    ]
+  },
+  "startups:adzuna:de:5991953522": {
+    "fp": "ecc019c4df308761",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Conception et développement de lois de commande de vol pour des systèmes aéronautiques chez Quantum-Systems en Allemagne.",
+    "fit_reasons": [
+      "✓ Parfait alignement avec l'automatique et la modélisation aéro/systèmes",
+      "✓ Profil junior UE idéal pour ce type de poste en Allemagne",
+      "✓ Intérêt marqué pour la modélisation multi-physique et le contrôle"
+    ]
+  },
+  "startups:adzuna:de:5980607597": {
+    "fp": "7c4df10b57bc2691",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "power",
+    "summary_fr": "Développement matériel en électronique de puissance au sein de l'équipementier Brunel.",
+    "fit_reasons": [
+      "✓ Solides bases en électronique de puissance et convertisseurs",
+      "✓ Poste technique motivant pour un jeune diplômé",
+      "⚠️ Rôle orienté hardware global nécessitant de s'adapter aux outils industriels"
+    ]
+  },
+  "startups:adzuna:de:5977426883": {
+    "fp": "63aad8d7d54c3351",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "power",
+    "summary_fr": "Développement matériel en électronique de puissance chez Brunel (doublon d'offre).",
+    "fit_reasons": [
+      "✓ Solides bases en électronique de puissance et convertisseurs",
+      "✓ Poste technique motivant pour un jeune diplômé",
+      "⚠️ Rôle orienté hardware global nécessitant de s'adapter aux outils industriels"
+    ]
+  },
+  "startups:adzuna:de:5993534643": {
+    "fp": "35a47a4cd54f5996",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "power",
+    "summary_fr": "Conception de convertisseurs et alimentations de puissance bidirectionnelles chez EA Elektro-Automatik.",
+    "fit_reasons": [
+      "✓ Correspondance directe avec le domaine de l'électronique de puissance et conversion",
+      "✓ Entreprise innovante dans la mobilité et l'énergie",
+      "✓ Excellente adéquation avec le profil ENSEEIHT électrotechnique"
+    ]
+  },
+  "startups:adzuna:de:5993194126": {
+    "fp": "c1a051e49b65513d",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "power",
+    "summary_fr": "Développement de systèmes de conversion DC/DC et alimentations chez EA Elektro-Automatik.",
+    "fit_reasons": [
+      "✓ Correspondance directe avec l'électronique de puissance et les convertisseurs",
+      "✓ Cadre idéal pour un jeune ingénieur passionné par l'énergie",
+      "✓ Compétences en modélisation directement valorisables"
+    ]
+  },
+  "startups:adzuna:de:4572551183": {
+    "fp": "2808ca98ae2bff56",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Thèse de doctorat (PhD) sur l'électronique de puissance durable chez Siemens.",
+    "fit_reasons": [
+      "⚠️ Offre pour une thèse (PhD) et non un poste d'ingénieur R&D direct",
+      "✓ Compétences techniques adaptées mais orientation académique"
+    ]
+  },
+  "startups:adzuna:de:5878773900": {
+    "fp": "10f9216004e89927",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "embedded",
+    "summary_fr": "Conception, développement et validation des systèmes électriques et cartes de commande moteur pour robots humanoïdes.",
+    "fit_reasons": [
+      "✓ Compétences solides en commande moteur et électronique de puissance",
+      "✓ Profil junior idéal pour une startup innovante en robotique en Allemagne",
+      "⚠️ Exige de la conception PCB et schémas que le candidat ne maîtrise qu'en partie"
+    ]
+  },
+  "startups:adzuna:de:5991388588": {
+    "fp": "9ca38fed1d65b007",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "embedded",
+    "summary_fr": "Définition de la stratégie de test et validation matérielle/logicielle des firmwares de contrôle de mains robotisées.",
+    "fit_reasons": [
+      "✓ Forte affinité avec la validation sur bancs de test et le contrôle de mouvement",
+      "✓ Expérience MATLAB/Simulink/Python parfaitement alignée avec le test de firmware",
+      "⚠️ Poste axé test et validation plutôt que conception pure"
+    ]
+  },
+  "startups:adzuna:de:5786436019": {
+    "fp": "92bc4b653a9a3d9b",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Conception de circuits électroniques analogiques, numériques et de puissance pour les systèmes Amazon Robotics.",
+    "fit_reasons": [
+      "✓ Bonnes bases en électronique de puissance",
+      "⚠️ Poste très orienté conception pure de cartes et circuits matériels avancés",
+      "⚠️ Grand groupe international avec un processus de sélection très concurrentiel"
+    ]
+  },
+  "startups:adzuna:de:5920372684": {
+    "fp": "033fe5ba7bb77ab9",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "robotics",
+    "summary_fr": "Développement complet en interne des systèmes matériels et électroniques pour plateformes robotiques humanoïdes.",
+    "fit_reasons": [
+      "✓ Approche pluridisciplinaire idéale pour un ingénieur généraliste en électricité/automatique",
+      "✓ Environnement startup dynamique à Berlin recherchant des profils passionnés",
+      "⚠️ Exige une polyvalence matérielle forte allant jusqu'à l'implémentation physique"
+    ]
+  },
+  "startups:adzuna:ch:5925146680": {
+    "fp": "d1c2c9216b0ee0b0",
+    "keep": true,
+    "chance_pct": 72,
+    "domain_key": "power",
+    "summary_fr": "Développement de systèmes d'électronique de puissance haute performance pour la fusion nucléaire par stellarator.",
+    "fit_reasons": [
+      "✓ Solides compétences en électronique de puissance et conversion d'énergie",
+      "✓ Participation à un projet de R&D de pointe en Europe (Suisse/Allemagne)",
+      "⚠️ Exige une expertise très poussée en haute puissance et topologies complexes"
+    ]
+  },
+  "startups:adzuna:ch:5987217090": {
+    "fp": "3c9d246a785ac960",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "power",
+    "summary_fr": "Gestion de fonctions système en électronique de puissance, des exigences initiales jusqu'à la vérification.",
+    "fit_reasons": [
+      "✓ Compétences en modélisation, régulation et comportement de défaut des convertisseurs",
+      "✓ Rôle d'ingénieur système faisant le pont entre modélisation et validation",
+      "⚠️ Mentionne la collaboration avec des équipes FPGA (non maîtrisé)"
+    ]
+  },
+  "startups:adzuna:ch:5988362838": {
+    "fp": "0058e3a312eef675",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "power",
+    "summary_fr": "Conception et vérification de systèmes d'électronique de puissance et de lois de commande.",
+    "fit_reasons": [
+      "✓ Maîtrise parfaite des concepts de modulation et de l'électronique de puissance",
+      "✓ Bon profil junior pour un rôle système interface hardware/logiciel",
+      "⚠️ Mention de l'équipe FPGA (même si le poste n'exige pas de coder du VHDL)"
+    ]
+  },
+  "startups:adzuna:ch:5886850336": {
+    "fp": "d5d5456a4fc6307c",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Recherche en électronique de puissance pilotée par l'IA pour les réseaux électriques.",
+    "fit_reasons": [
+      "✓ Solides bases en électronique de puissance",
+      "⚠️ Poste de chercheur orienté IA (compétence absente du profil)",
+      "⚠️ Contexte R&D avancé souvent réservé aux doctorants (PhD)"
+    ]
+  },
+  "startups:adzuna:ch:5990914175": {
+    "fp": "d3ff7cc18a620d53",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de firmware et de lois de commande moteur pour robots de livraison.",
+    "fit_reasons": [
+      "✓ Adéquation totale avec la commande moteur (FOC, observateurs, capteurs)",
+      "✓ Contexte startup/spin-off dynamique en Suisse (ETH Zurich)",
+      "✓ Correspond exactement au domaine d'expertise et de passion du candidat"
+    ]
+  },
+  "startups:adzuna:ch:5991920934": {
+    "fp": "1c028433b0d1be81",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de firmware et de lois de commande moteur pour robots de livraison.",
+    "fit_reasons": [
+      "✓ Adéquation totale avec la commande moteur (FOC, observateurs, capteurs)",
+      "✓ Contexte startup/spin-off dynamique en Suisse (ETH Zurich)",
+      "✓ Correspond exactement au domaine d'expertise et de passion du candidat"
+    ]
+  },
+  "startups:adzuna:ch:5998236324": {
+    "fp": "ad81c3cb04bb88ba",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de firmware de commande moteur (FOC, observateurs, diagnostic) pour actionneurs robotiques.",
+    "fit_reasons": [
+      "✓ Fit parfait avec la commande vectorielle et l'asservissement moteur",
+      "✓ Utilisation directe des compétences de traitement du signal et diagnostic",
+      "✓ Environnement startup stimulant et technique"
+    ]
+  },
+  "startups:adzuna:ch:5971025718": {
+    "fp": "d8bf9afac0f1961f",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "embedded",
+    "summary_fr": "Implémentation de boucles FOC haute fréquence et de firmwares embarqués pour robots humanoïdes.",
+    "fit_reasons": [
+      "✓ Compétences solides en boucles de régulation haute fréquence (1 kHz)",
+      "✓ Expérience pertinente en contrôle d'actionneurs et firmware embarqué",
+      "✓ Travail en équipe pluridisciplinaire (électronique, contrôle)"
+    ]
+  },
+  "startups:adzuna:nl:5809555622": {
+    "fp": "b668cae4dc48b89d",
+    "keep": true,
+    "chance_pct": 72,
+    "domain_key": "power",
+    "summary_fr": "Conception de systèmes d'entraînement et de vermogenselektronica (électronique de puissance) pour l'industrie high-tech.",
+    "fit_reasons": [
+      "✓ Solides bases en électronique de puissance et convertisseurs",
+      "✓ Pays-Bas (UE), idéal pour un jeune diplômé européen",
+      "⚠️ Mention de systèmes électromécaniques/hydrauliques"
+    ]
+  },
+  "startups:adzuna:nl:5929239859": {
+    "fp": "a0276205b89095f0",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "embedded",
+    "summary_fr": "Développement matériel pour systèmes autonomes et drones de défense (niveau intermédiaire/senior).",
+    "fit_reasons": [
+      "⚠️ Poste ciblant des profils Middle / Senior",
+      "⚠️ Contexte de défense / matériel embarqué complet",
+      "✓ Localisation aux Pays-Bas compatible UE"
+    ]
+  },
+  "startups:adzuna:nl:5119720915": {
+    "fp": "913eefc8f92aeb98",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "power",
+    "summary_fr": "Conception de schémas et de routage de circuits imprimés complexes sous Altium Designer.",
+    "fit_reasons": [
+      "⚠️ Exige une expertise en conception PCB (Altium), hors point fort principal",
+      "✓ Attrait pour l'électronique",
+      "⚠️ Pas de compétence forte en routage multicouche avancée sur le CV"
+    ]
+  },
+  "startups:adzuna:nl:5958350170": {
+    "fp": "f6ec0885109791f5",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de logiciels embarqués et de commandes de mouvement (motion control) pour systèmes mécatroniques de précision.",
+    "fit_reasons": [
+      "✓ Parfait alignement avec l'automatique et la commande moteur",
+      "✓ Environnement international high-tech (Pays-Bas)",
+      "⚠️ Demande de bonnes compétences en programmation logicielle"
+    ]
+  },
+  "startups:adzuna:gb:5980852200": {
+    "fp": "1a7a5a02fbe5a4de",
+    "keep": true,
+    "chance_pct": 68,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de commandes électroniques par approche Model-Based Design pour des chargeurs de batteries avancés.",
+    "fit_reasons": [
+      "✓ Correspondance parfaite avec le Model-Based Design et MATLAB/Simulink",
+      "✓ Compétences en électronique de puissance et conversion",
+      "⚠️ Localisation au Royaume-Uni (hors UE, contraintes de visa post-Brexit)"
+    ]
+  },
+  "startups:adzuna:gb:5979605867": {
+    "fp": "1a7a5a02fbe5a4de",
+    "keep": true,
+    "chance_pct": 68,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Ingénieur contrôle-commande électronique et Model-Based Design appliqué à la conversion d'énergie.",
+    "fit_reasons": [
+      "✓ Adéquation totale avec la commande, les convertisseurs et Simulink",
+      "✓ Domaines d'application en phase avec la formation N7",
+      "⚠️ Localisation au Royaume-Uni (gestion du visa nécessaire)"
+    ]
+  },
+  "startups:adzuna:gb:5996433105": {
+    "fp": "b28bd376260ef91f",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "power",
+    "summary_fr": "Ingénieur en électronique de puissance en contrat court pour la conception de solutions de conversion d'énergie.",
+    "fit_reasons": [
+      "⚠️ Le statut 'Contract' au UK cible des experts immédiatement opérationnels",
+      "⚠️ Visa de travail UK quasi impossible à obtenir pour un profil junior"
+    ]
+  },
+  "startups:adzuna:gb:5988447239": {
+    "fp": "3a049d730ef3b3e4",
+    "keep": false,
+    "chance_pct": 15,
+    "domain_key": "power",
+    "summary_fr": "Ingénieur de test pour le développement de solutions de test automatisées (ATE) sur produits électromécaniques.",
+    "fit_reasons": [
+      "⚠️ Demande une expérience confirmée en ATE et un rôle de leader",
+      "⚠️ Le candidat souhaite s'éloigner des essais usine/FAT"
+    ]
+  },
+  "startups:adzuna:gb:5990748232": {
+    "fp": "52a96599b0fbe44f",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "power",
+    "summary_fr": "Conception de composants électriques et condensateurs pour des projets d'ingénierie sur mesure.",
+    "fit_reasons": [
+      "⚠️ Salaire (£50k-£60k) correspondant à un niveau Senior/Lead au Royaume-Uni",
+      "⚠️ Focus très spécifique sur les condensateurs, éloigné de la R&D commande moteur"
+    ]
+  },
+  "startups:adzuna:gb:6010786364": {
+    "fp": "712c15c29b011ad6",
+    "keep": false,
+    "chance_pct": 15,
+    "domain_key": "energy",
+    "summary_fr": "Ingénieur principal en électronique de puissance pour le développement de moteurs à aimants permanents.",
+    "fit_reasons": [
+      "⚠️ Poste 'Principal' exigeant au moins 8 à 10 ans d'expérience",
+      "⚠️ Inadéquation totale avec un profil de jeune diplômé"
+    ]
+  },
+  "startups:adzuna:gb:5978501978": {
+    "fp": "6c0633b12aeda366",
+    "keep": true,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Conception de circuits électroniques de puissance, schémas, routage PCB et simulation théorique.",
+    "fit_reasons": [
+      "✓ Bon fit technique sur la partie simulation et électronique de puissance",
+      "⚠️ Visa UK requis : obstacle majeur pour un junior européen sans expérience locale"
+    ]
+  },
+  "startups:adzuna:gb:5992649784": {
+    "fp": "2a9cc57522fc3287",
+    "keep": false,
+    "chance_pct": 15,
+    "domain_key": "power",
+    "summary_fr": "Chef d'équipe ingénierie de test supervisant le développement de bancs de test ATE.",
+    "fit_reasons": [
+      "⚠️ Poste de management (Team Leader) hors de portée d'un junior",
+      "⚠️ Expérience senior en tests industriels exigée"
+    ]
+  },
+  "startups:adzuna:gb:5989751861": {
+    "fp": "463a77d76892f064",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Conception de systèmes de conversion d'énergie avancés et de solutions de contrôle pour applications industrielles au Royaume-Uni.",
+    "fit_reasons": [
+      "✓ Compétences en électronique de puissance en adéquation avec le domaine.",
+      "⚠️ Le poste exige un profil expérimenté (Contract / Experienced).",
+      "⚠️ Localisation au Royaume-Uni impliquant des contraintes de visa post-Brexit."
+    ]
+  },
+  "startups:adzuna:gb:5969073729": {
+    "fp": "35ef9e2f7f491c38",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Conception et développement d'alimentations à découpage (SMPS) au Royaume-Uni.",
+    "fit_reasons": [
+      "✓ Compétences en électronique de puissance de base",
+      "⚠️ Visa requis pour le Royaume-Uni (non-UE)",
+      "⚠️ Manque d'expérience avérée en conception pure de convertisseurs SMPS et routage PCB haute tension"
+    ]
+  },
+  "startups:adzuna:gb:5988427047": {
+    "fp": "82753b2e0c719df3",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Conception de condensateurs et composants de puissance au Royaume-Uni pour un profil plutôt expérimenté.",
+    "fit_reasons": [
+      "✓ Compétences en électronique de puissance en lien avec le poste",
+      "⚠️ Exige un visa/permis de travail britannique (GB) non possédé",
+      "⚠️ Poste orienté composants matériels condensateurs plutôt que commande/système"
+    ]
+  },
+  "startups:adzuna:gb:6009689909": {
+    "fp": "68841dfd137914cb",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "power",
+    "summary_fr": "Poste de Principal Power Electronics Engineer en R&D sur des moteurs à aimants permanents au Royaume-Uni.",
+    "fit_reasons": [
+      "✓ Compétence en moteurs électriques et R&D alignée avec sa formation ENSEEIHT",
+      "⚠️ Exige un niveau Principal / Senior inabordable pour un profil 0-2 ans d'expérience",
+      "⚠️ Localisation au Royaume-Uni avec contraintes de visa post-Brexit"
+    ]
+  },
+  "startups:adzuna:gb:5978709399": {
+    "fp": "2d1da8f379ff8159",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Développement de bancs de test et validation en production de produits d'électronique de puissance.",
+    "fit_reasons": [
+      "✓ Compétences en électronique de puissance et tests matériels",
+      "⚠️ Demande un profil expérimenté (experienced / leading role)",
+      "⚠️ Localisation au Royaume-Uni avec contraintes de visa post-Brexit"
+    ]
+  },
+  "startups:adzuna:gb:5993301696": {
+    "fp": "7a17f1cbdcf0df5e",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Conception de circuits et routage de cartes électroniques de puissance pour des alimentations spécialisées.",
+    "fit_reasons": [
+      "✓ Bonnes bases en électronique de puissance et simulation",
+      "⚠️ Exige une expérience en conception de circuits et routage PCB",
+      "⚠️ Localisation UK sans garantie de sponsorship visa pour un profil junior"
+    ]
+  },
+  "startups:adzuna:gb:5941245383": {
+    "fp": "b6b796dae7d682ce",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "power",
+    "summary_fr": "Conception de systèmes de propulsion électrique et moteurs pour l'aéronautique électrique.",
+    "fit_reasons": [
+      "✓ Adéquation parfaite avec le background en électrotechnique et motorisation électrique (PMSM)",
+      "✓ Secteur aéronautique et mobilité électrique ciblé",
+      "⚠️ Localisation au Royaume-Uni (contraintes de visa post-Brexit)"
+    ]
+  },
+  "startups:adzuna:gb:5973990750": {
+    "fp": "73842c5914305fda",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "embedded",
+    "summary_fr": "Conception et test de contrôleurs embarqués matériels pour applications aéronautiques.",
+    "fit_reasons": [
+      "⚠️ Poste axé 'Hardware Engineer' exigeant de la conception de cartes et schémas",
+      "⚠️ Salaire et intitulé suggérant un profil un peu plus senior",
+      "⚠️ Localisation au Royaume-Uni (contraintes de visa)"
+    ]
+  },
+  "startups:adzuna:es:5962972820": {
+    "fp": "0551ca4fcf9c3ca3",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de logiciels de contrôle pour éoliennes via MATLAB/Simulink (MBD).",
+    "fit_reasons": [
+      "✓ Maîtrise totale de MATLAB/Simulink et Model-Based Design",
+      "✓ Expérience en théorie de la commande directement applicable aux éoliennes",
+      "✓ Localisation en Espagne (UE, facilités d'embauche pour citoyen UE)"
+    ]
+  },
+  "startups:adzuna:es:5957969195": {
+    "fp": "ce49e71fe942f1dd",
+    "keep": true,
+    "chance_pct": 88,
+    "domain_key": "modeling",
+    "summary_fr": "Modélisation EMT sur PSCAD de convertisseurs/onduleurs et automatisation des tests HIL.",
+    "fit_reasons": [
+      "✓ Solides compétences en électronique de puissance et convertisseurs",
+      "✓ Expérience en validation HIL et portage de code de contrôle",
+      "✓ Poste ouvert aux profils juniors en Espagne (UE)"
+    ]
+  },
+  "startups:adzuna:es:5957961667": {
+    "fp": "9f0f11d78a6dc4a5",
+    "keep": true,
+    "chance_pct": 88,
+    "domain_key": "modeling",
+    "summary_fr": "Modélisation et simulation EMT d'onduleurs sur PSCAD avec automatisation des validations.",
+    "fit_reasons": [
+      "✓ Solides compétences en électronique de puissance et convertisseurs",
+      "✓ Expérience en validation HIL et portage de code de contrôle",
+      "✓ Poste ouvert aux profils juniors en Espagne (UE)"
+    ]
+  },
+  "startups:adzuna:es:5990996140": {
+    "fp": "acdf06bfb8c87509",
+    "keep": true,
+    "chance_pct": 88,
+    "domain_key": "modeling",
+    "summary_fr": "Modélisation EMT sur PSCAD de convertisseurs d'énergie et automatisation de validation HIL.",
+    "fit_reasons": [
+      "✓ Solides compétences en électronique de puissance et convertisseurs",
+      "✓ Expérience en validation HIL et portage de code de contrôle",
+      "✓ Poste ouvert aux profils juniors en Espagne (UE)"
+    ]
+  },
+  "startups:adzuna:es:5962982624": {
+    "fp": "e35a6a9ffc50bd92",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "power",
+    "summary_fr": "Conception et simulation de convertisseurs de puissance et de stratégies de commande pour la mobilité électrique.",
+    "fit_reasons": [
+      "✓ Adéquation parfaite avec le profil en électronique de puissance et commande",
+      "✓ Compétences validées en simulation et conception de convertisseurs",
+      "✓ Poste R&D stimulant basé en Espagne accessible pour un citoyen UE"
+    ]
+  },
+  "startups:adzuna:es:5992286352": {
+    "fp": "fd69e75a846b4f23",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "power",
+    "summary_fr": "Conception de systèmes de commande et de protection pour les produits de conversion de puissance chez Hitachi Energy.",
+    "fit_reasons": [
+      "✓ Excellent alignement avec la formation en électrotechnique et commande",
+      "✓ Travail technique de réflexion en R&D/ingénierie au sein d'un grand groupe en Espagne",
+      "⚠️ Nécessite de bonnes capacités d'adaptation pour les systèmes industriels de grande puissance"
+    ]
+  },
+  "startups:adzuna:es:5714901567": {
+    "fp": "f3d430631e104861",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "power",
+    "summary_fr": "Développement et mise en œuvre de systèmes de contrôle pour des applications de conversion d'énergie.",
+    "fit_reasons": [
+      "✓ Correspondance directe avec le parcours en électronique de puissance et automatique",
+      "✓ Localisation à Madrid dans un centre de compétences technique reconnu",
+      "⚠️ Mention 'remote: true' souvent trompeuse pour ce type de poste technique en présentiel"
+    ]
+  },
+  "startups:adzuna:es:5972378405": {
+    "fp": "8b868f465bd6e2c5",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "power",
+    "summary_fr": "Ingénieur application en systèmes de contrôle et de protection pour la conversion d'énergie.",
+    "fit_reasons": [
+      "✓ Aligné sur les compétences en commande de systèmes électriques et modélisation",
+      "✓ Opportunité idéale pour un jeune ingénieur en Espagne",
+      "⚠️ Poste technique exigeant des bases solides en conversion statique"
+    ]
+  },
+  "startups:adzuna:es:5972389927": {
+    "fp": "09116dbf96e2d40d",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "power",
+    "summary_fr": "Participation à la conception des systèmes de contrôle pour les solutions de conversion d'énergie d'Hitachi.",
+    "fit_reasons": [
+      "✓ En phase directe avec les compétences en automatique et électrotechnique",
+      "✓ Cadre professionnel stimulant au sein du bureau régional à Madrid",
+      "⚠️ Rôle orienté conception et validation nécessitant rigueur et autonomie"
+    ]
+  },
+  "startups:adzuna:es:5962974791": {
+    "fp": "da61413c414809a2",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "power",
+    "summary_fr": "Recherche et développement en électronique de puissance au sein du centre de recherche d'Arquimea.",
+    "fit_reasons": [
+      "✓ Profil R1 (First Stage Researcher) parfaitement adapté à un jeune diplômé",
+      "✓ Adéquation forte avec les compétences en électronique de puissance et R&D",
+      "✓ Localisation attractive aux îles Canaries (Espagne), répondant au critère insulaire"
+    ]
+  },
+  "startups:adzuna:es:5991003533": {
+    "fp": "445973e5efa2b6b0",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "power",
+    "summary_fr": "Conception de convertisseurs de puissance pour applications thermiques et semi-conducteurs avancés.",
+    "fit_reasons": [
+      "✓ Bonnes bases en électronique de puissance",
+      "⚠️ Poste très orienté procédés matériaux/thermique diamant et semiconducteurs",
+      "⚠️ Manque d'expérience hardware pure et industrielle confirmée"
+    ]
+  },
+  "startups:adzuna:es:5989398712": {
+    "fp": "92d748eaba6a11e8",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "power",
+    "summary_fr": "Conception de convertisseurs de puissance pour applications thermiques et semi-conducteurs avancés.",
+    "fit_reasons": [
+      "✓ Bonnes bases en électronique de puissance",
+      "⚠️ Poste très orienté procédés matériaux/thermique diamant et semiconducteurs",
+      "⚠️ Manque d'expérience hardware pure et industrielle confirmée"
+    ]
+  },
+  "startups:adzuna:es:5841482703": {
+    "fp": "90bd6264174e4a6d",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "power",
+    "summary_fr": "Conception des sous-systèmes d'alimentation pour des avions stratosphériques électriques (HAPS).",
+    "fit_reasons": [
+      "✓ Adéquation forte avec le domaine aéro / systèmes électriques",
+      "✓ Localisation en Espagne (accessible citoyen UE)",
+      "⚠️ Rôle très centré sur le design hardware et cartes électroniques"
+    ]
+  },
+  "startups:adzuna:es:5962974139": {
+    "fp": "93945400df1acb2a",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "power",
+    "summary_fr": "Conception des sous-systèmes d'alimentation pour des avions stratosphériques électriques (HAPS).",
+    "fit_reasons": [
+      "✓ Adéquation forte avec le domaine aéro / systèmes électriques",
+      "✓ Localisation en Espagne (accessible citoyen UE)",
+      "⚠️ Rôle très centré sur le design hardware et cartes électroniques"
+    ]
+  },
+  "startups:adzuna:es:5961452492": {
+    "fp": "698bffad1b60dcae",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "power",
+    "summary_fr": "Développement et optimisation de convertisseurs haute tension pour propulseurs spatiaux.",
+    "fit_reasons": [
+      "✓ Excellent alignement avec l'électronique de puissance et la haute tension",
+      "✓ Startup aérospatiale innovante en Espagne",
+      "⚠️ Demande une expertise approfondie en SMPS et design matériel"
+    ]
+  },
+  "startups:adzuna:es:5984513196": {
+    "fp": "50afea380fdd3875",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Design, simulation et validation d'onduleurs de tracción pour le contrôle de moteurs électriques.",
+    "fit_reasons": [
+      "✓ Match parfait : commande moteur, onduleurs, simulation",
+      "✓ Utilisation directe des compétences en électronique de puissance et contrôle",
+      "✓ Localisation en Espagne (Donostia/San Sebastián)"
+    ]
+  },
+  "startups:adzuna:es:5954169876": {
+    "fp": "a1a1a0eb9cbc5622",
+    "keep": true,
+    "chance_pct": 72,
+    "domain_key": "power",
+    "summary_fr": "Conception et dimensionnement des convertisseurs et systèmes de puissance pour les trains régionaux chez Siemens Mobility.",
+    "fit_reasons": [
+      "✓ Parfait alignement avec l'électronique de puissance et la mobilité électrique",
+      "✓ Localisation en Espagne (UE) accessible avec un profil européen",
+      "⚠️ Poste indiqué 'Mid-level', exigeant un peu d'expérience préalable"
+    ]
+  },
+  "startups:adzuna:es:5996753246": {
+    "fp": "8e830a17f5d7e880",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "power",
+    "summary_fr": "Industrialisation et validation matérielle de l'électronique de puissance pour des motos électriques haute performance.",
+    "fit_reasons": [
+      "✓ Secteur et techno parfaits : véhicules électriques, onduleurs, moteurs",
+      "✓ Entreprise dynamique et jeune en croissance rapide à Barcelone",
+      "✓ Profil junior ENSEEIHT totalement en phase avec les besoins"
+    ]
+  },
+  "startups:adzuna:es:6010429572": {
+    "fp": "2a00873ce11e87aa",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "power",
+    "summary_fr": "Industrialisation matérielle pour les cartes de puissance des motos électriques Stark Future.",
+    "fit_reasons": [
+      "✓ Même offre que le poste précédent basé en Espagne (mobilité électrique)",
+      "✓ Adéquation forte avec le background en électronique de puissance"
+    ]
+  },
+  "startups:adzuna:es:5963023319": {
+    "fp": "eaa926810e5868f4",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Conception de convertisseurs haute tension et d'électronique de puissance pour la propulsion spatiale plasma.",
+    "fit_reasons": [
+      "✓ Bon attrait pour l'électronique de puissance et le hardware",
+      "⚠️ Mentionne explicitement la collaboration avec des ingénieurs RF et Plasma",
+      "⚠️ Exige de l'expérience en design de cartes PCB haute tension avancées"
+    ]
+  },
+  "startups:adzuna:es:5972383711": {
+    "fp": "962bb283a0ab4fa1",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de firmware et d'algorithmes de commande pour moteurs électriques chez DOGA.",
+    "fit_reasons": [
+      "✓ Correspondance exacte avec les cours d'automatique et de commande moteur (PMSM)",
+      "✓ Utilisation de C/C++ et modélisation embarquée",
+      "✓ Entreprise européenne accessible avec un bon profil junior"
+    ]
+  },
+  "startups:adzuna:es:5987711487": {
+    "fp": "771dc8734ee601a4",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "embedded",
+    "summary_fr": "Validation et automatisation des tests logiciels pour les unités de contrôle de moteurs électriques.",
+    "fit_reasons": [
+      "✓ Compétences en tests HIL/SIL et validation logicielle très appréciées",
+      "✓ Domaine direct des actionneurs et moteurs électriques",
+      "✓ Bon point d'entrée pour un jeune diplômé en Espagne"
+    ]
+  },
+  "startups:adzuna:es:6006297748": {
+    "fp": "b973518869da821c",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "power",
+    "summary_fr": "Conception de cartes électroniques et de systèmes de contrôle pour véhicules guidés autonomes et automatisation.",
+    "fit_reasons": [
+      "✓ Bon alignement avec le profil électrotechnique et la commande de systèmes mobiles.",
+      "✓ Localisation en Espagne compatible avec le niveau A2/B1 d'espagnol du candidat.",
+      "⚠️ Poste axé sur le design hardware/PCB pur, un domaine où le candidat n'a pas d'expertise senior."
+    ]
+  },
+  "startups:adzuna:at:5979847575": {
+    "fp": "0c5c28005e64bc14",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "power",
+    "summary_fr": "R&D en électronique de puissance et mécatronique au sein d'équipes pluridisciplinaires chez ABB.",
+    "fit_reasons": [
+      "✓ Solides bases en électronique de puissance et systèmes embarqués/commandes moteurs",
+      "✓ Profil junior (0-2 ans) parfaitement aligné avec les attentes d'un grand groupe pour la R&D",
+      "⚠️ Nécessite de la collaboration mécatronique (faible appétence pour la pure mécanique)"
+    ]
+  },
+  "startups:adzuna:be:5870727952": {
+    "fp": "d29b26e559500b85",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "power",
+    "summary_fr": "Développement R&D de lois de commande avancées pour convertisseurs et systèmes d'électronique de puissance chez Hitachi Energy en Belgique.",
+    "fit_reasons": [
+      "✓ Adéquation parfaite avec la spécialité NENSEEIHT (Électrotechnique, commande moteur/convertisseurs)",
+      "✓ Maîtrise de MATLAB/Simulink et de la modélisation multi-physique",
+      "✓ Localisation en Belgique (UE, aucun problème de visa pour un citoyen UE)"
+    ]
+  },
+  "startups:adzuna:be:5923396463": {
+    "fp": "2dc11e41864b70ce",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "power",
+    "summary_fr": "R&D en électronique de puissance pour les réseaux et la transition énergétique chez Hitachi en Belgique.",
+    "fit_reasons": [
+      "✓ Diplôme ENSEEIHT en électronique de puissance et conversion parfaitement aligné.",
+      "✓ Citoyen UE, localisation en Belgique idéale pour un jeune ingénieur.",
+      "⚠️ Le poste cible le matériel (hardware), demande de bien valoriser les compétences de conception."
+    ]
+  },
+  "startups:adzuna:be:5983849254": {
+    "fp": "9c29dde385b5fe37",
+    "keep": true,
+    "chance_pct": 90,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Conception et réglage des boucles de contrôle bas niveau (FOC, PMSM) pour la robotique en Belgique.",
+    "fit_reasons": [
+      "✓ Maîtrise parfaite du contrôle moteur (PMSM, FOC, boucles PID/current)",
+      "✓ Diplôme NSEEIHT (Automatique & Électronique de puissance)",
+      "✓ Citoyen UE pour un poste à Louvain (Belgique), idéal pour un junior"
+    ]
+  },
+  "startups:adzuna:be:5985625439": {
+    "fp": "8d4ab48cfea9230d",
+    "keep": true,
+    "chance_pct": 72,
+    "domain_key": "power",
+    "summary_fr": "Conception de sous-systèmes électroniques pour le spatial, incluant l'électronique de puissance et le matériel embarqué.",
+    "fit_reasons": [
+      "✓ Solides bases en électronique de puissance et systèmes embarqués (ENSEEIHT)",
+      "✓ Profil junior parfaitement accepté en Belgique (citoyen UE)",
+      "⚠️ Mentionne le hardware numérique/analogique et capteurs sans détail précis sur la commande moteur"
+    ]
+  },
+  "startups:adzuna:be:5985625493": {
+    "fp": "54d9ae5b30a14070",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "power",
+    "summary_fr": "Conception et test de logiciels embarqués et de commande pour des convertisseurs de traction ferroviaire.",
+    "fit_reasons": [
+      "✓ Parfait alignement avec l'électronique de puissance et les convertisseurs (ENSEEIHT)",
+      "✓ Localisation en Belgique (UE, citoyen UE, aucun problème de visa)",
+      "✓ Bon profil junior pour démarrer sur du logiciel de contrôle-commande"
+    ]
+  },
+  "startups:adzuna:be:5798909519": {
+    "fp": "e70679106ee40f48",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "embedded",
+    "summary_fr": "Pilotage de la conception matérielle de sous-systèmes électroniques pour vélos électriques connectés.",
+    "fit_reasons": [
+      "⚠️ Poste Senior explicitement requis (Senior Electronics Hardware Engineer)",
+      "⚠️ Demande une expertise approfondie en design de cartes et certification matériel à grande échelle"
+    ]
+  },
+  "startups:adzuna:ca:5995856054": {
+    "fp": "cca6eaa5290ba358",
+    "keep": false,
+    "chance_pct": 40,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Conception, développement et analyse de lois de commande de vol pour l'aéronautique.",
+    "fit_reasons": [
+      "✓ Solides bases en MATLAB/Simulink et théorie de la commande",
+      "⚠️ Intitulé 'Technical Expert' exigeant une expérience significative en lois de vol",
+      "⚠️ Localisation au Canada nécessitant des démarches spécifiques de visa"
+    ]
+  },
+  "startups:adzuna:ca:5748279552": {
+    "fp": "2e1e2b6bc7310bf5",
+    "keep": false,
+    "chance_pct": 38,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de lois de commande de vol (Flight Control Laws) pour avions de ligne.",
+    "fit_reasons": [
+      "✓ Compétences validées en MATLAB/Simulink et automatique",
+      "⚠️ Exige une expérience concrète sur le développement de lois de vol aéronautiques (FBW)",
+      "⚠️ Canada (hors UE, permis de travail nécessaire)"
+    ]
+  },
+  "startups:adzuna:ca:5744018908": {
+    "fp": "9396f940a1f55770",
+    "keep": false,
+    "chance_pct": 38,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Ingénierie des lois de pilotage et de commande pour systèmes avioniques.",
+    "fit_reasons": [
+      "✓ Maîtrise de MATLAB/Simulink et des systèmes dynamiques",
+      "⚠️ Requiert une expérience spécifique en lois de vol (Fly-By-Wire)",
+      "⚠️ Poste au Canada (Toronto)"
+    ]
+  },
+  "startups:adzuna:ca:5893124617": {
+    "fp": "d67a89765dff4b2f",
+    "keep": false,
+    "chance_pct": 38,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Ingénieur en commande de vol spécialisé dans la conception et la validation de lois de pilotage.",
+    "fit_reasons": [
+      "✓ Bonnes compétences en automatique et Simulink",
+      "⚠️ Expérience préalable indispensable en lois de vol (CLaws) aéronautiques",
+      "⚠️ Localisation Canada (Montréal)"
+    ]
+  },
+  "startups:adzuna:ca:5977378833": {
+    "fp": "9e1685c3fd3c66a6",
+    "keep": true,
+    "chance_pct": 72,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement et validation des lois de commande de vol en MATLAB/C++ pour l'aéronautique chez Sogeclair à Montréal.",
+    "fit_reasons": [
+      "✓ Maîtrise parfaite de MATLAB/Simulink et des approches de contrôle-commande",
+      "✓ Appétence forte pour l'aéronautique et les lois de commande",
+      "⚠️ Localisation au Canada (nécessite un processus d'immigration/permis de travail)"
+    ]
+  },
+  "startups:adzuna:ca:5992338225": {
+    "fp": "7f0454ed29f11064",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "power",
+    "summary_fr": "Conception de PCB en électronique de puissance pour des applications spatiales chez MDA Space au Canada.",
+    "fit_reasons": [
+      "✓ Bonnes bases en électronique de puissance",
+      "⚠️ Poste centré sur la conception de PCB de puissance avancée (hors cœur de cible)",
+      "⚠️ Secteur spatial militaire/stratégique au Canada (contraintes de citoyenneté/visa strictes)"
+    ]
+  },
+  "startups:adzuna:ca:6004763346": {
+    "fp": "a6e36312d27cf746",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "power",
+    "summary_fr": "Modélisation et simulation d'électronique de puissance et convertisseurs MMC pour simulateurs temps réel.",
+    "fit_reasons": [
+      "✓ Parfait alignement avec l'électronique de puissance et la modélisation multi-physique",
+      "✓ Utilisation de MATLAB/Simulink et logiciels de simulation",
+      "⚠️ Localisation au Canada (permis de travail requis)"
+    ]
+  },
+  "startups:adzuna:ca:5998968593": {
+    "fp": "804611283c4e8069",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "embedded",
+    "summary_fr": "Développement logiciel embarqué pour des convertisseurs d'électronique de puissance en environnement de labo.",
+    "fit_reasons": [
+      "✓ Compétences en électronique de puissance et programmation C/C++",
+      "✓ Travail en laboratoire sur du hardware réel (proche des affinités du candidat)",
+      "⚠️ Poste basé à Toronto, Canada (exige un permis de travail local)"
+    ]
+  },
+  "startups:adzuna:ca:5998997843": {
+    "fp": "57f0350f37e0c4e3",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "embedded",
+    "summary_fr": "Développement logiciel embarqué pour des systèmes d'électronique de puissance à Toronto.",
+    "fit_reasons": [
+      "✓ Compétences en électronique de puissance et programmation C/C++",
+      "✓ Travail en laboratoire sur du hardware réel",
+      "⚠️ Poste basé à Toronto, Canada (exige un permis de travail local)"
+    ]
+  },
+  "startups:adzuna:ca:6005260540": {
+    "fp": "6b5a2cacc59ee733",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "power",
+    "summary_fr": "Modélisation, simulation et test de modèles d'électronique de puissance (convertisseurs MMC) en temps réel.",
+    "fit_reasons": [
+      "✓ Solides compétences en modélisation et électronique de puissance",
+      "✓ Correspondance technique idéale avec les compétences MATLAB/Simulink",
+      "⚠️ Localisation au Canada (nécessite un permis de travail)"
+    ]
+  },
+  "startups:adzuna:ca:6005257236": {
+    "fp": "564fead4d5cf5b12",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "power",
+    "summary_fr": "Conception, prototypage et test de dispositifs électromécaniques et systèmes de contrôle à Waterloo (Canada).",
+    "fit_reasons": [
+      "✓ Compétences en électrotechnique et contrôle bien alignées",
+      "⚠️ Poste situé au Canada (problématique de visa pour un junior UE)",
+      "⚠️ Orientation mécatronique / hardware globale potentiellement éloignée de la pure commande moteur/système"
     ]
   }
 }
