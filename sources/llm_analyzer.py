@@ -13,9 +13,10 @@ from typing import Any
 from .http_client import http_request, redact_secrets
 from .models import JobOffer, clean_ws
 
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+FALLBACK_GEMINI_MODELS = ("gemini-3-flash-preview", "gemini-3.5-flash")
 GEMINI_ENDPOINT_TPL = (
-    "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 )
 
 # Strictly anonymous technical profile (zero PII — safe for public repositories)
@@ -75,6 +76,18 @@ def save_llm_cache(path: Path, cache: dict[str, dict[str, Any]]) -> None:
     path.write_text(json.dumps(dict(items), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _extract_json_payload(text: str) -> dict[str, Any]:
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        lines = cleaned.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        cleaned = "\n".join(lines).strip()
+    return json.loads(cleaned)
+
+
 def _call_gemini_batch(
     batch: list[JobOffer],
     api_key: str,
@@ -107,15 +120,36 @@ def _call_gemini_batch(
             "responseMimeType": "application/json",
         },
     }
-    url = GEMINI_ENDPOINT_TPL.format(model=model, api_key=api_key)
-    raw = http_request(
-        url,
-        method="POST",
-        headers={"Content-Type": "application/json"},
-        data=json.dumps(body).encode("utf-8"),
-        timeout=45,
-        max_retries=3,
-    )
+    encoded = json.dumps(body).encode("utf-8")
+    headers = {
+        "Content-Type": "application/json",
+        "x-goog-api-key": api_key,
+    }
+
+    candidate_models = [model] + [m for m in FALLBACK_GEMINI_MODELS if m != model]
+    last_exc: Exception | None = None
+    raw = b""
+    for m in candidate_models:
+        url = GEMINI_ENDPOINT_TPL.format(model=m)
+        try:
+            raw = http_request(
+                url,
+                method="POST",
+                headers=headers,
+                data=encoded,
+                timeout=45,
+                max_retries=3,
+            )
+            break
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in {404, 429, 503}:
+                continue
+            raise
+    else:
+        if last_exc is not None:
+            raise last_exc
+
     resp = json.loads(raw.decode("utf-8"))
     text = (
         resp.get("candidates", [{}])[0]
@@ -123,7 +157,7 @@ def _call_gemini_batch(
         .get("parts", [{}])[0]
         .get("text", "")
     )
-    parsed = json.loads(text)
+    parsed = _extract_json_payload(text)
     out: dict[str, dict[str, Any]] = {}
     for item in parsed.get("results") or []:
         if isinstance(item, dict) and item.get("uid"):

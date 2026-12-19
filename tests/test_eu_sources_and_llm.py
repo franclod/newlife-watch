@@ -82,6 +82,10 @@ def test_llm_analyzer_uses_cache_and_never_reanalyzes_unchanged_offer(tmp_path: 
         assert res1["eu:test:1"]["chance_pct"] == 88
         assert res1["eu:test:1"]["fp"] == content_fingerprint(o1)
         assert mock_http.call_count == 1
+        called_url = mock_http.call_args.args[0]
+        called_headers = mock_http.call_args.kwargs["headers"]
+        assert "fake-test-key" not in called_url
+        assert called_headers["x-goog-api-key"] == "fake-test-key"
 
         # Second run with identical offer must hit cache and make ZERO API calls!
         res2, hits2, new2 = analyze_offers_with_llm([o1], cache_file)
@@ -89,3 +93,39 @@ def test_llm_analyzer_uses_cache_and_never_reanalyzes_unchanged_offer(tmp_path: 
         assert new2 == 0
         assert res2["eu:test:1"]["summary_fr"].startswith("Conception")
         assert mock_http.call_count == 1
+
+
+def test_llm_analyzer_falls_back_to_secondary_model_on_404(tmp_path: Path, make_offer, monkeypatch):
+    import io
+    import urllib.error
+
+    cache_file = tmp_path / "llm_cache.json"
+    o1 = make_offer(uid="eu:test:fallback", title="Motor Control Engineer", location="Munich, Germany")
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-test-key")
+
+    err_404 = urllib.error.HTTPError("https://generativelanguage.googleapis.com/v1beta/models/old", 404, "Not Found", {}, io.BytesIO(b"{}"))
+    ok_resp = json.dumps({
+        "candidates": [{
+            "content": {
+                "parts": [{
+                    "text": json.dumps({
+                        "results": [{
+                            "uid": "eu:test:fallback",
+                            "keep": True,
+                            "chance_pct": 91,
+                            "domain_key": "auto_simulink",
+                            "summary_fr": "Commande moteur PMSM en Simulink.",
+                            "fit_reasons": ["✓ CV : Commande moteur PMSM"],
+                        }]
+                    })
+                }]
+            }
+        }]
+    }).encode("utf-8")
+
+    with patch("sources.llm_analyzer.http_request", side_effect=[err_404, ok_resp]) as mock_http:
+        res, hits, new = analyze_offers_with_llm([o1], cache_file)
+        assert hits == 0
+        assert new == 1
+        assert res["eu:test:fallback"]["chance_pct"] == 91
+        assert mock_http.call_count == 2

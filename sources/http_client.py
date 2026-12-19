@@ -12,11 +12,15 @@ from typing import Any
 DEFAULT_USER_AGENT = "NewLifeWatch/2.0 (+https://github.com/franclod/newlife-watch)"
 TRANSIENT_HTTP_CODES = {429, 500, 502, 503, 504}
 _TOKEN_RE = re.compile(r"(bot)([0-9]+:[A-Za-z0-9_-]+)")
+_QUERY_SECRET_RE = re.compile(r"([?&](?:key|api_key|app_key|token|secret)=)([^&\s\"']+)", re.IGNORECASE)
+_GOOGLE_KEY_RE = re.compile(r"\b(?:AIza[A-Za-z0-9_-]{20,}|AQ\.[A-Za-z0-9_-]{20,})\b")
 
 
 def redact_secrets(text: str) -> str:
-    """Strip Telegram bot tokens from error messages or URLs before logging."""
-    return _TOKEN_RE.sub(r"\1<REDACTED>", str(text or ""))
+    """Strip Telegram bot tokens and API keys from error messages or URLs before logging."""
+    cleaned = _TOKEN_RE.sub(r"\1<REDACTED>", str(text or ""))
+    cleaned = _QUERY_SECRET_RE.sub(r"\1<REDACTED>", cleaned)
+    return _GOOGLE_KEY_RE.sub("<REDACTED_KEY>", cleaned)
 
 
 def _parse_retry_after(exc: urllib.error.HTTPError, default_wait: float) -> float:

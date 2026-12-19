@@ -65,6 +65,17 @@ def test_redact_secrets_strips_telegram_bot_token():
     assert "bot<REDACTED>" in sanitized
 
 
+def test_redact_secrets_strips_query_and_google_api_keys():
+    leaked_url = "https://generativelanguage.googleapis.com/v1beta/models/x?key=AQ.FakeSecretKey1234567890abcd&app_key=my_adzuna_secret"
+    sanitized = redact_secrets(leaked_url)
+    assert "FakeSecretKey" not in sanitized
+    assert "my_adzuna_secret" not in sanitized
+    assert "key=<REDACTED>" in sanitized
+    assert "app_key=<REDACTED>" in sanitized
+    assert "<REDACTED_KEY>" in redact_secrets("Error with AIzaSyFakeExampleKey1234567890abcdef")
+    assert "<REDACTED_KEY>" in redact_secrets("Error with AQ.Ab8FakeExampleKey1234567890abcdef")
+
+
 def test_send_telegram_message_honors_429_retry_after_then_succeeds():
     err_body = json.dumps({"ok": False, "error_code": 429, "parameters": {"retry_after": 3}}).encode("utf-8")
     http_429 = urllib.error.HTTPError(
