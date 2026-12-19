@@ -72,7 +72,7 @@ jobs:
       - name: Run backend anti-regression tests
         run: |
           pip install --quiet pytest
-          pytest -q
+          python3 -m pytest -q
 
       - name: Run job watch
         env:
