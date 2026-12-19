@@ -170,7 +170,7 @@ def analyze_offers_with_llm(
     cache_path: Path,
     *,
     batch_size: int = 6,
-    max_new_per_run: int = 60,
+    max_new_per_run: int = 150,
     model: str | None = None,
 ) -> tuple[dict[str, dict[str, Any]], int, int]:
     """Evaluate uncached offers using Gemini API if GEMINI_API_KEY is configured.
@@ -203,7 +203,16 @@ def analyze_offers_with_llm(
     for i in range(0, len(capped), batch_size):
         batch = capped[i : i + batch_size]
         try:
-            verdicts = _call_gemini_batch(batch, api_key=api_key, model=model_name)
+            try:
+                verdicts = _call_gemini_batch(batch, api_key=api_key, model=model_name)
+            except ValueError:
+                # Malformed JSON from the model: retry each offer individually
+                verdicts = {}
+                for single in batch:
+                    try:
+                        verdicts.update(_call_gemini_batch([single], api_key=api_key, model=model_name))
+                    except ValueError:
+                        print(f"[WARN] Gemini réponse illisible pour {single.uid}, ignorée ce jour.")
             for o in batch:
                 v = verdicts.get(o.uid)
                 if not v:
