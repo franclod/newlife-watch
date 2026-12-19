@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from .models import JobOffer, strip_accents
 
 US_ITAR_OR_DEFENSE_COMPANIES = (
@@ -10,23 +12,50 @@ US_ITAR_OR_DEFENSE_COMPANIES = (
     "shield ai", "saronic", "archer",
 )
 
+_ITAR_OR_NO_SPONSOR_RE = re.compile(
+    r"\b(itar|u\.?s\.?\s*person|us\s+citizen|export\s+control|ear\s+regulated|"
+    r"security\s+clearance|active\s+clearance|without\s+(?:visa\s+)?sponsorship|"
+    r"not\s+(?:able|eligible)\s+to\s+sponsor|no\s+visa\s+sponsorship|"
+    r"cannot\s+sponsor)\b",
+    re.I,
+)
+
+_PHD_REQUIRED_RE = re.compile(
+    r"\b(ph\.?d\.?\s+(?:is\s+)?required|must\s+hold\s+a\s+ph\.?d|doctorate\s+required|"
+    r"ph\.?d\.?\s+in\s+[a-z\s]{3,35}\s+required)\b",
+    re.I,
+)
+
+_FPGA_REQUIRED_IN_BODY_RE = re.compile(
+    r"\b(required|must\s+have|strong|proficiency|hands-on|experience\s+(?:with|in))[^.\n]{0,45}"
+    r"\b(fpga|vhdl|verilog|systemverilog|vivado|rtl\s+design)\b",
+    re.I,
+)
+
+_MID_EXP_4Y_RE = re.compile(
+    r"(?<![0-3]-)(?<![0-3] to )\b4\+\s*(?:years?|ans)\b[^.\n]{0,45}\b(?:experience|industry|d'experience)\b",
+    re.I,
+)
+
 
 def compute_compatibility(
     o: JobOffer,
     zone: str,
     dom_keys: set[str],
 ) -> tuple[int, list[str]]:
-    """Estimate realistic match & hiring probability (12-95%) from CV profile + eligibility.
+    """Estimate realistic match & hiring probability (12-95%) from full description + CV profile + eligibility.
 
-    Enforces strict separation between Control Theory (Automatique / Motor Control / Simulink)
-    and Industrial PLC Automation (kept only on French Islands / ZNI), and caps offers that
-    explicitly require hard skills absent from the CV (FPGA/VHDL, RF/microwave, pure fluid/CAD).
+    Reads the full offer description (`o.description`) when available to detect hidden blockers:
+    ITAR / US Person / no visa sponsorship clauses, mandatory FPGA/VHDL, PhD requirements,
+    and off-discipline mechanical/fluid requirements.
     """
     reasons: list[str] = []
     title_low = strip_accents(o.title)
     comp_low = strip_accents(o.company)
     tag_low = strip_accents(o.company_tag)
     loc_low = strip_accents(o.location)
+    body_low = strip_accents(o.description or o.summary)
+    full_low = f"{title_low}\n{body_low}\n{strip_accents(' '.join(o.matched_keywords))}"
 
     # 1. Direct CV skill fit (up to 45 pts) — STRICT separation between Automatique and PLC!
     cv_pts = 0
@@ -56,8 +85,9 @@ def compute_compatibility(
     if cv_hits:
         reasons.append(f"✓ CV : {' + '.join(cv_hits[:2])}")
 
-    # 2. Visa / administrative accessibility (up to 30 pts, or negative for US ITAR/H-1B)
+    # 2. Visa / administrative accessibility (reads actual ITAR/no-sponsor clauses from full description!)
     visa_pts = 0
+    has_itar_or_no_sponsor = bool(_ITAR_OR_NO_SPONSOR_RE.search(body_low))
     if o.track == "islands":
         visa_pts = 30
         reasons.append("✓ Territoire FR (0 visa)")
@@ -67,16 +97,23 @@ def compute_compatibility(
     elif o.track == "eu":
         visa_pts = 26
         reasons.append("✓ État membre UE / Recherche (0 visa)")
+    elif any(c in loc_low for c in ("united kingdom", "royaume-uni", ", uk", "(uk)", "london", "londres", "manchester", "cambridge, uk")):
+        visa_pts = 10
+        reasons.append("~ Visa UK requis (Skilled Worker)")
     elif zone == "🇪🇺 Europe & Institutions":
         visa_pts = 24
         reasons.append("✓ Europe (accès facile)")
-    elif any(c in loc_low for c in ("canada", "montreal", "toronto", "australie", "australia", "brisbane", "sydney", "singapour", "singapore", "uk", "london")):
+    elif any(c in loc_low for c in ("canada", "montreal", "toronto", "australie", "australia", "brisbane", "sydney", "singapour", "singapore")):
         visa_pts = 10
         reasons.append("~ Visa requis (PVT / sponsor possible)")
     elif zone == "🌎 Amérique du Nord":
-        if any(k in comp_low for k in US_ITAR_OR_DEFENSE_COMPANIES) or ("helsing" in comp_low and "washington" in loc_low):
-            visa_pts = -24
-            reasons.append("⚠️ Visa US + ITAR probable")
+        if (
+            has_itar_or_no_sponsor
+            or any(k in comp_low for k in US_ITAR_OR_DEFENSE_COMPANIES)
+            or ("helsing" in comp_low and "washington" in loc_low)
+        ):
+            visa_pts = -26
+            reasons.append("⚠️ Visa US + ITAR / Sans sponsorship")
         else:
             visa_pts = -12
             reasons.append("⚠️ Visa US (H-1B difficile junior)")
@@ -96,23 +133,34 @@ def compute_compatibility(
         reasons.append("✓ Niveau Jeune Ingénieur")
     elif " ii" in title_low or "expert" in title_low:
         level_pts = 4
+    elif _MID_EXP_4Y_RE.search(body_low):
+        level_pts = 2
+        reasons.append("⚠️ Demande 4+ ans d'XP dans la fiche")
     else:
         level_pts = 10
 
-    # 4. Missing CV skill gaps (HONEST reality check + realistic ceiling on blockers)
+    # 4. Missing CV skill gaps (HONEST reality check on BOTH title and full description!)
     gap_pts = 0
     chance_cap = 95
-    full_low = strip_accents(f"{o.title} {o.summary} {' '.join(o.matched_keywords)}")
 
     if any(w in title_low for w in ("fpga", "vhdl", "verilog", "asic", "rtl")):
         gap_pts -= 34
         chance_cap = min(chance_cap, 35)
         reasons.append("⚠️ Exige FPGA/VHDL (absent du CV)")
+    elif _FPGA_REQUIRED_IN_BODY_RE.search(body_low) and "auto_simulink" not in dom_keys and "power" not in dom_keys:
+        gap_pts -= 26
+        chance_cap = min(chance_cap, 42)
+        reasons.append("⚠️ Exige FPGA/VHDL (détecté dans la fiche)")
 
     if any(w in title_low for w in ("rf ", "radio frequency", "microwave", "antenna", "sy-rf")):
         gap_pts -= 30
         chance_cap = min(chance_cap, 35)
         reasons.append("⚠️ Exige RF/Hyperfréquences (absent du CV)")
+
+    if _PHD_REQUIRED_RE.search(body_low):
+        gap_pts -= 18
+        chance_cap = min(chance_cap, 45)
+        reasons.append("⚠️ Doctorat (PhD) exigé dans la fiche")
 
     if any(w in title_low for w in ("pcb", "hardware reliability", "hardware engineer")) and "power" not in dom_keys and "auto_simulink" not in dom_keys:
         gap_pts -= 24
@@ -139,7 +187,6 @@ def compute_compatibility(
     if any(w in tag_low for w in ("startup", "tpe", "pme", "scale-up")):
         extra_pts += 4
 
-    # Small technical-score nudge (0-4 pts) to break ties cleanly
     nudge = min(4, max(0, (o.score - 30) // 20))
     chance = max(12, min(chance_cap, cv_pts + visa_pts + level_pts + gap_pts + extra_pts + nudge))
     return int(chance), reasons[:4]

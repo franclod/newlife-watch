@@ -190,7 +190,8 @@ def fetch_vie_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[JobO
                 duration_or_contract=dur_txt,
                 matched_keywords=matched[:6],
                 warnings=lang_warnings,
-                summary=clean_ws(desc)[:180],
+                summary=clean_ws(desc)[:220],
+                description=clean_ws(body),
             )
         )
 

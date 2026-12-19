@@ -25,10 +25,38 @@ class ProfileScorer:
             ("Espagnol courant requis", re.compile(r"(espagnol|spanish)[^.\n]{0,35}(courant|bilingue|fluent|native|required|indispensable|c1|c2)", re.I)),
             ("Néerlandais requis", re.compile(r"(neerlandais|dutch)[^.\n]{0,35}(courant|bilingue|fluent|native|required|indispensable)", re.I)),
         ]
+        # Detects explicit candidate experience floors >= 5 years on whitespace-normalized text
+        # while keeping junior ranges like "2-5 years", "3 to 5 years", or "2-6 ans"
+        self.senior_exp_patterns = [
+            re.compile(
+                r"(?<![0-4]-)(?<![0-4] - )(?<![0-4] to )(?<![0-4] a )(?<![0-4]/)"
+                r"\b(?:minimum (?:of )?|at least |au moins )?(?:[5-9]|1[0-5])\+\s*(?:years?|ans)\b"
+                r"[^.\n]{0,60}\b(?:experience|industry|professional|design|engineering|development|proven|hands-on|d'experience)\b",
+                re.I,
+            ),
+            re.compile(
+                r"\b(?:minimum (?:of )?|at least |au moins )(?:[5-9]|1[0-5])\+?\s*(?:years?|ans)\b"
+                r"[^.\n]{0,60}\b(?:experience|industry|professional|engineering|d'experience)\b",
+                re.I,
+            ),
+            re.compile(
+                r"\b(?:experience|d'experience)[^.\n]{0,30}"
+                r"(?:minimum (?:de |of )?|at least |au moins )(?:[5-9]|1[0-5])\+?\s*(?:years?|ans)\b",
+                re.I,
+            ),
+        ]
 
     def is_excluded_title(self, title: str) -> bool:
         t = strip_accents(title)
         return any(p.search(t) for p in self.exclude_title)
+
+    def requires_senior_experience(self, body: str) -> bool:
+        """Return True if the full job description explicitly requires >= 5 years minimum experience."""
+        if not body:
+            return False
+        norm = re.sub(r"[–—]", "-", strip_accents(body))
+        norm = re.sub(r"\s+", " ", norm)
+        return any(p.search(norm) for p in self.senior_exp_patterns)
 
     def detect_plc_signals(self, title: str, body: str = "") -> list[str]:
         full_norm = strip_accents(f"{title}\n{body}")

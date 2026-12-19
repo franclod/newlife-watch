@@ -136,6 +136,7 @@ def export_web_app_json(
             "duration_or_contract": o.duration_or_contract,
             "matched_keywords": o.matched_keywords,
             "warnings": o.warnings,
+            "desc_chars": len(o.description),
             "first_seen": seen.get(o.uid, now_iso),
         })
     path.parent.mkdir(parents=True, exist_ok=True)

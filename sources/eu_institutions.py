@@ -1,4 +1,4 @@
-"""Track 3: European institutions & research organizations (CERN, ESA, EASA, EPSO)."""
+"""Track 3: European institutions & research organizations (CERN, ESA, EASA, EPSO) with full descriptions."""
 
 from __future__ import annotations
 
@@ -6,9 +6,10 @@ import html as html_lib
 import json
 import re
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
-from .models import JobOffer, clean_ws, http_get, strip_accents
+from .models import JobOffer, clean_ws, http_get, strip_accents, strip_html
 from .scorer import ProfileScorer
 
 
@@ -22,7 +23,7 @@ EU_TECH_TITLE_RE = re.compile(
 
 
 def _fetch_cern_detail_text(pid: str) -> str:
-    """Fetch full CERN SmartRecruiters job description to distinguish Control Theory/Power from PLC/cabinets."""
+    """Fetch full CERN SmartRecruiters job description + qualifications + additional info."""
     try:
         raw = http_get(
             f"https://api.smartrecruiters.com/v1/companies/CERN/postings/{pid}",
@@ -34,14 +35,12 @@ def _fetch_cern_detail_text(pid: str) -> str:
         parts = [
             (sec.get("jobDescription") or {}).get("text") or "",
             (sec.get("qualifications") or {}).get("text") or "",
+            (sec.get("additionalInformation") or {}).get("text") or "",
         ]
-        txt = re.sub(r"<[^>]+>", " ", " ".join(parts))
-        return clean_ws(html_lib.unescape(txt))
-    except (urllib.error.URLError, json.JSONDecodeError):
+        return strip_html("\n".join(parts))
+    except (urllib.error.URLError, RuntimeError, json.JSONDecodeError):
         return ""
 
-
-from concurrent.futures import ThreadPoolExecutor
 
 def _fetch_cern(min_score: int, scorer: ProfileScorer) -> list[JobOffer]:
     results: list[JobOffer] = []
@@ -55,7 +54,7 @@ def _fetch_cern(min_score: int, scorer: ProfileScorer) -> list[JobOffer]:
                 headers={"Accept": "application/json"},
             )
             data = json.loads(body)
-        except (urllib.error.URLError, json.JSONDecodeError):
+        except (urllib.error.URLError, RuntimeError, json.JSONDecodeError):
             break
 
         items = data.get("content") or []
@@ -72,8 +71,6 @@ def _fetch_cern(min_score: int, scorer: ProfileScorer) -> list[JobOffer]:
         if not items or offset >= int(data.get("totalFound") or 0):
             break
 
-    # Fetch full CERN job descriptions concurrently (~1-2s total) to cleanly separate
-    # Control Theory / Power Electronics / FPGA R&D from PLC / Siemens S7 / electrical cabinets!
     pids = [str(c.get("id")) for c in candidates]
     with ThreadPoolExecutor(max_workers=8) as pool:
         details = dict(zip(pids, pool.map(_fetch_cern_detail_text, pids)))
@@ -87,9 +84,8 @@ def _fetch_cern(min_score: int, scorer: ProfileScorer) -> list[JobOffer]:
 
         plc_hits = scorer.detect_plc_signals(title, detail_txt)
         tech_score, matched, warnings = scorer.score_text(
-            title, f"{dept} {exp} {detail_txt}", penalize_plc=True
+            title, f"{dept}\n{exp}\n{detail_txt}", penalize_plc=True
         )
-        # Strictly reject Siemens S7 / TIA Portal / PLC-based industrial automation roles at CERN
         if any(k in plc_hits for k in ("siemens s7", "s7-1500", "s7-1200", "tia portal", "unicos", "plc-based")):
             continue
         if plc_hits and not any(
@@ -109,6 +105,10 @@ def _fetch_cern(min_score: int, scorer: ProfileScorer) -> list[JobOffer]:
             or "junior" in title.lower()
             or "early career" in exp.lower()
         ) else 0
+        # Only reject senior-experience body text when NOT explicitly a CERN graduate/early-career posting
+        if not early_bonus and scorer.requires_senior_experience(detail_txt):
+            continue
+
         total = tech_score + early_bonus
         if total < min_score:
             continue
@@ -132,11 +132,27 @@ def _fetch_cern(min_score: int, scorer: ProfileScorer) -> list[JobOffer]:
                 duration_or_contract=clean_ws((item.get("typeOfEmployment") or {}).get("label") or ""),
                 matched_keywords=matched[:6],
                 warnings=warnings,
-                summary=detail_txt[:220],
+                summary=clean_ws(detail_txt)[:220],
+                description=detail_txt,
             )
         )
 
     return results
+
+
+def _fetch_successfactors_detail(url: str) -> str:
+    """Fetch full job description from a SuccessFactors offer page (ESA / EASA)."""
+    try:
+        page = http_get(url, timeout=12)
+        m = re.search(r'<span[^>]+class="[^"]*jobdescription[^"]*"[^>]*>(.*?)</span>', page, re.I | re.S)
+        if m:
+            return strip_html(m.group(1))
+        m2 = re.search(r'<div[^>]+class="[^"]*jobdescription[^"]*"[^>]*>(.*?)</div>', page, re.I | re.S)
+        if m2:
+            return strip_html(m2.group(1))
+        return strip_html(page)[:8000]
+    except (urllib.error.URLError, RuntimeError):
+        return ""
 
 
 def _fetch_successfactors_site(
@@ -149,10 +165,11 @@ def _fetch_successfactors_site(
     results: list[JobOffer] = []
     try:
         page = http_get(f"{base_url}/search/?q=")
-    except urllib.error.URLError:
+    except (urllib.error.URLError, RuntimeError):
         return results
 
     seen: set[str] = set()
+    candidates: list[tuple[str, str, str, str]] = []
     for path, raw_title in re.findall(r'href="(/job/[^"]+)"[^>]*>([^<]+)<', page):
         title = clean_ws(html_lib.unescape(raw_title))
         if not title or path in seen:
@@ -170,9 +187,20 @@ def _fetch_successfactors_site(
         loc = city_match.group(1) if city_match else "Europe"
         id_match = re.search(r"/(\d+)/?$", path)
         jid = id_match.group(1) if id_match else path
+        candidates.append((jid, title, loc, f"{base_url}{path}"))
 
-        tech_score, matched, warnings = scorer.score_text(title, f"{org_name} aerospace space engineering")
+    urls = [c[3] for c in candidates]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        details = dict(zip(urls, pool.map(_fetch_successfactors_detail, urls)))
+
+    for jid, title, loc, url in candidates:
+        t_low = title.lower()
+        detail_txt = details.get(url, "")
+        body = f"{org_name} aerospace space engineering\n{detail_txt}"
+        tech_score, matched, warnings = scorer.score_text(title, body, penalize_plc=True)
         ygt_bonus = 15 if any(w in t_low for w in ("ygt", "young graduate", "junior", "graduate")) else 0
+        if not ygt_bonus and scorer.requires_senior_experience(detail_txt):
+            continue
         total = tech_score + ygt_bonus
         if total < min_score:
             continue
@@ -186,11 +214,13 @@ def _fetch_successfactors_site(
                 title=title,
                 company=org_name,
                 location=loc,
-                url=f"{base_url}{path}",
+                url=url,
                 score=total,
                 company_tag=f"Agence Européenne ({org_name})",
                 matched_keywords=matched[:6],
                 warnings=warnings,
+                summary=clean_ws(detail_txt)[:220],
+                description=detail_txt,
             )
         )
 
@@ -202,7 +232,7 @@ def _fetch_epso(always_include_ad: bool) -> list[JobOffer]:
     results: list[JobOffer] = []
     try:
         page = http_get("https://eu-careers.europa.eu/en/job-opportunities/open-for-application")
-    except urllib.error.URLError:
+    except (urllib.error.URLError, RuntimeError):
         return results
 
     seen: set[str] = set()

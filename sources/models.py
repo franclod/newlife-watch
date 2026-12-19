@@ -1,17 +1,26 @@
-"""Shared data model, HTTP helper, and scoring utilities for job_watch_bot."""
+"""Shared data model, HTML/JSON-LD extraction, and resilient HTTP utilities."""
 
 from __future__ import annotations
 
+import html as html_lib
 import json
 import re
 import unicodedata
-import urllib.request
 from dataclasses import dataclass, field
 from typing import Any
+
+from .http_client import http_request
 
 USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+_SCRIPT_STYLE_RE = re.compile(r"<(script|style)\b[^>]*>.*?</\1>", re.I | re.S)
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+_JSONLD_RE = re.compile(
+    r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+    re.I | re.S,
 )
 
 
@@ -26,13 +35,47 @@ def clean_ws(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "")).strip()
 
 
+def strip_html(raw: str) -> str:
+    """Convert raw or HTML-escaped markup (e.g. Greenhouse/Ashby/JSON-LD) into clean plain text."""
+    if not raw:
+        return ""
+    # Unescape twice to handle double-encoded API payloads such as Greenhouse content
+    txt = html_lib.unescape(html_lib.unescape(str(raw)))
+    txt = _SCRIPT_STYLE_RE.sub(" ", txt)
+    txt = re.sub(r"<(br|p|div|li|h[1-6]|tr)\b[^>]*>", "\n", txt, flags=re.I)
+    txt = _HTML_TAG_RE.sub(" ", txt)
+    txt = html_lib.unescape(txt)
+    lines = [clean_ws(line) for line in txt.splitlines()]
+    return "\n".join(line for line in lines if line)
+
+
+def extract_jobposting_jsonld(page_html: str) -> dict[str, Any]:
+    """Extract schema.org JobPosting JSON-LD object from an offer page if present."""
+    for raw_block in _JSONLD_RE.findall(page_html or ""):
+        try:
+            obj = json.loads(raw_block.strip())
+        except json.JSONDecodeError:
+            continue
+        candidates = obj if isinstance(obj, list) else [obj]
+        for item in candidates:
+            if not isinstance(item, dict):
+                continue
+            if item.get("@type") == "JobPosting":
+                return item
+            graph = item.get("@graph")
+            if isinstance(graph, list):
+                for node in graph:
+                    if isinstance(node, dict) and node.get("@type") == "JobPosting":
+                        return node
+    return {}
+
+
 def http_get(url: str, headers: dict[str, str] | None = None, timeout: int = 18) -> str:
     hdrs = {"User-Agent": USER_AGENT}
     if headers:
         hdrs.update(headers)
-    req = urllib.request.Request(url, headers=hdrs)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
+    raw = http_request(url, method="GET", headers=hdrs, timeout=timeout, max_retries=3)
+    return raw.decode("utf-8", errors="ignore")
 
 
 def http_post_json(
@@ -49,9 +92,8 @@ def http_post_json(
     if headers:
         hdrs.update(headers)
     data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers=hdrs)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    raw = http_request(url, method="POST", headers=hdrs, data=data, timeout=timeout, max_retries=3)
+    return json.loads(raw.decode("utf-8"))
 
 
 def compile_kw(keyword: str) -> re.Pattern[str]:
@@ -80,3 +122,4 @@ class JobOffer:
     matched_keywords: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     summary: str = ""
+    description: str = ""   # Full plain-text job description + qualifications analyzed by scorer & matcher
