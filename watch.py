@@ -34,6 +34,7 @@ from notifier_telegram import (
 )
 from sources.eu_institutions import fetch_eu_institution_offers
 from sources.islands_zni import fetch_island_offers
+from sources.llm_analyzer import analyze_offers_with_llm
 from sources.matcher import US_ITAR_OR_DEFENSE_COMPANIES, compute_compatibility
 from sources.models import JobOffer, strip_accents
 from sources.scorer import ProfileScorer
@@ -98,18 +99,37 @@ def export_web_app_json(
     offers: list[JobOffer],
     seen: dict[str, str],
     path: Path,
+    llm_results: dict[str, dict[str, Any]] | None = None,
 ) -> None:
     """Write structured JSON feed (schema v2) for the multi-tab NewLife Mini App."""
     now_iso = datetime.now(timezone.utc).isoformat()
+    llm_map = llm_results or {}
     payload_jobs = []
     by_track: dict[str, int] = defaultdict(int)
     by_zone: dict[str, int] = defaultdict(int)
     top_match_70 = 0
+    ai_verified_count = 0
 
     for o in sorted(offers, key=lambda x: (-x.score, strip_accents(x.location))):
         primary_dom, hashtags, dom_keys = classify_domains(o)
         zone = classify_zone(o)
         chance_pct, fit_reasons = compute_compatibility(o, zone, dom_keys)
+
+        ai = llm_map.get(o.uid)
+        summary_fr = ""
+        ai_verified = False
+        if ai:
+            if not ai.get("keep", True):
+                continue
+            chance_pct = int(ai.get("chance_pct", chance_pct))
+            if ai.get("fit_reasons"):
+                fit_reasons = list(ai["fit_reasons"])
+            if ai.get("domain_key"):
+                dom_keys = set(dom_keys) | {str(ai["domain_key"])}
+            summary_fr = str(ai.get("summary_fr") or "")
+            ai_verified = True
+            ai_verified_count += 1
+
         by_track[o.track] += 1
         by_zone[zone] += 1
         if chance_pct >= 70:
@@ -131,6 +151,8 @@ def export_web_app_json(
             "score": o.score,
             "chance_pct": chance_pct,
             "fit_reasons": fit_reasons,
+            "summary_fr": summary_fr,
+            "ai_verified": ai_verified,
             "compensation": o.compensation,
             "remote": o.remote,
             "duration_or_contract": o.duration_or_contract,
@@ -148,6 +170,7 @@ def export_web_app_json(
             "by_track": dict(sorted(by_track.items())),
             "by_zone": dict(sorted(by_zone.items())),
             "top_match_70_plus": top_match_70,
+            "ai_verified": ai_verified_count,
         },
         "jobs": payload_jobs,
     }
@@ -242,6 +265,11 @@ def main() -> int:
         action="store_true",
         help="Envoie un message même si 0 nouvelle offre est trouvée.",
     )
+    parser.add_argument(
+        "--no-llm",
+        action="store_true",
+        help="Désactive l'étage d'analyse sémantique Gemini même si GEMINI_API_KEY est présent.",
+    )
     args = parser.parse_args()
 
     config: dict[str, Any] = json.loads(args.config.read_text(encoding="utf-8"))
@@ -294,7 +322,21 @@ def main() -> int:
         if o.uid not in unique_by_uid or o.score > unique_by_uid[o.uid].score:
             unique_by_uid[o.uid] = o
 
-    filtered_offers = list(unique_by_uid.values())
+    # Optional Stage-2 semantic AI evaluation (uses state/llm_cache.json; activates when GEMINI_API_KEY is set)
+    llm_results: dict[str, dict[str, Any]] = {}
+    if not args.no_llm:
+        llm_results, cache_hits, newly_ai = analyze_offers_with_llm(
+            list(unique_by_uid.values()),
+            base_dir / "state" / "llm_cache.json",
+        )
+        if cache_hits or newly_ai:
+            print(f"[AI] Analyse sémantique : {newly_ai} nouvelles analysées, {cache_hits} en cache.")
+
+    # Filter out offers explicitly rejected by semantic AI (keep=False)
+    filtered_offers = [
+        o for o in unique_by_uid.values()
+        if llm_results.get(o.uid, {}).get("keep", True)
+    ]
     if args.domain and args.domain != "all":
         filtered_offers = [
             o for o in filtered_offers if args.domain in classify_domains(o)[2]
@@ -315,7 +357,12 @@ def main() -> int:
         now_iso_pre = datetime.now(timezone.utc).isoformat()
         for uid in unique_by_uid:
             seen.setdefault(uid, now_iso_pre)
-        export_web_app_json(list(unique_by_uid.values()), seen, base_dir / "docs" / "jobs.json")
+        export_web_app_json(
+            list(unique_by_uid.values()),
+            seen,
+            base_dir / "docs" / "jobs.json",
+            llm_results=llm_results,
+        )
         print(f"Flux Web App mis à jour : {base_dir / 'docs' / 'jobs.json'}")
 
     to_send = select_balanced_top(new_offers, max_alerts=max_alerts)

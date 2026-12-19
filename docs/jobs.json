@@ -1,72 +1,25 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T15:20:56.103680+00:00",
-  "count": 98,
+  "generated_at": "2026-12-19T15:41:38.789823+00:00",
+  "count": 81,
   "stats": {
     "by_track": {
       "eu": 7,
       "islands": 1,
-      "startups": 88,
+      "startups": 71,
       "vie": 2
     },
     "by_zone": {
-      "🇪🇺 Europe & Institutions": 31,
-      "🌍 Afrique, Moyen-Orient & Autres": 2,
-      "🌎 Amérique du Nord": 60,
-      "🌏 Asie & Océanie": 1,
-      "🌐 Remote / International": 3,
+      "🇪🇺 Europe & Institutions": 70,
+      "🌍 Afrique, Moyen-Orient & Autres": 1,
+      "🌏 Asie & Océanie": 8,
+      "🌐 Remote / International": 1,
       "🏝️ Îles françaises & ZNI": 1
     },
-    "top_match_70_plus": 21
+    "top_match_70_plus": 36,
+    "ai_verified": 0
   },
   "jobs": [
-    {
-      "uid": "startups:lever:waabi:902e1045-bae3-4200-98be-d0116e019cf6",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Lever (Waabi)",
-      "title": "Hardware-in-the-Loop (HIL) Software/Firmware Engineer",
-      "company": "Waabi",
-      "company_tag": "Startup Autonomie (Toronto)",
-      "location": "Pittsburgh, PA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#ModelisationRD",
-        "#Startup",
-        "#AmeriqueDuNord",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.lever.co/waabi/902e1045-bae3-4200-98be-d0116e019cf6",
-      "score": 133,
-      "chance_pct": 49,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)",
-        "⚠️ Demande 4+ ans d'XP dans la fiche"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "vehicle dynamics",
-        "hil",
-        "hardware-in-the-loop",
-        "modeling"
-      ],
-      "warnings": [],
-      "desc_chars": 5336,
-      "first_seen": "2026-12-18T16:27:53.819986+00:00"
-    },
     {
       "uid": "startups:gh:helsing:4981556101",
       "track": "startups",
@@ -90,11 +43,14 @@
       ],
       "url": "https://helsing.ai/jobs/4981556101?gh_jid=4981556101",
       "score": 127,
-      "chance_pct": 75,
+      "chance_pct": 42,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "~ Visa UK requis (Skilled Worker)"
+        "~ Visa UK requis (Skilled Worker)",
+        "⚠️ Exige Rust + RL / IA (hors CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -109,139 +65,6 @@
       "warnings": [],
       "desc_chars": 8616,
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
-    },
-    {
-      "uid": "startups:wttj:ece5d5a4-815d-449e-9a0c-794e48fc31f1",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Welcome to the Jungle",
-      "title": "Power Electronics Engineer",
-      "company": "CesiumAstro",
-      "company_tag": "Startup / PME (365p)",
-      "location": "El Segundo (US)",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/cesiumastro/jobs/power-electronics-engineer_el-segundo_n7o5xbvp",
-      "score": 127,
-      "chance_pct": 43,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US + ITAR / Sans sponsorship"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "control theory",
-        "power electronics",
-        "power converter",
-        "power converters"
-      ],
-      "warnings": [],
-      "desc_chars": 2458,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:wttj:9b593e13-87d4-4ecb-bcb7-7e67f7a8df90",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Welcome to the Jungle",
-      "title": "Software Engineer (Firmware)",
-      "company": "Harbinger Motors",
-      "company_tag": "Startup / PME (336p)",
-      "location": "Garden Grove, CA (US)",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/harbinger-motors/jobs/software-engineer-firmware_garden-grove-ca_ytbpqw4s",
-      "score": 127,
-      "chance_pct": 57,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "motor control",
-        "control theory",
-        "pid",
-        "power electronics",
-        "hil",
-        "hardware-in-the-loop"
-      ],
-      "warnings": [],
-      "desc_chars": 1950,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:wttj:3af5d63f-e37e-46cb-a47d-bdf7d6a18360",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Welcome to the Jungle",
-      "title": "Firmware Engineer (Bare-Metal / Real-Time Operating System)",
-      "company": "Harbinger Motors",
-      "company_tag": "Startup / PME (336p)",
-      "location": "Garden Grove, CA (US)",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/harbinger-motors/jobs/firmware-engineer-bare-metal-real-time-operating-system_garden-grove-ca_jjhovty7",
-      "score": 127,
-      "chance_pct": 54,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "motor control",
-        "control theory",
-        "pid",
-        "hil",
-        "hardware-in-the-loop",
-        "simulation"
-      ],
-      "warnings": [],
-      "desc_chars": 1986,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
       "uid": "startups:gh:helsing:4972086101",
@@ -266,11 +89,14 @@
       ],
       "url": "https://helsing.ai/jobs/4972086101?gh_jid=4972086101",
       "score": 127,
-      "chance_pct": 89,
+      "chance_pct": 42,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "✓ Europe (accès facile)"
+        "✓ Europe (accès facile)",
+        "⚠️ Exige Rust + RL / IA (hors CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -307,11 +133,14 @@
       ],
       "url": "https://helsing.ai/jobs/4813822101?gh_jid=4813822101",
       "score": 127,
-      "chance_pct": 74,
+      "chance_pct": 42,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink",
-        "✓ Europe (accès facile)"
+        "✓ Europe (accès facile)",
+        "⚠️ Exige Rust + RL / IA (hors CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -328,15 +157,15 @@
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
-      "uid": "startups:ashby:1x:4cb3ef10-8755-4050-b5f1-309591626d1c",
+      "uid": "startups:gh:agilerobotsse:4964803101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Ashby (1X Robotics)",
-      "title": "Firmware Engineer - Testing",
-      "company": "1X Robotics",
-      "company_tag": "Startup Robotique (Norvège/US)",
-      "location": "San Carlos, CA",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "Electronics Engineer (m/f/d)",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
@@ -350,563 +179,77 @@
         "#Embarque",
         "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://jobs.ashbyhq.com/1x/4cb3ef10-8755-4050-b5f1-309591626d1c",
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964803101",
       "score": 127,
-      "chance_pct": 57,
+      "chance_pct": 93,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "FullTime",
+      "duration_or_contract": "",
       "matched_keywords": [
         "motor control",
-        "pmsm",
         "bldc",
         "power electronics",
-        "battery management",
-        "hil"
-      ],
-      "warnings": [],
-      "desc_chars": 6891,
-      "first_seen": "2026-12-18T16:27:53.819986+00:00"
-    },
-    {
-      "uid": "startups:ashby:base-power:1f8c559e-cf28-44a0-83be-f7845a13cf94",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Base Power)",
-      "title": "Electrical Engineer, Power Electronics",
-      "company": "Base Power",
-      "company_tag": "Startup Stockage BESS",
-      "location": "San Carlos, CA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "energy",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#EnergieBESS",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://jobs.ashbyhq.com/base-power/1f8c559e-cf28-44a0-83be-f7845a13cf94",
-      "score": 127,
-      "chance_pct": 57,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "control theory",
-        "power electronics",
-        "inverter",
-        "bms",
+        "dc/dc",
         "battery management",
         "embedded"
       ],
       "warnings": [],
-      "desc_chars": 3746,
-      "first_seen": "2026-12-18T16:27:53.819986+00:00"
+      "desc_chars": 3920,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:wttj:a9aa08fc-065d-4ae4-adcc-1ee979b81586",
+      "uid": "startups:gh:rocketlab:8225237003",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Welcome to the Jungle",
-      "title": "HIL Test / Automation Engineer",
-      "company": "Nimble Robotics",
-      "company_tag": "Startup / PME (305p)",
-      "location": "San Francisco (US)",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/nimble-robotics/jobs/hil-test-automation-engineer_san-francisco_uomyfnbz",
-      "score": 127,
-      "chance_pct": 54,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "hil",
-        "hardware-in-the-loop",
-        "simulation",
-        "embedded"
-      ],
-      "warnings": [],
-      "desc_chars": 1018,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:gh:redwoodmaterials:5737875004",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Redwood Materials)",
-      "title": "Power Electronics Controls Engineer, Energy Storage",
-      "company": "Redwood Materials",
-      "company_tag": "Scale-up Batteries / Énergie",
-      "location": "San Francisco, California, United States",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "energy",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#EnergieBESS",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/5737875004?gh_jid=5737875004",
-      "score": 127,
-      "chance_pct": 57,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "control theory",
-        "state-space",
-        "power electronics",
-        "dc/dc"
-      ],
-      "warnings": [],
-      "desc_chars": 5470,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:gh:redwoodmaterials:6270637004",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Redwood Materials)",
-      "title": "Power Systems Engineer, Hardware in the Loop",
-      "company": "Redwood Materials",
-      "company_tag": "Scale-up Batteries / Énergie",
-      "location": "San Francisco, California, United States",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6270637004?gh_jid=6270637004",
-      "score": 127,
-      "chance_pct": 57,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "control theory",
-        "inverter",
-        "hil",
-        "hardware-in-the-loop"
-      ],
-      "warnings": [],
-      "desc_chars": 4839,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:gh:flyzipline:7804736003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Zipline)",
-      "title": "Field Systems Engineer Pipeline",
-      "company": "Zipline",
-      "company_tag": "Scale-up Drones / Robotique",
-      "location": "South San Francisco, California, USA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "power",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#Robotique",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.zipline.com/open-roles/7804736003?gh_jid=7804736003",
-      "score": 127,
-      "chance_pct": 57,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "matlab",
-        "motor control",
-        "power electronics",
-        "powertrain",
-        "hardware-in-the-loop",
-        "simulation"
-      ],
-      "warnings": [],
-      "desc_chars": 11217,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:gh:lucidmotors:5093940007",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Lucid Motors)",
-      "title": "ADAS/AD Simulation Engineer - Tools",
-      "company": "Lucid Motors",
-      "company_tag": "EV / Powertrain & Power Electronics",
-      "location": "Southfield, MI",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Greenhouse (Rocket Lab)",
+      "title": "Electric Propulsion Systems Engineer",
+      "company": "Rocket Lab",
+      "company_tag": "Spatial (Nouvelle-Zélande)",
+      "location": "Auckland, NZ",
+      "zone": "🌏 Asie & Océanie",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
         "modeling",
-        "power"
+        "robotics"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
         "#ModelisationRD",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://lucidmotors.com/careers/search/5093940007?gh_jid=5093940007",
-      "score": 127,
-      "chance_pct": 53,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "matlab",
-        "power electronics",
-        "powertrain",
-        "hil",
-        "sil",
-        "modeling"
-      ],
-      "warnings": [],
-      "desc_chars": 6702,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:gh:helsing:5078192101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "GNC Flight Controls Engineer",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Washington, DC",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://helsing.ai/jobs/5078192101?gh_jid=5078192101",
-      "score": 127,
-      "chance_pct": 24,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "⚠️ Visa US + ITAR / Sans sponsorship"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "control theory",
-        "gnc",
-        "flight control",
-        "lqr"
-      ],
-      "warnings": [],
-      "desc_chars": 6089,
-      "first_seen": "2026-12-19T15:19:50.240089+00:00"
-    },
-    {
-      "uid": "startups:gh:helsing:5080876101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "GNC Hardware & Sensors Engineer (Fixed-Wing)",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Washington, DC",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://helsing.ai/jobs/5080876101?gh_jid=5080876101",
-      "score": 127,
-      "chance_pct": 24,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "⚠️ Visa US + ITAR / Sans sponsorship"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "gnc",
-        "flight control",
-        "kalman",
-        "hil"
-      ],
-      "warnings": [],
-      "desc_chars": 7077,
-      "first_seen": "2026-12-19T15:19:50.240089+00:00"
-    },
-    {
-      "uid": "startups:ashby:physicalintelligence:c8f9e9aa-8801-4916-9b1f-2c0bd5f072f9",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Physical Intelligence)",
-      "title": "Controls Engineer",
-      "company": "Physical Intelligence",
-      "company_tag": "Startup IA & Robotique",
-      "location": "San Francisco",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
         "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#AsieOceanie"
       ],
-      "url": "https://jobs.ashbyhq.com/physicalintelligence/c8f9e9aa-8801-4916-9b1f-2c0bd5f072f9",
-      "score": 126,
-      "chance_pct": 50,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Robotique / Mécatronique",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "mpc",
-        "lqr",
-        "pid",
-        "feedforward",
-        "r&d",
-        "simulation"
-      ],
-      "warnings": [],
-      "desc_chars": 2499,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:wttj:24b92f0b-d945-4abb-8cbd-1ce20d8d7ace",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Welcome to the Jungle",
-      "title": "Power Electronics Engineer",
-      "company": "Electric Hydrogen",
-      "company_tag": "Startup / PME (355p)",
-      "location": "San Jose (US)",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "energy",
-        "modeling",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#ModelisationRD",
-        "#EnergieBESS",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/electric-hydrogen/jobs/power-electronics-engineer_san-jose_xyw4uz7y",
-      "score": 126,
-      "chance_pct": 57,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulink",
-        "power electronics",
-        "plecs",
-        "modeling",
-        "simulation",
-        "finite element"
-      ],
-      "warnings": [],
-      "desc_chars": 1602,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:gh:redwoodmaterials:6238341004",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Redwood Materials)",
-      "title": "Software Validation Engineer, Energy Storage",
-      "company": "Redwood Materials",
-      "company_tag": "Scale-up Batteries / Énergie",
-      "location": "San Francisco, California, United States",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "energy",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#EnergieBESS",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6238341004?gh_jid=6238341004",
-      "score": 120,
-      "chance_pct": 57,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics",
-        "hil",
-        "hardware-in-the-loop",
-        "sil",
-        "simulation",
-        "embedded"
-      ],
-      "warnings": [],
-      "desc_chars": 4967,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:wttj:a1f7e770-f731-46c0-b7f6-81d88ac97bb9",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Welcome to the Jungle",
-      "title": "Software Engineer (Controls (C++))",
-      "company": "Kodiak Robotics",
-      "company_tag": "Startup / PME (300p)",
-      "location": "Mountain View, CA (US)",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/kodiak-robotics/jobs/software-engineer-controls-c_mountain-view-ca_j43ehc35",
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8225237003",
       "score": 116,
-      "chance_pct": 57,
+      "chance_pct": 73,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ CV : Automatique / Simulink + Modélisation R&D"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "full_time",
+      "duration_or_contract": "",
       "matched_keywords": [
         "simulink",
-        "matlab",
-        "control theory",
-        "embedded",
-        "robotics",
-        "c++"
+        "gnc",
+        "amesim",
+        "modelling",
+        "mechatronics",
+        "python"
       ],
       "warnings": [],
-      "desc_chars": 1612,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+      "desc_chars": 8027,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:ashby:wayve:0cb8d0c9-a6e1-448c-a242-bbaff41d53af",
@@ -939,6 +282,8 @@
         "✓ CV : Automatique / Simulink + Élec. de puissance",
         "~ Visa UK requis (Skilled Worker)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": true,
       "duration_or_contract": "FullTime",
@@ -955,276 +300,142 @@
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
     },
     {
-      "uid": "startups:gh:figureai:4736906006",
+      "uid": "startups:gh:agilerobotsse:5033606101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Figure AI)",
-      "title": "AI Electrical Engineer",
-      "company": "Figure AI",
-      "company_tag": "Startup Robotique Humanoïde",
-      "location": "San Jose, CA",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "Control Engineer (m/f/d) Robotics",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "power",
+        "embedded",
+        "modeling",
         "robotics"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
+        "#Embarque",
+        "#ModelisationRD",
         "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://job-boards.greenhouse.io/figureai/jobs/4736906006",
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/5033606101",
       "score": 114,
-      "chance_pct": 57,
+      "chance_pct": 93,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ CV : Automatique / Simulink + Embarqué / C++",
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
       "matched_keywords": [
         "motor control",
-        "power electronics",
-        "hil",
+        "foc",
+        "mpc",
+        "modeling",
         "simulation",
-        "robotics",
-        "robotique"
+        "embedded"
       ],
       "warnings": [],
-      "desc_chars": 3286,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
+      "desc_chars": 4656,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:ashby:wayve:1dc6ac74-cf95-43d3-870e-04abf15d991c",
+      "uid": "startups:lever:verkor:10a57e22-18e4-4567-aea5-7bed017a43b9",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Wayve)",
-      "title": "Controls Engineer",
-      "company": "Wayve",
-      "company_tag": "Scale-up Autonomie (Londres)",
-      "location": "Sunnyvale, California USA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "source": "Lever (Verkor)",
+      "title": "Spécialiste Conception et Prototypage Électronique - Systèmes Batterie H/F",
+      "company": "Verkor",
+      "company_tag": "Scale-up Batteries (France/EU)",
+      "location": "Grenoble, Auvergne-Rhône-Alpes",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
       "domain_keys": [
-        "auto_simulink",
+        "embedded",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Embarque",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://jobs.lever.co/verkor/10a57e22-18e4-4567-aea5-7bed017a43b9",
+      "score": 112,
+      "chance_pct": 88,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + Embarqué / C++",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "electronique de puissance",
+        "dc/dc",
+        "bms",
+        "logiciel embarque",
+        "c++",
+        "c/c++"
+      ],
+      "warnings": [],
+      "desc_chars": 2387,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:gh:rocketlab:8223058003",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Rocket Lab)",
+      "title": "Avionics Hardware Engineer - Electron",
+      "company": "Rocket Lab",
+      "company_tag": "Spatial (Nouvelle-Zélande)",
+      "location": "Auckland, NZ",
+      "zone": "🌏 Asie & Océanie",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
         "power",
         "robotics"
       ],
       "hashtags": [
-        "#AutomatiqueSimulink",
         "#ElectroniqueDePuissance",
         "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord",
-        "#Teletravail"
+        "#AsieOceanie"
       ],
-      "url": "https://jobs.ashbyhq.com/wayve/1dc6ac74-cf95-43d3-870e-04abf15d991c",
-      "score": 114,
-      "chance_pct": 57,
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8223058003",
+      "score": 110,
+      "chance_pct": 64,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ CV : Élec. de puissance + Robotique / Mécatronique"
       ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "control theory",
-        "vehicle dynamics",
-        "powertrain",
-        "simulation",
-        "robotics",
-        "actuation"
-      ],
-      "warnings": [],
-      "desc_chars": 8853,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:ashby:base-power:77b3a098-6728-4e3b-a2ea-a99249e30ef0",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Base Power)",
-      "title": "Embedded Software Engineer, Microcontrollers",
-      "company": "Base Power",
-      "company_tag": "Startup Stockage BESS",
-      "location": "Austin, TX",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "energy",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#EnergieBESS",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://jobs.ashbyhq.com/base-power/77b3a098-6728-4e3b-a2ea-a99249e30ef0",
-      "score": 112,
-      "chance_pct": 57,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "FullTime",
+      "duration_or_contract": "",
       "matched_keywords": [
         "power electronics",
         "battery management",
-        "hardware-in-the-loop",
-        "embedded",
-        "embedded software",
-        "firmware"
-      ],
-      "warnings": [],
-      "desc_chars": 5673,
-      "first_seen": "2026-12-18T16:27:53.819986+00:00"
-    },
-    {
-      "uid": "startups:gh:lucidmotors:5213600007",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Lucid Motors)",
-      "title": "HV Battery Integration Engineer II",
-      "company": "Lucid Motors",
-      "company_tag": "EV / Powertrain & Power Electronics",
-      "location": "King Abdullah Economic City, 02",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "modeling",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#ModelisationRD",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://lucidmotors.com/careers/search/5213600007?gh_jid=5213600007",
-      "score": 110,
-      "chance_pct": 53,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "~ Expatriation locale (sélectif)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "matlab",
-        "power electronics",
-        "powertrain",
-        "signal processing",
-        "python",
-        "battery"
-      ],
-      "warnings": [],
-      "desc_chars": 5916,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:gh:lucidmotors:5213750007",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Lucid Motors)",
-      "title": "Validation Engineer, Power Electronics Validation",
-      "company": "Lucid Motors",
-      "company_tag": "EV / Powertrain & Power Electronics",
-      "location": "Newark, CA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://lucidmotors.com/careers/search/5213750007?gh_jid=5213750007",
-      "score": 109,
-      "chance_pct": 52,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "matlab",
-        "power electronics",
-        "powertrain",
-        "python",
-        "battery",
-        "space"
-      ],
-      "warnings": [],
-      "desc_chars": 7327,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:gh:flyzipline:7809118003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Zipline)",
-      "title": "Software Engineer, Hardware in the Loop",
-      "company": "Zipline",
-      "company_tag": "Scale-up Drones / Robotique",
-      "location": "South San Francisco, California, USA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.zipline.com/open-roles/7809118003?gh_jid=7809118003",
-      "score": 108,
-      "chance_pct": 48,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)",
-        "⚠️ Demande 4+ ans d'XP dans la fiche"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "hil",
-        "hardware-in-the-loop",
-        "hardware in the loop",
+        "ltspice",
         "simulation",
-        "embedded",
-        "embedded software"
+        "mechatronics",
+        "python"
       ],
       "warnings": [],
-      "desc_chars": 6107,
-      "first_seen": "2026-12-18T16:19:33.411827+00:00"
+      "desc_chars": 7476,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:gh:helsing:4741571101",
@@ -1251,11 +462,14 @@
       ],
       "url": "https://helsing.ai/jobs/4741571101?gh_jid=4741571101",
       "score": 106,
-      "chance_pct": 92,
+      "chance_pct": 42,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ Europe (accès facile)",
+        "⚠️ Exige Rust + RL / IA (hors CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1299,6 +513,8 @@
         "✓ CV : Automatique / Simulink + Embarqué / C++",
         "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1321,7 +537,7 @@
       "source": "Ashby (Proxima Fusion)",
       "title": "Power Electronics Engineer",
       "company": "Proxima Fusion",
-      "company_tag": "Startup Fusion EU (Munich)",
+      "company_tag": "Startup Fusion EU (Munich/Zurich)",
       "location": "Zurich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
@@ -1344,6 +560,8 @@
         "✓ CV : Élec. de puissance + Embarqué / C++",
         "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -1358,6 +576,97 @@
       "warnings": [],
       "desc_chars": 4440,
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
+    },
+    {
+      "uid": "startups:gh:rocketlab:8016268003",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Rocket Lab)",
+      "title": "GNC Engineer - Electron",
+      "company": "Rocket Lab",
+      "company_tag": "Spatial (Nouvelle-Zélande)",
+      "location": "Auckland, NZ",
+      "zone": "🌏 Asie & Océanie",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "modeling",
+        "robotics"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#ModelisationRD",
+        "#Robotique",
+        "#Startup",
+        "#AsieOceanie"
+      ],
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8016268003",
+      "score": 98,
+      "chance_pct": 72,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Modélisation R&D"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "matlab",
+        "gnc",
+        "r&d",
+        "modelling",
+        "mechatronics",
+        "python"
+      ],
+      "warnings": [],
+      "desc_chars": 5876,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:personio:kreiosspace.jobs.personio.com:2758581",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Personio (Kreios Space)",
+      "title": "Hardware Electronics Engineer – High Voltage & Power Electronics",
+      "company": "Kreios Space",
+      "company_tag": "Startup Propulsion & Puissance (Barcelone)",
+      "location": "Nigrán, Spain",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "embedded",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Embarque",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://kreiosspace.jobs.personio.com/job/2758581",
+      "score": 97,
+      "chance_pct": 87,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + Embarqué / C++",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "permanent",
+      "matched_keywords": [
+        "power electronics",
+        "dc/dc",
+        "space",
+        "aerospace",
+        "hardware",
+        "pcb"
+      ],
+      "warnings": [],
+      "desc_chars": 2632,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:gh:helsing:4741219101",
@@ -1382,11 +691,14 @@
       ],
       "url": "https://helsing.ai/jobs/4741219101?gh_jid=4741219101",
       "score": 96,
-      "chance_pct": 85,
+      "chance_pct": 42,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
+        "✓ Europe (accès facile)",
+        "⚠️ Exige Rust + RL / IA (hors CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1427,12 +739,15 @@
       ],
       "url": "https://helsing.ai/jobs/5035676101?gh_jid=5035676101",
       "score": 96,
-      "chance_pct": 84,
+      "chance_pct": 42,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Embarqué / C++",
         "✓ Europe (accès facile)",
-        "⚠️ Demande 4+ ans d'XP dans la fiche"
+        "⚠️ Demande 4+ ans d'XP dans la fiche",
+        "⚠️ Exige Rust + RL / IA (hors CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1455,7 +770,7 @@
       "source": "Ashby (Proxima Fusion)",
       "title": "Instrumentation Development Embedded Engineer",
       "company": "Proxima Fusion",
-      "company_tag": "Startup Fusion EU (Munich)",
+      "company_tag": "Startup Fusion EU (Munich/Zurich)",
       "location": "Munich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
@@ -1476,6 +791,8 @@
         "✓ CV : Automatique / Simulink + Embarqué / C++",
         "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -1490,50 +807,6 @@
       "warnings": [],
       "desc_chars": 4485,
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:wttj:ae4b43c0-187e-453c-9d4a-e19ee4a43e67",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Welcome to the Jungle",
-      "title": "Embedded Software Engineer",
-      "company": "Array Labs",
-      "company_tag": "Startup / PME (38p)",
-      "location": "Redwood City (US)",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/array-labs/jobs/embedded-software-engineer_redwood-city_trn2whuq",
-      "score": 96,
-      "chance_pct": 45,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)",
-        "⚠️ Demande 4+ ans d'XP dans la fiche"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "gnc",
-        "flight control",
-        "embedded",
-        "embedded software",
-        "rtos",
-        "fpga"
-      ],
-      "warnings": [],
-      "desc_chars": 2647,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
       "uid": "startups:gh:helsing:4995351101",
@@ -1560,11 +833,14 @@
       ],
       "url": "https://helsing.ai/jobs/4995351101?gh_jid=4995351101",
       "score": 94,
-      "chance_pct": 92,
+      "chance_pct": 45,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ Europe (accès facile)",
+        "⚠️ Guerre électronique / Armement (hors cœur CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1581,94 +857,51 @@
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
-      "uid": "startups:lever:waabi:bfe20894-5899-41b5-8cf7-c9f1469d18b7",
+      "uid": "startups:ashby:proxima-fusion:a262be92-190d-4ec9-8464-6d24c19cf1d3",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Lever (Waabi)",
-      "title": "Systems Engineer, Platform Requirements and Verification",
-      "company": "Waabi",
-      "company_tag": "Startup Autonomie (Toronto)",
-      "location": "Remote US",
-      "zone": "🌐 Remote / International",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Robotique",
-        "#Startup",
-        "#Remote",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.lever.co/waabi/bfe20894-5899-41b5-8cf7-c9f1469d18b7",
-      "score": 94,
-      "chance_pct": 69,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Robotique / Mécatronique"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "matlab",
-        "vehicle dynamics",
-        "robotics",
-        "actuation",
-        "python",
-        "aerospace"
-      ],
-      "warnings": [],
-      "desc_chars": 6473,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:gh:flyzipline:8034605003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Zipline)",
-      "title": "Electrical Engineer, Avionics",
-      "company": "Zipline",
-      "company_tag": "Scale-up Drones / Robotique",
-      "location": "South San Francisco, California, USA",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Ashby (Proxima Fusion)",
+      "title": "Integrated Electronics Engineer",
+      "company": "Proxima Fusion",
+      "company_tag": "Startup Fusion EU (Munich/Zurich)",
+      "location": "Zurich",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
         "embedded",
-        "power",
-        "robotics"
+        "power"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
         "#ElectroniqueDePuissance",
         "#Embarque",
-        "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://www.zipline.com/open-roles/8034605003?gh_jid=8034605003",
+      "url": "https://jobs.ashbyhq.com/proxima-fusion/a262be92-190d-4ec9-8464-6d24c19cf1d3",
       "score": 94,
-      "chance_pct": 56,
+      "chance_pct": 92,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "",
+      "duration_or_contract": "FullTime",
       "matched_keywords": [
-        "matlab",
         "power electronics",
+        "hardware-in-the-loop",
+        "simulation",
         "embedded",
-        "firmware",
-        "robotics",
-        "robotique"
+        "embedded software",
+        "hardware"
       ],
       "warnings": [],
-      "desc_chars": 6947,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
+      "desc_chars": 4206,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:ashby:proxima-fusion:3d6717f6-c50b-45fb-8752-d9e8134d242f",
@@ -1677,7 +910,7 @@
       "source": "Ashby (Proxima Fusion)",
       "title": "Embedded Control Engineer",
       "company": "Proxima Fusion",
-      "company_tag": "Startup Fusion EU (Munich)",
+      "company_tag": "Startup Fusion EU (Munich/Zurich)",
       "location": "Zurich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
@@ -1700,6 +933,8 @@
         "✓ CV : Automatique / Simulink + Élec. de puissance",
         "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -1716,47 +951,48 @@
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
     },
     {
-      "uid": "startups:gh:lucidmotors:5277815007",
+      "uid": "startups:gh:rocketlab:7776990003",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Lucid Motors)",
-      "title": "Engineer, Drive Unit Test & Validation",
-      "company": "Lucid Motors",
-      "company_tag": "EV / Powertrain & Power Electronics",
-      "location": "Newark, CA",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Greenhouse (Rocket Lab)",
+      "title": "Avionics Systems Engineer - Electron",
+      "company": "Rocket Lab",
+      "company_tag": "Spatial (Nouvelle-Zélande)",
+      "location": "Auckland, NZ",
+      "zone": "🌏 Asie & Océanie",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "power"
+        "robotics"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
+        "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#AsieOceanie"
       ],
-      "url": "https://lucidmotors.com/careers/search/5277815007?gh_jid=5277815007",
-      "score": 93,
-      "chance_pct": 52,
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7776990003",
+      "score": 92,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ CV : Automatique / Simulink + Robotique / Mécatronique"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
       "matched_keywords": [
         "matlab",
-        "power electronics",
-        "powertrain",
+        "gnc",
+        "mechatronics",
         "python",
         "space",
-        "hardware"
+        "aerospace"
       ],
       "warnings": [],
-      "desc_chars": 6100,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+      "desc_chars": 7173,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:gh:isaraerospace:5072269101",
@@ -1786,6 +1022,8 @@
         "✓ CV : Automatique / Simulink + Embarqué / C++",
         "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1800,134 +1038,6 @@
       "warnings": [],
       "desc_chars": 5119,
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
-    },
-    {
-      "uid": "startups:gh:helsing:5078211101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "Firmware Engineer",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Washington, DC",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://helsing.ai/jobs/5078211101?gh_jid=5078211101",
-      "score": 92,
-      "chance_pct": 39,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "⚠️ Visa US + ITAR / Sans sponsorship"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "gnc",
-        "hardware in the loop",
-        "embedded",
-        "embedded software",
-        "firmware",
-        "rtos"
-      ],
-      "warnings": [],
-      "desc_chars": 5475,
-      "first_seen": "2026-12-19T15:19:50.240089+00:00"
-    },
-    {
-      "uid": "startups:gh:helsing:5017322101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "Power Electronics Engineer",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Washington, DC",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://helsing.ai/jobs/5017322101?gh_jid=5017322101",
-      "score": 92,
-      "chance_pct": 21,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance",
-        "⚠️ Visa US + ITAR / Sans sponsorship"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics",
-        "battery management",
-        "power systems",
-        "battery",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 6948,
-      "first_seen": "2026-12-19T15:19:50.240089+00:00"
-    },
-    {
-      "uid": "startups:wttj:3279cdb3-ea50-4cc8-92bb-7137946ad17f",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Welcome to the Jungle",
-      "title": "Systems Engineer (Electro-Optical Payload Electronics & Integration)",
-      "company": "Turion Space",
-      "company_tag": "Startup / PME (164p)",
-      "location": "Irvine (US)",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#ModelisationRD",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/turion-space/jobs/systems-engineer-electro-optical-payload-electronics-integration_irvine_xcxjxo7e",
-      "score": 88,
-      "chance_pct": 41,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "⚠️ Visa US + ITAR / Sans sponsorship"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "matlab",
-        "hardware-in-the-loop",
-        "modeling",
-        "embedded",
-        "firmware",
-        "rtos"
-      ],
-      "warnings": [],
-      "desc_chars": 2379,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
       "uid": "startups:gh:helsing:4995372101",
@@ -1950,11 +1060,14 @@
       ],
       "url": "https://helsing.ai/jobs/4995372101?gh_jid=4995372101",
       "score": 87,
-      "chance_pct": 72,
+      "chance_pct": 44,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink",
-        "✓ Europe (accès facile)"
+        "✓ Europe (accès facile)",
+        "⚠️ Guerre électronique / Armement (hors cœur CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1971,102 +1084,64 @@
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
-      "uid": "startups:gh:lucidmotors:5214146007",
+      "uid": "startups:gh:agilerobotsse:4964871101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Lucid Motors)",
-      "title": "Hardware Engineer, Low-Voltage ECUs",
-      "company": "Lucid Motors",
-      "company_tag": "EV / Powertrain & Power Electronics",
-      "location": "Newark, CA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "Electrical Engineer (m/f/d)",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
-        "embedded",
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://lucidmotors.com/careers/search/5214146007?gh_jid=5214146007",
-      "score": 86,
-      "chance_pct": 46,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics",
-        "powertrain",
-        "embedded",
-        "space",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 7883,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:gh:figureai:4313470006",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Figure AI)",
-      "title": "Electrical Engineer, Torso",
-      "company": "Figure AI",
-      "company_tag": "Startup Robotique Humanoïde",
-      "location": "San Jose, CA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
+        "auto_simulink",
         "embedded",
         "power",
         "robotics"
       ],
       "hashtags": [
+        "#AutomatiqueSimulink",
         "#ElectroniqueDePuissance",
         "#Embarque",
         "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://job-boards.greenhouse.io/figureai/jobs/4313470006",
-      "score": 86,
-      "chance_pct": 55,
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964871101",
+      "score": 84,
+      "chance_pct": 91,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ CV : Automatique / Simulink + Élec. de puissance",
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
       "matched_keywords": [
-        "battery management",
-        "ltspice",
+        "motor control",
+        "power electronics",
         "embedded",
+        "firmware",
         "robotics",
-        "robotique",
-        "python"
+        "robotique"
       ],
       "warnings": [],
-      "desc_chars": 2118,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
+      "desc_chars": 3232,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:gh:flyzipline:7848909003",
+      "uid": "startups:gh:agilerobotsse:5057377101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Zipline)",
-      "title": "Embedded Software Engineer, Validation",
-      "company": "Zipline",
-      "company_tag": "Scale-up Drones / Robotique",
-      "location": "Ann Arbor, Michigan, USA; South San Francisco, California, USA",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "Robotics Platform Software Engineer (m/f/d)",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
@@ -2078,15 +1153,17 @@
         "#Embarque",
         "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://www.zipline.com/open-roles/7848909003?gh_jid=7848909003",
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/5057377101",
       "score": 84,
-      "chance_pct": 55,
+      "chance_pct": 91,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2095,102 +1172,103 @@
         "hardware-in-the-loop",
         "simulation",
         "embedded",
-        "embedded software",
-        "robotics"
+        "robotics",
+        "robotique"
       ],
       "warnings": [],
-      "desc_chars": 8256,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+      "desc_chars": 5246,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:gh:flyzipline:7807663003",
+      "uid": "startups:gh:agilerobotsse:4964785101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Zipline)",
-      "title": "Test Equipment Design Engineer, Battery and Power Electronics",
-      "company": "Zipline",
-      "company_tag": "Scale-up Drones / Robotique",
-      "location": "South San Francisco, California, USA",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "Robotics Test Automation Engineer (m/f/d)",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "power",
         "robotics"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
         "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://www.zipline.com/open-roles/7807663003?gh_jid=7807663003",
-      "score": 84,
-      "chance_pct": 55,
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964785101",
+      "score": 78,
+      "chance_pct": 84,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ CV : Automatique / Simulink + Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
       "matched_keywords": [
-        "matlab",
-        "power electronics",
+        "hil",
+        "sil",
+        "simulation",
         "robotics",
         "robotique",
-        "python",
-        "battery"
+        "mechatronics"
       ],
       "warnings": [],
-      "desc_chars": 9141,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+      "desc_chars": 4465,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:gh:redwoodmaterials:6003203004",
+      "uid": "startups:personio:kreiosspace.jobs.personio.com:2706119",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Redwood Materials)",
-      "title": "Embedded Software Engineer – Power Electronics, Energy Storage",
-      "company": "Redwood Materials",
-      "company_tag": "Scale-up Batteries / Énergie",
-      "location": "San Francisco, California, United States",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "source": "Personio (Kreios Space)",
+      "title": "RF Power Systems Engineer",
+      "company": "Kreios Space",
+      "company_tag": "Startup Propulsion & Puissance (Barcelone)",
+      "location": "Nigrán, Spain",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
-        "embedded",
-        "energy",
+        "auto_simulink",
         "power"
       ],
       "hashtags": [
+        "#AutomatiqueSimulink",
         "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#EnergieBESS",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6003203004?gh_jid=6003203004",
-      "score": 82,
-      "chance_pct": 55,
+      "url": "https://kreiosspace.jobs.personio.com/job/2706119",
+      "score": 78,
+      "chance_pct": 35,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ CV : Automatique / Simulink + Élec. de puissance",
+        "✓ Europe (accès facile)",
+        "⚠️ Exige RF/Hyperfréquences (absent du CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "",
+      "duration_or_contract": "permanent",
       "matched_keywords": [
+        "matlab",
         "power electronics",
-        "r&d",
-        "embedded",
-        "embedded software",
-        "firmware",
-        "bare-metal"
+        "simulation",
+        "python",
+        "power systems",
+        "space"
       ],
       "warnings": [],
-      "desc_chars": 5641,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+      "desc_chars": 6668,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "eu:cern:744000162453369",
@@ -2221,6 +1299,8 @@
         "✓ CV : Élec. de puissance + Modélisation R&D",
         "✓ État membre UE / Recherche (0 visa)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Contract",
@@ -2236,62 +1316,109 @@
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
-      "uid": "startups:ashby:base-power:2c2e2c41-e1e5-4d68-ba39-5fd99056435f",
+      "uid": "startups:gh:agilerobotsse:4964805101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Base Power)",
-      "title": "Hardware Test Engineer",
-      "company": "Base Power",
-      "company_tag": "Startup Stockage BESS",
-      "location": "Austin, TX",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "Hardware Test Engineer (m/f/d)",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
       "domain_keys": [
         "embedded",
-        "energy",
-        "modeling",
-        "power"
+        "power",
+        "robotics"
       ],
       "hashtags": [
         "#ElectroniqueDePuissance",
         "#Embarque",
-        "#ModelisationRD",
-        "#EnergieBESS",
+        "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://jobs.ashbyhq.com/base-power/2c2e2c41-e1e5-4d68-ba39-5fd99056435f",
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964805101",
       "score": 76,
-      "chance_pct": 55,
+      "chance_pct": 91,
       "fit_reasons": [
         "✓ CV : Élec. de puissance + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "FullTime",
+      "duration_or_contract": "",
       "matched_keywords": [
         "power electronics",
-        "modeling",
-        "embedded",
-        "firmware",
-        "python",
-        "bess"
+        "robotics",
+        "robotique",
+        "aerospace",
+        "hardware",
+        "pcb"
       ],
       "warnings": [],
-      "desc_chars": 3526,
-      "first_seen": "2026-12-18T16:27:53.819986+00:00"
+      "desc_chars": 2879,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:gh:lucidmotors:5240782007",
+      "uid": "startups:arbeitnow:uav-robotics-integration-field-engineer-hardware-erding-269358",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Lucid Motors)",
-      "title": "Robotics Engineer, PWT",
-      "company": "Lucid Motors",
-      "company_tag": "EV / Powertrain & Power Electronics",
-      "location": "King Abdullah Economic City, 02",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "UAV / Robotics Integration Field Engineer - Hardware",
+      "company": "Se3",
+      "company_tag": "Job Board EU / DE",
+      "location": "Undisclosed test site 35km from Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "embedded",
+        "power",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Embarque",
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.com/jobs/companies/se3/uav-robotics-integration-field-engineer-hardware-erding-269358",
+      "score": 76,
+      "chance_pct": 87,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance + Embarqué / C++",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full Time",
+      "matched_keywords": [
+        "power electronics",
+        "embedded",
+        "robotics",
+        "ros2",
+        "mechatronics",
+        "c++"
+      ],
+      "warnings": [],
+      "desc_chars": 8478,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:ashby:flink:24c15600-6ad2-4283-ae84-2abfcdfdd4e0",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Flink Robotics)",
+      "title": "Hardware/Robotics Engineer",
+      "company": "Flink Robotics",
+      "company_tag": "Startup Robotique ETH Zurich",
+      "location": "Zürich",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
       "domain_keys": [
         "power",
@@ -2301,75 +1428,78 @@
         "#ElectroniqueDePuissance",
         "#Robotique",
         "#Startup",
-        "#AfriqueMO"
+        "#Europe"
       ],
-      "url": "https://lucidmotors.com/careers/search/5240782007?gh_jid=5240782007",
+      "url": "https://jobs.ashbyhq.com/flink/24c15600-6ad2-4283-ae84-2abfcdfdd4e0",
       "score": 76,
-      "chance_pct": 48,
+      "chance_pct": 82,
       "fit_reasons": [
         "✓ CV : Élec. de puissance + Robotique / Mécatronique",
-        "~ Expatriation locale (sélectif)"
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "",
+      "duration_or_contract": "FullTime",
       "matched_keywords": [
         "power electronics",
-        "powertrain",
-        "simulation",
         "robotics",
+        "robotique",
         "mechatronics",
-        "battery"
+        "aerospace",
+        "hardware"
       ],
       "warnings": [],
-      "desc_chars": 8326,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+      "desc_chars": 2653,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:ashby:wayve:f2877f86-31bd-49a7-bf36-52d6e1ff92f2",
+      "uid": "startups:ashby:flink:77afb4f9-92b4-4e00-a003-276074931972",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Wayve)",
-      "title": "Software Engineer, Simulation",
-      "company": "Wayve",
-      "company_tag": "Scale-up Autonomie (Londres)",
-      "location": "Sunnyvale, California USA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "source": "Ashby (Flink Robotics)",
+      "title": "Electrical Engineer",
+      "company": "Flink Robotics",
+      "company_tag": "Startup Robotique ETH Zurich",
+      "location": "Zürich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
       "domain_keys": [
-        "auto_simulink",
-        "modeling",
+        "embedded",
+        "power",
         "robotics"
       ],
       "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ModelisationRD",
+        "#ElectroniqueDePuissance",
+        "#Embarque",
         "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord",
-        "#Teletravail"
+        "#Europe"
       ],
-      "url": "https://jobs.ashbyhq.com/wayve/f2877f86-31bd-49a7-bf36-52d6e1ff92f2",
+      "url": "https://jobs.ashbyhq.com/flink/77afb4f9-92b4-4e00-a003-276074931972",
       "score": 76,
-      "chance_pct": 55,
+      "chance_pct": 91,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ CV : Élec. de puissance + Embarqué / C++",
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
-      "remote": true,
+      "remote": false,
       "duration_or_contract": "FullTime",
       "matched_keywords": [
-        "vehicle dynamics",
-        "modelling",
-        "simulation",
+        "power electronics",
+        "embedded",
         "robotics",
-        "c++",
-        "python"
+        "robotique",
+        "mechatronics",
+        "aerospace"
       ],
       "warnings": [],
-      "desc_chars": 9356,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
+      "desc_chars": 2914,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "eu:cern:744000165992699",
@@ -2402,6 +1532,8 @@
         "✓ Niveau Jeune Ingénieur",
         "⚠️ Exige FPGA/VHDL (absent du CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -2416,6 +1548,51 @@
       "warnings": [],
       "desc_chars": 4729,
       "first_seen": "2026-12-18T16:19:33.411827+00:00"
+    },
+    {
+      "uid": "startups:gh:auterion:8781495002",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Auterion)",
+      "title": "Hardware Engineer",
+      "company": "Auterion",
+      "company_tag": "Scale-up Drones / Flight Control (Zurich)",
+      "location": "Munich, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "embedded"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Embarque",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://auterion.com/company/careers-open-position/8781495002?gh_jid=8781495002",
+      "score": 74,
+      "chance_pct": 88,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Embarqué / C++",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "flight control",
+        "firmware",
+        "c++",
+        "c/c++",
+        "python",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 4384,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "vie:247728",
@@ -2450,6 +1627,8 @@
         "✓ V.I.E (visa géré Business France)",
         "✓ Niveau Jeune Ingénieur"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "2 689 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 12 mois",
@@ -2463,6 +1642,94 @@
       "warnings": [],
       "desc_chars": 4076,
       "first_seen": "2026-12-18T16:19:33.411827+00:00"
+    },
+    {
+      "uid": "startups:ashby:flink:4cc7f9eb-d49e-44a4-941f-e28da95d4a4f",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Flink Robotics)",
+      "title": "Software Engineer - Robot Control",
+      "company": "Flink Robotics",
+      "company_tag": "Startup Robotique ETH Zurich",
+      "location": "Zürich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "robotics"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://jobs.ashbyhq.com/flink/4cc7f9eb-d49e-44a4-941f-e28da95d4a4f",
+      "score": 71,
+      "chance_pct": 84,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "FullTime",
+      "matched_keywords": [
+        "mpc",
+        "robotics",
+        "robotique",
+        "c++"
+      ],
+      "warnings": [],
+      "desc_chars": 1650,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:arbeitnow:working-student-hardware-engineering-uas-propulsion-power-all-genders-310357",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Working Student – Hardware Engineering (UAS Propulsion & Power) (All Genders)",
+      "company": "Skdse",
+      "company_tag": "Job Board EU / DE",
+      "location": "Germany",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "robotics"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.com/jobs/companies/skdse/working-student-hardware-engineering-uas-propulsion-power-all-genders-310357",
+      "score": 70,
+      "chance_pct": 80,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "matlab",
+        "r&d",
+        "robotics",
+        "python",
+        "power systems",
+        "battery"
+      ],
+      "warnings": [],
+      "desc_chars": 3961,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:gh:helsing:4972255101",
@@ -2487,11 +1754,14 @@
       ],
       "url": "https://helsing.ai/jobs/4972255101?gh_jid=4972255101",
       "score": 70,
-      "chance_pct": 87,
+      "chance_pct": 42,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "✓ Europe (accès facile)"
+        "✓ Europe (accès facile)",
+        "⚠️ Exige Rust + RL / IA (hors CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2514,7 +1784,7 @@
       "source": "Ashby (The Exploration Company)",
       "title": "Systems Engineer (MBSE)",
       "company": "The Exploration Company",
-      "company_tag": "Scale-up Spatial EU",
+      "company_tag": "Scale-up Spatial EU (Munich/Bordeaux)",
       "location": "Munich, Germany",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
@@ -2535,6 +1805,8 @@
         "✓ CV : Automatique / Simulink + Modélisation R&D",
         "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -2550,49 +1822,179 @@
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
     },
     {
-      "uid": "startups:lever:waabi:5fcde68c-577a-4fed-b532-793fec8de175",
+      "uid": "startups:arbeitnow:systems-engineer-mbse-munich-479685",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Lever (Waabi)",
-      "title": "Platform Systems Engineer; Motion Planning and Control",
-      "company": "Waabi",
-      "company_tag": "Startup Autonomie (Toronto)",
-      "location": "Phoenix, AZ",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Systems Engineer (MBSE)",
+      "company": "The Exploration Company",
+      "company_tag": "Job Board EU / DE",
+      "location": "Munich, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "modeling",
-        "robotics"
+        "modeling"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
         "#ModelisationRD",
-        "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://jobs.lever.co/waabi/5fcde68c-577a-4fed-b532-793fec8de175",
+      "url": "https://www.arbeitnow.com/jobs/companies/the-exploration-company/systems-engineer-mbse-munich-479685",
       "score": 70,
-      "chance_pct": 55,
+      "chance_pct": 83,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full Time",
+      "matched_keywords": [
+        "gnc",
+        "modelling",
+        "python",
+        "space",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 4507,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:4924433101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Electronics Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "London; Oxford",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://helsing.ai/jobs/4924433101?gh_jid=4924433101",
+      "score": 68,
+      "chance_pct": 19,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++",
+        "~ Visa UK requis (Skilled Worker)",
+        "⚠️ Exige Rust + RL / IA (hors CV)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
       "matched_keywords": [
-        "vehicle dynamics",
-        "modeling",
+        "ltspice",
         "simulation",
-        "robotics",
-        "python",
-        "rust"
+        "power systems",
+        "aerospace",
+        "hardware",
+        "pcb"
       ],
       "warnings": [],
-      "desc_chars": 4710,
-      "first_seen": "2026-12-18T16:27:53.819986+00:00"
+      "desc_chars": 6809,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:gh:helsing:4972029101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Helsing)",
+      "title": "Electronics Engineer",
+      "company": "Helsing",
+      "company_tag": "Scale-up Deeptech EU",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://helsing.ai/jobs/4972029101?gh_jid=4972029101",
+      "score": 68,
+      "chance_pct": 33,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++",
+        "✓ Europe (accès facile)",
+        "⚠️ Exige Rust + RL / IA (hors CV)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "ltspice",
+        "simulation",
+        "power systems",
+        "aerospace",
+        "hardware",
+        "pcb"
+      ],
+      "warnings": [],
+      "desc_chars": 6809,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:arbeitnow:research-engineer-robotics-paris-143465",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Research Engineer, Robotics",
+      "company": "Mistral.ai",
+      "company_tag": "Job Board EU / DE",
+      "location": "Paris",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "robotics"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.fr/jobs/companies/mistralai/research-engineer-robotics-paris-143465",
+      "score": 68,
+      "chance_pct": 79,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full Time",
+      "matched_keywords": [
+        "control theory",
+        "robotics",
+        "python",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 3439,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:ashby:the-exploration-company:a6f7e9a8-3ce1-4e49-8547-2c047ec83d4f",
@@ -2601,7 +2003,7 @@
       "source": "Ashby (The Exploration Company)",
       "title": "Electrical Test Systems Engineer - Future Systems",
       "company": "The Exploration Company",
-      "company_tag": "Scale-up Spatial EU",
+      "company_tag": "Scale-up Spatial EU (Munich/Bordeaux)",
       "location": "Munich, Germany",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
@@ -2622,6 +2024,8 @@
         "✓ CV : Automatique / Simulink + Embarqué / C++",
         "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -2638,15 +2042,15 @@
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
     },
     {
-      "uid": "startups:gh:helsing:5028875101",
+      "uid": "startups:lever:verkor:73d085ce-758d-4610-bb8b-a583414f51c9",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "Systems Engineer",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Washington, DC",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Lever (Verkor)",
+      "title": "Battery Testing Engineer",
+      "company": "Verkor",
+      "company_tag": "Scale-up Batteries (France/EU)",
+      "location": "Grenoble, Auvergne-Rhône-Alpes",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink"
@@ -2654,68 +2058,71 @@
       "hashtags": [
         "#AutomatiqueSimulink",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://helsing.ai/jobs/5028875101?gh_jid=5028875101",
-      "score": 64,
-      "chance_pct": 21,
+      "url": "https://jobs.lever.co/verkor/73d085ce-758d-4610-bb8b-a583414f51c9",
+      "score": 63,
+      "chance_pct": 71,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink",
-        "⚠️ Visa US + ITAR / Sans sponsorship"
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "CDD / Short term Position",
+      "matched_keywords": [
+        "matlab",
+        "r&d",
+        "python",
+        "battery"
+      ],
+      "warnings": [],
+      "desc_chars": 5311,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:gh:isaraerospace:5075436101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Isar Aerospace)",
+      "title": "Propulsion Development Engineer, Propulsion (f/m/d)",
+      "company": "Isar Aerospace",
+      "company_tag": "Scale-up Spatial EU (Munich)",
+      "location": "Parsdorf, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://job-boards.eu.greenhouse.io/isaraerospace/jobs/5075436101",
+      "score": 60,
+      "chance_pct": 71,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
       "matched_keywords": [
-        "hardware-in-the-loop",
-        "hardware in the loop",
+        "matlab",
+        "python",
+        "space",
         "aerospace",
         "hardware"
       ],
       "warnings": [],
-      "desc_chars": 7728,
-      "first_seen": "2026-12-19T15:19:50.240089+00:00"
-    },
-    {
-      "uid": "startups:lever:waabi:959696fa-1891-42a5-bc5d-5651f327f29b",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Lever (Waabi)",
-      "title": "V&V Engineer, Firmware",
-      "company": "Waabi",
-      "company_tag": "Startup Autonomie (Toronto)",
-      "location": "Pittsburgh, PA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://jobs.lever.co/waabi/959696fa-1891-42a5-bc5d-5651f327f29b",
-      "score": 61,
-      "chance_pct": 51,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "hil",
-        "firmware",
-        "python",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 5518,
-      "first_seen": "2026-12-18T16:27:53.819986+00:00"
+      "desc_chars": 5764,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:ashby:wayve:f4e9b0b3-f7c2-42d7-a9ed-67548a5b8073",
@@ -2727,7 +2134,7 @@
       "company_tag": "Scale-up Autonomie (Londres)",
       "location": "Herzliya, Israel",
       "zone": "🌐 Remote / International",
-      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
         "embedded",
         "robotics"
@@ -2745,6 +2152,8 @@
       "fit_reasons": [
         "✓ CV : Embarqué / C++ + Robotique / Mécatronique"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": true,
       "duration_or_contract": "FullTime",
@@ -2760,15 +2169,15 @@
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
     },
     {
-      "uid": "startups:lever:waabi:48a13158-5489-4fac-8643-2d4e2fdc410e",
+      "uid": "startups:ashby:inbolt.com:3b0b6b21-5d07-428d-ae00-251d8bae5036",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Lever (Waabi)",
-      "title": "Research Scientist, Simulation Agents",
-      "company": "Waabi",
-      "company_tag": "Startup Autonomie (Toronto)",
-      "location": "Remote US & Canada",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Ashby (Inbolt)",
+      "title": "Robotics Application Engineer",
+      "company": "Inbolt",
+      "company_tag": "Startup Robotique (Paris)",
+      "location": "Paris, FR",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
         "modeling",
@@ -2778,105 +2187,70 @@
         "#ModelisationRD",
         "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord",
+        "#Europe",
         "#Teletravail"
       ],
-      "url": "https://jobs.lever.co/waabi/48a13158-5489-4fac-8643-2d4e2fdc410e",
+      "url": "https://jobs.ashbyhq.com/inbolt.com/3b0b6b21-5d07-428d-ae00-251d8bae5036",
       "score": 58,
-      "chance_pct": 58,
+      "chance_pct": 72,
       "fit_reasons": [
         "✓ CV : Modélisation R&D + Robotique / Mécatronique",
-        "~ Visa requis (PVT / sponsor possible)"
+        "✓ Europe (accès facile)"
       ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "research scientist",
-        "simulation",
-        "robotics"
-      ],
-      "warnings": [],
-      "desc_chars": 4824,
-      "first_seen": "2026-12-18T16:27:53.819986+00:00"
-    },
-    {
-      "uid": "startups:lever:waabi:5964c6a7-8232-4ee5-b20d-3309ccd67d6f",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Lever (Waabi)",
-      "title": "Systems Engineer - Behavior Verification",
-      "company": "Waabi",
-      "company_tag": "Startup Autonomie (Toronto)",
-      "location": "Remote US",
-      "zone": "🌐 Remote / International",
-      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
-      "domain_keys": [
-        "robotics"
-      ],
-      "hashtags": [
-        "#Robotique",
-        "#Startup",
-        "#Remote",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.lever.co/waabi/5964c6a7-8232-4ee5-b20d-3309ccd67d6f",
-      "score": 57,
-      "chance_pct": 41,
-      "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique"
-      ],
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "simulation",
-        "robotics",
-        "python",
-        "aerospace"
-      ],
-      "warnings": [],
-      "desc_chars": 6307,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:ashby:wayve:0e78f153-01ea-413a-92b5-03f42efae1be",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Wayve)",
-      "title": "Systems Engineer, Robotaxi",
-      "company": "Wayve",
-      "company_tag": "Scale-up Autonomie (Londres)",
-      "location": "Sunnyvale, California USA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Startup",
-        "#AmeriqueDuNord",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/wayve/0e78f153-01ea-413a-92b5-03f42efae1be",
-      "score": 57,
-      "chance_pct": 25,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": true,
       "duration_or_contract": "FullTime",
       "matched_keywords": [
-        "embedded",
-        "embedded software",
+        "modelling",
+        "robotics",
+        "robotique",
+        "python"
+      ],
+      "warnings": [],
+      "desc_chars": 3368,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:gh:rocketlab:7989768003",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Rocket Lab)",
+      "title": "Systems Engineer - Mechanical",
+      "company": "Rocket Lab",
+      "company_tag": "Spatial (Nouvelle-Zélande)",
+      "location": "Auckland, NZ",
+      "zone": "🌏 Asie & Océanie",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Startup",
+        "#AsieOceanie"
+      ],
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7989768003",
+      "score": 57,
+      "chance_pct": 51,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "gnc",
+        "space",
+        "aerospace",
         "hardware"
       ],
       "warnings": [],
-      "desc_chars": 8731,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
+      "desc_chars": 7549,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:gh:helsing:4902679101",
@@ -2901,11 +2275,15 @@
       ],
       "url": "https://helsing.ai/jobs/4902679101?gh_jid=4902679101",
       "score": 54,
-      "chance_pct": 87,
+      "chance_pct": 31,
       "fit_reasons": [
         "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ Europe (accès facile)",
+        "⚠️ Guerre électronique / Armement (hors cœur CV)",
+        "⚠️ Exige Rust + RL / IA (hors CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2920,47 +2298,176 @@
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
-      "uid": "startups:ashby:base-power:2fd9d020-3f75-4ea1-bdd7-1fb5d7723ebc",
+      "uid": "startups:gh:rocketlab:8007422003",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Base Power)",
-      "title": "Embedded Software Engineer, Platform",
-      "company": "Base Power",
-      "company_tag": "Startup Stockage BESS",
-      "location": "Austin, TX",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "source": "Greenhouse (Rocket Lab)",
+      "title": "Systems Engineer – Configuration and Change Management",
+      "company": "Rocket Lab",
+      "company_tag": "Spatial (Nouvelle-Zélande)",
+      "location": "Auckland, NZ",
+      "zone": "🌏 Asie & Océanie",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
-        "embedded",
-        "energy"
+        "embedded"
       ],
       "hashtags": [
         "#Embarque",
-        "#EnergieBESS",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#AsieOceanie"
       ],
-      "url": "https://jobs.ashbyhq.com/base-power/2fd9d020-3f75-4ea1-bdd7-1fb5d7723ebc",
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8007422003",
       "score": 52,
-      "chance_pct": 39,
+      "chance_pct": 41,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Énergie / PEMFC / BESS",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ CV : Embarqué / C++"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "FullTime",
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "embedded",
+        "python",
+        "space",
+        "aerospace",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 7595,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:arbeitnow:ew-network-embedded-software-engineer-all-genders-berlin-94741",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "EW Network & Embedded Software Engineer (All Genders)",
+      "company": "Skdse",
+      "company_tag": "Job Board EU / DE",
+      "location": "Berlin",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded",
+        "modeling"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#ModelisationRD",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.com/jobs/companies/skdse/ew-network-embedded-software-engineer-all-genders-berlin-94741",
+      "score": 52,
+      "chance_pct": 44,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++ + Modélisation R&D",
+        "✓ Europe (accès facile)",
+        "⚠️ Guerre électronique / Armement (hors cœur CV)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "r&d",
+        "embedded",
+        "embedded software",
+        "signal processing",
+        "c++",
+        "c/c++"
+      ],
+      "warnings": [],
+      "desc_chars": 3816,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:arbeitnow:iot-embedded-systems-engineer-bern-25128",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "IoT Embedded Systems Engineer",
+      "company": "SwissPeak Partners GmbH",
+      "company_tag": "Job Board EU / DE",
+      "location": "Bern, Berne, Switzerland",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/iot-embedded-systems-engineer-bern-25128",
+      "score": 52,
+      "chance_pct": 57,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Experienced, fulltime permanent",
       "matched_keywords": [
         "embedded",
         "embedded software",
         "firmware",
-        "c++",
-        "rust",
-        "bess"
+        "stm32",
+        "hardware",
+        "pcb"
       ],
       "warnings": [],
-      "desc_chars": 4973,
-      "first_seen": "2026-12-18T16:27:53.819986+00:00"
+      "desc_chars": 2731,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:arbeitnow:softwareentwickler-embedded-systems-dresden-6891",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Softwareentwickler Embedded Systems (m/w/d)",
+      "company": "MY Humancapital GmbH",
+      "company_tag": "Job Board EU / DE",
+      "location": "Dresden",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.com/jobs/companies/my-humancapital-gmbh/softwareentwickler-embedded-systems-dresden-6891",
+      "score": 52,
+      "chance_pct": 57,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Unbefristeter arbeitsvertrag, berufserfa",
+      "matched_keywords": [
+        "embedded",
+        "c++",
+        "c/c++",
+        "python",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 2069,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "eu:cern:744000166900869",
@@ -2972,7 +2479,7 @@
       "company_tag": "Recherche Internationale (Entry Level)",
       "location": "Geneva, ch",
       "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
         "embedded",
         "eu"
@@ -2991,6 +2498,8 @@
         "✓ Niveau Jeune Ingénieur",
         "⚠️ Exige FPGA/VHDL (absent du CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -3034,6 +2543,8 @@
         "✓ État membre UE / Recherche (0 visa)",
         "✓ Niveau Jeune Ingénieur"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -3076,6 +2587,8 @@
         "✓ État membre UE / Recherche (0 visa)",
         "✓ Niveau Jeune Ingénieur"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -3091,13 +2604,140 @@
       "first_seen": "2026-12-18T16:19:33.411827+00:00"
     },
     {
+      "uid": "startups:arbeitnow:junior-embedded-software-engineer-platform-karlsruhe-baden-wurttemberg-munchen-bavaria-338074",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "(Junior) Embedded Software Engineer – Platform (m/w/d)",
+      "company": "Alpineeagle",
+      "company_tag": "Job Board EU / DE",
+      "location": "Karlsruhe, Baden-Württemberg, München, Bavaria",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.com/jobs/companies/alpineeagle/junior-embedded-software-engineer-platform-karlsruhe-baden-wurttemberg-munchen-bavaria-338074",
+      "score": 52,
+      "chance_pct": 62,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++",
+        "✓ Europe (accès facile)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "embedded",
+        "embedded software",
+        "c++",
+        "c/c++",
+        "python",
+        "aerospace"
+      ],
+      "warnings": [],
+      "desc_chars": 2498,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:personio:ienai-space-personio.jobs.personio.com:2702868",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Personio (IENAI SPACE)",
+      "title": "Fluidic Systems Engineer",
+      "company": "IENAI SPACE",
+      "company_tag": "Startup Propulsion Électrique (Madrid)",
+      "location": "Leganés",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AfriqueMO"
+      ],
+      "url": "https://ienai-space-personio.jobs.personio.com/job/2702868",
+      "score": 52,
+      "chance_pct": 53,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "permanent",
+      "matched_keywords": [
+        "power electronics",
+        "space",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 4644,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:wttj:e52a8557-05b0-456a-8b7b-0985ae5e2e60",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "Avionics Hardware Engineer",
+      "company": "Lodestar",
+      "company_tag": "Startup / PME (13p)",
+      "location": "London (GB)",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/lodestar/jobs/avionics-hardware-engineer_london_4t2pxe63",
+      "score": 52,
+      "chance_pct": 12,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++",
+        "~ Visa UK requis (Skilled Worker)",
+        "⚠️ Exige FPGA/VHDL (détecté dans la fiche)",
+        "⚠️ Exige Hardware/PCB pur (hors CV)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "simulation",
+        "fpga",
+        "space",
+        "hardware",
+        "pcb"
+      ],
+      "warnings": [],
+      "desc_chars": 1721,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
       "uid": "startups:ashby:proxima-fusion:0186dc7c-d6b1-44e0-aa35-dee6536eac78",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
       "source": "Ashby (Proxima Fusion)",
       "title": "Software Engineer - Simulation Platform",
       "company": "Proxima Fusion",
-      "company_tag": "Startup Fusion EU (Munich)",
+      "company_tag": "Startup Fusion EU (Munich/Zurich)",
       "location": "Munich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
@@ -3112,6 +2752,8 @@
       "fit_reasons": [
         "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -3146,11 +2788,14 @@
       ],
       "url": "https://helsing.ai/jobs/4972262101?gh_jid=4972262101",
       "score": 52,
-      "chance_pct": 60,
+      "chance_pct": 32,
       "fit_reasons": [
         "✓ CV : Modélisation R&D",
-        "✓ Europe (accès facile)"
+        "✓ Europe (accès facile)",
+        "⚠️ Exige Rust + RL / IA (hors CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -3167,15 +2812,15 @@
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
-      "uid": "startups:lever:waabi:d6e94165-fb89-4dee-b83a-01310cbf8464",
+      "uid": "startups:gh:agilerobotsse:4990806101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Lever (Waabi)",
-      "title": "Platform Systems Engineer; Sensing and Perception, Maps and Localization",
-      "company": "Waabi",
-      "company_tag": "Startup Autonomie (Toronto)",
-      "location": "Phoenix, AZ",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "AgileCore Robotics Engineer - Humanoid Motion Planning (all genders)",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
         "modeling",
@@ -3185,294 +2830,259 @@
         "#ModelisationRD",
         "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://jobs.lever.co/waabi/d6e94165-fb89-4dee-b83a-01310cbf8464",
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4990806101",
       "score": 52,
-      "chance_pct": 36,
+      "chance_pct": 72,
       "fit_reasons": [
         "✓ CV : Modélisation R&D + Robotique / Mécatronique",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
       "matched_keywords": [
-        "r&d",
         "modeling",
         "simulation",
         "robotics",
-        "signal processing",
-        "c++"
-      ],
-      "warnings": [],
-      "desc_chars": 7108,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:ashby:physicalintelligence:f6bee7a7-57ae-4ec1-9276-ae3bcbdc7327",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Physical Intelligence)",
-      "title": "Robotics Software Engineer",
-      "company": "Physical Intelligence",
-      "company_tag": "Startup IA & Robotique",
-      "location": "San Francisco",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
-      "domain_keys": [
-        "robotics"
-      ],
-      "hashtags": [
-        "#Robotique",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://jobs.ashbyhq.com/physicalintelligence/f6bee7a7-57ae-4ec1-9276-ae3bcbdc7327",
-      "score": 52,
-      "chance_pct": 21,
-      "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "robotics",
         "robotique",
         "c++",
-        "python",
-        "rust",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 3901,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:ashby:physicalintelligence:567d620f-7600-4e35-9edd-f41ed4db45ce",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Physical Intelligence)",
-      "title": "Forward Deployed Robotics Engineer",
-      "company": "Physical Intelligence",
-      "company_tag": "Startup IA & Robotique",
-      "location": "San Francisco",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
-      "domain_keys": [
-        "robotics"
-      ],
-      "hashtags": [
-        "#Robotique",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://jobs.ashbyhq.com/physicalintelligence/567d620f-7600-4e35-9edd-f41ed4db45ce",
-      "score": 52,
-      "chance_pct": 21,
-      "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "robotics",
-        "robotique",
-        "mechatronics",
-        "python",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 2781,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:ashby:physicalintelligence:50f00992-a6c4-480b-a000-2efba5283379",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Physical Intelligence)",
-      "title": "Embedded Engineer",
-      "company": "Physical Intelligence",
-      "company_tag": "Startup IA & Robotique",
-      "location": "San Francisco",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://jobs.ashbyhq.com/physicalintelligence/50f00992-a6c4-480b-a000-2efba5283379",
-      "score": 52,
-      "chance_pct": 37,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "embedded",
-        "firmware",
-        "robotique",
-        "c++",
-        "python",
-        "battery"
-      ],
-      "warnings": [],
-      "desc_chars": 2898,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:gh:flyzipline:8109964003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Zipline)",
-      "title": "Electrical Engineer - New Products Team",
-      "company": "Zipline",
-      "company_tag": "Scale-up Drones / Robotique",
-      "location": "South San Francisco, California, USA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.zipline.com/open-roles/8109964003?gh_jid=8109964003",
-      "score": 52,
-      "chance_pct": 37,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "embedded",
-        "firmware",
-        "robotique",
-        "c++",
-        "c/c++",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 10424,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:gh:flyzipline:8040736003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Zipline)",
-      "title": "Electrical Engineer, Production Test",
-      "company": "Zipline",
-      "company_tag": "Scale-up Drones / Robotique",
-      "location": "South San Francisco, California, USA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.zipline.com/open-roles/8040736003?gh_jid=8040736003",
-      "score": 52,
-      "chance_pct": 37,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "embedded",
-        "firmware",
-        "robotique",
-        "mechatronics",
-        "python",
-        "power systems"
-      ],
-      "warnings": [],
-      "desc_chars": 8619,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:gh:flyzipline:7810247003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Zipline)",
-      "title": "Electrical PCB Layout Engineer",
-      "company": "Zipline",
-      "company_tag": "Scale-up Drones / Robotique",
-      "location": "South San Francisco, California, USA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://www.zipline.com/open-roles/7810247003?gh_jid=7810247003",
-      "score": 52,
-      "chance_pct": 13,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "⚠️ Visa US (H-1B difficile junior)",
-        "⚠️ Exige Hardware/PCB pur (hors CV)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "simulation",
-        "embedded",
-        "firmware",
-        "robotics",
-        "robotique",
         "aerospace"
       ],
       "warnings": [],
-      "desc_chars": 8508,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
+      "desc_chars": 4163,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:gh:flyzipline:7811811003",
+      "uid": "startups:gh:agilerobotsse:5006103101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Zipline)",
-      "title": "Hardware Reliability Engineer",
-      "company": "Zipline",
-      "company_tag": "Scale-up Drones / Robotique",
-      "location": "South San Francisco, California, USA",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "Robotics Data Engineer (m/f/d) Data Generation & Curation",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
+      "domain_keys": [
+        "robotics"
+      ],
+      "hashtags": [
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/5006103101",
+      "score": 52,
+      "chance_pct": 57,
+      "fit_reasons": [
+        "✓ CV : Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "simulation",
+        "robotics",
+        "robotique",
+        "c++",
+        "python",
+        "aerospace"
+      ],
+      "warnings": [],
+      "desc_chars": 4020,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:gh:agilerobotsse:5057293101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "Robotics Software Engineer (m/f/d) – Mobile Robotic Platform & Infrastructure",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded",
+        "robotics"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/5057293101",
+      "score": 52,
+      "chance_pct": 73,
+      "fit_reasons": [
+        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "embedded",
+        "robotics",
+        "robotique",
+        "c++",
+        "python",
+        "aerospace"
+      ],
+      "warnings": [],
+      "desc_chars": 4240,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:gh:agilerobotsse:4991117101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "Software Engineer (m/f/d) Industrial Robot Control",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
+      "domain_keys": [
+        "robotics"
+      ],
+      "hashtags": [
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4991117101",
+      "score": 52,
+      "chance_pct": 57,
+      "fit_reasons": [
+        "✓ CV : Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "simulation",
+        "robotics",
+        "robotique",
+        "mechatronics",
+        "c++",
+        "python"
+      ],
+      "warnings": [],
+      "desc_chars": 3771,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:gh:agilerobotsse:4964795101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "Vision Engineer (m/f/d) Industrial Robotics & Automation",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
+      "domain_keys": [
+        "robotics"
+      ],
+      "hashtags": [
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964795101",
+      "score": 52,
+      "chance_pct": 57,
+      "fit_reasons": [
+        "✓ CV : Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "simulation",
+        "robotics",
+        "robotique",
+        "ros2",
+        "algorithm",
+        "c++"
+      ],
+      "warnings": [],
+      "desc_chars": 3768,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:gh:agilerobotsse:5060222101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "VLA Robotics Engineer (m/f/d)",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
+      "domain_keys": [
+        "robotics"
+      ],
+      "hashtags": [
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/5060222101",
+      "score": 52,
+      "chance_pct": 57,
+      "fit_reasons": [
+        "✓ CV : Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "robotics",
+        "robotique",
+        "ros2",
+        "c++",
+        "python",
+        "aerospace"
+      ],
+      "warnings": [],
+      "desc_chars": 4455,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:ashby:inbolt.com:7baf7020-c40a-4a25-ab45-8dff56811609",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (Inbolt)",
+      "title": "Robotics Application Engineer (Japan)",
+      "company": "Inbolt",
+      "company_tag": "Startup Robotique (Paris)",
+      "location": "Tokyo, Japan",
+      "zone": "🌏 Asie & Océanie",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
         "modeling",
@@ -3482,39 +3092,89 @@
         "#ModelisationRD",
         "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#AsieOceanie"
       ],
-      "url": "https://www.zipline.com/open-roles/7811811003?gh_jid=7811811003",
+      "url": "https://jobs.ashbyhq.com/inbolt.com/7baf7020-c40a-4a25-ab45-8dff56811609",
       "score": 52,
-      "chance_pct": 12,
+      "chance_pct": 28,
       "fit_reasons": [
         "✓ CV : Modélisation R&D + Robotique / Mécatronique",
-        "⚠️ Visa US (H-1B difficile junior)",
-        "⚠️ Exige Hardware/PCB pur (hors CV)"
+        "⚠️ Japonais requis"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "",
+      "duration_or_contract": "FullTime",
       "matched_keywords": [
-        "modeling",
+        "r&d",
+        "modelling",
+        "robotics",
         "robotique",
-        "hardware"
+        "python"
       ],
-      "warnings": [],
-      "desc_chars": 6683,
-      "first_seen": "2026-12-18T16:19:33.411827+00:00"
+      "warnings": [
+        "Japonais requis"
+      ],
+      "desc_chars": 8667,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:gh:flyzipline:8040738003",
+      "uid": "startups:arbeitnow:robotics-calibration-engineer-zurich-251404",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Zipline)",
-      "title": "Mechatronics Engineer, Production Test",
-      "company": "Zipline",
-      "company_tag": "Scale-up Drones / Robotique",
-      "location": "South San Francisco, California, USA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Robotics & Calibration Engineer",
+      "company": "CDDS AG",
+      "company_tag": "Job Board EU / DE",
+      "location": "Zürich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "modeling",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ModelisationRD",
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.ch/jobs/companies/cdds-ag/robotics-calibration-engineer-zurich-251404",
+      "score": 52,
+      "chance_pct": 68,
+      "fit_reasons": [
+        "✓ CV : Modélisation R&D + Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Indefinite contract (unbefristeter arbei",
+      "matched_keywords": [
+        "r&d",
+        "modelling",
+        "robotics",
+        "algorithm",
+        "c++",
+        "c/c++"
+      ],
+      "warnings": [],
+      "desc_chars": 5095,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:arbeitnow:electrical-engineer-zurich-175035",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Electrical Engineer",
+      "company": "Enactintelligence",
+      "company_tag": "Job Board EU / DE",
+      "location": "Zürich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
         "embedded",
         "robotics"
@@ -3523,40 +3183,42 @@
         "#Embarque",
         "#Robotique",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://www.zipline.com/open-roles/8040738003?gh_jid=8040738003",
+      "url": "https://www.arbeitnow.ch/jobs/companies/enactintelligence/electrical-engineer-zurich-175035",
       "score": 52,
-      "chance_pct": 37,
+      "chance_pct": 69,
       "fit_reasons": [
         "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "",
+      "duration_or_contract": "Full Time",
       "matched_keywords": [
         "embedded",
-        "firmware",
-        "robotique",
-        "mechatronics",
-        "python",
-        "power systems"
+        "embedded software",
+        "vhdl",
+        "robotics",
+        "actuation",
+        "c++"
       ],
       "warnings": [],
-      "desc_chars": 6962,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+      "desc_chars": 3347,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:gh:redwoodmaterials:6293351004",
+      "uid": "startups:arbeitnow:working-student-cost-control-data-analysis-all-genders-berlin-318023",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Redwood Materials)",
-      "title": "Material Control Specialist",
-      "company": "Redwood Materials",
-      "company_tag": "Scale-up Batteries / Énergie",
-      "location": "McCarran, NV",
-      "zone": "🌎 Amérique du Nord",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Working Student - Cost Control & Data Analysis ( all genders)",
+      "company": "Q Energy",
+      "company_tag": "Job Board EU / DE",
+      "location": "Berlin, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
       "domain_keys": [
         "energy"
@@ -3564,15 +3226,17 @@
       "hashtags": [
         "#EnergieBESS",
         "#Startup",
-        "#AmeriqueDuNord"
+        "#Europe"
       ],
-      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6293351004?gh_jid=6293351004",
+      "url": "https://www.arbeitnow.com/jobs/companies/q-energy/working-student-cost-control-data-analysis-all-genders-berlin-318023",
       "score": 51,
-      "chance_pct": 23,
+      "chance_pct": 55,
       "fit_reasons": [
         "✓ CV : Énergie / PEMFC / BESS",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -3582,44 +3246,8 @@
         "battery"
       ],
       "warnings": [],
-      "desc_chars": 4851,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:gh:redwoodmaterials:6219628004",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Redwood Materials)",
-      "title": "Supplier Industrialization Engineer, PCBA & Electrical Components",
-      "company": "Redwood Materials",
-      "company_tag": "Scale-up Batteries / Énergie",
-      "location": "San Francisco, California, United States",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
-      "hashtags": [
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6219628004?gh_jid=6219628004",
-      "score": 50,
-      "chance_pct": 12,
-      "fit_reasons": [
-        "⚠️ Visa US (H-1B difficile junior)",
-        "⚠️ Exige Hardware/PCB pur (hors CV)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "r&d",
-        "battery",
-        "space",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 5111,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
+      "desc_chars": 6573,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:gh:helsing:4743310101",
@@ -3647,6 +3275,8 @@
         "✓ CV : Automatique / Simulink",
         "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -3659,6 +3289,93 @@
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
+      "uid": "startups:gh:agilerobotsse:4964869101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "Electrical Application Engineer (m/f/d) Industrial Automation",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
+      "domain_keys": [
+        "robotics"
+      ],
+      "hashtags": [
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964869101",
+      "score": 47,
+      "chance_pct": 56,
+      "fit_reasons": [
+        "✓ CV : Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "robotics",
+        "robotique",
+        "aerospace"
+      ],
+      "warnings": [],
+      "desc_chars": 3901,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:gh:agilerobotsse:4964849101",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Agile Robots SE)",
+      "title": "Electronics Test Engineer (m/f/d)",
+      "company": "Agile Robots SE",
+      "company_tag": "Scale-up Robotique (Munich)",
+      "location": "Munich, Bavaria, Germany",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "embedded",
+        "robotics"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Embarque",
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964849101",
+      "score": 46,
+      "chance_pct": 89,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Embarqué / C++",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "motor control",
+        "r&d",
+        "embedded",
+        "robotics",
+        "robotique",
+        "mechatronics"
+      ],
+      "warnings": [],
+      "desc_chars": 3633,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
       "uid": "startups:gh:helsing:5040262101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -3668,7 +3385,7 @@
       "company_tag": "Scale-up Deeptech EU",
       "location": "Berlin; London, England, United Kingdom; Munich",
       "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
         "embedded"
       ],
@@ -3679,11 +3396,14 @@
       ],
       "url": "https://helsing.ai/jobs/5040262101?gh_jid=5040262101",
       "score": 42,
-      "chance_pct": 46,
+      "chance_pct": 18,
       "fit_reasons": [
         "✓ CV : Embarqué / C++",
-        "~ Visa UK requis (Skilled Worker)"
+        "~ Visa UK requis (Skilled Worker)",
+        "⚠️ Exige Rust + RL / IA (hors CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -3697,44 +3417,6 @@
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
-      "uid": "startups:lever:waabi:c4309c3b-91a3-4415-b53b-2993937c88ce",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Lever (Waabi)",
-      "title": "V&V Engineer, Electrical",
-      "company": "Waabi",
-      "company_tag": "Startup Autonomie (Toronto)",
-      "location": "Pittsburgh, PA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://jobs.lever.co/waabi/c4309c3b-91a3-4415-b53b-2993937c88ce",
-      "score": 42,
-      "chance_pct": 34,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "hil",
-        "python",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 5448,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
       "uid": "vie:247506",
       "track": "vie",
       "track_label": "🌍 V.I.E",
@@ -3744,7 +3426,7 @@
       "company_tag": "Grand Groupe",
       "location": "SUWON, COREE DU SUD",
       "zone": "🌏 Asie & Océanie",
-      "primary_domain": "💻 Systèmes Embarqués, Firmware & FPGA",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
         "embedded"
       ],
@@ -3761,6 +3443,8 @@
         "✓ V.I.E (visa géré Business France)",
         "✓ Niveau Jeune Ingénieur"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "2 500 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 24 mois",
@@ -3775,300 +3459,39 @@
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
-      "uid": "startups:gh:redwoodmaterials:5998458004",
+      "uid": "startups:personio:reflex-aerospace-gmbh.jobs.personio.de:2321273",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Redwood Materials)",
-      "title": "Solutions Engineer, Energy Storage",
-      "company": "Redwood Materials",
-      "company_tag": "Scale-up Batteries / Énergie",
-      "location": "San Francisco, California, United States",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
-      "domain_keys": [
-        "energy"
-      ],
-      "hashtags": [
-        "#EnergieBESS",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/5998458004?gh_jid=5998458004",
-      "score": 40,
-      "chance_pct": 22,
-      "fit_reasons": [
-        "✓ CV : Énergie / PEMFC / BESS",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "energy storage",
-        "battery"
-      ],
-      "warnings": [],
-      "desc_chars": 4058,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:gh:figureai:4671442006",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Figure AI)",
-      "title": "Reinforcement Learning Engineer, Whole Body Control",
-      "company": "Figure AI",
-      "company_tag": "Startup Robotique Humanoïde",
-      "location": "San Jose, CA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
-      "domain_keys": [
-        "robotics"
-      ],
-      "hashtags": [
-        "#Robotique",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://job-boards.greenhouse.io/figureai/jobs/4671442006",
-      "score": 40,
-      "chance_pct": 20,
-      "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "robotics",
-        "robotique"
-      ],
-      "warnings": [],
-      "desc_chars": 1774,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:ashby:base-power:34a87729-b0a1-4baa-b2bf-8ec7cf046506",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Base Power)",
-      "title": "Electrical QC Inspector",
-      "company": "Base Power",
-      "company_tag": "Startup Stockage BESS",
-      "location": "Austin, TX",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
-      "domain_keys": [
-        "energy"
-      ],
-      "hashtags": [
-        "#EnergieBESS",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://jobs.ashbyhq.com/base-power/34a87729-b0a1-4baa-b2bf-8ec7cf046506",
-      "score": 37,
-      "chance_pct": 22,
-      "fit_reasons": [
-        "✓ CV : Énergie / PEMFC / BESS",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "bess",
-        "battery"
-      ],
-      "warnings": [],
-      "desc_chars": 4773,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:ashby:base-power:5a9dbe1e-ef88-4dfe-8813-17a900f6e069",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Base Power)",
-      "title": "Retail Energy Associate (Austin)",
-      "company": "Base Power",
-      "company_tag": "Startup Stockage BESS",
-      "location": "Austin, TX",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
-      "domain_keys": [
-        "energy"
-      ],
-      "hashtags": [
-        "#EnergieBESS",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://jobs.ashbyhq.com/base-power/5a9dbe1e-ef88-4dfe-8813-17a900f6e069",
-      "score": 37,
-      "chance_pct": 22,
-      "fit_reasons": [
-        "✓ CV : Énergie / PEMFC / BESS",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "bess",
-        "battery"
-      ],
-      "warnings": [],
-      "desc_chars": 3893,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:ashby:base-power:049804e8-f9b9-440a-b911-e466e6fa2ace",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Base Power)",
-      "title": "Retail Energy Associate (Dallas)",
-      "company": "Base Power",
-      "company_tag": "Startup Stockage BESS",
-      "location": "Dallas, TX",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
-      "domain_keys": [
-        "energy"
-      ],
-      "hashtags": [
-        "#EnergieBESS",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://jobs.ashbyhq.com/base-power/049804e8-f9b9-440a-b911-e466e6fa2ace",
-      "score": 37,
-      "chance_pct": 22,
-      "fit_reasons": [
-        "✓ CV : Énergie / PEMFC / BESS",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "bess",
-        "battery"
-      ],
-      "warnings": [],
-      "desc_chars": 3893,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:ashby:base-power:92479dae-3389-4d64-a74a-fab4efaf5b84",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Base Power)",
-      "title": "Retail Energy Associate (Houston)",
-      "company": "Base Power",
-      "company_tag": "Startup Stockage BESS",
-      "location": "Houston, TX",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
-      "domain_keys": [
-        "energy"
-      ],
-      "hashtags": [
-        "#EnergieBESS",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://jobs.ashbyhq.com/base-power/92479dae-3389-4d64-a74a-fab4efaf5b84",
-      "score": 37,
-      "chance_pct": 22,
-      "fit_reasons": [
-        "✓ CV : Énergie / PEMFC / BESS",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "bess",
-        "battery"
-      ],
-      "warnings": [],
-      "desc_chars": 3893,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:gh:redwoodmaterials:6252097004",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Redwood Materials)",
-      "title": "Production Associate, Energy",
-      "company": "Redwood Materials",
-      "company_tag": "Scale-up Batteries / Énergie",
-      "location": "McCarran, NV",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
-      "domain_keys": [
-        "energy"
-      ],
-      "hashtags": [
-        "#EnergieBESS",
-        "#Startup",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6252097004?gh_jid=6252097004",
-      "score": 36,
-      "chance_pct": 22,
-      "fit_reasons": [
-        "✓ CV : Énergie / PEMFC / BESS",
-        "⚠️ Visa US (H-1B difficile junior)"
-      ],
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "energy storage",
-        "battery"
-      ],
-      "warnings": [],
-      "desc_chars": 3177,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:gh:helsing:4995343101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "Systems Engineer - Weapon Integration",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Munich",
+      "source": "Personio (Reflex Aerospace)",
+      "title": "Satellite Electrical Power Systems Engineer — EPS (all genders)",
+      "company": "Reflex Aerospace",
+      "company_tag": "Startup Spatial / AOCS (Berlin/Munich)",
+      "location": "Berlin",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling"
-      ],
+      "domain_keys": [],
       "hashtags": [
-        "#ModelisationRD",
         "#Startup",
         "#Europe"
       ],
-      "url": "https://helsing.ai/jobs/4995343101?gh_jid=4995343101",
-      "score": 36,
-      "chance_pct": 59,
+      "url": "https://reflex-aerospace-gmbh.jobs.personio.de/job/2321273",
+      "score": 41,
+      "chance_pct": 44,
       "fit_reasons": [
-        "✓ CV : Modélisation R&D",
         "✓ Europe (accès facile)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "",
+      "duration_or_contract": "permanent",
       "matched_keywords": [
-        "modelling",
-        "simulation"
+        "power systems",
+        "satellite"
       ],
       "warnings": [],
-      "desc_chars": 4527,
-      "first_seen": "2026-12-19T15:19:50.240089+00:00"
+      "desc_chars": 0,
+      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "islands:wttj:a9c9ed1f-366f-4a1d-b999-3acff8c0cc58",
@@ -4095,6 +3518,8 @@
         "✓ CV : Automatisme / Armoires (ZNI)",
         "✓ Territoire FR (0 visa)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -4131,6 +3556,8 @@
         "✓ Niveau Jeune Ingénieur",
         "⚠️ Exige RF/Hyperfréquences (absent du CV)"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -4167,6 +3594,8 @@
         "✓ État membre UE / Recherche (0 visa)",
         "✓ Niveau Jeune Ingénieur"
       ],
+      "summary_fr": "",
+      "ai_verified": false,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",

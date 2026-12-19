@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import json
+import os
 import re
 import urllib.error
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
+from .http_client import http_request
 from .models import (
     JobOffer,
     clean_ws,
@@ -60,7 +64,7 @@ ENG_OR_ENERGY_RE = re.compile(
 
 
 def _fetch_jsonld_job_details(url: str) -> tuple[str, str, str]:
-    """Fetch (title, location, full_description) from an offer page's schema.org JobPosting JSON-LD."""
+    """Fetch (title, location, full_description) from an offer page's JobPosting JSON-LD or HTML fallback."""
     try:
         page = http_get(url, timeout=12)
         jp = extract_jobposting_jsonld(page)
@@ -85,7 +89,6 @@ def _fetch_jsonld_job_details(url: str) -> tuple[str, str, str]:
             if desc:
                 return title, loc, desc
 
-        # HTML fallback (e.g. WeRecruit / Sunzil pages where description is rendered in body/h1)
         h1_m = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.I | re.S)
         fb_title = clean_ws(strip_html(h1_m.group(1))) if h1_m else ""
         main_m = re.search(r"<main[^>]*>(.*?)</main>", page, re.I | re.S) or re.search(
@@ -97,8 +100,189 @@ def _fetch_jsonld_job_details(url: str) -> tuple[str, str, str]:
         return "", "", ""
 
 
+def _fetch_smartrecruiters_zni(
+    company_name: str,
+    slug: str,
+    tag: str,
+    min_score: int,
+    scorer: ProfileScorer,
+) -> list[JobOffer]:
+    """Fetch ZNI / European renewable-energy postings from SmartRecruiters (e.g. Akuo Energy)."""
+    results: list[JobOffer] = []
+    try:
+        data = json.loads(
+            http_get(f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=100", headers={"Accept": "application/json"})
+        )
+    except (urllib.error.URLError, RuntimeError, json.JSONDecodeError):
+        return results
+
+    items = data.get("content") or []
+    candidates = []
+    for item in items:
+        pid = str(item.get("id") or "")
+        title = clean_ws(item.get("name") or "")
+        if not pid or scorer.is_excluded_title(title):
+            continue
+        if not ENG_OR_ENERGY_RE.search(strip_accents(title)):
+            continue
+        candidates.append(item)
+
+    def _detail(pid: str) -> str:
+        try:
+            raw = http_get(
+                f"https://api.smartrecruiters.com/v1/companies/{slug}/postings/{pid}",
+                headers={"Accept": "application/json"},
+                timeout=10,
+            )
+            d = json.loads(raw)
+            sec = (d.get("jobAd") or {}).get("sections") or {}
+            parts = [
+                (sec.get("jobDescription") or {}).get("text") or "",
+                (sec.get("qualifications") or {}).get("text") or "",
+            ]
+            return strip_html("\n".join(parts))
+        except (urllib.error.URLError, RuntimeError, json.JSONDecodeError):
+            return ""
+
+    pids = [str(c.get("id")) for c in candidates]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        descs = dict(zip(pids, pool.map(_detail, pids)))
+
+    for item in candidates:
+        pid = str(item.get("id") or "")
+        title = clean_ws(item.get("name") or "")
+        loc_obj = item.get("location") or {}
+        loc = clean_ws(f"{loc_obj.get('city') or ''}, {loc_obj.get('country') or ''}".strip(", "))
+        if any(u in strip_accents(loc) for u in ("united states", ", us", "(us)")):
+            continue
+        full_desc = descs.get(pid, "")
+        if scorer.requires_senior_experience(full_desc):
+            continue
+        is_island = any(
+            k in strip_accents(f"{loc} {full_desc[:500]}")
+            for k in ("reunion", "guadeloupe", "martinique", "corse", "guyane", "mayotte", "maurice", "caledonie", "polynesie", "zni")
+        )
+        tech_score, matched, warnings = scorer.score_text(title, full_desc, penalize_plc=not is_island)
+        if tech_score + 10 < min_score:
+            continue
+
+        results.append(
+            JobOffer(
+                uid=f"islands:sr:{slug}:{pid}",
+                track="islands" if is_island else "startups",
+                track_label="🏝️ Îles & ZNI" if is_island else "🚀 Startup Tech",
+                source=f"SmartRecruiters ({company_name})",
+                title=title,
+                company=company_name,
+                location=loc or "Europe / ZNI",
+                url=f"https://jobs.smartrecruiters.com/{slug}/{pid}",
+                score=tech_score + 10,
+                company_tag=tag,
+                duration_or_contract=clean_ws((item.get("typeOfEmployment") or {}).get("label") or "CDI"),
+                matched_keywords=matched[:6],
+                warnings=warnings,
+                summary=clean_ws(full_desc)[:220],
+                description=full_desc,
+            )
+        )
+    return results
+
+
+def _fetch_france_travail_islands(min_score: int, scorer: ProfileScorer) -> list[JobOffer]:
+    """Optional free official France Travail API v2 for French overseas islands & Corsica."""
+    cid = os.environ.get("FRANCETRAVAIL_CLIENT_ID", "").strip()
+    csec = os.environ.get("FRANCETRAVAIL_CLIENT_SECRET", "").strip()
+    if not cid or not csec:
+        return []
+
+    try:
+        token_data = urllib.parse.urlencode({
+            "grant_type": "client_credentials",
+            "client_id": cid,
+            "client_secret": csec,
+            "scope": "api_offresdemploiv2 o2dsoffre",
+        }).encode("utf-8")
+        raw_tok = http_request(
+            "https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=%2Fpartenaire",
+            method="POST",
+            headers={"Content-Type": "application/x-www-form-urlencoded"},
+            data=token_data,
+            timeout=15,
+        )
+        access_token = json.loads(raw_tok.decode("utf-8")).get("access_token")
+        if not access_token:
+            return []
+    except (urllib.error.URLError, RuntimeError, json.JSONDecodeError):
+        return []
+
+    headers = {"Authorization": f"Bearer {access_token}", "Accept": "application/json"}
+    depts = "971,972,973,974,976,2A,2B"
+    keywords = ("ingenieur controle commande", "ingenieur automatisme", "ingenieur energie solaire", "electronique de puissance")
+    results: list[JobOffer] = []
+    seen: set[str] = set()
+
+    for kw in keywords:
+        url = (
+            "https://api.francetravail.io/partenaire/offresdemploi/v2/offres/search?"
+            f"departement={urllib.parse.quote(depts)}&motsCles={urllib.parse.quote(kw)}&range=0-29"
+        )
+        try:
+            raw = http_get(url, headers=headers, timeout=15)
+            items = json.loads(raw).get("resultats") or []
+        except (urllib.error.URLError, RuntimeError, json.JSONDecodeError):
+            continue
+
+        for item in items:
+            oid = str(item.get("id") or "")
+            if not oid or oid in seen:
+                continue
+            seen.add(oid)
+            title = clean_ws(item.get("intitule") or "")
+            if scorer.is_excluded_title(title):
+                continue
+            if not ENG_OR_ENERGY_RE.search(strip_accents(title)):
+                continue
+            full_desc = clean_ws(item.get("description") or "")
+            if scorer.requires_senior_experience(full_desc):
+                continue
+            tech_score, matched, warnings = scorer.score_text(title, full_desc, penalize_plc=False)
+            t_norm = strip_accents(f"{title} {full_desc}")
+            if any(k in t_norm for k in ("controle-commande", "controle commande", "sncc", "automatisme", "scada")):
+                if "automatisme zni" not in matched:
+                    matched.append("automatisme zni")
+                tech_score = max(tech_score, 32)
+            if tech_score < min_score:
+                continue
+
+            loc = clean_ws((item.get("lieuTravail") or {}).get("libelle") or "Outre-mer / Corse")
+            company = clean_ws((item.get("entreprise") or {}).get("nom") or "Entreprise ZNI")
+            url_off = (item.get("origineOffre") or {}).get("urlOrigine") or f"https://candidat.francetravail.fr/offres/recherche/detail/{oid}"
+
+            results.append(
+                JobOffer(
+                    uid=f"islands:ft:{oid}",
+                    track="islands",
+                    track_label="🏝️ Îles & ZNI",
+                    source="France Travail (Îles)",
+                    title=title,
+                    company=company,
+                    location=loc,
+                    url=url_off,
+                    score=tech_score + 6,
+                    company_tag="Offre DOM-TOM / Corse",
+                    duration_or_contract=clean_ws(item.get("typeContratLibelle") or item.get("typeContrat") or "CDI"),
+                    matched_keywords=matched[:6],
+                    warnings=warnings,
+                    summary=full_desc[:220],
+                    description=full_desc,
+                )
+            )
+    return results
+
+
 def fetch_island_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[JobOffer]:
-    min_score = int(config.get("islands", {}).get("min_score", 22))
+    isl_cfg = config.get("islands", {})
+    min_score = int(isl_cfg.get("min_score", 22))
     results: list[JobOffer] = []
 
     # 1. Welcome to the Jungle (French islands & Mauritius)
@@ -195,7 +379,7 @@ def fetch_island_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[J
             )
         )
 
-    # 2. Sunzil (spécialiste solaire / stockage insulaire DOM-TOM & NC) — fetch real page + full description
+    # 2. Sunzil (solaire / stockage insulaire DOM-TOM & NC)
     try:
         html = http_get("https://careers.werecruit.io/fr/sunzil/offres")
         raw_urls = sorted(set(re.findall(r"https://careers\.werecruit\.io/fr/sunzil/offres/[a-z0-9-]+", html)))
@@ -240,5 +424,12 @@ def fetch_island_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[J
                 )
     except (urllib.error.URLError, RuntimeError):
         pass
+
+    # 3. SmartRecruiters ZNI / Energy companies (e.g. Akuo Energy)
+    for b in isl_cfg.get("smartrecruiters_boards", []):
+        results.extend(_fetch_smartrecruiters_zni(b["name"], b["slug"], b.get("tag", "Énergie ZNI"), min_score, scorer))
+
+    # 4. France Travail API v2 (activates automatically when free API credentials are set)
+    results.extend(_fetch_france_travail_islands(min_score, scorer))
 
     return results

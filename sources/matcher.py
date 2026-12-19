@@ -176,6 +176,16 @@ def compute_compatibility(
         gap_pts -= 16
         reasons.append("⚠️ Firmware bas niveau pur (hors cœur CV)")
 
+    if re.search(r"\b(ew|electronic warfare|armament)\b", title_low):
+        gap_pts -= 28
+        chance_cap = min(chance_cap, 45)
+        reasons.append("⚠️ Guerre électronique / Armement (hors cœur CV)")
+
+    if "reinforcement learning" in body_low and "rust" in body_low and "motor control" not in body_low and "power electronics" not in body_low:
+        gap_pts -= 28
+        chance_cap = min(chance_cap, 42)
+        reasons.append("⚠️ Exige Rust + RL / IA (hors CV)")
+
     # 5. Languages & company accessibility (up to 10 pts, penalty on unmastered languages)
     extra_pts = 0
     if o.warnings:

@@ -71,17 +71,20 @@ ZONE_RULES: list[tuple[str, tuple[str, ...]]] = [
     (
         "🇪🇺 Europe & Institutions",
         (
-            "suisse", "switzerland", "geneva", "geneve", "zurich", "ch",
-            "allemagne", "germany", "munich", "berlin", "cologne", "frankfurt",
+            "suisse", "switzerland", "geneva", "geneve", "zurich", "lausanne", "basel", "bern", "ch",
+            "allemagne", "germany", "munich", "berlin", "cologne", "frankfurt", "stuttgart", "hamburg",
+            "dresden", "augsburg", "karlsruhe", "aachen", "bavaria", "parsdorf", "de",
             "belgique", "belgium", "bruxelles", "brussels", "liege", "ottignies",
-            "espagne", "spain", "barcelone", "barcelona", "madrid",
-            "royaume-uni", "united kingdom", "uk", "london", "londres", "manchester", "cambridge",
-            "pays-bas", "netherlands", "amsterdam", "noordwijk",
-            "suede", "sweden", "stockholm", "danemark", "denmark", "norvege", "norway",
-            "finlande", "finland", "italie", "italy", "milan", "frascati", "ispra",
+            "espagne", "spain", "barcelone", "barcelona", "madrid", "nigran", "valencia", "bilbao",
+            "royaume-uni", "united kingdom", "uk", "london", "londres", "manchester", "cambridge", "oxford", "bristol",
+            "pays-bas", "netherlands", "amsterdam", "noordwijk", "eindhoven", "delft", "rotterdam",
+            "suede", "sweden", "stockholm", "gothenburg", "danemark", "denmark", "copenhagen",
+            "norvege", "norway", "oslo", "moss", "finlande", "finland", "helsinki",
+            "italie", "italy", "milan", "frascati", "ispra", "turin", "rome",
             "portugal", "porto", "lisbon", "irlande", "ireland", "dublin",
-            "autriche", "austria", "luxembourg", "pologne", "poland", "roumanie",
-            "europe", "ue", "fr", "france",
+            "autriche", "austria", "vienna", "graz", "luxembourg", "pologne", "poland", "roumanie",
+            "europe", "ue", "fr", "france", "paris", "toulouse", "grenoble", "lyon", "bordeaux",
+            "nantes", "lille", "auvergne", "rhone-alpes",
         ),
     ),
     (
@@ -143,7 +146,7 @@ DOMAIN_RULES: list[tuple[str, str, str, tuple[str, ...]]] = [
     ),
     (
         "embedded",
-        "💻 Systèmes Embarqués, Firmware & FPGA",
+        "💻 Systèmes Embarqués & Firmware",
         "#Embarque",
         (
             "embedded", "embedded software", "logiciel embarque", "systemes embarques",
