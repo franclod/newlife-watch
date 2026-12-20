@@ -1,24 +1,24 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T17:10:36.149074+00:00",
-  "count": 105,
+  "generated_at": "2026-12-20T13:39:52.667224+00:00",
+  "count": 106,
   "stats": {
     "by_track": {
       "eu": 3,
       "islands": 1,
-      "startups": 99,
+      "startups": 100,
       "vie": 2
     },
     "by_zone": {
       "🇪🇺 Europe & Institutions": 77,
-      "🌍 Afrique, Moyen-Orient & Autres": 14,
+      "🌍 Afrique, Moyen-Orient & Autres": 15,
       "🌎 Amérique du Nord": 5,
       "🌏 Asie & Océanie": 4,
       "🌐 Remote / International": 4,
       "🏝️ Îles françaises & ZNI": 1
     },
-    "top_match_70_plus": 65,
-    "ai_verified": 105
+    "top_match_70_plus": 66,
+    "ai_verified": 106
   },
   "jobs": [
     {
@@ -630,6 +630,52 @@
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
+      "uid": "startups:adzuna:nl:5997566722",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Adzuna (NL)",
+      "title": "Control System Engineer - Power Electronics",
+      "company": "Inspiro",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Nederland (NL)",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "embedded",
+        "power"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#ElectroniqueDePuissance",
+        "#Embarque",
+        "#Startup",
+        "#AfriqueMO"
+      ],
+      "url": "https://www.adzuna.nl/land/ad/5997566722?se=lsGszHr88RGDYYfaVJH30w&utm_medium=api&utm_source=db9e6c86&v=530962AFDF114E991BF4208BF3DECF0188E89E46",
+      "score": 98,
+      "chance_pct": 85,
+      "fit_reasons": [
+        "✓ Adéquation parfaite avec la double compétence Automatique / MATLAB/Simulink et Électronique de puissance",
+        "✓ Citoyen UE (Pays-Bas sans contrainte de visa)",
+        "✓ Correspond au profil junior motivé par les projets innovants"
+      ],
+      "summary_fr": "Conception de systèmes de commande pour l'électronique de puissance et stockage d'énergie sous MATLAB/Simulink.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "power electronics",
+        "embedded"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-20T13:39:52.667183+00:00"
+    },
+    {
       "uid": "startups:personio:kreiosspace.jobs.personio.com:2758581",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -1001,6 +1047,50 @@
       "warnings": [],
       "desc_chars": 5119,
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
+    },
+    {
+      "uid": "startups:adzuna:de:6011432820",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Adzuna (DE)",
+      "title": "Modeling & Simulation Engineer(m/f/d)",
+      "company": "GE Vernova",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Deutschland (DE)",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "modeling"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#ModelisationRD",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.adzuna.de/details/6011432820?utm_medium=api&utm_source=db9e6c86",
+      "score": 86,
+      "chance_pct": 95,
+      "fit_reasons": [
+        "✓ Maîtrise parfaite de MATLAB/Simulink et de la modélisation multi-physique",
+        "✓ Adéquation totale avec la théorie de la commande et l'automatique",
+        "✓ R&D pure sans le travail d'usine indésirable"
+      ],
+      "summary_fr": "Développement de modèles de simulation MATLAB/Simulink pour les systèmes de contrôle d'éoliennes chez GE Vernova.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "modeling",
+        "simulation"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-20T13:39:52.667183+00:00"
     },
     {
       "uid": "startups:adzuna:es:5957969195",
@@ -2495,49 +2585,6 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
-      "uid": "startups:adzuna:ch:5988362838",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (CH)",
-      "title": "Systems Engineer Power Electronics",
-      "company": "Job-Room",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Buchs, Werdenberg (CH)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "embedded",
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.ch/details/5988362838?utm_medium=api&utm_source=db9e6c86",
-      "score": 66,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ Maîtrise parfaite des concepts de modulation et de l'électronique de puissance",
-        "✓ Bon profil junior pour un rôle système interface hardware/logiciel",
-        "⚠️ Mention de l'équipe FPGA (même si le poste n'exige pas de coder du VHDL)"
-      ],
-      "summary_fr": "Conception et vérification de systèmes d'électronique de puissance et de lois de commande.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics",
-        "fpga",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 496,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
       "uid": "startups:ashby:the-exploration-company:a6f7e9a8-3ce1-4e49-8547-2c047ec83d4f",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -2922,6 +2969,46 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
+      "uid": "startups:adzuna:de:5727342587",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Adzuna (DE)",
+      "title": "Power Electronics Engineer (m/f/d)",
+      "company": "eMoSys",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Deutschland (DE)",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.adzuna.de/details/5727342587?utm_medium=api&utm_source=db9e6c86",
+      "score": 53,
+      "chance_pct": 85,
+      "fit_reasons": [
+        "✓ Formation en électronique de puissance et commande moteur (ENSEEIHT)",
+        "✓ Expérience idéale sur les convertisseurs et la mobilité électrique",
+        "⚠️ Demande un bon niveau d'allemand pour la communication technique"
+      ],
+      "summary_fr": "Conception de composants de puissance et de variateurs pour motorisations électriques (e-Mobility).",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "power electronics",
+        "simulation"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-20T13:39:52.667183+00:00"
+    },
+    {
       "uid": "startups:arbeitnow:softwareentwickler-embedded-systems-dresden-6891",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -2942,13 +3029,13 @@
       ],
       "url": "https://www.arbeitnow.com/jobs/companies/my-humancapital-gmbh/softwareentwickler-embedded-systems-dresden-6891",
       "score": 52,
-      "chance_pct": 72,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ Profil diplômé en génie électrique parfaitement ciblé",
-        "✓ Compétences validées en C/C++ et Python pour l'embarqué",
-        "⚠️ Expérience demandée idéalement mais poste ouvert aux juniors motivés"
+        "✓ Profil ingénieur électrotechnique/systèmes embarqués adapté",
+        "✓ Compétences en C/C++ et Python appréciées",
+        "⚠️ Demande potentiellement de l'allemand ou un profil purement informatique"
       ],
-      "summary_fr": "Conception d'architectures logicielles et de systèmes embarqués distribués en C/C++ et Python.",
+      "summary_fr": "Développement de logiciels embarqués et d'architectures de systèmes distribués à Dresde.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -2961,7 +3048,7 @@
         "hardware"
       ],
       "warnings": [],
-      "desc_chars": 2047,
+      "desc_chars": 2069,
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
@@ -3007,50 +3094,6 @@
       "warnings": [],
       "desc_chars": 4803,
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:arbeitnow:junior-embedded-software-engineer-platform-karlsruhe-baden-wurttemberg-munchen-bavaria-338074",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Arbeitnow (Job Board EU)",
-      "title": "(Junior) Embedded Software Engineer – Platform (m/w/d)",
-      "company": "Alpineeagle",
-      "company_tag": "Job Board EU / DE",
-      "location": "Karlsruhe, Baden-Württemberg, München, Bavaria",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.arbeitnow.com/jobs/companies/alpineeagle/junior-embedded-software-engineer-platform-karlsruhe-baden-wurttemberg-munchen-bavaria-338074",
-      "score": 52,
-      "chance_pct": 82,
-      "fit_reasons": [
-        "✓ Poste junior idéal pour un jeune diplômé en génie électrique",
-        "✓ Maîtrise de C/C++, Python et environnement Linux",
-        "✓ Mentorat et cadre formateur parfait pour débuter en R&D européenne"
-      ],
-      "summary_fr": "Développement et maintenance d'images Linux embarquées et d'outils en C/C++ et Python.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "embedded",
-        "embedded software",
-        "c++",
-        "c/c++",
-        "python",
-        "aerospace"
-      ],
-      "warnings": [],
-      "desc_chars": 2476,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:wttj:4f16eb08-f545-4c88-86f9-abdb738c909e",
@@ -3403,7 +3446,7 @@
         "c/c++"
       ],
       "warnings": [],
-      "desc_chars": 5095,
+      "desc_chars": 5073,
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
@@ -4162,7 +4205,7 @@
         "#Startup",
         "#Europe"
       ],
-      "url": "https://www.adzuna.de/land/ad/5980607597?se=1OaE1M778RG-BPkgZMdvLA&utm_medium=api&utm_source=db9e6c86&v=504899FD3C79B47522E1D513772E36D4640AC3EF",
+      "url": "https://www.adzuna.de/land/ad/5980607597?se=fAw3y3r88RGBGNon9gjjow&utm_medium=api&utm_source=db9e6c86&v=504899FD3C79B47522E1D513772E36D4640AC3EF",
       "score": 42,
       "chance_pct": 75,
       "fit_reasons": [
@@ -4201,7 +4244,7 @@
         "#Startup",
         "#Europe"
       ],
-      "url": "https://www.adzuna.de/land/ad/5977426883?se=1OaE1M778RG-BPkgZMdvLA&utm_medium=api&utm_source=db9e6c86&v=D8DF4FAB30B4F24D5C4F1EAA7BB2EE9E2A5153A4",
+      "url": "https://www.adzuna.de/land/ad/5977426883?se=fAw3y3r88RGBGNon9gjjow&utm_medium=api&utm_source=db9e6c86&v=D8DF4FAB30B4F24D5C4F1EAA7BB2EE9E2A5153A4",
       "score": 42,
       "chance_pct": 75,
       "fit_reasons": [

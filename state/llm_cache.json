@@ -760,13 +760,15 @@
     ]
   },
   "startups:arbeitnow:research-engineer-robotics-paris-143465": {
-    "fp": "9810220bef4eb2b3",
+    "fp": "b993b373b86bc530",
     "keep": false,
-    "chance_pct": 20,
+    "chance_pct": 40,
     "domain_key": "robotics",
-    "summary_fr": "Recherche Deep Learning robotique chez Mistral AI.",
+    "summary_fr": "Déploiement de modèles d'IA de pointe pour la manipulation mobile sur de vrais robots chez Mistral AI.",
     "fit_reasons": [
-      "⚠️ Deep Learning / IA générative"
+      "✓ Solides compétences en Python et contrôle/robotique",
+      "⚠️ Poste fortement axé sur l'IA (LLM/Machine Learning) et non sur la commande moteur",
+      "⚠️ Concurrence extrêmement forte pour les profils juniors chez Mistral"
     ]
   },
   "startups:arbeitnow:ew-network-embedded-software-engineer-all-genders-berlin-94741": {
@@ -780,15 +782,15 @@
     ]
   },
   "startups:arbeitnow:softwareentwickler-embedded-systems-dresden-6891": {
-    "fp": "5680a13273639da2",
+    "fp": "b7cd74b932e1bd00",
     "keep": true,
-    "chance_pct": 72,
+    "chance_pct": 70,
     "domain_key": "embedded",
-    "summary_fr": "Conception d'architectures logicielles et de systèmes embarqués distribués en C/C++ et Python.",
+    "summary_fr": "Développement de logiciels embarqués et d'architectures de systèmes distribués à Dresde.",
     "fit_reasons": [
-      "✓ Profil diplômé en génie électrique parfaitement ciblé",
-      "✓ Compétences validées en C/C++ et Python pour l'embarqué",
-      "⚠️ Expérience demandée idéalement mais poste ouvert aux juniors motivés"
+      "✓ Profil ingénieur électrotechnique/systèmes embarqués adapté",
+      "✓ Compétences en C/C++ et Python appréciées",
+      "⚠️ Demande potentiellement de l'allemand ou un profil purement informatique"
     ]
   },
   "startups:wttj:e52a8557-05b0-456a-8b7b-0985ae5e2e60": {
@@ -1887,6 +1889,78 @@
       "✓ Compétences en électrotechnique et contrôle bien alignées",
       "⚠️ Poste situé au Canada (problématique de visa pour un junior UE)",
       "⚠️ Orientation mécatronique / hardware globale potentiellement éloignée de la pure commande moteur/système"
+    ]
+  },
+  "startups:arbeitnow:hardware-test-engineer-munich-bavaria-330523": {
+    "fp": "93e80e9a5b6c5d29",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "power",
+    "summary_fr": "Tests de compatibilité électromagnétique (EMC) et de sécurité des robots industriels à Munich.",
+    "fit_reasons": [
+      "✓ Bonnes bases en électronique et électrotechnique",
+      "⚠️ Exige une expérience spécifique en tests EMC",
+      "⚠️ Demande la maîtrise du chinois (mandarin) en plus de l'anglais"
+    ]
+  },
+  "startups:adzuna:de:6011432820": {
+    "fp": "d994dd7981237a50",
+    "keep": true,
+    "chance_pct": 95,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de modèles de simulation MATLAB/Simulink pour les systèmes de contrôle d'éoliennes chez GE Vernova.",
+    "fit_reasons": [
+      "✓ Maîtrise parfaite de MATLAB/Simulink et de la modélisation multi-physique",
+      "✓ Adéquation totale avec la théorie de la commande et l'automatique",
+      "✓ R&D pure sans le travail d'usine indésirable"
+    ]
+  },
+  "startups:adzuna:de:5990009753": {
+    "fp": "e5b16bb2c4d52cad",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "embedded",
+    "summary_fr": "Conception de matériel et logiciel FPGA et simulation temps réel pour les réseaux électriques.",
+    "fit_reasons": [
+      "✓ Solide bagage en génie électrique et réseaux",
+      "⚠️ Exige obligatoirement des compétences FPGA / VHDL / Verilog absentes du CV",
+      "⚠️ Poste très orienté architecture matérielle avancée"
+    ]
+  },
+  "startups:adzuna:de:5727342587": {
+    "fp": "71c5a62d07b9e21c",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "power",
+    "summary_fr": "Conception de composants de puissance et de variateurs pour motorisations électriques (e-Mobility).",
+    "fit_reasons": [
+      "✓ Formation en électronique de puissance et commande moteur (ENSEEIHT)",
+      "✓ Expérience idéale sur les convertisseurs et la mobilité électrique",
+      "⚠️ Demande un bon niveau d'allemand pour la communication technique"
+    ]
+  },
+  "startups:adzuna:nl:5997566722": {
+    "fp": "f61556d5780beb06",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Conception de systèmes de commande pour l'électronique de puissance et stockage d'énergie sous MATLAB/Simulink.",
+    "fit_reasons": [
+      "✓ Adéquation parfaite avec la double compétence Automatique / MATLAB/Simulink et Électronique de puissance",
+      "✓ Citoyen UE (Pays-Bas sans contrainte de visa)",
+      "✓ Correspond au profil junior motivé par les projets innovants"
+    ]
+  },
+  "startups:adzuna:nl:5997425680": {
+    "fp": "d627e46481bed53d",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Ingénieur contrôle-commande en électronique de puissance et systèmes embarqués (bornes de recharge, BESS).",
+    "fit_reasons": [
+      "✓ Compétences techniques alignées sur le profil (Simulink, électronique de puissance)",
+      "⚠️ Exige explicitement un minimum de 4 ans d'expérience pertinente (profil junior 0-2 ans)",
+      "⚠️ Demande niveau HBO/WO avec forte expérience"
     ]
   }
 }
