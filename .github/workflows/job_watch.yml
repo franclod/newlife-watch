@@ -57,9 +57,15 @@ on:
 permissions:
   contents: write
 
+# Jamais deux veilles en même temps : la seconde attend la fin de la première
+concurrency:
+  group: job-watch
+  cancel-in-progress: false
+
 jobs:
   watch:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -69,16 +75,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run backend anti-regression tests
-        run: |
-          pip install --quiet pytest
-          python3 -m pytest -q
-
       - name: Run job watch
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CANDIDATE_PROFILE: ${{ secrets.CANDIDATE_PROFILE }}
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           FRANCETRAVAIL_CLIENT_ID: ${{ secrets.FRANCETRAVAIL_CLIENT_ID }}
@@ -103,7 +105,27 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add state/seen_jobs.json docs/jobs.json
           [ -f state/llm_cache.json ] && git add state/llm_cache.json || true
+          [ -f state/vote_index.json ] && git add state/vote_index.json || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: update seen jobs & web app data [skip ci]"
-            git push
+            # Si du code a été poussé pendant la veille, on se recale dessus avant d'envoyer
+            for attempt in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME:-main}" && git push && exit 0
+              echo "Push refusé (tentative $attempt), nouvel essai dans 10 s…"
+              sleep 10
+            done
+            exit 1
+          fi
+
+      - name: Alerte Telegram si la veille a planté
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=🚨 La veille emploi du jour a planté : aucune offre envoyée. Journal : ${RUN_URL}"
           fi

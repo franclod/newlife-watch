@@ -74,7 +74,8 @@ def is_us_location(loc: str) -> bool:
 
 
 def _should_reject_plc_body(title: str, body: str, matched: list[str], scorer: ProfileScorer) -> bool:
-    """Reject industrial PLC/cabinet automation roles disguised under generic engineering titles."""
+    """Plus de rejet : l'automatisme industriel (PLC) est une catégorie à part entière."""
+    return False
     plc_hits = scorer.detect_plc_signals(title, body)
     if not plc_hits:
         return False

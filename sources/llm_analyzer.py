@@ -20,42 +20,46 @@ GEMINI_ENDPOINT_TPL = (
 )
 
 # Strictly anonymous technical profile (zero PII — safe for public repositories)
-ANONYMOUS_PROFILE_PROMPT = """Tu es un ingénieur senior qui évalue honnêtement l'adéquation entre des fiches de poste et le profil d'un jeune ingénieur (0–2 ans d'expérience, citoyen UE, français natif, anglais C1+, espagnol/portugais A2).
+# Le profil du candidat n'est plus dans le code (dépôt public) : il est lu dans le secret
+# GitHub CANDIDATE_PROFILE. Seules les consignes de notation, génériques, restent ici.
+PROFILE_ENV_VAR = "CANDIDATE_PROFILE"
 
-PROFIL RÉEL DU CANDIDAT :
-- Diplôme : Ingénieur grandes écoles (ENSEEIHT Toulouse — Électrotechnique, Électronique de puissance & Automatique) + CPGE PSI + semestre d'échange en génie électrique.
-- Points forts R&D réels (ce qu'il maîtrise et ADORE) :
-  * Automatique / Théorie de la commande / Commande moteur : modèle Park/dq, MTPA, MTPV, Flux Weakening, régulateurs PID/IP/MinMax, Anti-Windup, FeedForward, analyse de robustesse (marges de gain/phase, sensibilité S(jω)), commande moteur synchrone (SynRM/PMSM).
-  * Modélisation multi-physique & Model-Based Design : MATLAB/Simulink, génération de code SCADE certifiable, validation HIL/SIL, modélisation de pile à combustible aéronautique (PEMFC, compresseur, moteur, hélice).
-  * Électronique de puissance : convertisseurs, onduleurs, systèmes électriques / stockage énergie / mobilité électrique.
-  * Logiciel scientifique / embarqué léger : Python, C/C++, Arduino, Git.
-- Expérience actuelle qu'il veut QUITTER (sauf si le poste est dans les Îles françaises / DOM-TOM / Corse / ZNI) :
-  * Essais usine (FAT) et contrôle-commande industriel sur armoires électriques / automates PLC / câblage. Il veut un VRAI travail technique de réflexion, dans une équipe jeune/dynamique (PME/startup/scale-up ou labo R&D européen), si possible avec du télétravail, à l'étranger (Europe / V.I.E / international hors US) ou sur les Îles françaises.
-- CE QU'IL NE SAIT PAS FAIRE / COMPÉTENCES ABSENTES DU CV (NE PAS SUR-NOTER) :
-  * FPGA / VHDL / Verilog / Vivado / RTL / ASIC (aucune expérience).
-  * Mécanique pure / Mécanique des fluides / Turbomachines / Thermique / Cryogénie / CAO SolidWorks industrielle (il n'a fait qu'un petit projet étudiant SolidWorks).
-  * RF / Hyperfréquences / Guerre électronique (EW) / Radars / Optique.
-  * Rust production / Deep Learning / Reinforcement Learning / Computer Vision / MLOps pur.
-  * Conception PCB multicouche Altium haute tension 5+ ans.
-  * Postes Senior / Lead / Staff / Architecte / 5+ ans d'expérience exigés.
-  * Postes purement États-Unis (visa H-1B / ITAR bloquant pour junior européen).
-
-CONSIGNES DE NOTATION STRICTES :
+SCORING_INSTRUCTIONS = """CONSIGNES DE NOTATION STRICTES :
 Pour chaque offre fournie dans le tableau JSON, LIS attentivement la distinction entre prérequis OBLIGATOIRES et "Nice to have", puis renvoie un objet JSON dans le tableau `results` avec EXACTEMENT ces clés :
 - "uid": string (identique à l'entrée)
-- "keep": boolean (false si c'est un faux positif : ex. poste Rust+RL/IA, Electronic Warfare/RF, mécanique/thermique/fluides, PLC industriel hors îles françaises, Senior >= 4-5 ans exigés, pure paperasse/management sans technique, ou purement US)
+- "keep": boolean (false si c'est un faux positif : ex. poste Rust+RL/IA, mécanique/thermique/fluides, Senior >= 4-5 ans exigés, pure paperasse/management sans technique, ou purement US)
 - "chance_pct": integer 15..95 (probabilité RÉALISTE d'être retenu compte tenu du CV, du niveau junior et du visa : 80-95 = quasi parfait CV + UE/VIE/Îles ; 65-79 = bon fit crédible ; 45-64 = jouable mais lacune ou visa UK/hors-UE ; <45 = difficile ou gros gap)
+- FPGA / VHDL / Verilog et RF / hyperfréquences / radar / guerre électronique : le candidat n'y a pas d'expérience mais VEUT s'y orienter. Garde ces offres (keep=true), ne baisse pas chance_pct pour ce seul motif et signale-le en "✓ Domaine visé : …" plutôt qu'en "⚠️".
+- Les postes d'automatisme industriel (PLC, automates, armoires, SCADA, mise en service) ne sont PAS des faux positifs : garde-les (keep=true), note-les normalement et classe-les en "plc_islands".
 - "domain_key": un seul parmi ["auto_simulink", "power", "embedded", "modeling", "robotics", "energy", "plc_islands", "eu"]
 - "summary_fr": string courte (1 à 2 phrases max, <= 160 caractères) en français résumant le VRAI travail quotidien du poste
 - "fit_reasons": tableau de 2 à 3 chaînes courtes commençant par "✓ " (vrai atout CV/visa) ou "⚠️ " (vrai blocage/écart détecté dans la fiche, ex: "⚠️ Exige Rust + RL", "⚠️ Demande 4+ ans XP", "⚠️ Visa UK requis")
+
+CONFIDENTIALITÉ : les résumés et raisons sont publiés sur une page publique. Ne cite JAMAIS le nom de l'école, du diplôme, d'un employeur ou d'une ville d'études du candidat : écris par exemple "✓ CV : commande moteur" et non le nom d'un établissement.
 
 Réponds UNIQUEMENT avec un objet JSON valide de la forme {"results": [...]}.
 """
 
 
+# À incrémenter quand les consignes changent : les offres déjà notées sont réévaluées une fois.
+PROMPT_VERSION = "2"
+
+
+def build_system_prompt(profile: str, extra_context: str = "") -> str:
+    """Assemble le prompt système : profil (secret) + avis 👍/👎 + consignes de notation (code)."""
+    parts = [profile.strip()]
+    if extra_context.strip():
+        parts.append(extra_context.strip())
+    parts.append(SCORING_INSTRUCTIONS)
+    return "\n\n".join(parts)
+
+
 def content_fingerprint(offer: JobOffer) -> str:
     """Stable hash of offer title + location + full description so unchanged postings are cached."""
-    raw = f"{offer.title}|{offer.company}|{offer.location}|{(offer.description or offer.summary)[:3500]}"
+    raw = (
+        f"v{PROMPT_VERSION}|{offer.title}|{offer.company}|{offer.location}|"
+        f"{(offer.description or offer.summary)[:3500]}"
+    )
     return hashlib.sha256(raw.encode("utf-8", errors="ignore")).hexdigest()[:16]
 
 
@@ -92,6 +96,7 @@ def _call_gemini_batch(
     batch: list[JobOffer],
     api_key: str,
     model: str = DEFAULT_GEMINI_MODEL,
+    system_prompt: str = "",
 ) -> dict[str, dict[str, Any]]:
     """Send a compact batch of offers to Gemini API and return uid -> structured verdict."""
     offers_payload = [
@@ -113,7 +118,7 @@ def _call_gemini_batch(
         + json.dumps(offers_payload, ensure_ascii=False)
     )
     body = {
-        "system_instruction": {"parts": [{"text": ANONYMOUS_PROFILE_PROMPT}]},
+        "system_instruction": {"parts": [{"text": system_prompt or SCORING_INSTRUCTIONS}]},
         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
         "generationConfig": {
             "temperature": 0.1,
@@ -172,11 +177,16 @@ def analyze_offers_with_llm(
     batch_size: int = 6,
     max_new_per_run: int = 150,
     model: str | None = None,
+    errors: list[str] | None = None,
+    extra_context: str = "",
 ) -> tuple[dict[str, dict[str, Any]], int, int]:
     """Evaluate uncached offers using Gemini API if GEMINI_API_KEY is configured.
 
     Returns (uid -> analysis dict, cache_hits, newly_analyzed).
     If GEMINI_API_KEY is absent, returns cached entries only without error.
+    If the CANDIDATE_PROFILE secret is missing, no new offer is analyzed (an analysis
+    without the profile would be wrong and cached) and a problem is added to `errors`.
+    Any Gemini failure is also appended to `errors` so watch.py can alert on Telegram.
     """
     cache = load_llm_cache(cache_path)
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -198,19 +208,37 @@ def analyze_offers_with_llm(
     if not api_key or not to_analyze:
         return results, cache_hits, 0
 
+    profile = os.environ.get(PROFILE_ENV_VAR, "").strip()
+    if not profile:
+        msg = (
+            f"Analyse IA suspendue : le secret {PROFILE_ENV_VAR} est absent, "
+            f"{len(to_analyze)} offre(s) gardée(s) sans vérification IA."
+        )
+        print(f"[WARN] {msg}")
+        if errors is not None:
+            errors.append(msg)
+        return results, cache_hits, 0
+    system_prompt = build_system_prompt(profile, extra_context)
+
     newly_analyzed = 0
     capped = to_analyze[:max_new_per_run]
     for i in range(0, len(capped), batch_size):
         batch = capped[i : i + batch_size]
         try:
             try:
-                verdicts = _call_gemini_batch(batch, api_key=api_key, model=model_name)
+                verdicts = _call_gemini_batch(
+                    batch, api_key=api_key, model=model_name, system_prompt=system_prompt
+                )
             except ValueError:
                 # Malformed JSON from the model: retry each offer individually
                 verdicts = {}
                 for single in batch:
                     try:
-                        verdicts.update(_call_gemini_batch([single], api_key=api_key, model=model_name))
+                        verdicts.update(
+                            _call_gemini_batch(
+                                [single], api_key=api_key, model=model_name, system_prompt=system_prompt
+                            )
+                        )
                     except ValueError:
                         print(f"[WARN] Gemini réponse illisible pour {single.uid}, ignorée ce jour.")
             for o in batch:
@@ -231,7 +259,13 @@ def analyze_offers_with_llm(
             if i + batch_size < len(capped):
                 time.sleep(1.0)
         except (urllib.error.URLError, RuntimeError, ValueError, KeyError) as exc:
-            print(f"[WARN] Gemini batch skipped: {redact_secrets(str(exc))}")
+            reason = redact_secrets(str(exc))
+            remaining = len(capped) - i
+            print(f"[WARN] Gemini batch skipped: {reason}")
+            if errors is not None:
+                errors.append(
+                    f"Gemini indisponible ({reason[:160]}) : {remaining} offre(s) gardée(s) sans vérification IA."
+                )
             break
 
     if newly_analyzed > 0:

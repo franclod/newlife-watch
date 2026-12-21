@@ -86,17 +86,7 @@ def _fetch_cern(min_score: int, scorer: ProfileScorer) -> list[JobOffer]:
         tech_score, matched, warnings = scorer.score_text(
             title, f"{dept}\n{exp}\n{detail_txt}", penalize_plc=True
         )
-        if any(k in plc_hits for k in ("siemens s7", "s7-1500", "s7-1200", "tia portal", "unicos", "plc-based")):
-            continue
-        if plc_hits and not any(
-            k in matched
-            for k in (
-                "simulink", "matlab", "power electronics", "pulsed power",
-                "power converter", "motor control", "fpga", "vhdl", "verilog",
-                "mpc", "kalman", "control law", "gnc",
-            )
-        ):
-            continue
+        # Postes d'automatisme industriel (PLC) : conservés, classés dans leur catégorie
 
         early_bonus = 12 if (
             "grae" in title.lower()

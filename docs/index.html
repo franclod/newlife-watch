@@ -638,6 +638,22 @@
       color: var(--fav);
     }
 
+    .head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .vote-badge {
+      flex-shrink: 0;
+      font-size: 0.95rem;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+    }
+
     .act-btn.is-hide:hover {
       background: var(--danger-soft);
       color: var(--danger);
@@ -937,7 +953,7 @@
       { key: "modeling", label: "Modélisation R&D" },
       { key: "robotics", label: "Robotique" },
       { key: "energy", label: "Énergie / BESS / H2" },
-      { key: "plc_islands", label: "Automatisme (Îles ZNI)" },
+      { key: "plc_islands", label: "Automatisme / PLC" },
       { key: "eu", label: "UE / CERN / ESA" }
     ];
 
@@ -971,6 +987,7 @@
       lastHiddenUid: null,
       toastTimer: null,
       jobs: [],
+      votes: {},
       generatedAt: ""
     };
 
@@ -1195,7 +1212,7 @@
             <h2 class="offer-title">
               ${isNew ? `<span class="new-indicator" title="Détectée récemment" aria-label="Nouveau"></span>` : ""}<a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
             </h2>
-            ${j.chance_pct != null ? `<span class="score ${scoreClass(j.chance_pct)}" title="Compatibilité estimée">${j.chance_pct}&nbsp;%</span>` : ""}
+            <span class="head-right">${state.votes[j.uid] === "up" ? `<span class="vote-badge" title="Tu as aimé cette offre sur Telegram">👍</span>` : ""}${state.votes[j.uid] === "down" ? `<span class="vote-badge" title="Tu as écarté cette offre sur Telegram">👎</span>` : ""}${j.chance_pct != null ? `<span class="score ${scoreClass(j.chance_pct)}" title="Compatibilité estimée">${j.chance_pct}&nbsp;%</span>` : ""}</span>
           </div>
 
           <div class="offer-facts">${facts.join(`<span class="fact-sep" aria-hidden="true">·</span>`)}</div>
@@ -1484,6 +1501,11 @@
         data = await resp.json();
       }
       state.jobs = data.jobs || [];
+      // Avis 👍 / 👎 donnés sur Telegram (relevés toutes les 15 min) : facultatif
+      try {
+        const vr = await fetch("./votes.json?v=" + Date.now());
+        if (vr.ok) state.votes = (await vr.json()).votes || {};
+      } catch (e) {}
       state.generatedAt = data.generated_at || "";
       const dt = state.generatedAt
         ? new Date(state.generatedAt).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })

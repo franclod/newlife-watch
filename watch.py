@@ -34,6 +34,18 @@ from notifier_telegram import (
 )
 from sources.eu_institutions import fetch_eu_institution_offers
 from sources.islands_zni import fetch_island_offers
+from sources.feedback import (
+    collect_votes,
+    export_public_votes,
+    load_index,
+    load_votes,
+    make_telegram_call,
+    preferences_prompt_section,
+    resolve_votes,
+    save_index,
+    save_votes,
+    vote_stats,
+)
 from sources.llm_analyzer import analyze_offers_with_llm
 from sources.matcher import US_ITAR_OR_DEFENSE_COMPANIES, compute_compatibility
 from sources.models import JobOffer, strip_accents
@@ -231,6 +243,52 @@ def save_seen(path: Path, seen: dict[str, str]) -> None:
     path.write_text(json.dumps(dict(sorted(items)), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def previous_track_counts(path: Path) -> dict[str, int]:
+    """Nombre d'offres par piste lors du passage précédent (lu dans docs/jobs.json)."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {str(k): int(v) for k, v in (data.get("stats", {}).get("by_track") or {}).items()}
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}
+
+
+def build_problem_report(problems: list[str], today_str: str) -> str:
+    """Message Telegram (HTML) listant les problèmes rencontrés pendant la veille."""
+    import html as _html
+
+    from sources.http_client import redact_secrets
+
+    lines = [f"⚠️ <b>Veille du {today_str} : {len(problems)} problème(s) détecté(s)</b>"]
+    for pb in problems[:8]:
+        lines.append(f"• {_html.escape(redact_secrets(pb)[:300])}")
+    if len(problems) > 8:
+        lines.append(f"• … et {len(problems) - 8} autre(s), voir le journal GitHub Actions.")
+    lines.append("<i>La veille a continué avec les autres sources.</i>")
+    return "\n".join(lines)
+
+
+def run_vote_collection(base_dir: Path) -> int:
+    """Mode --collect-votes : relève les clics 👍 / 👎 et met à jour les fichiers de votes."""
+    import os
+
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        print("[WARN] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID absents : relève des votes ignorée.")
+        return 0
+    votes_path = base_dir / "state" / "votes.json"
+    store = load_votes(votes_path)
+    index = load_index(base_dir / "state" / "vote_index.json")
+    changed, problems = collect_votes(store, index, chat_id, make_telegram_call(token))
+    for pb in problems:
+        print(f"[WARN] {pb}", file=sys.stderr)
+    save_votes(votes_path, store)
+    resolved = resolve_votes(store, index)
+    export_public_votes(base_dir / "docs" / "votes.json", resolved)
+    print(f"Votes relevés : {changed} changement(s). Bilan : {vote_stats(resolved)}")
+    return 0
+
+
 def main() -> int:
     base_dir = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description="Veille emploi multi-sources + bot Telegram.")
@@ -266,11 +324,18 @@ def main() -> int:
         help="Envoie un message même si 0 nouvelle offre est trouvée.",
     )
     parser.add_argument(
+        "--collect-votes",
+        action="store_true",
+        help="Relève seulement les clics 👍 / 👎 sur Telegram (workflow toutes les 15 min).",
+    )
+    parser.add_argument(
         "--no-llm",
         action="store_true",
         help="Désactive l'étage d'analyse sémantique Gemini même si GEMINI_API_KEY est présent.",
     )
     args = parser.parse_args()
+    if args.collect_votes:
+        return run_vote_collection(base_dir)
 
     config: dict[str, Any] = json.loads(args.config.read_text(encoding="utf-8"))
     bot_cfg = config.get("bot", {})
@@ -285,6 +350,14 @@ def main() -> int:
     scorer = ProfileScorer(config["scoring"])
 
     seen = load_seen(args.state)
+
+    # Avis 👍 / 👎 déjà donnés : transmis à Gemini pour affiner les prochaines notes
+    votes_enabled = bool(bot_cfg.get("votes_enabled", True))
+    vote_index_path = base_dir / "state" / "vote_index.json"
+    vote_index = load_index(vote_index_path) if votes_enabled else None
+    resolved_votes = resolve_votes(load_votes(base_dir / "state" / "votes.json"), vote_index or {})
+    if resolved_votes:
+        print(f"[Votes] {vote_stats(resolved_votes)}")
     is_first_run = len(seen) == 0
 
     connectors = [
@@ -301,16 +374,26 @@ def main() -> int:
         (key, label, fn) for key, label, fn in connectors if tracks_enabled.get(key, True)
     ]
 
+    jobs_json_path = base_dir / "docs" / "jobs.json"
+    prev_counts = previous_track_counts(jobs_json_path)
+    min_prev_for_alert = int(bot_cfg.get("silent_source_alert_min_previous", 5))
+
     with ThreadPoolExecutor(max_workers=max(1, len(active_connectors))) as pool:
         futures = [
-            (label, pool.submit(fn, config, scorer))
-            for _, label, fn in active_connectors
+            (key, label, pool.submit(fn, config, scorer))
+            for key, label, fn in active_connectors
         ]
-        for label, fut in futures:
+        for key, label, fut in futures:
             try:
                 found = fut.result()
                 print(f"[OK] {label}: {len(found)} offres pertinentes trouvées.")
                 all_offers.extend(found)
+                # Panne silencieuse : une source qui ramenait des offres n'en ramène plus aucune
+                if not found and prev_counts.get(key, 0) >= min_prev_for_alert:
+                    errors.append(
+                        f"{label} : 0 offre aujourd'hui contre {prev_counts[key]} au dernier passage "
+                        "(site modifié ou bloqué ?)"
+                    )
             except Exception as exc:
                 msg = f"{label}: {exc}"
                 print(f"[WARN] Erreur source {msg}", file=sys.stderr)
@@ -328,6 +411,8 @@ def main() -> int:
         llm_results, cache_hits, newly_ai = analyze_offers_with_llm(
             list(unique_by_uid.values()),
             base_dir / "state" / "llm_cache.json",
+            errors=errors,
+            extra_context=preferences_prompt_section(resolved_votes),
         )
         if cache_hits or newly_ai:
             print(f"[AI] Analyse sémantique : {newly_ai} nouvelles analysées, {cache_hits} en cache.")
@@ -360,7 +445,7 @@ def main() -> int:
         export_web_app_json(
             list(unique_by_uid.values()),
             seen,
-            base_dir / "docs" / "jobs.json",
+            jobs_json_path,
             llm_results=llm_results,
         )
         print(f"Flux Web App mis à jour : {base_dir / 'docs' / 'jobs.json'}")
@@ -386,6 +471,13 @@ def main() -> int:
             )
             header = f"🔔 <b>{len(new_offers)} nouvelle(s) offre(s) — {today_str}</b>{extra}"
 
+        chance_by_uid: dict[str, int] = {}
+        for o in to_send:
+            ai = llm_results.get(o.uid) or {}
+            if ai.get("chance_pct") is not None:
+                chance_by_uid[o.uid] = int(ai["chance_pct"])
+            else:
+                chance_by_uid[o.uid] = compute_compatibility(o, classify_zone(o), classify_domains(o)[2])[0]
         sent_msgs = notify_offers(
             to_send,
             header=header,
@@ -394,8 +486,12 @@ def main() -> int:
             zone_order=zone_order,
             domain_order=domain_order,
             app_url=app_url,
+            vote_index=vote_index,
+            chance_by_uid=chance_by_uid,
         )
         print(f"Messages Telegram préparés/envoyés : {sent_msgs}")
+        if vote_index is not None and not args.dry_run and not args.no_save_state:
+            save_index(vote_index_path, vote_index)
     else:
         print("Aucune nouvelle offre à notifier.")
         if (args.always_notify or bot_cfg.get("notify_when_empty", False)) and not args.dry_run:
@@ -413,6 +509,33 @@ def main() -> int:
     if not args.no_save_state:
         save_seen(args.state, seen)
         print(f"État sauvegardé dans {args.state} ({len(seen)} offres mémorisées).")
+
+    if votes_enabled and not args.dry_run:
+        import os
+        token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+        if token:
+            try:
+                info = make_telegram_call(token)("getWebhookInfo", {}).get("result") or {}
+                if info.get("url"):
+                    errors.append(
+                        "Un webhook Telegram est configuré sur le bot : les votes 👍/👎 ne peuvent pas "
+                        "être relevés (le supprimer avec deleteWebhook)."
+                    )
+            except Exception:
+                pass  # contrôle facultatif
+
+    if errors:
+        report = build_problem_report(errors, today_str)
+        print(report)
+        if not args.dry_run:
+            import os
+            token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+            chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+            if token and chat_id:
+                try:
+                    send_telegram_message(token, chat_id, report)
+                except RuntimeError as exc:
+                    print(f"[WARN] Alerte problème non envoyée : {exc}", file=sys.stderr)
 
     return 0
 

@@ -1,0 +1,32 @@
+name: Tests
+
+# Les tests tournent quand le code change, et non plus avant la veille quotidienne :
+# un test cassé ne peut plus bloquer les offres du jour.
+on:
+  push:
+    paths-ignore:
+      - "state/**"
+      - "docs/jobs.json"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run backend anti-regression tests
+        run: |
+          pip install --quiet pytest
+          python3 -m pytest -q

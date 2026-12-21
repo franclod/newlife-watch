@@ -107,16 +107,7 @@ def fetch_vie_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[JobO
 
         plc_hits = scorer.detect_plc_signals(title, body)
         tech_score, matched, lang_warnings = scorer.score_text(title, body, penalize_plc=True)
-        # Exclude industrial PLC / electrical cabinet / commissioning V.I.E roles
-        if plc_hits and not any(
-            k in matched
-            for k in (
-                "simulink", "matlab", "model-based design", "scade", "motor control",
-                "commande moteur", "power electronics", "electronique de puissance",
-                "power converter", "inverter", "pemfc", "fuel cell", "fpga", "mpc", "kalman",
-            )
-        ):
-            continue
+        # Postes d'automatisme industriel (PLC) : conservés, classés dans leur catégorie
         if tech_score < 22:
             continue
         if not ENG_TITLE_RE.search(strip_accents(title)) and tech_score < 36:
@@ -157,7 +148,7 @@ def fetch_vie_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[JobO
         if is_island:
             geo_bonus += int(vie_cfg.get("island_bonus", 10))
 
-        lang_pen = -10 * len(lang_warnings)
+        lang_pen = 0  # alertes de langue supprimées
         total_score = tech_score + comp_score + remote_bonus + geo_bonus + lang_pen
 
         # Respect non_europe_only while allowing truly exceptional European R&D gems

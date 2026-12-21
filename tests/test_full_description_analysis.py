@@ -62,8 +62,9 @@ def test_matcher_detects_hidden_fpga_and_phd_in_full_description(make_offer):
     zone = classify_zone(fpga_offer)
     _, _, dom_keys = classify_domains(fpga_offer)
     chance, reasons = compute_compatibility(fpga_offer, zone, dom_keys)
-    assert chance <= 42
-    assert any("FPGA/VHDL" in r for r in reasons)
+    # FPGA : domaine visé, détecté dans la fiche mais sans malus ni plafond
+    assert chance > 42
+    assert any("Domaine visé : FPGA" in r for r in reasons)
 
     phd_offer = make_offer(
         title="Control Systems Engineer",

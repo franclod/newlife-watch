@@ -1,0 +1,50 @@
+name: Votes 👍 / 👎
+
+# Relève toutes les 15 minutes les clics sur les boutons 👍 / 👎 du récap Telegram.
+# Ce workflow n'écrit que state/votes.json et docs/votes.json, que la veille quotidienne
+# ne modifie jamais : les deux ne peuvent pas entrer en conflit.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: votes
+  cancel-in-progress: false
+
+jobs:
+  votes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Relever les votes
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 watch.py --collect-votes
+
+      - name: Enregistrer les votes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add state/votes.json docs/votes.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update votes [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME:-main}" && git push && exit 0
+              echo "Push refusé (tentative $attempt), nouvel essai dans 10 s…"
+              sleep 10
+            done
+            exit 1
+          fi

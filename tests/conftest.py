@@ -51,3 +51,9 @@ def make_offer():
         return JobOffer(**defaults)
 
     return _factory
+
+
+@pytest.fixture(autouse=True)
+def fake_candidate_profile(monkeypatch):
+    """Le profil réel vit dans le secret GitHub CANDIDATE_PROFILE : les tests en utilisent un factice."""
+    monkeypatch.setenv("CANDIDATE_PROFILE", "Profil de test : jeune ingénieur en automatique.")

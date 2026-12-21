@@ -112,13 +112,20 @@ US_STATE_RE = re.compile(
     re.I,
 )
 
-# Strict engineering domain rules: Automatique/Control Theory is NEVER mixed with PLC/Armoires!
+# Domaines techniques. "plc_islands" = identifiant interne historique de la catégorie
+# Automatisme industriel / PLC (désormais toutes zones, plus seulement les îles).
 DOMAIN_RULES: list[tuple[str, str, str, tuple[str, ...]]] = [
     (
         "plc_islands",
-        "🔌 Automatisme Industriel / Armoires (Îles & ZNI)",
-        "#AutomatismeArmoires",
-        ("automatisme zni", "sncc", "plc", "siemens s7", "tia portal", "scada", "armoire electrique"),
+        "🔌 Automatisme Industriel / PLC & Armoires",
+        "#AutomatismePLC",
+        (
+            "automatisme zni", "sncc", "plc", "siemens s7", "s7-1500", "s7-1200", "tia portal", "step 7",
+            "scada", "armoire electrique", "armoires electriques", "automate programmable",
+            "automates programmables", "automaticien", "projet automatisme", "grafcet", "twincat",
+            "rockwell", "allen-bradley", "schneider unity", "controle-commande industriel",
+            "industrial control systems",
+        ),
     ),
     (
         "auto_simulink",
@@ -252,8 +259,11 @@ def classify_domains(offer: JobOffer) -> tuple[str, list[str], set[str]]:
     return primary_label, hashtags, keys
 
 
-def format_offer_card(offer: JobOffer) -> str:
-    """Format a single JobOffer as a clean, scannable Telegram HTML card with clickable hashtags."""
+def format_offer_card(offer: JobOffer, number: int | None = None) -> str:
+    """Format a single JobOffer as a clean, scannable Telegram HTML card with clickable hashtags.
+
+    `number` (optionnel) préfixe la carte : c'est le numéro repris sur les boutons 👍 / 👎.
+    """
     title = html.escape(offer.title)
     company = html.escape(offer.company)
     location = html.escape(offer.location)
@@ -274,7 +284,7 @@ def format_offer_card(offer: JobOffer) -> str:
         details.append("🏠 Télétravail")
 
     lines = [
-        f"{offer.track_label}  <b>[Score {offer.score}]</b>",
+        (f"<b>{number}.</b> " if number is not None else "") + f"{offer.track_label}  <b>[Score {offer.score}]</b>",
         f'<b><a href="{url}">{title}</a></b>',
         meta_line,
         " | ".join(details),
@@ -313,6 +323,26 @@ def build_telegram_messages(
     domain_order: list[str] | None = None,
 ) -> list[str]:
     """Group offers by geographic zone OR technical domain and pack into Telegram chunks (UTF-16 safe)."""
+    return [
+        text
+        for text, _ in build_telegram_messages_with_offers(
+            offers, header, group_by=group_by, zone_order=zone_order, domain_order=domain_order
+        )
+    ]
+
+
+def build_telegram_messages_with_offers(
+    offers: list[JobOffer],
+    header: str,
+    group_by: str = "zone",
+    zone_order: list[str] | None = None,
+    domain_order: list[str] | None = None,
+    numbered: bool = False,
+) -> list[tuple[str, list[tuple[int, JobOffer]]]]:
+    """Comme build_telegram_messages, mais renvoie aussi les offres (numérotées) de chaque message.
+
+    Avec `numbered=True`, chaque carte porte un numéro (1, 2, 3…) repris sur les boutons 👍 / 👎.
+    """
     if not offers:
         return []
 
@@ -331,30 +361,38 @@ def build_telegram_messages(
         if k not in order:
             order.append(k)
 
-    blocks: list[str] = []
+    # (texte du bloc, offre numérotée ou None pour un titre de groupe)
+    blocks: list[tuple[str, tuple[int, JobOffer] | None]] = []
+    counter = 0
     for group_name in order:
         group_offers = grouped.get(group_name)
         if not group_offers:
             continue
         group_offers.sort(key=lambda o: (-o.score, strip_accents(o.location)))
-        blocks.append(f"━━ <b>{html.escape(group_name)} ({len(group_offers)})</b> ━━")
+        blocks.append((f"━━ <b>{html.escape(group_name)} ({len(group_offers)})</b> ━━", None))
         for offer in group_offers:
-            blocks.append(format_offer_card(offer))
+            counter += 1
+            num = counter if numbered else None
+            blocks.append((format_offer_card(offer, number=num), (counter, offer)))
 
-    messages: list[str] = []
+    messages: list[tuple[str, list[tuple[int, JobOffer]]]] = []
     current = header.strip() + "\n\n"
-    for block in blocks:
+    current_offers: list[tuple[int, JobOffer]] = []
+    for block, item in blocks:
         sep = "\n\n" if current and not current.endswith("\n\n") else ""
         candidate = current + sep + block
         if utf16_visible_len(candidate) > TELEGRAM_MAX_LEN:
             if current.strip():
-                messages.append(current.strip())
+                messages.append((current.strip(), current_offers))
             current = block
+            current_offers = []
         else:
             current = candidate
+        if item is not None:
+            current_offers.append(item)
 
     if current.strip():
-        messages.append(current.strip())
+        messages.append((current.strip(), current_offers))
     return messages
 
 
@@ -366,7 +404,8 @@ def send_telegram_message(
     app_url: str | None = None,
     max_retries: int = 3,
     sleep_fn=time.sleep,
-) -> None:
+    reply_markup: dict | None = None,
+) -> dict:
     """Send an HTML Telegram message with HTTP 429 retry_after handling and token redaction."""
     from sources.http_client import redact_secrets
 
@@ -377,7 +416,9 @@ def send_telegram_message(
         "parse_mode": "HTML",
         "disable_web_page_preview": True,
     }
-    if app_url:
+    if reply_markup:
+        body_obj["reply_markup"] = reply_markup
+    elif app_url:
         body_obj["reply_markup"] = {
             "inline_keyboard": [[
                 {
@@ -401,7 +442,7 @@ def send_telegram_message(
                 data = json.loads(resp.read().decode("utf-8"))
                 if not data.get("ok"):
                     raise RuntimeError(f"Erreur Telegram API: {redact_secrets(str(data))}")
-                return
+                return data.get("result") or {}
         except urllib.error.HTTPError as exc:
             body_txt = exc.read().decode("utf-8", errors="ignore")
             if exc.code == 429 and attempt < max_retries:
@@ -434,13 +475,21 @@ def notify_offers(
     zone_order: list[str] | None = None,
     domain_order: list[str] | None = None,
     app_url: str | None = None,
+    vote_index: dict | None = None,
+    chance_by_uid: dict[str, int] | None = None,
 ) -> int:
-    messages = build_telegram_messages(
+    """Envoie le récap. Si `vote_index` est fourni, chaque offre est numérotée et reçoit
+    ses boutons 👍 / 👎, et l'index mémorise quelle offre se cache derrière chaque bouton."""
+    from sources.feedback import register_sent_message, vote_key, vote_keyboard
+
+    votes_enabled = vote_index is not None
+    messages = build_telegram_messages_with_offers(
         offers,
         header=header,
         group_by=group_by,
         zone_order=zone_order,
         domain_order=domain_order,
+        numbered=votes_enabled,
     )
     if not messages:
         return 0
@@ -449,9 +498,11 @@ def notify_offers(
         print("\n" + "=" * 60)
         print("MODE DRY-RUN — Aperçu des messages Telegram :")
         print("=" * 60)
-        for i, msg in enumerate(messages, 1):
+        for i, (msg, numbered) in enumerate(messages, 1):
             print(f"\n--- Message {i}/{len(messages)} ({utf16_visible_len(msg)} UTF-16 units) ---\n")
             print(msg)
+            if votes_enabled and numbered:
+                print("[Boutons] " + "  ".join(f"👍 {n} / 👎 {n}" for n, _ in numbered))
         return len(messages)
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
@@ -462,9 +513,15 @@ def notify_offers(
         )
 
     sent = 0
-    for idx, msg in enumerate(messages):
+    for idx, (msg, numbered) in enumerate(messages):
         is_last = idx == len(messages) - 1
-        send_telegram_message(token, chat_id, msg, app_url=(app_url if is_last else None))
+        msg_app_url = app_url if is_last else None
+        markup = None
+        if votes_enabled and numbered:
+            markup = vote_keyboard([(n, vote_key(o.uid)) for n, o in numbered], app_url=msg_app_url)
+        result = send_telegram_message(token, chat_id, msg, app_url=msg_app_url, reply_markup=markup)
+        if votes_enabled and numbered and result.get("message_id") is not None:
+            register_sent_message(vote_index, result["message_id"], numbered, chance_by_uid, app_url=msg_app_url)
         sent += 1
         if not is_last:
             # Respect Telegram's ~1 message/second per-chat flood guidance

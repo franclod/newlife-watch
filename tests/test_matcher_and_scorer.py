@@ -25,7 +25,6 @@ from sources.matcher import compute_compatibility
         "Technical Specialist, Battery Safety",
         "Electromechanical Engineer & Support Coordinator",
         "Cooling System Mechanical Engineer",
-        "Automaticien Siemens S7",
     ],
 )
 def test_excluded_titles_are_rejected(scorer, title: str):
@@ -46,13 +45,32 @@ def test_valid_junior_rd_titles_are_not_excluded(scorer, title: str):
     assert scorer.is_excluded_title(title) is False
 
 
-def test_scorer_penalizes_industrial_plc_automation_heavily(scorer):
-    score, _, _ = scorer.score_text(
+def test_industrial_plc_automation_is_no_longer_penalized(scorer):
+    """L'automatisme industriel (PLC) n'a plus de malus : c'est une catégorie à part."""
+    score, matched, warnings = scorer.score_text(
         "Controls Engineer - Industrial Systems",
         "Programming Siemens S7-1500 PLC with TIA Portal and WinCC SCADA for electrical cabinets.",
         penalize_plc=True,
     )
-    assert score < 20
+    assert score >= 38  # passe le seuil le plus exigeant (startups)
+    assert "plc" in matched
+    assert warnings == []
+
+
+def test_plc_offer_lands_in_its_own_category(make_offer):
+    from notifier_telegram import classify_domains
+
+    offer = make_offer(title="Automaticien Siemens S7", matched_keywords=["plc", "tia portal"])
+    label, hashtags, keys = classify_domains(offer)
+    assert "plc_islands" in keys
+    assert "#AutomatismePLC" in hashtags
+
+
+def test_language_alerts_are_removed(scorer):
+    _, _, warnings = scorer.score_text(
+        "Motor Control Engineer", "Fluent German required. Japanese JLPT N2 indispensable. Simulink."
+    )
+    assert warnings == []
 
 
 def test_scorer_penalizes_fluid_mechanics_and_turbomachines(scorer):
@@ -76,7 +94,7 @@ def test_scorer_rewards_control_theory_and_power_electronics(scorer):
     assert warnings == []
 
 
-def test_cern_fpga_role_is_capped_and_flagged_as_cv_gap(make_offer):
+def test_cern_fpga_role_is_no_longer_capped(make_offer):
     offer = make_offer(
         uid="eu:cern:fpga",
         track="eu",
@@ -91,8 +109,9 @@ def test_cern_fpga_role_is_capped_and_flagged_as_cv_gap(make_offer):
     _, _, dom_keys = classify_domains(offer)
     chance, reasons = compute_compatibility(offer, zone, dom_keys)
 
-    assert chance <= 35
-    assert any("FPGA/VHDL" in r for r in reasons)
+    assert chance > 35
+    assert any("Domaine visé : FPGA" in r for r in reasons)
+    assert not any("absent du CV" in r for r in reasons)
 
 
 def test_vie_europe_power_electronics_scores_high_chance(make_offer):
@@ -148,3 +167,67 @@ def test_zone_regex_does_not_misclassify_casablanca_or_suwon_as_us(make_offer):
     suwon = make_offer(location="SUWON, COREE DU SUD")
     assert classify_zone(casa) == "🌍 Afrique, Moyen-Orient & Autres"
     assert classify_zone(suwon) == "🌏 Asie & Océanie"
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Motor Controller Software Engineer",
+        "Controller Design Engineer - Flight Control",
+        "Power Quality Engineer",
+        "Ingénieur Qualité de l'énergie / Power Quality",
+        "Gate Driver Design Engineer",
+        "Motor Driver Firmware Engineer",
+        "Power Stage Design Engineer",
+        "Ingénieur conception étage de puissance (Power Stage)",
+        "Communication Systems Engineer",
+        "Commercial Vehicle Powertrain Control Engineer",
+        "CERN Junior Fellow - Power Converters",
+        "Ingénieur maintenance automatismes",
+        "Field Service Engineer - PLC & SCADA",
+        "Substation Protection Engineer",
+        "Automation Engineer - Production Equipment",
+        "Ingénieur Performance Industrielle Automatisme",
+        "Commissioning Engineer BESS",
+        "Automaticien",
+        "RF Engineer",
+        "Radar Systems Engineer",
+        "FPGA Engineer",
+    ],
+)
+def test_relevant_titles_are_not_excluded_anymore(scorer, title: str):
+    assert scorer.is_excluded_title(title) is False
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Financial Controller",
+        "Business Controller Europe",
+        "Contrôleur de gestion",
+        "Quality Engineer",
+        "Ingénieur Qualité Fournisseur",
+        "Senior Power Quality Engineer",
+        "Truck Driver",
+        "Chauffeur livreur",
+        "Stage - Ingénieur Électronique de Puissance",
+        "Stagiaire Automatique",
+        "Chargé de communication",
+        "Brand Ambassador",
+        "Technical Fellow - Power Electronics",
+        "Technicien de maintenance",
+        "Sales Engineer",
+        "Commercial Sédentaire",
+        "Thermal Engineer",
+    ],
+)
+def test_irrelevant_titles_are_still_excluded(scorer, title: str):
+    assert scorer.is_excluded_title(title) is True
+
+
+def test_rf_role_is_no_longer_penalized(scorer):
+    score, matched, _ = scorer.score_text(
+        "RF Engineer", "RF front-end design, antenna integration, microwave and radar systems."
+    )
+    assert score >= 38
+    assert "radar" in matched

@@ -47,8 +47,10 @@ def test_matcher_penalizes_rust_rl_and_electronic_warfare(make_offer):
     z2 = classify_zone(ew)
     _, _, dk2 = classify_domains(ew)
     c2, r2 = compute_compatibility(ew, z2, dk2)
-    assert c2 <= 45
-    assert any("Guerre électronique" in r for r in r2)
+    # Guerre électronique : domaine visé, plus de plafond ni de malus
+    assert c2 > 45
+    assert any("Domaine visé : RF" in r for r in r2)
+    assert not any(r.startswith("⚠️") and "électronique" in r for r in r2)
 
 
 def test_llm_analyzer_uses_cache_and_never_reanalyzes_unchanged_offer(tmp_path: Path, make_offer, monkeypatch):

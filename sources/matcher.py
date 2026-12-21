@@ -57,7 +57,7 @@ def compute_compatibility(
     body_low = strip_accents(o.description or o.summary)
     full_low = f"{title_low}\n{body_low}\n{strip_accents(' '.join(o.matched_keywords))}"
 
-    # 1. Direct CV skill fit (up to 45 pts) — STRICT separation between Automatique and PLC!
+    # 1. Direct CV skill fit (up to 45 pts) — Automatique et automatisme PLC restent deux catégories distinctes
     cv_pts = 0
     cv_hits: list[str] = []
     if "auto_simulink" in dom_keys:
@@ -80,7 +80,7 @@ def compute_compatibility(
         cv_hits.append("Robotique / Mécatronique")
     if "plc_islands" in dom_keys:
         cv_pts += 16
-        cv_hits.append("Automatisme / Armoires (ZNI)")
+        cv_hits.append("Automatisme industriel / PLC")
     cv_pts = min(cv_pts, 45)
     if cv_hits:
         reasons.append(f"✓ CV : {' + '.join(cv_hits[:2])}")
@@ -143,19 +143,14 @@ def compute_compatibility(
     gap_pts = 0
     chance_cap = 95
 
-    if any(w in title_low for w in ("fpga", "vhdl", "verilog", "asic", "rtl")):
-        gap_pts -= 34
-        chance_cap = min(chance_cap, 35)
-        reasons.append("⚠️ Exige FPGA/VHDL (absent du CV)")
-    elif _FPGA_REQUIRED_IN_BODY_RE.search(body_low) and "auto_simulink" not in dom_keys and "power" not in dom_keys:
-        gap_pts -= 26
-        chance_cap = min(chance_cap, 42)
-        reasons.append("⚠️ Exige FPGA/VHDL (détecté dans la fiche)")
+    # FPGA / VHDL et RF / hyperfréquences / radar / guerre électronique : domaines que le
+    # candidat veut découvrir. Pas d'expérience, mais ni malus ni plafond : simple mention.
+    if any(w in title_low for w in ("fpga", "vhdl", "verilog", "asic", "rtl")) or _FPGA_REQUIRED_IN_BODY_RE.search(body_low):
+        reasons.append("✓ Domaine visé : FPGA / VHDL (à découvrir)")
 
-    if any(w in title_low for w in ("rf ", "radio frequency", "microwave", "antenna", "sy-rf")):
-        gap_pts -= 30
-        chance_cap = min(chance_cap, 35)
-        reasons.append("⚠️ Exige RF/Hyperfréquences (absent du CV)")
+    if any(w in title_low for w in ("rf ", "radio frequency", "microwave", "antenna", "sy-rf", "radar", "hyperfrequence")) \
+            or re.search(r"\b(ew|electronic warfare|guerre electronique)\b", title_low):
+        reasons.append("✓ Domaine visé : RF / radar / guerre électronique (à découvrir)")
 
     if _PHD_REQUIRED_RE.search(body_low):
         gap_pts -= 18
@@ -176,10 +171,10 @@ def compute_compatibility(
         gap_pts -= 16
         reasons.append("⚠️ Firmware bas niveau pur (hors cœur CV)")
 
-    if re.search(r"\b(ew|electronic warfare|armament)\b", title_low):
+    if re.search(r"\b(armament|armement)\b", title_low):
         gap_pts -= 28
         chance_cap = min(chance_cap, 45)
-        reasons.append("⚠️ Guerre électronique / Armement (hors cœur CV)")
+        reasons.append("⚠️ Armement (hors cœur CV)")
 
     if "reinforcement learning" in body_low and "rust" in body_low and "motor control" not in body_low and "power electronics" not in body_low:
         gap_pts -= 28
