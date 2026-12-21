@@ -1,24 +1,24 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-20T13:39:52.667224+00:00",
-  "count": 106,
+  "generated_at": "2026-12-21T17:06:44.448657+00:00",
+  "count": 102,
   "stats": {
     "by_track": {
-      "eu": 3,
+      "eu": 2,
       "islands": 1,
-      "startups": 100,
+      "startups": 97,
       "vie": 2
     },
     "by_zone": {
-      "🇪🇺 Europe & Institutions": 77,
+      "🇪🇺 Europe & Institutions": 72,
       "🌍 Afrique, Moyen-Orient & Autres": 15,
       "🌎 Amérique du Nord": 5,
       "🌏 Asie & Océanie": 4,
-      "🌐 Remote / International": 4,
+      "🌐 Remote / International": 5,
       "🏝️ Îles françaises & ZNI": 1
     },
-    "top_match_70_plus": 66,
-    "ai_verified": 106
+    "top_match_70_plus": 63,
+    "ai_verified": 102
   },
   "jobs": [
     {
@@ -254,6 +254,50 @@
       "warnings": [],
       "desc_chars": 8853,
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
+    },
+    {
+      "uid": "startups:arbeitnow:flight-control-system-engineer-munich-87127",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Flight Control System Engineer",
+      "company": "Hypersonica",
+      "company_tag": "Job Board EU / DE",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.com/jobs/companies/hypersonica/flight-control-system-engineer-munich-87127",
+      "score": 114,
+      "chance_pct": 85,
+      "fit_reasons": [
+        "✓ Maîtrise parfaite de MATLAB/Simulink et de la théorie de la commande",
+        "✓ Expérience pertinente en modélisation système aéronautique",
+        "✓ Éligibilité citoyen UE pour le secteur défense"
+      ],
+      "summary_fr": "Conception et analyse d'algorithmes de commande de vol (GNC) et validation via simulations 6-DOF et bancs HIL.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full-time",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "control law",
+        "gnc",
+        "flight control",
+        "hil"
+      ],
+      "warnings": [],
+      "desc_chars": 3462,
+      "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
       "uid": "startups:gh:agilerobotsse:5033606101",
@@ -652,7 +696,7 @@
         "#Startup",
         "#AfriqueMO"
       ],
-      "url": "https://www.adzuna.nl/land/ad/5997566722?se=lsGszHr88RGDYYfaVJH30w&utm_medium=api&utm_source=db9e6c86&v=530962AFDF114E991BF4208BF3DECF0188E89E46",
+      "url": "https://www.adzuna.nl/land/ad/5997566722?se=HB3NomD98RGyMagwGNGV9w&utm_medium=api&utm_source=db9e6c86&v=530962AFDF114E991BF4208BF3DECF0188E89E46",
       "score": 98,
       "chance_pct": 85,
       "fit_reasons": [
@@ -1289,140 +1333,6 @@
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:adzuna:es:5990996140",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (ES)",
-      "title": "PSCAD Modelling & Simulation Automation Engineer",
-      "company": "Nextpower Inc",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Valencia, Comunidad Valenciana (ES)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "modeling",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.es/details/5990996140?utm_medium=api&utm_source=db9e6c86",
-      "score": 84,
-      "chance_pct": 88,
-      "fit_reasons": [
-        "✓ Solides compétences en électronique de puissance et convertisseurs",
-        "✓ Expérience en validation HIL et portage de code de contrôle",
-        "✓ Poste ouvert aux profils juniors en Espagne (UE)"
-      ],
-      "summary_fr": "Modélisation EMT sur PSCAD de convertisseurs d'énergie et automatisation de validation HIL.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "inverter",
-        "hil",
-        "modelling",
-        "simulation",
-        "firmware"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:adzuna:es:5987711487",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (ES)",
-      "title": "Embedded QA Automation Engineer – Motor Control",
-      "company": "DOGA",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Abrera, Barcelona (ES)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.es/details/5987711487?utm_medium=api&utm_source=db9e6c86",
-      "score": 82,
-      "chance_pct": 78,
-      "fit_reasons": [
-        "✓ Compétences en tests HIL/SIL et validation logicielle très appréciées",
-        "✓ Domaine direct des actionneurs et moteurs électriques",
-        "✓ Bon point d'entrée pour un jeune diplômé en Espagne"
-      ],
-      "summary_fr": "Validation et automatisation des tests logiciels pour les unités de contrôle de moteurs électriques.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "motor control",
-        "embedded",
-        "embedded software",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:adzuna:es:5962972820",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (ES)",
-      "title": "Wind Turbine Controls Engineer - Simulink & MBD Expert",
-      "company": "Quest Global",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Barcelona, Cataluña (ES)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.es/details/5962972820?utm_medium=api&utm_source=db9e6c86",
-      "score": 82,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ Maîtrise totale de MATLAB/Simulink et Model-Based Design",
-        "✓ Expérience en théorie de la commande directement applicable aux éoliennes",
-        "✓ Localisation en Espagne (UE, facilités d'embauche pour citoyen UE)"
-      ],
-      "summary_fr": "Développement de logiciels de contrôle pour éoliennes via MATLAB/Simulink (MBD).",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "mbd"
-      ],
-      "warnings": [],
-      "desc_chars": 406,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
       "uid": "startups:adzuna:ca:5998968593",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -1553,47 +1463,6 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
-      "uid": "startups:adzuna:de:5991953522",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (DE)",
-      "title": "Flight Control Law Engineer in Aircraft Domain (m/f/d)",
-      "company": "Quantum-Systems GmbH",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Gilching, Starnberg (Kreis) (DE)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.de/details/5991953522?utm_medium=api&utm_source=db9e6c86",
-      "score": 80,
-      "chance_pct": 80,
-      "fit_reasons": [
-        "✓ Parfait alignement avec l'automatique et la modélisation aéro/systèmes",
-        "✓ Profil junior UE idéal pour ce type de poste en Allemagne",
-        "✓ Intérêt marqué pour la modélisation multi-physique et le contrôle"
-      ],
-      "summary_fr": "Conception et développement de lois de commande de vol pour des systèmes aéronautiques chez Quantum-Systems en Allemagne.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "control law",
-        "flight control",
-        "quantum"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
       "uid": "startups:gh:agilerobotsse:4964785101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -1681,52 +1550,6 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
-      "uid": "eu:cern:744000162453369",
-      "track": "eu",
-      "track_label": "🇪🇺 Europe & Recherche",
-      "source": "CERN",
-      "title": "Power Electronics Engineer (Pulsed Power) (SY-ABT-PPG-2026-225-LD)",
-      "company": "CERN",
-      "company_tag": "Recherche Internationale (Not Applicable)",
-      "location": "Geneva, ch",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "eu",
-        "modeling",
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#ModelisationRD",
-        "#EuropeUE",
-        "#Europe"
-      ],
-      "url": "https://jobs.smartrecruiters.com/CERN/744000162453369",
-      "score": 77,
-      "chance_pct": 84,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance + Modélisation R&D",
-        "✓ CERN / Suisse (0 visa UE)",
-        "⚠️ Processus très sélectif"
-      ],
-      "summary_fr": "Conception et modélisation de systèmes d'électronique de puissance impulsionnelle (pulsed power) pour accélérateurs au CERN à Genève.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Contract",
-      "matched_keywords": [
-        "power electronics",
-        "pulsed power",
-        "modelling",
-        "simulation",
-        "power systems"
-      ],
-      "warnings": [],
-      "desc_chars": 6846,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
       "uid": "startups:adzuna:de:5878773900",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -1772,6 +1595,47 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
+    },
+    {
+      "uid": "startups:adzuna:gb:5988489229",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Adzuna (GB)",
+      "title": "Power Electronics Engineer",
+      "company": "Enterprise Recruitment Ltd",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Glasgow, Scotland (GB)",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AfriqueMO"
+      ],
+      "url": "https://www.adzuna.co.uk/jobs/details/5988489229?utm_medium=api&utm_source=db9e6c86",
+      "score": 76,
+      "chance_pct": 62,
+      "fit_reasons": [
+        "✓ Excellente adéquation technique en électronique de puissance",
+        "⚠️ Nécessite un visa de travail pour le Royaume-Uni",
+        "⚠️ Lacune sur la conception thermique industrielle"
+      ],
+      "summary_fr": "Conception matérielle de convertisseurs AC/DC et DC/DC, de la topologie au prototypage et tests CEM.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "power electronics",
+        "dc/dc",
+        "ac/dc"
+      ],
+      "warnings": [],
+      "desc_chars": 499,
+      "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
       "uid": "startups:gh:agilerobotsse:4964805101",
@@ -1914,47 +1778,6 @@
       "warnings": [],
       "desc_chars": 2914,
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
-      "uid": "startups:adzuna:es:5962982624",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (ES)",
-      "title": "Power Electronics Converters Engineer for EV Mobility",
-      "company": "Euraxess",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "España (ES)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.adzuna.es/details/5962982624?utm_medium=api&utm_source=db9e6c86",
-      "score": 75,
-      "chance_pct": 82,
-      "fit_reasons": [
-        "✓ Adéquation parfaite avec le profil en électronique de puissance et commande",
-        "✓ Compétences validées en simulation et conception de convertisseurs",
-        "✓ Poste R&D stimulant basé en Espagne accessible pour un citoyen UE"
-      ],
-      "summary_fr": "Conception et simulation de convertisseurs de puissance et de stratégies de commande pour la mobilité électrique.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics",
-        "power converter",
-        "simulation"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
       "uid": "startups:adzuna:ch:5991920934",
@@ -2632,6 +2455,46 @@
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
     },
     {
+      "uid": "startups:adzuna:es:5960857971",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Adzuna (ES)",
+      "title": "Failure Analysis Engineer - POWER ELECTRONICS",
+      "company": "RDT",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Alcobendas, Madrid (ES)",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.adzuna.es/details/5960857971?utm_medium=api&utm_source=db9e6c86",
+      "score": 64,
+      "chance_pct": 85,
+      "fit_reasons": [
+        "✓ Poste explicitement ouvert aux profils juniors en électronique de puissance",
+        "✓ Travail concret d'investigation technique sur les anomalies électriques"
+      ],
+      "summary_fr": "Ingénieur junior en analyse de défaillances et fiabilité pour des systèmes de conversion d'énergie renouvelable en laboratoire.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "power systems",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-21T17:06:44.448615+00:00"
+    },
+    {
       "uid": "startups:adzuna:de:5991388588",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -2845,49 +2708,44 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
-      "uid": "startups:ashby:inbolt.com:3b0b6b21-5d07-428d-ae00-251d8bae5036",
+      "uid": "startups:adzuna:es:5939392726",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Inbolt)",
-      "title": "Robotics Application Engineer",
-      "company": "Inbolt",
-      "company_tag": "Startup Robotique (Paris)",
-      "location": "Paris, FR",
+      "source": "Adzuna (ES)",
+      "title": "Junior R&D Power Electronics Engineer",
+      "company": "Sécheron Hasler Group",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Madrid, Comunidad de Madrid (ES)",
       "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
       "domain_keys": [
-        "modeling",
-        "robotics"
+        "power"
       ],
       "hashtags": [
-        "#ModelisationRD",
-        "#Robotique",
+        "#ElectroniqueDePuissance",
         "#Startup",
-        "#Europe",
-        "#Teletravail"
+        "#Europe"
       ],
-      "url": "https://jobs.ashbyhq.com/inbolt.com/3b0b6b21-5d07-428d-ae00-251d8bae5036",
+      "url": "https://www.adzuna.es/details/5939392726?utm_medium=api&utm_source=db9e6c86",
       "score": 58,
-      "chance_pct": 57,
+      "chance_pct": 90,
       "fit_reasons": [
-        "✓ CV : Robotique / Intégration · Télétravail",
-        "✓ Paris (0 visa UE) · Petite startup",
-        "⚠️ Orienté déploiement client"
+        "✓ Adéquation parfaite avec la spécialité Électronique de Puissance et conversion d'énergie de l'ENSEEIHT.",
+        "✓ Poste Junior en R&D situé en Europe (Espagne), idéal pour un profil UE avec espagnol A2.",
+        "✓ Secteur ferroviaire et réseaux DC alignés avec les compétences en systèmes électriques."
       ],
-      "summary_fr": "Déploiement et intégration de solutions de guidage robotique temps réel chez Inbolt à Paris (hybride).",
+      "summary_fr": "R&D en électronique de puissance pour le secteur ferroviaire et les réseaux DC au sein d'un groupe industriel suisse basé à Madrid.",
       "ai_verified": true,
       "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
+      "remote": false,
+      "duration_or_contract": "",
       "matched_keywords": [
-        "modelling",
-        "robotics",
-        "robotique",
-        "python"
+        "power electronics",
+        "r&d"
       ],
       "warnings": [],
-      "desc_chars": 3368,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+      "desc_chars": 500,
+      "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
       "uid": "startups:adzuna:es:6010429572",
@@ -2929,6 +2787,46 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
+      "uid": "startups:adzuna:es:6014471280",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Adzuna (ES)",
+      "title": "Power Electronics Hardware Industrialization Engineer",
+      "company": "Stark Future SL",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Madrid (ES)",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "energy",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.adzuna.es/details/6014471280?utm_medium=api&utm_source=db9e6c86",
+      "score": 55,
+      "chance_pct": 72,
+      "fit_reasons": [
+        "✓ Secteur de la mobilité électrique en parfaite cohérence avec le profil",
+        "⚠️ Orientation industrialisation/process plutôt que pure R&D commande"
+      ],
+      "summary_fr": "Industrialisation de l'électronique de puissance pour des motos électriques haute performance au sein d'une scale-up dynamique.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-21T17:06:44.448615+00:00"
+    },
+    {
       "uid": "startups:adzuna:es:5996753246",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -2967,89 +2865,6 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:adzuna:de:5727342587",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (DE)",
-      "title": "Power Electronics Engineer (m/f/d)",
-      "company": "eMoSys",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Deutschland (DE)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.de/details/5727342587?utm_medium=api&utm_source=db9e6c86",
-      "score": 53,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ Formation en électronique de puissance et commande moteur (ENSEEIHT)",
-        "✓ Expérience idéale sur les convertisseurs et la mobilité électrique",
-        "⚠️ Demande un bon niveau d'allemand pour la communication technique"
-      ],
-      "summary_fr": "Conception de composants de puissance et de variateurs pour motorisations électriques (e-Mobility).",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "power electronics",
-        "simulation"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-20T13:39:52.667183+00:00"
-    },
-    {
-      "uid": "startups:arbeitnow:softwareentwickler-embedded-systems-dresden-6891",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Arbeitnow (Job Board EU)",
-      "title": "Softwareentwickler Embedded Systems (m/w/d)",
-      "company": "MY Humancapital GmbH",
-      "company_tag": "Job Board EU / DE",
-      "location": "Dresden",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.arbeitnow.com/jobs/companies/my-humancapital-gmbh/softwareentwickler-embedded-systems-dresden-6891",
-      "score": 52,
-      "chance_pct": 70,
-      "fit_reasons": [
-        "✓ Profil ingénieur électrotechnique/systèmes embarqués adapté",
-        "✓ Compétences en C/C++ et Python appréciées",
-        "⚠️ Demande potentiellement de l'allemand ou un profil purement informatique"
-      ],
-      "summary_fr": "Développement de logiciels embarqués et d'architectures de systèmes distribués à Dresde.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Unbefristeter arbeitsvertrag, berufserfa",
-      "matched_keywords": [
-        "embedded",
-        "c++",
-        "c/c++",
-        "python",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 2069,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "eu:cern:744000166900869",
@@ -3404,50 +3219,89 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
-      "uid": "startups:arbeitnow:robotics-calibration-engineer-zurich-251404",
+      "uid": "startups:adzuna:nl:5997437271",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Arbeitnow (Job Board EU)",
-      "title": "Robotics & Calibration Engineer",
-      "company": "CDDS AG",
-      "company_tag": "Job Board EU / DE",
-      "location": "Zürich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
+      "source": "Adzuna (NL)",
+      "title": "Motion Control engineer",
+      "company": "EnErgo Recruitment",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Nederland (NL)",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
-        "modeling",
+        "auto_simulink",
+        "embedded",
         "robotics"
       ],
       "hashtags": [
-        "#ModelisationRD",
+        "#Embarque",
         "#Robotique",
         "#Startup",
-        "#Europe"
+        "#AfriqueMO"
       ],
-      "url": "https://www.arbeitnow.ch/jobs/companies/cdds-ag/robotics-calibration-engineer-zurich-251404",
+      "url": "https://www.adzuna.nl/land/ad/5997437271?se=-GjWo2D98RGnXsKDd3zf8A&utm_medium=api&utm_source=db9e6c86&v=78FC09D8211FEA128A3FBA2E01A75F5F34E70C08",
       "score": 52,
-      "chance_pct": 51,
+      "chance_pct": 88,
       "fit_reasons": [
-        "✓ CV : Maths / Modélisation / Essais",
-        "✓ Zurich (0 visa UE)",
-        "⚠️ 2+ ans XP vision/calibration"
+        "✓ Match parfait avec la spécialité Automatique/Motion Control",
+        "✓ Profil Junior/Medior accepté en Europe (NL)",
+        "✓ Maîtrise du Model-Based Design et de l'embarqué"
       ],
-      "summary_fr": "Modélisation mathématique et calibration expérimentale de capteurs robotiques chez CDDS AG à Zurich.",
+      "summary_fr": "Développement d'algorithmes de contrôle de mouvement de précision et logiciel embarqué pour l'industrie high-tech des semi-conducteurs.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "Indefinite contract (unbefristeter arbei",
+      "duration_or_contract": "",
       "matched_keywords": [
-        "r&d",
-        "modelling",
-        "robotics",
-        "algorithm",
-        "c++",
-        "c/c++"
+        "embedded",
+        "embedded software",
+        "mechatronics"
       ],
       "warnings": [],
-      "desc_chars": 5073,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+      "desc_chars": 500,
+      "first_seen": "2026-12-21T17:06:44.448615+00:00"
+    },
+    {
+      "uid": "startups:adzuna:es:5954161624",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Adzuna (ES)",
+      "title": "POWER ELECTRONICS ENGINEER CONVERTERS & CONTROL PCA",
+      "company": "Ingeteam",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Zamudio, Vizcaya (ES)",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "embedded",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Embarque",
+        "#Startup",
+        "#AfriqueMO"
+      ],
+      "url": "https://www.adzuna.es/details/5954161624?utm_medium=api&utm_source=db9e6c86",
+      "score": 52,
+      "chance_pct": 78,
+      "fit_reasons": [
+        "✓ Expertise en convertisseurs et électronique de puissance très pertinente",
+        "⚠️ Demande des compétences en PCB et thermique (points moins forts du CV)"
+      ],
+      "summary_fr": "Ingénieur hardware de puissance pour le dimensionnement de composants, la conception de PCB et la validation de convertisseurs de fréquence.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power electronics",
+        "pcb"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
       "uid": "startups:arbeitnow:electrical-engineer-zurich-175035",
@@ -3531,46 +3385,6 @@
       "matched_keywords": [
         "flight control",
         "simulation"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:adzuna:es:5962974139",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (ES)",
-      "title": "Power Electronics Engineer",
-      "company": "ICEYE Oy",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Comunidad Valenciana, España (ES)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.es/details/5962974139?utm_medium=api&utm_source=db9e6c86",
-      "score": 51,
-      "chance_pct": 70,
-      "fit_reasons": [
-        "✓ Adéquation forte avec le domaine aéro / systèmes électriques",
-        "✓ Localisation en Espagne (accessible citoyen UE)",
-        "⚠️ Rôle très centré sur le design hardware et cartes électroniques"
-      ],
-      "summary_fr": "Conception des sous-systèmes d'alimentation pour des avions stratosphériques électriques (HAPS).",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics",
-        "hardware"
       ],
       "warnings": [],
       "desc_chars": 500,
@@ -3696,6 +3510,46 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
+    },
+    {
+      "uid": "startups:adzuna:gb:6015845511",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Adzuna (GB)",
+      "title": "Electrical Engineer (Power Electronics)",
+      "company": "Ernest Gordon Recruitment Limited",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Arlingham, Gloucester (GB)",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AfriqueMO"
+      ],
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/6015845511?se=OPT1pGD98RGnXsKDd3zf8A&utm_medium=api&utm_source=db9e6c86&v=79D88BA6680AB66E413B66340A1835E8DFC978EE",
+      "score": 49,
+      "chance_pct": 58,
+      "fit_reasons": [
+        "✓ Expérience en modélisation de pile à combustible aéro valorisable",
+        "⚠️ Focus important sur le design magnétique haute fréquence",
+        "⚠️ Barrière administrative du visa UK pour un junior"
+      ],
+      "summary_fr": "Ingénierie électrique sur des systèmes de puissance et magnétiques pour les secteurs aéronautique et défense.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "power electronics",
+        "aerospace"
+      ],
+      "warnings": [],
+      "desc_chars": 495,
+      "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
       "uid": "startups:adzuna:gb:5941245383",
@@ -3978,6 +3832,45 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
+      "uid": "startups:adzuna:es:5990927440",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Adzuna (ES)",
+      "title": "Control Application Engineer - Power Converters",
+      "company": "Hitachi",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "España (ES)",
+      "zone": "🌐 Remote / International",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#Remote",
+        "#Teletravail"
+      ],
+      "url": "https://www.adzuna.es/details/5990927440?utm_medium=api&utm_source=db9e6c86",
+      "score": 46,
+      "chance_pct": 90,
+      "fit_reasons": [
+        "✓ Adéquation parfaite avec la formation ENSEEIHT (Électronique de puissance & Commande)",
+        "✓ Poste technique R&D en Espagne (UE) ouvert aux profils ingénieurs"
+      ],
+      "summary_fr": "Conception et contrôle de convertisseurs de puissance pour les réseaux électriques et la qualité de l'énergie chez Hitachi Energy à Madrid.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": true,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "power converters"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-21T17:06:44.448615+00:00"
+    },
+    {
       "uid": "startups:adzuna:gb:5980852200",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -4147,46 +4040,6 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
-      "uid": "startups:adzuna:es:5984513196",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (ES)",
-      "title": "Power Electronics Engineer",
-      "company": "NX Technologies",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Donostia/San Sebastián, Guipúzcoa (ES)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "auto_simulink",
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.adzuna.es/details/5984513196?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ Match parfait : commande moteur, onduleurs, simulation",
-        "✓ Utilisation directe des compétences en électronique de puissance et contrôle",
-        "✓ Localisation en Espagne (Donostia/San Sebastián)"
-      ],
-      "summary_fr": "Design, simulation et validation d'onduleurs de tracción pour le contrôle de moteurs électriques.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
       "uid": "startups:adzuna:de:5980607597",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -4205,7 +4058,7 @@
         "#Startup",
         "#Europe"
       ],
-      "url": "https://www.adzuna.de/land/ad/5980607597?se=fAw3y3r88RGBGNon9gjjow&utm_medium=api&utm_source=db9e6c86&v=504899FD3C79B47522E1D513772E36D4640AC3EF",
+      "url": "https://www.adzuna.de/land/ad/5980607597?se=3tIvoGD98RGyMagwGNGV9w&utm_medium=api&utm_source=db9e6c86&v=504899FD3C79B47522E1D513772E36D4640AC3EF",
       "score": 42,
       "chance_pct": 75,
       "fit_reasons": [
@@ -4244,7 +4097,7 @@
         "#Startup",
         "#Europe"
       ],
-      "url": "https://www.adzuna.de/land/ad/5977426883?se=fAw3y3r88RGBGNon9gjjow&utm_medium=api&utm_source=db9e6c86&v=D8DF4FAB30B4F24D5C4F1EAA7BB2EE9E2A5153A4",
+      "url": "https://www.adzuna.de/land/ad/5977426883?se=3tIvoGD98RGyMagwGNGV9w&utm_medium=api&utm_source=db9e6c86&v=D8DF4FAB30B4F24D5C4F1EAA7BB2EE9E2A5153A4",
       "score": 42,
       "chance_pct": 75,
       "fit_reasons": [
@@ -4265,15 +4118,15 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
-      "uid": "startups:adzuna:es:5962974791",
+      "uid": "startups:adzuna:de:6013647623",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (ES)",
-      "title": "Power Electronics Engineer",
-      "company": "Euraxess",
+      "source": "Adzuna (DE)",
+      "title": "Power Electronics Engineer (m/f/d)",
+      "company": "eMoSys GmbH",
       "company_tag": "Job Board Agrégateur EU",
-      "location": "San Cristóbal de La Laguna, Santa Cruz de Tenerife (ES)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "location": "Starnberg, Starnberg (Kreis) (DE)",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
       "domain_keys": [
         "power"
@@ -4281,17 +4134,17 @@
       "hashtags": [
         "#ElectroniqueDePuissance",
         "#Startup",
-        "#AfriqueMO"
+        "#Europe"
       ],
-      "url": "https://www.adzuna.es/details/5962974791?utm_medium=api&utm_source=db9e6c86",
+      "url": "https://www.adzuna.de/land/ad/6013647623?se=3tIvoGD98RGyMagwGNGV9w&utm_medium=api&utm_source=db9e6c86&v=BA88AB49239C2E60951165FF9CBEFC0F78A825D7",
       "score": 42,
-      "chance_pct": 80,
+      "chance_pct": 92,
       "fit_reasons": [
-        "✓ Profil R1 (First Stage Researcher) parfaitement adapté à un jeune diplômé",
-        "✓ Adéquation forte avec les compétences en électronique de puissance et R&D",
-        "✓ Localisation attractive aux îles Canaries (Espagne), répondant au critère insulaire"
+        "✓ Cœur de métier : Électronique de puissance et motorisation",
+        "✓ Adéquation totale avec le diplôme ENSEEIHT",
+        "✓ Expérience préalable sur les piles à combustible aéronautiques"
       ],
-      "summary_fr": "Recherche et développement en électronique de puissance au sein du centre de recherche d'Arquimea.",
+      "summary_fr": "Conception et réalisation de prototypes de motorisations électriques haute performance pour l'aviation.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -4301,7 +4154,7 @@
       ],
       "warnings": [],
       "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
+      "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
       "uid": "vie:247506",
@@ -4502,17 +4355,18 @@
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:adzuna:es:5992286352",
+      "uid": "startups:adzuna:es:5989769187",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
       "source": "Adzuna (ES)",
       "title": "Control Application Engineer - Power Converters",
-      "company": "Hitachi Energy Ltd.",
+      "company": "Hitachi",
       "company_tag": "Job Board Agrégateur EU",
-      "location": "Madrid, Comunidad de Madrid (ES)",
+      "location": "Madrid (ES)",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
       "domain_keys": [
+        "auto_simulink",
         "power"
       ],
       "hashtags": [
@@ -4520,15 +4374,15 @@
         "#Startup",
         "#Europe"
       ],
-      "url": "https://www.adzuna.es/details/5992286352?utm_medium=api&utm_source=db9e6c86",
+      "url": "https://www.adzuna.es/details/5989769187?utm_medium=api&utm_source=db9e6c86",
       "score": 40,
-      "chance_pct": 78,
+      "chance_pct": 92,
       "fit_reasons": [
-        "✓ Excellent alignement avec la formation en électrotechnique et commande",
-        "✓ Travail technique de réflexion en R&D/ingénierie au sein d'un grand groupe en Espagne",
-        "⚠️ Nécessite de bonnes capacités d'adaptation pour les systèmes industriels de grande puissance"
+        "✓ Cœur de métier : Commande de convertisseurs et Grid",
+        "✓ Localisation Madrid idéale (UE) et espagnol A2 du candidat",
+        "✓ Hitachi Energy est une référence majeure pour ce profil"
       ],
-      "summary_fr": "Conception de systèmes de commande et de protection pour les produits de conversion de puissance chez Hitachi Energy.",
+      "summary_fr": "Ingénieur d'application pour le contrôle des convertisseurs de puissance dans le domaine des réseaux électriques intelligents.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -4538,48 +4392,7 @@
       ],
       "warnings": [],
       "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:adzuna:es:6006297748",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (ES)",
-      "title": "Ingeniero/a de Diseño Electrónico - Hardware & PCB Design",
-      "company": "Melt Group",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "España (ES)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "power"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.adzuna.es/details/6006297748?utm_medium=api&utm_source=db9e6c86",
-      "score": 39,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ Bon alignement avec le profil électrotechnique et la commande de systèmes mobiles.",
-        "✓ Localisation en Espagne compatible avec le niveau A2/B1 d'espagnol du candidat.",
-        "⚠️ Poste axé sur le design hardware/PCB pur, un domaine où le candidat n'a pas d'expertise senior."
-      ],
-      "summary_fr": "Conception de cartes électroniques et de systèmes de contrôle pour véhicules guidés autonomes et automatisation.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "hardware",
-        "pcb"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
+      "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
       "uid": "startups:adzuna:de:5920372684",
