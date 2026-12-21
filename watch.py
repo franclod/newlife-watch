@@ -35,6 +35,7 @@ from notifier_telegram import (
 from sources.eu_institutions import fetch_eu_institution_offers
 from sources.islands_zni import fetch_island_offers
 from sources.feedback import (
+    apply_app_votes,
     collect_votes,
     export_public_votes,
     load_index,
@@ -267,25 +268,61 @@ def build_problem_report(problems: list[str], today_str: str) -> str:
     return "\n".join(lines)
 
 
+def _load_jobs_index(path: Path) -> dict[str, dict[str, Any]]:
+    """Indexe docs/jobs.json par uid pour enrichir les votes venant de la Mini App."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {
+            str(j["uid"]): j
+            for j in (data.get("jobs") or [])
+            if isinstance(j, dict) and j.get("uid")
+        }
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}
+
+
 def run_vote_collection(base_dir: Path) -> int:
-    """Mode --collect-votes : relève les clics 👍 / 👎 et met à jour les fichiers de votes."""
+    """Mode --collect-votes : relève les clics 👍 / 👎 (Telegram + Mini App) et met à jour les fichiers de votes."""
     import os
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
+    app_votes_raw = os.environ.get("APP_VOTES_JSON", "").strip()
+
+    if not token and not chat_id and not app_votes_raw:
         print("[WARN] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID absents : relève des votes ignorée.")
         return 0
+
     votes_path = base_dir / "state" / "votes.json"
     store = load_votes(votes_path)
     index = load_index(base_dir / "state" / "vote_index.json")
-    changed, problems = collect_votes(store, index, chat_id, make_telegram_call(token))
-    for pb in problems:
-        print(f"[WARN] {pb}", file=sys.stderr)
+    jobs_by_uid = _load_jobs_index(base_dir / "docs" / "jobs.json")
+
+    changed_tg = 0
+    if token and chat_id:
+        changed_tg, problems = collect_votes(store, index, chat_id, make_telegram_call(token))
+        for pb in problems:
+            print(f"[WARN] {pb}", file=sys.stderr)
+    elif not app_votes_raw:
+        print("[WARN] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID absents : relève Telegram ignorée.")
+        return 0
+
+    changed_app = 0
+    if app_votes_raw:
+        try:
+            parsed_app_votes = json.loads(app_votes_raw)
+        except ValueError as exc:
+            print(f"[WARN] APP_VOTES_JSON invalide : {exc}", file=sys.stderr)
+        else:
+            changed_app = apply_app_votes(store, parsed_app_votes, jobs_by_uid=jobs_by_uid)
+
     save_votes(votes_path, store)
-    resolved = resolve_votes(store, index)
+    resolved = resolve_votes(store, index, jobs_by_uid=jobs_by_uid)
     export_public_votes(base_dir / "docs" / "votes.json", resolved)
-    print(f"Votes relevés : {changed} changement(s). Bilan : {vote_stats(resolved)}")
+    print(
+        f"Votes relevés : {changed_tg} Telegram + {changed_app} Mini App. "
+        f"Bilan : {vote_stats(resolved)}"
+    )
     return 0
 
 
@@ -355,7 +392,11 @@ def main() -> int:
     votes_enabled = bool(bot_cfg.get("votes_enabled", True))
     vote_index_path = base_dir / "state" / "vote_index.json"
     vote_index = load_index(vote_index_path) if votes_enabled else None
-    resolved_votes = resolve_votes(load_votes(base_dir / "state" / "votes.json"), vote_index or {})
+    resolved_votes = resolve_votes(
+        load_votes(base_dir / "state" / "votes.json"),
+        vote_index or {},
+        jobs_by_uid=_load_jobs_index(base_dir / "docs" / "jobs.json"),
+    )
     if resolved_votes:
         print(f"[Votes] {vote_stats(resolved_votes)}")
     is_first_run = len(seen) == 0

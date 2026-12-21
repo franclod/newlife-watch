@@ -7,6 +7,12 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+    inputs:
+      app_votes:
+        description: "Votes envoyés depuis la Mini App au format JSON ({uid: up|down|clear})"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -32,6 +38,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          APP_VOTES_JSON: ${{ inputs.app_votes }}
         run: python3 watch.py --collect-votes
 
       - name: Enregistrer les votes

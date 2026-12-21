@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 from notifier_telegram import build_telegram_messages_with_offers, notify_offers
 from sources.feedback import (
+    apply_app_votes,
     collect_votes,
     export_public_votes,
     load_index,
@@ -22,6 +23,7 @@ from sources.feedback import (
     vote_keyboard,
     vote_stats,
 )
+from watch import run_vote_collection
 
 CHAT = "4242"
 
@@ -160,3 +162,74 @@ def test_notify_offers_sends_vote_buttons_and_registers_index(make_offer, monkey
     assert {"👍 1", "👎 1", "👍 2", "👎 2"} <= set(texts)
     assert index["messages"]["55"]["keys"][0][0] == 1
     assert {v["uid"] for v in index["offers"].values()} == {"eu:1", "eu:2"}
+
+
+def test_apply_app_votes_works_without_telegram_index_and_supports_clear():
+    store = {"last_update_id": 0, "votes": {}}
+    jobs_by_uid = {
+        "startups:gh:1": {
+            "uid": "startups:gh:1",
+            "title": "Motor Control Engineer",
+            "company": "Acme Drives",
+            "location": "Munich (DE)",
+            "chance_pct": 88,
+        },
+        "startups:gh:2": {
+            "uid": "startups:gh:2",
+            "title": "Sales Engineer",
+            "company": "OtherCo",
+            "location": "Paris (FR)",
+            "chance_pct": 40,
+        },
+    }
+
+    changed = apply_app_votes(
+        store,
+        {"startups:gh:1": "up", "startups:gh:2": "down", "bad:val": "maybe"},
+        jobs_by_uid=jobs_by_uid,
+    )
+    assert changed == 2
+    resolved = resolve_votes(store, {"offers": {}, "messages": {}})
+    assert set(resolved) == {"startups:gh:1", "startups:gh:2"}
+    assert resolved["startups:gh:1"]["title"] == "Motor Control Engineer"
+    assert resolved["startups:gh:1"]["chance_pct"] == 88
+    assert vote_stats(resolved) == {"up": 1, "down": 1, "avg_chance_up": 88.0, "avg_chance_down": 40.0}
+
+    prompt = preferences_prompt_section(resolved)
+    assert "Motor Control Engineer" in prompt and "Sales Engineer" in prompt
+
+    # Annulation d'un vote depuis la Mini App
+    cleared = apply_app_votes(store, {"startups:gh:2": ""})
+    assert cleared == 1
+    resolved_after = resolve_votes(store, {"offers": {}, "messages": {}})
+    assert set(resolved_after) == {"startups:gh:1"}
+
+
+def test_run_vote_collection_applies_app_votes_even_without_telegram_creds(tmp_path: Path, monkeypatch):
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "jobs.json").write_text(
+        json.dumps({
+            "jobs": [{
+                "uid": "vie:999",
+                "title": "VIE Power Electronics Engineer",
+                "company": "VoltCo",
+                "location": "Madrid, Espagne",
+                "chance_pct": 91,
+            }]
+        }),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("APP_VOTES_JSON", json.dumps({"vie:999": "up"}))
+
+    rc = run_vote_collection(tmp_path)
+    assert rc == 0
+
+    saved_state = load_votes(tmp_path / "state" / "votes.json")
+    assert saved_state["votes"][vote_key("vie:999")]["vote"] == "up"
+    assert saved_state["votes"][vote_key("vie:999")]["title"] == "VIE Power Electronics Engineer"
+
+    public_votes = json.loads((tmp_path / "docs" / "votes.json").read_text(encoding="utf-8"))
+    assert public_votes == {"votes": {"vie:999": "up"}}
+

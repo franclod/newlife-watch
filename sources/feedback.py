@@ -232,17 +232,96 @@ def collect_votes(
     return changed, problems
 
 
+# ---------------------------------------------------------------- avis depuis la Mini App
+
+def apply_app_votes(
+    votes_store: dict[str, Any],
+    app_votes: dict[str, Any],
+    jobs_by_uid: dict[str, dict[str, Any]] | None = None,
+) -> int:
+    """Fusionne un lot de votes venant de la Mini App (`{uid: "up" | "down" | "" | None}`).
+
+    Enregistre les métadonnées minimales (uid, titre, entreprise, lieu, chance_pct) directement
+    dans `state/votes.json` pour que les offres qui n'ont jamais été envoyées sur Telegram
+    puissent quand même alimenter `docs/votes.json` et le prompt Gemini.
+    """
+    if not isinstance(app_votes, dict):
+        return 0
+    jobs_map = jobs_by_uid or {}
+    votes = votes_store.setdefault("votes", {})
+    now = _now_iso()
+    changed = 0
+
+    for raw_uid, raw_val in app_votes.items():
+        uid = str(raw_uid or "").strip()
+        if not uid:
+            continue
+        key = vote_key(uid)
+        val = "" if raw_val is None else str(raw_val).strip().lower()
+        if val in ("", "clear", "none", "null"):
+            if key in votes:
+                votes.pop(key, None)
+                changed += 1
+            continue
+        if val not in (VOTE_UP, VOTE_DOWN):
+            continue
+
+        prev = votes.get(key) or {}
+        job = jobs_map.get(uid) or {}
+        entry: dict[str, Any] = {
+            "vote": val,
+            "at": now,
+            "uid": uid,
+            "source": "app",
+        }
+        for field in ("title", "company", "location", "chance_pct"):
+            if job.get(field) is not None:
+                entry[field] = job[field]
+            elif prev.get(field) is not None:
+                entry[field] = prev[field]
+
+        if prev.get("vote") != val or prev.get("uid") != uid:
+            changed += 1
+        votes[key] = entry
+
+    return changed
+
+
 # ---------------------------------------------------------------- exploitation des votes
 
-def resolve_votes(votes_store: dict[str, Any], index: dict[str, Any]) -> dict[str, dict[str, Any]]:
+def resolve_votes(
+    votes_store: dict[str, Any],
+    index: dict[str, Any],
+    jobs_by_uid: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, dict[str, Any]]:
     """uid -> {vote, at, title, company, location, chance_pct} pour les votes rattachables à une offre."""
     out: dict[str, dict[str, Any]] = {}
     offers = index.get("offers") or {}
+    jobs_map = jobs_by_uid or {}
     for key, v in (votes_store.get("votes") or {}).items():
-        info = offers.get(key)
-        if not info or not info.get("uid"):
+        if not isinstance(v, dict):
             continue
-        out[info["uid"]] = {**info, "vote": v.get("vote"), "at": v.get("at", "")}
+        indexed = offers.get(key) or {}
+        uid = v.get("uid") or indexed.get("uid")
+        if not uid:
+            continue
+        job = jobs_map.get(uid) or {}
+        info: dict[str, Any] = {
+            "uid": uid,
+            "title": v.get("title") or indexed.get("title") or job.get("title") or "",
+            "company": v.get("company") or indexed.get("company") or job.get("company") or "",
+            "location": v.get("location") or indexed.get("location") or job.get("location") or "",
+            "chance_pct": (
+                v.get("chance_pct")
+                if v.get("chance_pct") is not None
+                else (
+                    indexed.get("chance_pct")
+                    if indexed.get("chance_pct") is not None
+                    else job.get("chance_pct")
+                )
+            ),
+        }
+        out[str(uid)] = {**info, "vote": v.get("vote"), "at": v.get("at", "")}
     return out
 
 

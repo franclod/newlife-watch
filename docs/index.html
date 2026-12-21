@@ -101,10 +101,17 @@
 
     .header-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 10px;
+    }
+
+    .header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     .brand {
@@ -122,6 +129,210 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .sync-pill {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      line-height: 1.25;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 140ms var(--ease), color 140ms var(--ease), background 140ms var(--ease);
+    }
+
+    .sync-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .sync-pill.is-connected {
+      border-color: var(--accent-line);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .sync-pill.is-error {
+      border-color: #f3c4c0;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--line-strong);
+      flex-shrink: 0;
+    }
+
+    .sync-pill.is-connected .sync-dot {
+      background: var(--accent);
+    }
+
+    .sync-pill.is-pending .sync-dot {
+      background: var(--caution);
+    }
+
+    .sync-pill.is-error .sync-dot {
+      background: var(--danger);
+    }
+
+    /* GitHub Token Sync Drawer */
+    .sync-drawer {
+      margin-bottom: 14px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+    }
+
+    .sync-drawer[hidden] {
+      display: none;
+    }
+
+    .sync-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .sync-title {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sync-desc {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .sync-steps {
+      margin: 0 0 12px;
+      padding-left: 18px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .sync-steps a {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .sync-steps code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      background: var(--surface-muted);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    .sync-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sync-input {
+      flex: 1 1 200px;
+      height: 36px;
+      padding: 0 10px;
+      background: var(--canvas);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+
+    .sync-input:focus {
+      border-color: var(--ink);
+      background: var(--surface);
+      outline: none;
+    }
+
+    .sync-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 140ms var(--ease);
+    }
+
+    .sync-btn:hover {
+      opacity: 0.88;
+    }
+
+    .sync-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .sync-btn.secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .sync-btn.secondary:hover {
+      border-color: var(--ink);
+      opacity: 1;
+    }
+
+    .sync-btn.danger {
+      background: var(--surface);
+      color: var(--danger);
+      border-color: #f3c4c0;
+    }
+
+    .sync-btn.danger:hover {
+      background: var(--danger-soft);
+      opacity: 1;
+    }
+
+    .sync-foot {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .sync-status {
+      font-weight: 500;
+    }
+
+    .sync-status.ok {
+      color: var(--accent);
+    }
+
+    .sync-status.err {
+      color: var(--danger);
     }
 
     /* Underline Tabs */
@@ -603,7 +814,58 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      margin-left: -8px;
+      margin-left: -4px;
+      flex-wrap: wrap;
+    }
+
+    .vote-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--canvas);
+      overflow: hidden;
+      margin-right: 4px;
+    }
+
+    .vote-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 6px 9px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .vote-btn + .vote-btn {
+      border-left: 1px solid var(--line);
+    }
+
+    .vote-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .vote-btn:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .vote-btn.is-up {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .vote-btn.is-down {
+      background: var(--danger-soft);
+      color: var(--danger);
     }
 
     .act-btn {
@@ -611,7 +873,7 @@
       background: transparent;
       color: var(--ink-muted);
       border-radius: var(--radius-sm);
-      padding: 7px 10px;
+      padding: 7px 9px;
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
@@ -643,15 +905,6 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
-    }
-
-    .vote-badge {
-      flex-shrink: 0;
-      font-size: 0.95rem;
-      line-height: 1;
-      padding: 4px 6px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-muted);
     }
 
     .act-btn.is-hide:hover {
@@ -746,7 +999,7 @@
       50% { opacity: 0.45; }
     }
 
-    /* Undo Toast */
+    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -762,6 +1015,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      max-width: calc(100vw - 24px);
       box-shadow: 0 8px 24px rgba(24, 24, 22, 0.18);
       transition: opacity 180ms var(--ease), transform 180ms var(--ease);
       z-index: 50;
@@ -781,6 +1035,16 @@
       font-size: 0.84rem;
       padding: 2px 4px;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 520px) {
+      .act-btn .act-label {
+        display: none;
+      }
+      .act-btn {
+        padding: 7px 8px;
+      }
     }
 
     @media (max-width: 480px) {
@@ -803,7 +1067,13 @@
     <div class="topbar-inner">
       <div class="header-row">
         <h1 class="brand">NewLife</h1>
-        <span class="updated" id="updatedAt">Synchronisation…</span>
+        <div class="header-right">
+          <span class="updated" id="updatedAt">Synchronisation…</span>
+          <button class="sync-pill" id="syncToggleBtn" type="button" aria-expanded="false" aria-controls="syncDrawer" title="Synchroniser tes avis 👍 / 👎 avec GitHub et l'IA">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="syncBtnLabel">Synchro</span>
+          </button>
+        </div>
       </div>
       <nav class="tabs" role="tablist" aria-label="Vues des offres">
         <button class="tab-btn" data-tab="recent" role="tab" aria-selected="true" aria-controls="results">
@@ -823,6 +1093,32 @@
   </header>
 
   <div class="shell">
+    <!-- Panneau Synchro GitHub (Option 2 : Fine-grained PAT stocké uniquement sur cet appareil) -->
+    <section id="syncDrawer" class="sync-drawer" aria-label="Synchronisation des avis GitHub" hidden>
+      <div class="sync-head">
+        <h2 class="sync-title">Synchroniser tes avis 👍 / 👎 avec l'IA</h2>
+        <button class="text-action" id="syncCloseBtn" type="button">Fermer</button>
+      </div>
+      <p class="sync-desc">
+        Tes clics 👍 / 👎 sont enregistrés tout de suite sur cet appareil. Connecte un jeton GitHub fin (1 seule fois) pour les sauvegarder dans <code>votes.json</code> et affiner la notation Gemini.
+      </p>
+      <ol class="sync-steps" id="syncSteps">
+        <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>.</li>
+        <li>Dans <strong>Repository access</strong>, choisis <code>Only select repositories</code> → <code>franclod/newlife-watch</code>.</li>
+        <li>Dans <strong>Repository permissions</strong>, mets uniquement <code>Actions : Read and write</code>, puis colle le jeton ci-dessous.</li>
+      </ol>
+      <form class="sync-form" id="syncTokenForm" autocomplete="off">
+        <input id="ghTokenInput" class="sync-input" type="password" placeholder="github_pat_…" aria-label="Jeton GitHub personnel" autocomplete="new-password" spellcheck="false" />
+        <button class="sync-btn" id="saveTokenBtn" type="submit">Enregistrer</button>
+        <button class="sync-btn secondary" id="syncNowBtn" type="button" hidden>Synchroniser</button>
+        <button class="sync-btn danger" id="clearTokenBtn" type="button" hidden>Déconnecter</button>
+      </form>
+      <div class="sync-foot">
+        <span class="sync-status" id="syncStatusText">Non connecté — avis enregistrés en local uniquement.</span>
+        <span>Stocké uniquement dans <code>localStorage</code>.</span>
+      </div>
+    </section>
+
     <!-- Onglet 1 : Récentes -->
     <section id="recentControls" class="controls" aria-label="Période">
       <div class="segmented-row">
@@ -891,6 +1187,7 @@
             <button class="pill-btn" data-track="eu" aria-pressed="false" type="button">Europe / CERN / ESA</button>
             <button class="pill-btn" data-track="startups" aria-pressed="false" type="button">Startups</button>
             <button class="pill-btn" id="remoteChip" aria-pressed="false" type="button">Télétravail</button>
+            <button class="pill-btn" id="likedChip" aria-pressed="false" type="button">Aimées (👍)</button>
           </div>
         </div>
       </div>
@@ -920,9 +1217,9 @@
     </main>
   </div>
 
-  <div class="toast" id="undoToast" role="status" aria-live="polite">
-    <span>Offre masquée</span>
-    <button id="undoHideBtn" type="button">Annuler</button>
+  <div class="toast" id="appToast" role="status" aria-live="polite">
+    <span id="toastText">Offre masquée</span>
+    <button id="toastActionBtn" type="button">Annuler</button>
   </div>
 
   <script id="inline-data" type="application/json">__INLINE_DATA__</script>
@@ -937,9 +1234,18 @@
       } catch (e) {}
     }
 
+    const GH_REPO = "franclod/newlife-watch";
+    const GH_WORKFLOW = "votes.yml";
+    const GH_BRANCH = "main";
+    const SYNC_DEBOUNCE_MS = 2200;
+
     const ICONS = {
       check: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>`,
       warn: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.2v3.6M8 11.5h.01"/><path d="M7.13 2.5a1 1 0 0 1 1.74 0l5.2 9.1A1 1 0 0 1 13.2 13H2.8a1 1 0 0 1-.87-1.4z"/></svg>`,
+      thumbUp: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.2V13H3.2A1.2 1.2 0 0 1 2 11.8V8.4a1.2 1.2 0 0 1 1.2-1.2h2.3Zm0 0 2.1-4.3a1.2 1.2 0 0 1 2.26.64L9.4 6.5h3.05a1.35 1.35 0 0 1 1.32 1.62l-.85 3.9a1.4 1.4 0 0 1-1.37 1.1H5.5"/></svg>`,
+      thumbUpFilled: `<svg viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.2V13H3.2A1.2 1.2 0 0 1 2 11.8V8.4a1.2 1.2 0 0 1 1.2-1.2h2.3Zm0 0 2.1-4.3a1.2 1.2 0 0 1 2.26.64L9.4 6.5h3.05a1.35 1.35 0 0 1 1.32 1.62l-.85 3.9a1.4 1.4 0 0 1-1.37 1.1H5.5"/></svg>`,
+      thumbDown: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.8V3H3.2A1.2 1.2 0 0 0 2 4.2v3.4a1.2 1.2 0 0 0 1.2 1.2h2.3Zm0 0 2.1 4.3a1.2 1.2 0 0 0 2.26-.64L9.4 9.5h3.05a1.35 1.35 0 0 0 1.32-1.62l-.85-3.9a1.4 1.4 0 0 0-1.37-1.1H5.5"/></svg>`,
+      thumbDownFilled: `<svg viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.8V3H3.2A1.2 1.2 0 0 0 2 4.2v3.4a1.2 1.2 0 0 0 1.2 1.2h2.3Zm0 0 2.1 4.3a1.2 1.2 0 0 0 2.26-.64L9.4 9.5h3.05a1.35 1.35 0 0 0 1.32-1.62l-.85-3.9a1.4 1.4 0 0 0-1.37-1.1H5.5"/></svg>`,
       star: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2.2 1.78 3.6 3.97.58-2.88 2.8.68 3.95L8 11.27 4.45 13.13l.68-3.95-2.88-2.8 3.97-.58z"/></svg>`,
       starFilled: `<svg viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="m8 2.2 1.78 3.6 3.97.58-2.88 2.8.68 3.95L8 11.27 4.45 13.13l.68-3.95-2.88-2.8 3.97-.58z"/></svg>`,
       hide: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 2.5 13.5 13.5M6.7 6.7a2 2 0 0 0 2.6 2.6"/><path d="M4.3 4.8C2.8 5.9 1.8 7.4 1.5 8c.9 1.8 3.2 4 6.5 4 1.2 0 2.3-.3 3.2-.8M6.6 4.1c.5-.1.9-.1 1.4-.1 3.3 0 5.6 2.2 6.5 4-.4.8-1 1.6-1.8 2.3"/></svg>`,
@@ -971,6 +1277,15 @@
       "permanent": "CDI"
     };
 
+    function readJsonStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
     const state = {
       tab: "recent",
       recentDays: 2,
@@ -978,22 +1293,271 @@
       search: "",
       sort: "chance",
       filtersOpen: false,
+      syncOpen: false,
       selectedZones: new Set(),
       selectedDomains: new Set(),
       selectedTracks: new Set(),
       remoteOnly: false,
-      favorites: new Set(JSON.parse(localStorage.getItem("nl_favs") || "[]")),
-      hidden: new Set(JSON.parse(localStorage.getItem("nl_hidden") || "[]")),
-      lastHiddenUid: null,
+      likedOnly: false,
+      favorites: new Set(readJsonStorage("nl_favs", [])),
+      hidden: new Set(readJsonStorage("nl_hidden", [])),
+      ghToken: String(localStorage.getItem("nl_gh_token") || "").trim(),
+      ghUser: String(localStorage.getItem("nl_gh_user") || "").trim(),
+      pendingVotes: readJsonStorage("nl_pending_votes", {}),
+      remoteVotes: {},
+      syncing: false,
+      syncError: "",
+      syncSuccessMsg: "",
+      syncTimer: null,
+      tokenPromptShown: false,
+      toastAction: null,
       toastTimer: null,
       jobs: [],
-      votes: {},
       generatedAt: ""
     };
 
     function persistLocal() {
       localStorage.setItem("nl_favs", JSON.stringify([...state.favorites]));
       localStorage.setItem("nl_hidden", JSON.stringify([...state.hidden]));
+      localStorage.setItem("nl_pending_votes", JSON.stringify(state.pendingVotes));
+    }
+
+    function getEffectiveVote(uid) {
+      if (Object.prototype.hasOwnProperty.call(state.pendingVotes, uid)) {
+        return state.pendingVotes[uid].vote || null;
+      }
+      return state.remoteVotes[uid] || null;
+    }
+
+    function unsentVoteEntries() {
+      return Object.entries(state.pendingVotes).filter(([, entry]) => entry && !entry.sent);
+    }
+
+    function pruneSyncedPendingVotes() {
+      const now = Date.now();
+      let dirty = false;
+      for (const [uid, entry] of Object.entries(state.pendingVotes)) {
+        if (!entry || typeof entry !== "object") {
+          delete state.pendingVotes[uid];
+          dirty = true;
+          continue;
+        }
+        const remote = state.remoteVotes[uid] || "";
+        const ageMs = now - Number(entry.ts || 0);
+        if (entry.sent && (remote === (entry.vote || "") || ageMs > 24 * 3600 * 1000)) {
+          delete state.pendingVotes[uid];
+          dirty = true;
+        }
+      }
+      if (dirty) persistLocal();
+    }
+
+    function hapticSelect() {
+      try {
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+          window.Telegram.WebApp.HapticFeedback.selectionChanged();
+        }
+      } catch (e) {}
+    }
+
+    function showToast(text, actionLabel, onAction) {
+      const toast = document.getElementById("appToast");
+      const textEl = document.getElementById("toastText");
+      const btnEl = document.getElementById("toastActionBtn");
+      textEl.textContent = text;
+      state.toastAction = typeof onAction === "function" ? onAction : null;
+      if (actionLabel && state.toastAction) {
+        btnEl.textContent = actionLabel;
+        btnEl.hidden = false;
+      } else {
+        btnEl.hidden = true;
+      }
+      toast.classList.add("visible");
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        toast.classList.remove("visible");
+      }, 4500);
+    }
+
+    function updateSyncUI() {
+      const pill = document.getElementById("syncToggleBtn");
+      const label = document.getElementById("syncBtnLabel");
+      const drawer = document.getElementById("syncDrawer");
+      const steps = document.getElementById("syncSteps");
+      const input = document.getElementById("ghTokenInput");
+      const saveBtn = document.getElementById("saveTokenBtn");
+      const syncNowBtn = document.getElementById("syncNowBtn");
+      const clearBtn = document.getElementById("clearTokenBtn");
+      const statusEl = document.getElementById("syncStatusText");
+
+      const unsent = unsentVoteEntries().length;
+      const connected = Boolean(state.ghToken);
+
+      pill.setAttribute("aria-expanded", String(state.syncOpen));
+      drawer.hidden = !state.syncOpen;
+      steps.hidden = connected;
+      clearBtn.hidden = !connected;
+      saveBtn.textContent = connected ? "Mettre à jour" : "Enregistrer";
+      input.placeholder = connected ? "Jeton enregistré (coller pour remplacer)" : "github_pat_…";
+
+      pill.classList.remove("is-connected", "is-pending", "is-error");
+      statusEl.classList.remove("ok", "err");
+
+      if (state.syncing) {
+        pill.classList.add("is-pending");
+        label.textContent = "Envoi…";
+        statusEl.textContent = "Envoi des avis vers GitHub Actions…";
+        syncNowBtn.hidden = true;
+        return;
+      }
+
+      if (state.syncError) {
+        pill.classList.add("is-error");
+        label.textContent = "Erreur synchro";
+        statusEl.classList.add("err");
+        statusEl.textContent = state.syncError;
+        syncNowBtn.hidden = !(connected && unsent > 0);
+        return;
+      }
+
+      if (connected) {
+        if (unsent > 0) {
+          pill.classList.add("is-pending");
+          label.textContent = `Synchro (${unsent})`;
+          statusEl.textContent = `${unsent} avis en attente d'envoi…`;
+          syncNowBtn.hidden = false;
+        } else {
+          pill.classList.add("is-connected");
+          label.textContent = "Synchro";
+          statusEl.classList.add("ok");
+          const who = state.ghUser ? ` (${state.ghUser})` : "";
+          statusEl.textContent = state.syncSuccessMsg || `Connecté à GitHub${who} — tes avis 👍/👎 se synchronisent automatiquement.`;
+          syncNowBtn.hidden = true;
+        }
+      } else {
+        if (unsent > 0) {
+          pill.classList.add("is-pending");
+          label.textContent = `Local (${unsent})`;
+          statusEl.textContent = `${unsent} avis enregistrés sur cet appareil. Ajoute un jeton GitHub pour les envoyer à l'IA.`;
+        } else {
+          label.textContent = "Synchro";
+          statusEl.textContent = "Non connecté — avis enregistrés en local uniquement.";
+        }
+        syncNowBtn.hidden = true;
+      }
+    }
+
+    function scheduleVoteSync() {
+      clearTimeout(state.syncTimer);
+      if (!state.ghToken || unsentVoteEntries().length === 0) return;
+      state.syncTimer = setTimeout(() => {
+        flushVotesToGitHub();
+      }, SYNC_DEBOUNCE_MS);
+    }
+
+    async function flushVotesToGitHub() {
+      if (!state.ghToken || state.syncing) return;
+      const entries = unsentVoteEntries();
+      if (!entries.length) {
+        updateSyncUI();
+        return;
+      }
+
+      // Envoie par lot de 50 max pour rester largement sous la limite workflow_dispatch
+      const chunk = entries.slice(0, 50);
+      const snapshotTs = {};
+      const delta = {};
+      for (const [uid, entry] of chunk) {
+        delta[uid] = entry.vote || "";
+        snapshotTs[uid] = entry.ts;
+      }
+
+      state.syncing = true;
+      state.syncError = "";
+      state.syncSuccessMsg = "";
+      updateSyncUI();
+
+      try {
+        const resp = await fetch(
+          `https://api.github.com/repos/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/dispatches`,
+          {
+            method: "POST",
+            headers: {
+              "Accept": "application/vnd.github+json",
+              "Authorization": `Bearer ${state.ghToken}`,
+              "Content-Type": "application/json",
+              "X-GitHub-Api-Version": "2022-11-28"
+            },
+            body: JSON.stringify({
+              ref: GH_BRANCH,
+              inputs: {
+                app_votes: JSON.stringify(delta)
+              }
+            })
+          }
+        );
+
+        if (resp.status === 204 || resp.ok) {
+          for (const [uid, ts] of Object.entries(snapshotTs)) {
+            if (state.pendingVotes[uid] && state.pendingVotes[uid].ts === ts) {
+              state.pendingVotes[uid].sent = true;
+            }
+          }
+          persistLocal();
+          state.syncSuccessMsg = `Synchronisé avec GitHub ✓ (${chunk.length} avis envoyés à l'IA).`;
+        } else if (resp.status === 401) {
+          state.syncError = "Jeton GitHub invalide ou expiré (HTTP 401).";
+        } else if (resp.status === 403) {
+          state.syncError = "Permission refusée (HTTP 403) : active « Actions : Read and write » sur franclod/newlife-watch.";
+        } else if (resp.status === 404 || resp.status === 422) {
+          state.syncError = `Workflow ${GH_WORKFLOW} introuvable sur ${GH_BRANCH} (HTTP ${resp.status}).`;
+        } else {
+          state.syncError = `Erreur GitHub HTTP ${resp.status} — tes avis restent gardés en local.`;
+        }
+      } catch (err) {
+        state.syncError = "Impossible de joindre GitHub (hors ligne) — tes avis restent gardés en local.";
+      } finally {
+        state.syncing = false;
+        updateSyncUI();
+        if (!state.syncError && unsentVoteEntries().length > 0) {
+          scheduleVoteSync();
+        }
+      }
+    }
+
+    function toggleVote(uid, clicked) {
+      const current = getEffectiveVote(uid);
+      const next = current === clicked ? "" : clicked;
+      const remote = state.remoteVotes[uid] || "";
+      const prevPending = state.pendingVotes[uid];
+
+      if (next === remote && (!prevPending || !prevPending.sent)) {
+        delete state.pendingVotes[uid];
+      } else {
+        state.pendingVotes[uid] = {
+          vote: next,
+          sent: false,
+          ts: Date.now()
+        };
+      }
+
+      state.syncError = "";
+      state.syncSuccessMsg = "";
+      persistLocal();
+      hapticSelect();
+      updateSyncUI();
+      render();
+
+      if (state.ghToken) {
+        scheduleVoteSync();
+      } else if (!state.tokenPromptShown && next) {
+        state.tokenPromptShown = true;
+        showToast("Avis noté en local — connecte GitHub pour l'IA", "Synchro", () => {
+          state.syncOpen = true;
+          updateSyncUI();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
     }
 
     function esc(s) {
@@ -1053,7 +1617,8 @@
       return state.selectedZones.size
         + state.selectedDomains.size
         + state.selectedTracks.size
-        + (state.remoteOnly ? 1 : 0);
+        + (state.remoteOnly ? 1 : 0)
+        + (state.likedOnly ? 1 : 0);
     }
 
     function syncFilterChrome() {
@@ -1124,6 +1689,7 @@
         if (state.selectedZones.size && !state.selectedZones.has(j.zone)) return false;
         if (state.selectedTracks.size && !state.selectedTracks.has(j.track)) return false;
         if (state.remoteOnly && !j.remote) return false;
+        if (state.likedOnly && getEffectiveVote(j.uid) !== "up") return false;
         if (state.selectedDomains.size) {
           const keys = j.domain_keys || [];
           if (![...state.selectedDomains].some(k => keys.includes(k))) return false;
@@ -1131,7 +1697,7 @@
         if (q) {
           const hay = [
             j.title, j.company, j.location, j.zone, j.primary_domain, j.company_tag,
-            ...(j.matched_keywords || [])
+            j.summary_fr, ...(j.fit_reasons || []), ...(j.matched_keywords || [])
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -1161,6 +1727,7 @@
     function renderOffer(j, showAllReasons) {
       const isNew = daysAgo(j.first_seen) <= 2;
       const isFav = state.favorites.has(j.uid);
+      const vote = getEffectiveVote(j.uid);
       const trackTxt = TRACK_CLEAN[j.track] || stripLeadingSymbols(j.track_label);
       const locTxt = formatLocation(j.location);
       const contractTxt = formatContract(j.duration_or_contract);
@@ -1212,7 +1779,7 @@
             <h2 class="offer-title">
               ${isNew ? `<span class="new-indicator" title="Détectée récemment" aria-label="Nouveau"></span>` : ""}<a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
             </h2>
-            <span class="head-right">${state.votes[j.uid] === "up" ? `<span class="vote-badge" title="Tu as aimé cette offre sur Telegram">👍</span>` : ""}${state.votes[j.uid] === "down" ? `<span class="vote-badge" title="Tu as écarté cette offre sur Telegram">👎</span>` : ""}${j.chance_pct != null ? `<span class="score ${scoreClass(j.chance_pct)}" title="Compatibilité estimée">${j.chance_pct}&nbsp;%</span>` : ""}</span>
+            <span class="head-right">${j.chance_pct != null ? `<span class="score ${scoreClass(j.chance_pct)}" title="Compatibilité estimée">${j.chance_pct}&nbsp;%</span>` : ""}</span>
           </div>
 
           <div class="offer-facts">${facts.join(`<span class="fact-sep" aria-hidden="true">·</span>`)}</div>
@@ -1225,11 +1792,19 @@
 
           <div class="offer-actions">
             <div class="actions-left">
-              <button class="act-btn ${isFav ? "is-fav" : ""}" data-fav="${esc(j.uid)}" aria-pressed="${isFav}" type="button">
-                ${isFav ? ICONS.starFilled : ICONS.star}<span>${isFav ? "Enregistrée" : "Favori"}</span>
+              <div class="vote-group" role="group" aria-label="Donner un avis sur cette offre">
+                <button class="vote-btn ${vote === "up" ? "is-up" : ""}" data-vote-up="${esc(j.uid)}" aria-pressed="${vote === "up"}" aria-label="Cette offre m'intéresse" title="Cette offre m'intéresse" type="button">
+                  ${vote === "up" ? ICONS.thumbUpFilled : ICONS.thumbUp}
+                </button>
+                <button class="vote-btn ${vote === "down" ? "is-down" : ""}" data-vote-down="${esc(j.uid)}" aria-pressed="${vote === "down"}" aria-label="Pas intéressé" title="Pas intéressé" type="button">
+                  ${vote === "down" ? ICONS.thumbDownFilled : ICONS.thumbDown}
+                </button>
+              </div>
+              <button class="act-btn ${isFav ? "is-fav" : ""}" data-fav="${esc(j.uid)}" aria-pressed="${isFav}" aria-label="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}" title="${isFav ? "Enregistrée en favori" : "Ajouter aux favoris"}" type="button">
+                ${isFav ? ICONS.starFilled : ICONS.star}<span class="act-label">${isFav ? "Enregistrée" : "Favori"}</span>
               </button>
-              <button class="act-btn is-hide" data-hide="${esc(j.uid)}" type="button">
-                ${ICONS.hide}<span>Masquer</span>
+              <button class="act-btn is-hide" data-hide="${esc(j.uid)}" aria-label="Masquer cette offre" title="Masquer cette offre" type="button">
+                ${ICONS.hide}<span class="act-label">Masquer</span>
               </button>
             </div>
             <a class="open-link" href="${esc(j.url)}" target="_blank" rel="noopener">
@@ -1238,16 +1813,6 @@
           </div>
         </article>
       `;
-    }
-
-    function showUndoToast(uid) {
-      state.lastHiddenUid = uid;
-      const toast = document.getElementById("undoToast");
-      toast.classList.add("visible");
-      clearTimeout(state.toastTimer);
-      state.toastTimer = setTimeout(() => {
-        toast.classList.remove("visible");
-      }, 4200);
     }
 
     function renderEmpty() {
@@ -1374,6 +1939,14 @@
         container.innerHTML = `<div class="sheet">${list.map(j => renderOffer(j, showAllReasons)).join("")}</div>`;
       }
 
+      container.querySelectorAll("[data-vote-up]").forEach(btn => {
+        btn.addEventListener("click", () => toggleVote(btn.dataset.voteUp, "up"));
+      });
+
+      container.querySelectorAll("[data-vote-down]").forEach(btn => {
+        btn.addEventListener("click", () => toggleVote(btn.dataset.voteDown, "down"));
+      });
+
       container.querySelectorAll("[data-fav]").forEach(btn => {
         btn.addEventListener("click", () => {
           const uid = btn.dataset.fav;
@@ -1391,7 +1964,12 @@
           persistLocal();
           buildFilterChips();
           render();
-          showUndoToast(uid);
+          showToast("Offre masquée", "Annuler", () => {
+            state.hidden.delete(uid);
+            persistLocal();
+            buildFilterChips();
+            render();
+          });
         });
       });
     }
@@ -1403,12 +1981,95 @@
       state.selectedDomains.clear();
       state.selectedTracks.clear();
       state.remoteOnly = false;
+      state.likedOnly = false;
       document.getElementById("searchInput").value = "";
       document.getElementById("sortSelect").value = "chance";
       document.querySelectorAll("#trackChips .pill-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
       buildFilterChips();
       render();
     }
+
+    document.getElementById("syncToggleBtn").addEventListener("click", () => {
+      state.syncOpen = !state.syncOpen;
+      updateSyncUI();
+    });
+
+    document.getElementById("syncCloseBtn").addEventListener("click", () => {
+      state.syncOpen = false;
+      updateSyncUI();
+    });
+
+    document.getElementById("syncNowBtn").addEventListener("click", () => {
+      clearTimeout(state.syncTimer);
+      flushVotesToGitHub();
+    });
+
+    document.getElementById("clearTokenBtn").addEventListener("click", () => {
+      state.ghToken = "";
+      state.ghUser = "";
+      state.syncError = "";
+      state.syncSuccessMsg = "";
+      localStorage.removeItem("nl_gh_token");
+      localStorage.removeItem("nl_gh_user");
+      document.getElementById("ghTokenInput").value = "";
+      updateSyncUI();
+    });
+
+    document.getElementById("syncTokenForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const input = document.getElementById("ghTokenInput");
+      const token = input.value.trim();
+      if (!token) {
+        state.syncError = "Colle ton jeton GitHub avant d'enregistrer.";
+        updateSyncUI();
+        return;
+      }
+
+      const saveBtn = document.getElementById("saveTokenBtn");
+      saveBtn.disabled = true;
+      state.syncError = "";
+      state.syncSuccessMsg = "";
+      document.getElementById("syncStatusText").textContent = "Vérification du jeton GitHub…";
+
+      try {
+        const resp = await fetch("https://api.github.com/user", {
+          headers: {
+            "Accept": "application/vnd.github+json",
+            "Authorization": `Bearer ${token}`,
+            "X-GitHub-Api-Version": "2022-11-28"
+          }
+        });
+        if (resp.status === 401) {
+          state.syncError = "Jeton GitHub invalide ou expiré (HTTP 401).";
+          updateSyncUI();
+          return;
+        }
+        let login = "";
+        if (resp.ok) {
+          const user = await resp.json();
+          login = user && user.login ? `@${user.login}` : "";
+        } else if (resp.status !== 403) {
+          state.syncError = `Impossible de vérifier le jeton (HTTP ${resp.status}).`;
+          updateSyncUI();
+          return;
+        }
+        state.ghToken = token;
+        state.ghUser = login;
+        localStorage.setItem("nl_gh_token", state.ghToken);
+        localStorage.setItem("nl_gh_user", state.ghUser);
+        input.value = "";
+        state.syncSuccessMsg = `Jeton enregistré${state.ghUser ? ` (${state.ghUser})` : ""} ✓`;
+        updateSyncUI();
+        if (unsentVoteEntries().length > 0) {
+          flushVotesToGitHub();
+        }
+      } catch (err) {
+        state.syncError = "Erreur réseau lors de la vérification du jeton.";
+        updateSyncUI();
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1470,6 +2131,12 @@
       render();
     });
 
+    document.getElementById("likedChip").addEventListener("click", e => {
+      state.likedOnly = !state.likedOnly;
+      e.currentTarget.setAttribute("aria-pressed", String(state.likedOnly));
+      render();
+    });
+
     document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
 
     document.getElementById("restoreHiddenBtn").addEventListener("click", () => {
@@ -1479,14 +2146,13 @@
       render();
     });
 
-    document.getElementById("undoHideBtn").addEventListener("click", () => {
-      if (!state.lastHiddenUid) return;
-      state.hidden.delete(state.lastHiddenUid);
-      state.lastHiddenUid = null;
-      document.getElementById("undoToast").classList.remove("visible");
-      persistLocal();
-      buildFilterChips();
-      render();
+    document.getElementById("toastActionBtn").addEventListener("click", () => {
+      document.getElementById("appToast").classList.remove("visible");
+      if (typeof state.toastAction === "function") {
+        const fn = state.toastAction;
+        state.toastAction = null;
+        fn();
+      }
     });
 
     async function boot() {
@@ -1501,18 +2167,23 @@
         data = await resp.json();
       }
       state.jobs = data.jobs || [];
-      // Avis 👍 / 👎 donnés sur Telegram (relevés toutes les 15 min) : facultatif
+      // Avis 👍 / 👎 (Telegram + Mini App) : facultatif
       try {
         const vr = await fetch("./votes.json?v=" + Date.now());
-        if (vr.ok) state.votes = (await vr.json()).votes || {};
+        if (vr.ok) state.remoteVotes = (await vr.json()).votes || {};
       } catch (e) {}
+      pruneSyncedPendingVotes();
       state.generatedAt = data.generated_at || "";
       const dt = state.generatedAt
         ? new Date(state.generatedAt).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
         : "";
       document.getElementById("updatedAt").textContent = dt ? `Màj ${dt}` : "Hors Senior";
+      updateSyncUI();
       buildFilterChips();
       render();
+      if (state.ghToken && unsentVoteEntries().length > 0) {
+        scheduleVoteSync();
+      }
     }
 
     boot().catch(err => {
