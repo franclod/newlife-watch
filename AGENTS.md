@@ -1,0 +1,29 @@
+# NewLife Watch — Project Rules & Guardrails
+
+## 1. Public Repository Privacy & Secrets (Strict)
+- **Zero PII**: Never commit personal names, personal email addresses, phone numbers, CV files, or private notes into this public repository (`franclod/newlife-watch`).
+- **Git identity**: Always commit automated or agent changes with `NewLife Bot <bot@users.noreply.github.com>`.
+- **Secrets handling**: Never hardcode, print, or log API keys/tokens (`TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`, `ADZUNA_APP_KEY`, `FRANCETRAVAIL_CLIENT_SECRET`). Store them in GitHub Secrets via stdin (`printf '%s' ... | gh secret set ...`) and keep `sources/http_client.py:redact_secrets()` masking Telegram bot tokens, URL query secrets, and `AIza...`/`AQ....` keys.
+
+## 2. Runtime & Testing Invariants
+- **Zero-dependency runtime**: Keep `watch.py`, `notifier_telegram.py`, and `sources/` strictly Python 3.12 stdlib-only (no third-party pip packages required to run the daily GitHub Action).
+- **Test command**: Always run tests via `python3 -m pytest -q` (never bare `pytest -q`, which fails with `ModuleNotFoundError: No module named 'sources'` under pipx/CI runners).
+- **Full descriptions required**: Every job connector must fetch or preserve the full job description (`JobOffer.description`), never title/location alone.
+- **No CV rewriting**: This project only collects, filters, and honestly scores job compatibility; do not add CV-rewriting features unless requested.
+
+## 3. External API Pitfalls (Verified Solutions)
+- **Google Gemini (`sources/llm_analyzer.py`)**:
+  - Pass `GEMINI_API_KEY` via the `x-goog-api-key` HTTP header (never `?key=` in the URL).
+  - Do **not** use deprecated `gemini-2.5-flash` / `gemini-2.5-flash-lite` (HTTP 404 on new keys). Default to `gemini-3.5-flash-lite` with automatic fallback (`gemini-3-flash-preview`, `gemini-3.5-flash`) on HTTP 404/429/503.
+  - Never abort the full run if one batch returns malformed JSON: catch `ValueError` and retry that batch offer-by-offer.
+  - Always gate calls behind `state/llm_cache.json` keyed by `content_fingerprint` so unchanged postings cost 0 API calls.
+- **France Travail API v2 (`sources/islands_zni.py`)**:
+  - The real OAuth2 token endpoint is `https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=%2Fpartenaire` (do **not** use `francetravail.io`, which returns an HTTP 200 HTML SPA page).
+  - HTTP 400 `invalid_client` with valid `PAR_...` credentials usually means the app on `francetravail.io` is not subscribed to **Offres d'emploi v2** (`api_offresdemploiv2 o2dsoffre`).
+- **ATS & Job Boards**:
+  - Exclude US-only locations (`exclude_us: true`) and check UK post-Brexit visa **before** EU/Europe rules in `sources/matcher.py`.
+  - Keep Helsing on Greenhouse (its Ashby board returns 404).
+
+## 4. Mini App (`docs/index.html` & `docs/jobs.json`)
+- Maintain the flat warm-paper light UI (`#f7f7f5` / `#ffffff`, hairline borders, no emojis where SVG icons are used, 1–2 line `summary_fr`).
+- Keep `docs/jobs.json` contract compatible with `tests/test_api_contract_and_privacy.py`.
