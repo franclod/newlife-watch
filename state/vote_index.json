@@ -1,0 +1,156 @@
+{
+  "messages": {
+    "15": {
+      "app_url": "https://franclod.github.io/newlife-watch/",
+      "keys": [
+        [
+          1,
+          "eeb4f8f8a7b9"
+        ],
+        [
+          2,
+          "fd4aba75dae2"
+        ],
+        [
+          3,
+          "c02a752ea3b7"
+        ],
+        [
+          4,
+          "d16180c5a278"
+        ],
+        [
+          5,
+          "6962ce4b2ddc"
+        ],
+        [
+          6,
+          "d21e0b366c52"
+        ],
+        [
+          7,
+          "3abcc971a1e1"
+        ],
+        [
+          8,
+          "4d119db96328"
+        ],
+        [
+          9,
+          "6c89e8589b40"
+        ],
+        [
+          10,
+          "b0c3aa0137f7"
+        ],
+        [
+          11,
+          "da592b02d513"
+        ],
+        [
+          12,
+          "a8fef188fbcb"
+        ]
+      ],
+      "sent_at": "2026-12-22T15:15:02.919582+00:00"
+    }
+  },
+  "offers": {
+    "3abcc971a1e1": {
+      "chance_pct": 64,
+      "company": "CERN",
+      "location": "Geneva, ch",
+      "sent_at": "2026-12-22T15:15:02.919582+00:00",
+      "title": "RICH Detector Physicist (EP-LCB-DP-2026-197-GRAP)",
+      "uid": "eu:cern:744000168488119"
+    },
+    "4d119db96328": {
+      "chance_pct": 70,
+      "company": "B2C ENGINEERING",
+      "location": "LIEGE, BELGIQUE",
+      "sent_at": "2026-12-22T15:15:02.919582+00:00",
+      "title": "INGÉNIEUR(E) PROJET AUTOMATION ET INFORMATIQUE INDUSTRIELLE(H/F)",
+      "uid": "vie:249367"
+    },
+    "6962ce4b2ddc": {
+      "chance_pct": 58,
+      "company": "Agile Robots SE",
+      "location": "Munich, Bavaria, Germany",
+      "sent_at": "2026-12-22T15:15:02.919582+00:00",
+      "title": "Electrical Engineer (m/f/d)",
+      "uid": "startups:gh:agilerobotsse:4964873101"
+    },
+    "6c89e8589b40": {
+      "chance_pct": 83,
+      "company": "GAZTRANSPORT ET TECHNIGAZ",
+      "location": "SHANGHAI, CHINE",
+      "sent_at": "2026-12-22T15:15:02.919582+00:00",
+      "title": "VIE – CONSEILLER TECHNIQUE EN CONSTRUCTION – 12 À 24 MOIS F/H (H/F)",
+      "uid": "vie:247439"
+    },
+    "a8fef188fbcb": {
+      "chance_pct": 53,
+      "company": "NEXIRA",
+      "location": "CASABLANCA, MAROC",
+      "sent_at": "2026-12-22T15:15:02.919582+00:00",
+      "title": "Ingénieur Process H/F (H/F)",
+      "uid": "vie:249218"
+    },
+    "b0c3aa0137f7": {
+      "chance_pct": 54,
+      "company": "FLEURY MICHON",
+      "location": "RIGAUD -QC, CANADA",
+      "sent_at": "2026-12-22T15:15:02.919582+00:00",
+      "title": "Chef de projet Industriel & Excellence opérationnelle (H/F)",
+      "uid": "vie:247526"
+    },
+    "c02a752ea3b7": {
+      "chance_pct": 74,
+      "company": "Proxima Fusion",
+      "location": "Munich",
+      "sent_at": "2026-12-22T15:15:02.919582+00:00",
+      "title": "Industrial Controls Engineer",
+      "uid": "startups:ashby:proxima-fusion:88c636c2-73d3-42d3-aca4-df5111acdbf6"
+    },
+    "d16180c5a278": {
+      "chance_pct": 62,
+      "company": "Isar Aerospace",
+      "location": "Kiruna, Norrbotten, Sweden",
+      "sent_at": "2026-12-22T15:15:02.919582+00:00",
+      "title": "Controls & Automation Engineer (m/f/d)",
+      "uid": "startups:gh:isaraerospace:4587242101"
+    },
+    "d21e0b366c52": {
+      "chance_pct": 64,
+      "company": "CERN",
+      "location": "Geneva, ch",
+      "sent_at": "2026-12-22T15:15:02.919582+00:00",
+      "title": "Electronics Engineer for FCC (EP-FCC-2026-271-GRAE)",
+      "uid": "eu:cern:744000166318389"
+    },
+    "da592b02d513": {
+      "chance_pct": 65,
+      "company": "ALSTOM TRANSPORT SA",
+      "location": "DENVER -CO-, ETATS-UNIS",
+      "sent_at": "2026-12-22T15:15:02.919582+00:00",
+      "title": "Field Engineer (H/F)",
+      "uid": "vie:249626"
+    },
+    "eeb4f8f8a7b9": {
+      "chance_pct": 32,
+      "company": "Helsing",
+      "location": "Munich - Berlin - London - Paris - Tallinn",
+      "sent_at": "2026-12-22T15:15:02.919582+00:00",
+      "title": "Simulation Backend Engineer",
+      "uid": "startups:gh:helsing:5047139101"
+    },
+    "fd4aba75dae2": {
+      "chance_pct": 63,
+      "company": "Marvel Fusion",
+      "location": "Munich",
+      "sent_at": "2026-12-22T15:15:02.919582+00:00",
+      "title": "Electrical Systems Engineer (f/m/x)",
+      "uid": "startups:gh:marvelfusion:5031756101"
+    }
+  }
+}
