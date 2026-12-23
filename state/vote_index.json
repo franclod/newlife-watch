@@ -53,9 +53,71 @@
         ]
       ],
       "sent_at": "2026-12-22T15:15:02.919582+00:00"
+    },
+    "17": {
+      "app_url": "https://franclod.github.io/newlife-watch/",
+      "keys": [
+        [
+          1,
+          "71a097ec5502"
+        ],
+        [
+          2,
+          "771d2c0d15e6"
+        ],
+        [
+          3,
+          "d675002724c2"
+        ],
+        [
+          4,
+          "47d67a811cbc"
+        ],
+        [
+          5,
+          "fcfe3f9cb3d1"
+        ],
+        [
+          6,
+          "f7259d495811"
+        ],
+        [
+          7,
+          "ef737e43ef40"
+        ],
+        [
+          8,
+          "902247a28ded"
+        ],
+        [
+          9,
+          "13fd799499ab"
+        ],
+        [
+          10,
+          "b02f204b9095"
+        ],
+        [
+          11,
+          "ce2c44d808ba"
+        ],
+        [
+          12,
+          "f0c2ac77fcd7"
+        ]
+      ],
+      "sent_at": "2026-12-23T15:05:18.824267+00:00"
     }
   },
   "offers": {
+    "13fd799499ab": {
+      "chance_pct": 41,
+      "company": "Inbolt",
+      "location": "Tokyo, Japan",
+      "sent_at": "2026-12-23T15:05:18.824267+00:00",
+      "title": "Robotics Application Engineer (Tokyo)",
+      "uid": "startups:ashby:inbolt.com:7b336bf1-5345-45a4-926a-0c7f6ea31009"
+    },
     "3abcc971a1e1": {
       "chance_pct": 64,
       "company": "CERN",
@@ -63,6 +125,14 @@
       "sent_at": "2026-12-22T15:15:02.919582+00:00",
       "title": "RICH Detector Physicist (EP-LCB-DP-2026-197-GRAP)",
       "uid": "eu:cern:744000168488119"
+    },
+    "47d67a811cbc": {
+      "chance_pct": 57,
+      "company": "SwissPeak Partners GmbH",
+      "location": "Bern, Berne, Switzerland",
+      "sent_at": "2026-12-23T15:05:18.824267+00:00",
+      "title": "IoT Embedded Systems Engineer",
+      "uid": "startups:arbeitnow:iot-embedded-systems-engineer-bern-154802"
     },
     "4d119db96328": {
       "chance_pct": 70,
@@ -88,6 +158,30 @@
       "title": "VIE – CONSEILLER TECHNIQUE EN CONSTRUCTION – 12 À 24 MOIS F/H (H/F)",
       "uid": "vie:247439"
     },
+    "71a097ec5502": {
+      "chance_pct": 28,
+      "company": "Marvel Fusion",
+      "location": "Munich",
+      "sent_at": "2026-12-23T15:05:18.824267+00:00",
+      "title": "Field Mechatronics Engineer (f/m/x)",
+      "uid": "startups:gh:marvelfusion:5086938101"
+    },
+    "771d2c0d15e6": {
+      "chance_pct": 91,
+      "company": "Agile Robots SE",
+      "location": "Munich, Bavaria, Germany",
+      "sent_at": "2026-12-23T15:05:18.824267+00:00",
+      "title": "Forward Deployed Engineer for Robotics (m/f/d)",
+      "uid": "startups:gh:agilerobotsse:4964789101"
+    },
+    "902247a28ded": {
+      "chance_pct": 75,
+      "company": "SIA PARTNERS",
+      "location": "BRUXELLES, BELGIQUE",
+      "sent_at": "2026-12-23T15:05:18.824267+00:00",
+      "title": "Data Science & AI Consultant (H/F)",
+      "uid": "vie:249999"
+    },
     "a8fef188fbcb": {
       "chance_pct": 53,
       "company": "NEXIRA",
@@ -95,6 +189,14 @@
       "sent_at": "2026-12-22T15:15:02.919582+00:00",
       "title": "Ingénieur Process H/F (H/F)",
       "uid": "vie:249218"
+    },
+    "b02f204b9095": {
+      "chance_pct": 70,
+      "company": "FONROCHE LIGHTING",
+      "location": "FORT WORTH -TX-, ETATS-UNIS",
+      "sent_at": "2026-12-23T15:05:18.824267+00:00",
+      "title": "Connectivity Operations & Continuous Improvement Project Coordinator (H/F)",
+      "uid": "vie:250028"
     },
     "b0c3aa0137f7": {
       "chance_pct": 54,
@@ -112,6 +214,14 @@
       "title": "Industrial Controls Engineer",
       "uid": "startups:ashby:proxima-fusion:88c636c2-73d3-42d3-aca4-df5111acdbf6"
     },
+    "ce2c44d808ba": {
+      "chance_pct": 35,
+      "company": "Hudl",
+      "location": "Den Bosch",
+      "sent_at": "2026-12-23T15:05:18.824267+00:00",
+      "title": "Software Engineer II - Embedded Platform",
+      "uid": "startups:arbeitnow:software-engineer-ii-embedded-platform-den-bosch-392450"
+    },
     "d16180c5a278": {
       "chance_pct": 62,
       "company": "Isar Aerospace",
@@ -128,6 +238,14 @@
       "title": "Electronics Engineer for FCC (EP-FCC-2026-271-GRAE)",
       "uid": "eu:cern:744000166318389"
     },
+    "d675002724c2": {
+      "chance_pct": 57,
+      "company": "encontec GmbH",
+      "location": "Backnang, Baden-Württemberg, Deutschland",
+      "sent_at": "2026-12-23T15:05:18.824267+00:00",
+      "title": "Software Developer (m/w/d) Embedded Systems",
+      "uid": "startups:arbeitnow:software-developer-embedded-systems-backnang-109517"
+    },
     "da592b02d513": {
       "chance_pct": 65,
       "company": "ALSTOM TRANSPORT SA",
@@ -143,6 +261,38 @@
       "sent_at": "2026-12-22T15:15:02.919582+00:00",
       "title": "Simulation Backend Engineer",
       "uid": "startups:gh:helsing:5047139101"
+    },
+    "ef737e43ef40": {
+      "chance_pct": 75,
+      "company": "SIA PARTNERS",
+      "location": "AMSTERDAM, PAYS-BAS",
+      "sent_at": "2026-12-23T15:05:18.824267+00:00",
+      "title": "Data Science & AI Consultant (H/F)",
+      "uid": "vie:250019"
+    },
+    "f0c2ac77fcd7": {
+      "chance_pct": 41,
+      "company": "AeroDesignWorks GmbH",
+      "location": "Köln",
+      "sent_at": "2026-12-23T15:05:18.824267+00:00",
+      "title": "Embedded-Entwickler (m/w/d) – Hardware und Software für Triebwerksregelung",
+      "uid": "startups:arbeitnow:embedded-entwickler-hardware-und-software-fur-triebwerksregelung-koln-402345"
+    },
+    "f7259d495811": {
+      "chance_pct": 60,
+      "company": "The Exploration Company",
+      "location": "Munich, Germany",
+      "sent_at": "2026-12-23T15:05:18.824267+00:00",
+      "title": "Launcher Propulsion Functional Engineer",
+      "uid": "startups:ashby:the-exploration-company:9f301f24-71a1-462c-a999-343e2d73b674"
+    },
+    "fcfe3f9cb3d1": {
+      "chance_pct": 57,
+      "company": "Priva",
+      "location": "De Lier, Zuid-Holland, Netherlands",
+      "sent_at": "2026-12-23T15:05:18.824267+00:00",
+      "title": "Embedded Test Engineer",
+      "uid": "startups:arbeitnow:embedded-test-engineer-de-lier-393520"
     },
     "fd4aba75dae2": {
       "chance_pct": 63,
