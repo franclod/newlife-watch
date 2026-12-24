@@ -1,23 +1,23 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T15:05:18.204184+00:00",
-  "count": 190,
+  "generated_at": "2026-12-24T15:01:18.628431+00:00",
+  "count": 189,
   "stats": {
     "by_track": {
-      "eu": 15,
+      "eu": 16,
       "islands": 1,
-      "startups": 156,
+      "startups": 154,
       "vie": 18
     },
     "by_zone": {
-      "🇪🇺 Europe & Institutions": 121,
-      "🌍 Afrique, Moyen-Orient & Autres": 31,
-      "🌎 Amérique du Nord": 16,
-      "🌏 Asie & Océanie": 12,
+      "🇪🇺 Europe & Institutions": 126,
+      "🌍 Afrique, Moyen-Orient & Autres": 22,
+      "🌎 Amérique du Nord": 17,
+      "🌏 Asie & Océanie": 14,
       "🌐 Remote / International": 8,
       "🏝️ Îles françaises & ZNI": 2
     },
-    "top_match_70_plus": 62,
+    "top_match_70_plus": 63,
     "ai_verified": 0
   },
   "jobs": [
@@ -621,6 +621,53 @@
       "warnings": [],
       "desc_chars": 7476,
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
+    },
+    {
+      "uid": "startups:arbeitnow:controls-engineer-london-226840",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Controls Engineer",
+      "company": "Wayve",
+      "company_tag": "Job Board EU / DE",
+      "location": "London, United Kingdom",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "power",
+        "robotics"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#ElectroniqueDePuissance",
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/wayve/controls-engineer-london-226840",
+      "score": 108,
+      "chance_pct": 74,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Élec. de puissance",
+        "~ Visa UK requis (Skilled Worker)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full Time",
+      "matched_keywords": [
+        "control theory",
+        "vehicle dynamics",
+        "powertrain",
+        "simulation",
+        "robotics",
+        "actuation"
+      ],
+      "warnings": [],
+      "desc_chars": 8799,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
     },
     {
       "uid": "vie:244770",
@@ -1712,6 +1759,51 @@
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
     },
     {
+      "uid": "startups:arbeitnow:forward-deployed-robotics-engineer-hardware-software-customer-installations-munich-254856",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Forward Deployed Robotics Engineer – Hardware, Software & Customer Installations (m/f/d)",
+      "company": "Batch Robotics GmbH",
+      "company_tag": "Job Board EU / DE",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "modeling",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ModelisationRD",
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.com/jobs/companies/batch-robotics-gmbh/forward-deployed-robotics-engineer-hardware-software-customer-installations-munich-254856",
+      "score": 88,
+      "chance_pct": 69,
+      "fit_reasons": [
+        "✓ CV : Modélisation R&D + Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Permanent employment (unbefristeter arbe",
+      "matched_keywords": [
+        "modeling",
+        "robotics",
+        "mechatronics",
+        "hardware",
+        "plcs",
+        "field service"
+      ],
+      "warnings": [],
+      "desc_chars": 5240,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
+    },
+    {
       "uid": "startups:gh:agilerobotsse:4964849101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -1845,6 +1937,53 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-20T13:39:52.667183+00:00"
+    },
+    {
+      "uid": "startups:arbeitnow:forward-deployed-engineer-for-robotics-munich-bavaria-97857",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Forward Deployed Engineer for Robotics (m/f/d)",
+      "company": "Agilerobotsse",
+      "company_tag": "Job Board EU / DE",
+      "location": "Munich, Bavaria",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "embedded",
+        "robotics"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Embarque",
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.com/jobs/companies/agilerobotsse/forward-deployed-engineer-for-robotics-munich-bavaria-97857",
+      "score": 86,
+      "chance_pct": 87,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Embarqué / C++",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "control theory",
+        "embedded",
+        "robotics",
+        "c++",
+        "python",
+        "aerospace"
+      ],
+      "warnings": [],
+      "desc_chars": 4742,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
     },
     {
       "uid": "startups:gh:agilerobotsse:4964789101",
@@ -2077,53 +2216,6 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:arbeitnow:embedded-engineer-eindhoven-402996",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Arbeitnow (Job Board EU)",
-      "title": "Embedded Engineer",
-      "company": "Aim Solutions",
-      "company_tag": "Job Board EU / DE",
-      "location": "Headquarter",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.arbeitnow.nl/jobs/companies/aim-solutions/embedded-engineer-eindhoven-402996",
-      "score": 82,
-      "chance_pct": 71,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Full Time",
-      "matched_keywords": [
-        "hardware-in-the-loop",
-        "embedded",
-        "fpga",
-        "mechatronics",
-        "algorithm",
-        "c++"
-      ],
-      "warnings": [],
-      "desc_chars": 3976,
-      "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
       "uid": "startups:adzuna:ca:5992338225",
@@ -2913,6 +3005,46 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
+      "uid": "startups:adzuna:ca:6019875721",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Adzuna (CA)",
+      "title": "Avionics Systems Verification & Validation Engineer – Flight Controls / MATLAB Simulink",
+      "company": "Scalian",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Montréal, Québec (CA)",
+      "zone": "🌎 Amérique du Nord",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Startup",
+        "#AmeriqueDuNord"
+      ],
+      "url": "https://www.adzuna.ca/details/6019875721?utm_medium=api&utm_source=db9e6c86",
+      "score": 73,
+      "chance_pct": 54,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink",
+        "~ Visa requis (PVT / sponsor possible)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "aerospace"
+      ],
+      "warnings": [],
+      "desc_chars": 499,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
+    },
+    {
       "uid": "vie:247728",
       "track": "vie",
       "track_label": "🌍 V.I.E",
@@ -3129,6 +3261,50 @@
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
+      "uid": "startups:ashby:the-exploration-company:0c733a1f-ea25-4a0f-be39-d69dfc72c9a3",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (The Exploration Company)",
+      "title": "Systems Engineer (MBSE)",
+      "company": "The Exploration Company",
+      "company_tag": "Scale-up Spatial EU (Munich/Bordeaux)",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "modeling"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#ModelisationRD",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://jobs.ashbyhq.com/the-exploration-company/0c733a1f-ea25-4a0f-be39-d69dfc72c9a3",
+      "score": 70,
+      "chance_pct": 87,
+      "fit_reasons": [
+        "✓ CV : Automatique / Simulink + Modélisation R&D",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "FullTime",
+      "matched_keywords": [
+        "gnc",
+        "modelling",
+        "python",
+        "space",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 4489,
+      "first_seen": "2026-12-19T15:12:08.319404+00:00"
+    },
+    {
       "uid": "startups:gh:helsing:4972255101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -3175,50 +3351,6 @@
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
-      "uid": "startups:ashby:the-exploration-company:0c733a1f-ea25-4a0f-be39-d69dfc72c9a3",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (The Exploration Company)",
-      "title": "Systems Engineer (MBSE)",
-      "company": "The Exploration Company",
-      "company_tag": "Scale-up Spatial EU (Munich/Bordeaux)",
-      "location": "Munich, Germany",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://jobs.ashbyhq.com/the-exploration-company/0c733a1f-ea25-4a0f-be39-d69dfc72c9a3",
-      "score": 70,
-      "chance_pct": 87,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "gnc",
-        "modelling",
-        "python",
-        "space",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 4489,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
       "uid": "startups:ashby:inbolt.com:3b0b6b21-5d07-428d-ae00-251d8bae5036",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -3226,7 +3358,7 @@
       "title": "Robotics Application Engineer",
       "company": "Inbolt",
       "company_tag": "Startup Robotique (Paris)",
-      "location": "Paris, FR",
+      "location": "Paris, France",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
@@ -3263,53 +3395,6 @@
       "warnings": [],
       "desc_chars": 4814,
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
-      "uid": "startups:adzuna:ch:5971025718",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (CH)",
-      "title": "Embedded Firmware Engineer - Humanoid (human)",
-      "company": "Neura Robotics",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Zürich (CH)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.ch/details/5971025718?utm_medium=api&utm_source=db9e6c86",
-      "score": 70,
-      "chance_pct": 87,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "foc",
-        "embedded",
-        "embedded software",
-        "firmware",
-        "mechatronics",
-        "actuation"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
       "uid": "startups:gh:helsing:4924433101",
@@ -3434,44 +3519,46 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
-      "uid": "startups:adzuna:gb:5980924825",
+      "uid": "startups:adzuna:ch:6018688558",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
-      "title": "Power Electronics & Motor Drives Engineer – PhD/Postdoctoral Programme",
-      "company": "Ampere Recruitment",
+      "source": "Adzuna (CH)",
+      "title": "Systems Engineer Power Electronics",
+      "company": "Job-Room",
       "company_tag": "Job Board Agrégateur EU",
-      "location": "Grangetown, Cardiff (GB)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "location": "Buchs, Werdenberg (CH)",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
       "domain_keys": [
-        "auto_simulink",
+        "embedded",
         "power"
       ],
       "hashtags": [
-        "#AutomatiqueSimulink",
         "#ElectroniqueDePuissance",
+        "#Embarque",
         "#Startup",
-        "#AfriqueMO"
+        "#Europe"
       ],
-      "url": "https://www.adzuna.co.uk/jobs/details/5980924825?utm_medium=api&utm_source=db9e6c86",
+      "url": "https://www.adzuna.ch/details/6018688558?utm_medium=api&utm_source=db9e6c86",
       "score": 66,
-      "chance_pct": 70,
+      "chance_pct": 81,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance"
+        "✓ CV : Élec. de puissance + Embarqué / C++",
+        "✓ Europe (accès facile)"
       ],
       "summary_fr": "",
       "ai_verified": false,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "full_time",
+      "duration_or_contract": "",
       "matched_keywords": [
-        "motor control",
-        "power electronics"
+        "power electronics",
+        "fpga",
+        "hardware"
       ],
       "warnings": [],
       "desc_chars": 500,
-      "first_seen": "2026-12-21T17:06:44.448615+00:00"
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
     },
     {
       "uid": "startups:ashby:the-exploration-company:a6f7e9a8-3ce1-4e49-8547-2c047ec83d4f",
@@ -3481,7 +3568,7 @@
       "title": "Electrical Test Systems Engineer - Future Systems",
       "company": "The Exploration Company",
       "company_tag": "Scale-up Spatial EU (Munich/Bordeaux)",
-      "location": "Munich, Germany",
+      "location": "Munich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
@@ -3594,6 +3681,50 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-21T17:06:44.448615+00:00"
+    },
+    {
+      "uid": "startups:gh:rocketlab:8231423003",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Rocket Lab)",
+      "title": "Propulsion and Fluids Test Engineer",
+      "company": "Rocket Lab",
+      "company_tag": "Spatial (Nouvelle-Zélande)",
+      "location": "Auckland, NZ",
+      "zone": "🌏 Asie & Océanie",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "modeling",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ModelisationRD",
+        "#Robotique",
+        "#Startup",
+        "#AsieOceanie"
+      ],
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8231423003",
+      "score": 64,
+      "chance_pct": 52,
+      "fit_reasons": [
+        "✓ CV : Modélisation R&D + Robotique / Mécatronique"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "modelling",
+        "mechatronics",
+        "python",
+        "space",
+        "aerospace",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 6939,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
     },
     {
       "uid": "eu:cern:744000166318389",
@@ -4358,45 +4489,6 @@
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
-      "uid": "startups:adzuna:es:6014471280",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (ES)",
-      "title": "Power Electronics Hardware Industrialization Engineer",
-      "company": "Stark Future SL",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Madrid (ES)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.es/details/6014471280?utm_medium=api&utm_source=db9e6c86",
-      "score": 55,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-21T17:06:44.448615+00:00"
-    },
-    {
       "uid": "startups:adzuna:es:5996753246",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -4472,44 +4564,6 @@
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
-      "uid": "startups:adzuna:gb:6009689909",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
-      "title": "Power Electronics Engineer - Renewable Energy",
-      "company": "Redline Group Ltd",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Gateshead, Tyne & Wear (GB)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.adzuna.co.uk/jobs/details/6009689909?utm_medium=api&utm_source=db9e6c86",
-      "score": 54,
-      "chance_pct": 49,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics",
-        "r&d"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
       "uid": "vie:249367",
       "track": "vie",
       "track_label": "🌍 V.I.E",
@@ -4558,7 +4612,7 @@
       "title": "MAIT Electrical and Test Engineer",
       "company": "The Exploration Company",
       "company_tag": "Scale-up Spatial EU (Munich/Bordeaux)",
-      "location": "Munich, Germany",
+      "location": "Munich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [],
@@ -4587,6 +4641,48 @@
       "warnings": [],
       "desc_chars": 5318,
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
+    },
+    {
+      "uid": "startups:gh:rocketlab:8231419003",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Greenhouse (Rocket Lab)",
+      "title": "Propulsion Mechatronics Engineer",
+      "company": "Rocket Lab",
+      "company_tag": "Spatial (Nouvelle-Zélande)",
+      "location": "Auckland, NZ",
+      "zone": "🌏 Asie & Océanie",
+      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
+      "domain_keys": [
+        "robotics"
+      ],
+      "hashtags": [
+        "#Robotique",
+        "#Startup",
+        "#AsieOceanie"
+      ],
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8231419003",
+      "score": 52,
+      "chance_pct": 37,
+      "fit_reasons": [
+        "✓ CV : Robotique / Mécatronique"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "",
+      "matched_keywords": [
+        "mechatronics",
+        "c++",
+        "c/c++",
+        "python",
+        "space",
+        "aerospace"
+      ],
+      "warnings": [],
+      "desc_chars": 7056,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
     },
     {
       "uid": "startups:gh:rocketlab:8007422003",
@@ -4630,46 +4726,6 @@
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:arbeitnow:software-developer-embedded-systems-backnang-109517",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Arbeitnow (Job Board EU)",
-      "title": "Software Developer (m/w/d) Embedded Systems",
-      "company": "encontec GmbH",
-      "company_tag": "Job Board EU / DE",
-      "location": "Backnang, Baden-Württemberg, Deutschland",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.arbeitnow.com/jobs/companies/encontec-gmbh/software-developer-embedded-systems-backnang-109517",
-      "score": 52,
-      "chance_pct": 57,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Experienced, fulltime fixed term",
-      "matched_keywords": [
-        "embedded",
-        "rtos",
-        "fpga"
-      ],
-      "warnings": [],
-      "desc_chars": 3089,
-      "first_seen": "2026-12-23T15:05:18.204138+00:00"
-    },
-    {
       "uid": "startups:arbeitnow:iot-embedded-systems-engineer-bern-154802",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -4709,8 +4765,53 @@
         "pcb"
       ],
       "warnings": [],
-      "desc_chars": 2753,
+      "desc_chars": 2731,
       "first_seen": "2026-12-23T15:05:18.204138+00:00"
+    },
+    {
+      "uid": "startups:wttj:bf4feee5-4c02-4504-a026-ccc310551464",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Welcome to the Jungle",
+      "title": "Robotics Control Engineer — Whole-Body Control & Teleoperation",
+      "company": "Humanoid",
+      "company_tag": "Startup / PME (250p)",
+      "location": "Cambridge (GB)",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "modeling",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ModelisationRD",
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/humanoid-1/jobs/robotics-control-engineer-whole-body-control-teleoperation_cambridge_br64sfgi",
+      "score": 52,
+      "chance_pct": 72,
+      "fit_reasons": [
+        "✓ CV : Modélisation R&D + Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "modelling",
+        "robotics",
+        "ros2",
+        "c++",
+        "python",
+        "space"
+      ],
+      "warnings": [],
+      "desc_chars": 6626,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
     },
     {
       "uid": "startups:arbeitnow:embedded-test-engineer-de-lier-393520",
@@ -4751,7 +4852,7 @@
         "hardware"
       ],
       "warnings": [],
-      "desc_chars": 6135,
+      "desc_chars": 6113,
       "first_seen": "2026-12-23T15:05:18.204138+00:00"
     },
     {
@@ -4815,7 +4916,7 @@
         "#Startup",
         "#Europe"
       ],
-      "url": "https://www.adzuna.de/land/ad/5990009753?se=RFUFPOL-8RGRw9_aXAhTIA&utm_medium=api&utm_source=db9e6c86&v=5A42777CCCDAFACE7A1498339D77AF72F1FFA0CB",
+      "url": "https://www.adzuna.de/land/ad/5990009753?se=SpYIuqr_8RG2y86zh7vcgA&utm_medium=api&utm_source=db9e6c86&v=5A42777CCCDAFACE7A1498339D77AF72F1FFA0CB",
       "score": 52,
       "chance_pct": 57,
       "fit_reasons": [
@@ -5105,45 +5206,6 @@
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
-      "uid": "startups:arbeitnow:embedded-entwickler-hardware-und-software-fur-triebwerksregelung-koln-402345",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Arbeitnow (Job Board EU)",
-      "title": "Embedded-Entwickler (m/w/d) – Hardware und Software für Triebwerksregelung",
-      "company": "AeroDesignWorks GmbH",
-      "company_tag": "Job Board EU / DE",
-      "location": "Köln",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.arbeitnow.com/jobs/companies/aerodesignworks-gmbh/embedded-entwickler-hardware-und-software-fur-triebwerksregelung-koln-402345",
-      "score": 52,
-      "chance_pct": 41,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Full-time permanent, mid",
-      "matched_keywords": [
-        "embedded",
-        "firmware",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 4076,
-      "first_seen": "2026-12-23T15:05:18.204138+00:00"
-    },
-    {
       "uid": "startups:personio:ienai-space-personio.jobs.personio.com:2702868",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -5313,6 +5375,49 @@
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
+      "uid": "startups:ashby:the-exploration-company:9f301f24-71a1-462c-a999-343e2d73b674",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Ashby (The Exploration Company)",
+      "title": "Launcher Propulsion Functional Engineer",
+      "company": "The Exploration Company",
+      "company_tag": "Scale-up Spatial EU (Munich/Bordeaux)",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "modeling"
+      ],
+      "hashtags": [
+        "#ModelisationRD",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://jobs.ashbyhq.com/the-exploration-company/9f301f24-71a1-462c-a999-343e2d73b674",
+      "score": 52,
+      "chance_pct": 60,
+      "fit_reasons": [
+        "✓ CV : Modélisation R&D",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "FullTime",
+      "matched_keywords": [
+        "modelling",
+        "simulation",
+        "python",
+        "space",
+        "aerospace",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 5563,
+      "first_seen": "2026-12-23T15:05:18.204138+00:00"
+    },
+    {
       "uid": "startups:ashby:proxima-fusion:0186dc7c-d6b1-44e0-aa35-dee6536eac78",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -5348,6 +5453,49 @@
       "warnings": [],
       "desc_chars": 4866,
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
+    },
+    {
+      "uid": "startups:arbeitnow:launcher-propulsion-functional-engineer-munich-464021",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Launcher Propulsion Functional Engineer",
+      "company": "The Exploration Company",
+      "company_tag": "Job Board EU / DE",
+      "location": "Munich",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "modeling"
+      ],
+      "hashtags": [
+        "#ModelisationRD",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.com/jobs/companies/the-exploration-company/launcher-propulsion-functional-engineer-munich-464021",
+      "score": 52,
+      "chance_pct": 56,
+      "fit_reasons": [
+        "✓ CV : Modélisation R&D",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full Time",
+      "matched_keywords": [
+        "modelling",
+        "simulation",
+        "python",
+        "space",
+        "aerospace",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 5563,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
     },
     {
       "uid": "startups:gh:helsing:4972262101",
@@ -5613,49 +5761,6 @@
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:ashby:the-exploration-company:9f301f24-71a1-462c-a999-343e2d73b674",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (The Exploration Company)",
-      "title": "Launcher Propulsion Functional Engineer",
-      "company": "The Exploration Company",
-      "company_tag": "Scale-up Spatial EU (Munich/Bordeaux)",
-      "location": "Munich, Germany",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://jobs.ashbyhq.com/the-exploration-company/9f301f24-71a1-462c-a999-343e2d73b674",
-      "score": 52,
-      "chance_pct": 60,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "modelling",
-        "simulation",
-        "python",
-        "space",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 5563,
-      "first_seen": "2026-12-23T15:05:18.204138+00:00"
-    },
-    {
       "uid": "startups:adzuna:nl:5958350170",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -5823,31 +5928,30 @@
       "first_seen": "2026-12-23T15:05:18.204138+00:00"
     },
     {
-      "uid": "startups:adzuna:es:5954161624",
+      "uid": "startups:adzuna:es:5960857968",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
       "source": "Adzuna (ES)",
-      "title": "POWER ELECTRONICS ENGINEER CONVERTERS & CONTROL PCA",
-      "company": "Ingeteam",
+      "title": "Control Configuration & Control Support - POWER ELECTRONICS",
+      "company": "RDT",
       "company_tag": "Job Board Agrégateur EU",
-      "location": "Zamudio, Vizcaya (ES)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "location": "Alcobendas, Madrid (ES)",
+      "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
       "domain_keys": [
-        "embedded",
         "power"
       ],
       "hashtags": [
         "#ElectroniqueDePuissance",
-        "#Embarque",
         "#Startup",
-        "#AfriqueMO"
+        "#Europe"
       ],
-      "url": "https://www.adzuna.es/details/5954161624?utm_medium=api&utm_source=db9e6c86",
-      "score": 52,
+      "url": "https://www.adzuna.es/details/5960857968?utm_medium=api&utm_source=db9e6c86",
+      "score": 51,
       "chance_pct": 65,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++"
+        "✓ CV : Élec. de puissance",
+        "✓ Europe (accès facile)"
       ],
       "summary_fr": "",
       "ai_verified": false,
@@ -5856,11 +5960,11 @@
       "duration_or_contract": "",
       "matched_keywords": [
         "power electronics",
-        "pcb"
+        "hardware"
       ],
       "warnings": [],
       "desc_chars": 500,
-      "first_seen": "2026-12-21T17:06:44.448615+00:00"
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
     },
     {
       "uid": "startups:adzuna:de:5862344618",
@@ -6092,47 +6196,6 @@
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
-      "uid": "startups:adzuna:gb:5973990750",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
-      "title": "Embedded Systems Hardware Engineer - Oxford / Hybrid - £60,000",
-      "company": "Bond Williams Limited",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Wytham, Oxford (GB)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.co.uk/jobs/details/5973990750?utm_medium=api&utm_source=db9e6c86",
-      "score": 50,
-      "chance_pct": 33,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ Europe (accès facile)",
-        "⚠️ Exige Hardware/PCB pur (hors CV)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "embedded",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
       "uid": "startups:adzuna:gb:5941245383",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -6190,7 +6253,7 @@
         "#Startup",
         "#AfriqueMO"
       ],
-      "url": "https://www.adzuna.co.uk/jobs/land/ad/6016100050?se=JmHJPuL-8RGMvsdaCeiFug&utm_medium=api&utm_source=db9e6c86&v=A513B616EE263880A39552F9D42F92E99CE67CC8",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/6016100050?se=7r7Ex6r_8RG9T98GgRMdPQ&utm_medium=api&utm_source=db9e6c86&v=A513B616EE263880A39552F9D42F92E99CE67CC8",
       "score": 49,
       "chance_pct": 48,
       "fit_reasons": [
@@ -6671,82 +6734,6 @@
       "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
-      "uid": "startups:adzuna:gb:5980852200",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
-      "title": "Electronics Control Engineer - Model-Based Development",
-      "company": "Redline Group Ltd",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Glasgow, Scotland (GB)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.adzuna.co.uk/jobs/details/5980852200?utm_medium=api&utm_source=db9e6c86",
-      "score": 46,
-      "chance_pct": 48,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics",
-        "battery"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:adzuna:gb:5979605867",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
-      "title": "Electronics Control Engineer - Model-Based Development",
-      "company": "Redline Group Ltd",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Glasgow, Scotland (GB)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.adzuna.co.uk/jobs/details/5979605867?utm_medium=api&utm_source=db9e6c86",
-      "score": 46,
-      "chance_pct": 48,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "power electronics",
-        "battery"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
       "uid": "startups:ashby:proxima-fusion:f34d7ac8-7fd4-49b5-98ec-1df0638c377d",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -7136,6 +7123,46 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
+      "uid": "startups:arbeitnow:energy-markets-france-cdd-paris-338639",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Energy Markets - France (CDD)",
+      "company": "Axle Careers",
+      "company_tag": "Job Board EU / DE",
+      "location": "France",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "modeling"
+      ],
+      "hashtags": [
+        "#ModelisationRD",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.fr/jobs/companies/axle-careers/energy-markets-france-cdd-paris-338639",
+      "score": 42,
+      "chance_pct": 55,
+      "fit_reasons": [
+        "✓ CV : Modélisation R&D",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full Time",
+      "matched_keywords": [
+        "modelling",
+        "python",
+        "battery"
+      ],
+      "warnings": [],
+      "desc_chars": 3941,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
+    },
+    {
       "uid": "eu:cern:744000167631209",
       "track": "eu",
       "track_label": "🇪🇺 Europe & Recherche",
@@ -7175,6 +7202,80 @@
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
+      "uid": "startups:adzuna:gb:6018530681",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Adzuna (GB)",
+      "title": "Power Electronics Engineer",
+      "company": "Zenovo",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Hyde Park, Leeds (GB)",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AfriqueMO"
+      ],
+      "url": "https://www.adzuna.co.uk/jobs/details/6018530681?utm_medium=api&utm_source=db9e6c86",
+      "score": 42,
+      "chance_pct": 48,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "power electronics"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
+    },
+    {
+      "uid": "startups:adzuna:gb:6018777339",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Adzuna (GB)",
+      "title": "Power Electronics Engineer",
+      "company": "ZENOVO LTD",
+      "company_tag": "Job Board Agrégateur EU",
+      "location": "Leeds, West Yorkshire (GB)",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Startup",
+        "#AfriqueMO"
+      ],
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/6018777339?se=7r7Ex6r_8RG9T98GgRMdPQ&utm_medium=api&utm_source=db9e6c86&v=EAE6D4E3EA4444BD70A381B0825AF4ACE4A88DB9",
+      "score": 42,
+      "chance_pct": 48,
+      "fit_reasons": [
+        "✓ CV : Élec. de puissance"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "power electronics"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
+    },
+    {
       "uid": "startups:adzuna:de:5980607597",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -7193,7 +7294,7 @@
         "#Startup",
         "#Europe"
       ],
-      "url": "https://www.adzuna.de/land/ad/5980607597?se=RFUFPOL-8RGRw9_aXAhTIA&utm_medium=api&utm_source=db9e6c86&v=504899FD3C79B47522E1D513772E36D4640AC3EF",
+      "url": "https://www.adzuna.de/land/ad/5980607597?se=SpYIuqr_8RG2y86zh7vcgA&utm_medium=api&utm_source=db9e6c86&v=504899FD3C79B47522E1D513772E36D4640AC3EF",
       "score": 42,
       "chance_pct": 64,
       "fit_reasons": [
@@ -7231,7 +7332,7 @@
         "#Startup",
         "#Europe"
       ],
-      "url": "https://www.adzuna.de/land/ad/5977426883?se=RFUFPOL-8RGRw9_aXAhTIA&utm_medium=api&utm_source=db9e6c86&v=D8DF4FAB30B4F24D5C4F1EAA7BB2EE9E2A5153A4",
+      "url": "https://www.adzuna.de/land/ad/5977426883?se=SpYIuqr_8RG2y86zh7vcgA&utm_medium=api&utm_source=db9e6c86&v=D8DF4FAB30B4F24D5C4F1EAA7BB2EE9E2A5153A4",
       "score": 42,
       "chance_pct": 64,
       "fit_reasons": [
@@ -7249,6 +7350,45 @@
       "warnings": [],
       "desc_chars": 471,
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
+    },
+    {
+      "uid": "startups:arbeitnow:associate-ai-robotics-paris-371414",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Associate, AI & Robotics",
+      "company": "Marble",
+      "company_tag": "Job Board EU / DE",
+      "location": "Paris, France",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
+      "domain_keys": [
+        "robotics"
+      ],
+      "hashtags": [
+        "#Robotique",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.fr/jobs/companies/marble/associate-ai-robotics-paris-371414",
+      "score": 42,
+      "chance_pct": 52,
+      "fit_reasons": [
+        "✓ CV : Robotique / Mécatronique",
+        "✓ Europe (accès facile)"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full Time",
+      "matched_keywords": [
+        "r&d",
+        "robotics"
+      ],
+      "warnings": [],
+      "desc_chars": 5503,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
     },
     {
       "uid": "startups:adzuna:de:6013647623",
@@ -7269,7 +7409,7 @@
         "#Startup",
         "#Europe"
       ],
-      "url": "https://www.adzuna.de/land/ad/6013647623?se=RFUFPOL-8RGRw9_aXAhTIA&utm_medium=api&utm_source=db9e6c86&v=BA88AB49239C2E60951165FF9CBEFC0F78A825D7",
+      "url": "https://www.adzuna.de/land/ad/6013647623?se=SpYIuqr_8RG2y86zh7vcgA&utm_medium=api&utm_source=db9e6c86&v=BA88AB49239C2E60951165FF9CBEFC0F78A825D7",
       "score": 42,
       "chance_pct": 64,
       "fit_reasons": [
@@ -7369,80 +7509,6 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
-      "uid": "startups:adzuna:gb:5969073729",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
-      "title": "Power Electronics Engineer - SMPS Design",
-      "company": "Redline Group Ltd",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Two Potts, Ilfracombe (GB)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.adzuna.co.uk/jobs/details/5969073729?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
-      "chance_pct": 48,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics"
-      ],
-      "warnings": [],
-      "desc_chars": 499,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:adzuna:gb:5999326957",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
-      "title": "Electronics Test Engineer - Power Electronics",
-      "company": "Redline Group Ltd",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Two Potts, Ilfracombe (GB)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.adzuna.co.uk/jobs/details/5999326957?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
-      "chance_pct": 48,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-22T15:15:02.049223+00:00"
-    },
-    {
       "uid": "startups:adzuna:de:5993534643",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -7517,43 +7583,6 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:adzuna:gb:6017554003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
-      "title": "Electrical Designer (Capacitors / Power Electronics)",
-      "company": "Ernest Gordon Recruitment",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "West Pottergate, Norwich (GB)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.adzuna.co.uk/jobs/details/6017554003?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
-      "chance_pct": 48,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics"
-      ],
-      "warnings": [],
-      "desc_chars": 495,
-      "first_seen": "2026-12-23T15:05:18.204138+00:00"
     },
     {
       "uid": "startups:personio:reflex-aerospace-gmbh.jobs.personio.de:2321273",
@@ -7706,44 +7735,6 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
-      "uid": "startups:arbeitnow:product-owner-hardware-lahnau-332713",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Arbeitnow (Job Board EU)",
-      "title": "Product Owner (m/w/d) Hardware",
-      "company": "Janitza electronics GmbH",
-      "company_tag": "Job Board EU / DE",
-      "location": "Lahnau",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.arbeitnow.com/jobs/companies/janitza-electronics-gmbh/product-owner-hardware-lahnau-332713",
-      "score": 39,
-      "chance_pct": 40,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Full-time permanent, entry",
-      "matched_keywords": [
-        "embedded",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 2183,
-      "first_seen": "2026-12-23T15:05:18.204138+00:00"
-    },
-    {
       "uid": "startups:gh:helsing:4995384101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -7813,45 +7804,6 @@
       "matched_keywords": [
         "hardware",
         "pcb"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:adzuna:de:5920372684",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (DE)",
-      "title": "Electronics Engineer | Robotics",
-      "company": "Cell Labs",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Wedding, Berlin (DE)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
-      "domain_keys": [
-        "robotics"
-      ],
-      "hashtags": [
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.de/details/5920372684?utm_medium=api&utm_source=db9e6c86",
-      "score": 39,
-      "chance_pct": 52,
-      "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "robotics",
-        "hardware"
       ],
       "warnings": [],
       "desc_chars": 500,
@@ -8005,6 +7957,43 @@
       "warnings": [],
       "desc_chars": 7182,
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
+    },
+    {
+      "uid": "eu:cern:744000168858759",
+      "track": "eu",
+      "track_label": "🇪🇺 Europe & Recherche",
+      "source": "CERN",
+      "title": "Electrical Support Designer (EN-EL-DDO-2026-274-GRAE)",
+      "company": "CERN",
+      "company_tag": "Recherche Internationale (Entry Level)",
+      "location": "Geneva, ch",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "🇪🇺 Institutions & Recherche UE",
+      "domain_keys": [
+        "eu"
+      ],
+      "hashtags": [
+        "#EuropeUE",
+        "#Europe"
+      ],
+      "url": "https://jobs.smartrecruiters.com/CERN/744000168858759",
+      "score": 25,
+      "chance_pct": 47,
+      "fit_reasons": [
+        "✓ État membre UE / Recherche (0 visa)",
+        "✓ Niveau Jeune Ingénieur"
+      ],
+      "summary_fr": "",
+      "ai_verified": false,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full-time",
+      "matched_keywords": [
+        "power systems"
+      ],
+      "warnings": [],
+      "desc_chars": 5167,
+      "first_seen": "2026-12-24T15:01:18.628395+00:00"
     }
   ]
 }

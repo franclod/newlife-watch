@@ -107,9 +107,71 @@
         ]
       ],
       "sent_at": "2026-12-23T15:05:18.824267+00:00"
+    },
+    "19": {
+      "app_url": "https://franclod.github.io/newlife-watch/",
+      "keys": [
+        [
+          1,
+          "9819fe4d4533"
+        ],
+        [
+          2,
+          "257e33f31815"
+        ],
+        [
+          3,
+          "f5058572810c"
+        ],
+        [
+          4,
+          "ffb684bf6d33"
+        ],
+        [
+          5,
+          "cdb5bf90f27a"
+        ],
+        [
+          6,
+          "6c630a3e2837"
+        ],
+        [
+          7,
+          "b3506ba1a5d9"
+        ],
+        [
+          8,
+          "0cd7b42a3a58"
+        ],
+        [
+          9,
+          "ee8810c455e8"
+        ],
+        [
+          10,
+          "437bc11fef34"
+        ],
+        [
+          11,
+          "3678eaf0718b"
+        ],
+        [
+          12,
+          "77b3139a50c8"
+        ]
+      ],
+      "sent_at": "2026-12-24T15:01:19.337119+00:00"
     }
   },
   "offers": {
+    "0cd7b42a3a58": {
+      "chance_pct": 55,
+      "company": "Axle Careers",
+      "location": "France",
+      "sent_at": "2026-12-24T15:01:19.337119+00:00",
+      "title": "Energy Markets - France (CDD)",
+      "uid": "startups:arbeitnow:energy-markets-france-cdd-paris-338639"
+    },
     "13fd799499ab": {
       "chance_pct": 41,
       "company": "Inbolt",
@@ -118,6 +180,22 @@
       "title": "Robotics Application Engineer (Tokyo)",
       "uid": "startups:ashby:inbolt.com:7b336bf1-5345-45a4-926a-0c7f6ea31009"
     },
+    "257e33f31815": {
+      "chance_pct": 69,
+      "company": "Batch Robotics GmbH",
+      "location": "Munich",
+      "sent_at": "2026-12-24T15:01:19.337119+00:00",
+      "title": "Forward Deployed Robotics Engineer – Hardware, Software & Customer Installations (m/f/d)",
+      "uid": "startups:arbeitnow:forward-deployed-robotics-engineer-hardware-software-customer-installations-munich-254856"
+    },
+    "3678eaf0718b": {
+      "chance_pct": 37,
+      "company": "Rocket Lab",
+      "location": "Auckland, NZ",
+      "sent_at": "2026-12-24T15:01:19.337119+00:00",
+      "title": "Propulsion Mechatronics Engineer",
+      "uid": "startups:gh:rocketlab:8231419003"
+    },
     "3abcc971a1e1": {
       "chance_pct": 64,
       "company": "CERN",
@@ -125,6 +203,14 @@
       "sent_at": "2026-12-22T15:15:02.919582+00:00",
       "title": "RICH Detector Physicist (EP-LCB-DP-2026-197-GRAP)",
       "uid": "eu:cern:744000168488119"
+    },
+    "437bc11fef34": {
+      "chance_pct": 52,
+      "company": "Rocket Lab",
+      "location": "Auckland, NZ",
+      "sent_at": "2026-12-24T15:01:19.337119+00:00",
+      "title": "Propulsion and Fluids Test Engineer",
+      "uid": "startups:gh:rocketlab:8231423003"
     },
     "47d67a811cbc": {
       "chance_pct": 57,
@@ -150,6 +236,14 @@
       "title": "Electrical Engineer (m/f/d)",
       "uid": "startups:gh:agilerobotsse:4964873101"
     },
+    "6c630a3e2837": {
+      "chance_pct": 56,
+      "company": "The Exploration Company",
+      "location": "Munich",
+      "sent_at": "2026-12-24T15:01:19.337119+00:00",
+      "title": "Launcher Propulsion Functional Engineer",
+      "uid": "startups:arbeitnow:launcher-propulsion-functional-engineer-munich-464021"
+    },
     "6c89e8589b40": {
       "chance_pct": 83,
       "company": "GAZTRANSPORT ET TECHNIGAZ",
@@ -174,6 +268,14 @@
       "title": "Forward Deployed Engineer for Robotics (m/f/d)",
       "uid": "startups:gh:agilerobotsse:4964789101"
     },
+    "77b3139a50c8": {
+      "chance_pct": 54,
+      "company": "Scalian",
+      "location": "Montréal, Québec (CA)",
+      "sent_at": "2026-12-24T15:01:19.337119+00:00",
+      "title": "Avionics Systems Verification & Validation Engineer – Flight Controls / MATLAB Simulink",
+      "uid": "startups:adzuna:ca:6019875721"
+    },
     "902247a28ded": {
       "chance_pct": 75,
       "company": "SIA PARTNERS",
@@ -181,6 +283,14 @@
       "sent_at": "2026-12-23T15:05:18.824267+00:00",
       "title": "Data Science & AI Consultant (H/F)",
       "uid": "vie:249999"
+    },
+    "9819fe4d4533": {
+      "chance_pct": 74,
+      "company": "Wayve",
+      "location": "London, United Kingdom",
+      "sent_at": "2026-12-24T15:01:19.337119+00:00",
+      "title": "Controls Engineer",
+      "uid": "startups:arbeitnow:controls-engineer-london-226840"
     },
     "a8fef188fbcb": {
       "chance_pct": 53,
@@ -206,6 +316,14 @@
       "title": "Chef de projet Industriel & Excellence opérationnelle (H/F)",
       "uid": "vie:247526"
     },
+    "b3506ba1a5d9": {
+      "chance_pct": 65,
+      "company": "RDT",
+      "location": "Alcobendas, Madrid (ES)",
+      "sent_at": "2026-12-24T15:01:19.337119+00:00",
+      "title": "Control Configuration & Control Support - POWER ELECTRONICS",
+      "uid": "startups:adzuna:es:5960857968"
+    },
     "c02a752ea3b7": {
       "chance_pct": 74,
       "company": "Proxima Fusion",
@@ -213,6 +331,14 @@
       "sent_at": "2026-12-22T15:15:02.919582+00:00",
       "title": "Industrial Controls Engineer",
       "uid": "startups:ashby:proxima-fusion:88c636c2-73d3-42d3-aca4-df5111acdbf6"
+    },
+    "cdb5bf90f27a": {
+      "chance_pct": 72,
+      "company": "Humanoid",
+      "location": "Cambridge (GB)",
+      "sent_at": "2026-12-24T15:01:19.337119+00:00",
+      "title": "Robotics Control Engineer — Whole-Body Control & Teleoperation",
+      "uid": "startups:wttj:bf4feee5-4c02-4504-a026-ccc310551464"
     },
     "ce2c44d808ba": {
       "chance_pct": 35,
@@ -254,6 +380,14 @@
       "title": "Field Engineer (H/F)",
       "uid": "vie:249626"
     },
+    "ee8810c455e8": {
+      "chance_pct": 47,
+      "company": "CERN",
+      "location": "Geneva, ch",
+      "sent_at": "2026-12-24T15:01:19.337119+00:00",
+      "title": "Electrical Support Designer (EN-EL-DDO-2026-274-GRAE)",
+      "uid": "eu:cern:744000168858759"
+    },
     "eeb4f8f8a7b9": {
       "chance_pct": 32,
       "company": "Helsing",
@@ -278,6 +412,14 @@
       "title": "Embedded-Entwickler (m/w/d) – Hardware und Software für Triebwerksregelung",
       "uid": "startups:arbeitnow:embedded-entwickler-hardware-und-software-fur-triebwerksregelung-koln-402345"
     },
+    "f5058572810c": {
+      "chance_pct": 87,
+      "company": "Agilerobotsse",
+      "location": "Munich, Bavaria",
+      "sent_at": "2026-12-24T15:01:19.337119+00:00",
+      "title": "Forward Deployed Engineer for Robotics (m/f/d)",
+      "uid": "startups:arbeitnow:forward-deployed-engineer-for-robotics-munich-bavaria-97857"
+    },
     "f7259d495811": {
       "chance_pct": 60,
       "company": "The Exploration Company",
@@ -301,6 +443,14 @@
       "sent_at": "2026-12-22T15:15:02.919582+00:00",
       "title": "Electrical Systems Engineer (f/m/x)",
       "uid": "startups:gh:marvelfusion:5031756101"
+    },
+    "ffb684bf6d33": {
+      "chance_pct": 81,
+      "company": "Job-Room",
+      "location": "Buchs, Werdenberg (CH)",
+      "sent_at": "2026-12-24T15:01:19.337119+00:00",
+      "title": "Systems Engineer Power Electronics",
+      "uid": "startups:adzuna:ch:6018688558"
     }
   }
 }
