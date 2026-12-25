@@ -161,6 +161,48 @@
         ]
       ],
       "sent_at": "2026-12-24T15:01:19.337119+00:00"
+    },
+    "21": {
+      "app_url": "https://franclod.github.io/newlife-watch/",
+      "keys": [
+        [
+          1,
+          "d42408a11347"
+        ],
+        [
+          2,
+          "b63c34a513e4"
+        ],
+        [
+          3,
+          "33bce00b40cf"
+        ],
+        [
+          4,
+          "8df12590e233"
+        ],
+        [
+          5,
+          "aa56e51c4123"
+        ],
+        [
+          6,
+          "444d0769b4ab"
+        ],
+        [
+          7,
+          "a36540f067da"
+        ],
+        [
+          8,
+          "ecfcf8173852"
+        ],
+        [
+          9,
+          "7c2ed3c278b5"
+        ]
+      ],
+      "sent_at": "2026-12-25T15:02:03.886464+00:00"
     }
   },
   "offers": {
@@ -188,6 +230,14 @@
       "title": "Forward Deployed Robotics Engineer – Hardware, Software & Customer Installations (m/f/d)",
       "uid": "startups:arbeitnow:forward-deployed-robotics-engineer-hardware-software-customer-installations-munich-254856"
     },
+    "33bce00b40cf": {
+      "chance_pct": 68,
+      "company": "Inspired Recruitment",
+      "location": "Manchester, Greater Manchester (GB)",
+      "sent_at": "2026-12-25T15:02:03.886464+00:00",
+      "title": "Electrical Panel Design Engineer",
+      "uid": "startups:adzuna:gb:5994757546"
+    },
     "3678eaf0718b": {
       "chance_pct": 37,
       "company": "Rocket Lab",
@@ -211,6 +261,14 @@
       "sent_at": "2026-12-24T15:01:19.337119+00:00",
       "title": "Propulsion and Fluids Test Engineer",
       "uid": "startups:gh:rocketlab:8231423003"
+    },
+    "444d0769b4ab": {
+      "chance_pct": 36,
+      "company": "Rocket Lab",
+      "location": "New Zealand (NZ)",
+      "sent_at": "2026-12-25T15:02:03.886464+00:00",
+      "title": "Propulsion Mechatronics Engineer",
+      "uid": "startups:adzuna:nz:6020288208"
     },
     "47d67a811cbc": {
       "chance_pct": 57,
@@ -276,6 +334,22 @@
       "title": "Avionics Systems Verification & Validation Engineer – Flight Controls / MATLAB Simulink",
       "uid": "startups:adzuna:ca:6019875721"
     },
+    "7c2ed3c278b5": {
+      "chance_pct": 65,
+      "company": "Ingeteam",
+      "location": "Derio, Vizcaya (ES)",
+      "sent_at": "2026-12-25T15:02:03.886464+00:00",
+      "title": "POWER ELECTRONICS ENGINEER CONVERTERS & CONTROL PCA",
+      "uid": "startups:adzuna:es:5660799444"
+    },
+    "8df12590e233": {
+      "chance_pct": 69,
+      "company": "ECOLE NATIONALE SUPERIEURE DE TECHNIQUES AVANCEES",
+      "location": "Palaiseau, Île-de-France, France",
+      "sent_at": "2026-12-25T15:02:03.886464+00:00",
+      "title": "Doctorant : “Experimental Geomechanics for Induced Seismicity and Control”",
+      "uid": "startups:arbeitnow:doctorant-experimental-geomechanics-for-induced-seismicity-and-control-palaiseau-250359"
+    },
     "902247a28ded": {
       "chance_pct": 75,
       "company": "SIA PARTNERS",
@@ -292,6 +366,14 @@
       "title": "Controls Engineer",
       "uid": "startups:arbeitnow:controls-engineer-london-226840"
     },
+    "a36540f067da": {
+      "chance_pct": 45,
+      "company": "Aerospacelab Switzerland Sàrl",
+      "location": "Crissier, Ouest Lausannois (CH)",
+      "sent_at": "2026-12-25T15:02:03.886464+00:00",
+      "title": "Electronics Engineer",
+      "uid": "startups:adzuna:ch:6000058581"
+    },
     "a8fef188fbcb": {
       "chance_pct": 53,
       "company": "NEXIRA",
@@ -299,6 +381,14 @@
       "sent_at": "2026-12-22T15:15:02.919582+00:00",
       "title": "Ingénieur Process H/F (H/F)",
       "uid": "vie:249218"
+    },
+    "aa56e51c4123": {
+      "chance_pct": 64,
+      "company": "eMoSys GmbH",
+      "location": "Deutschland (DE)",
+      "sent_at": "2026-12-25T15:02:03.886464+00:00",
+      "title": "Power Electronics Engineer (m/f/d)",
+      "uid": "startups:adzuna:de:6015347945"
     },
     "b02f204b9095": {
       "chance_pct": 70,
@@ -323,6 +413,14 @@
       "sent_at": "2026-12-24T15:01:19.337119+00:00",
       "title": "Control Configuration & Control Support - POWER ELECTRONICS",
       "uid": "startups:adzuna:es:5960857968"
+    },
+    "b63c34a513e4": {
+      "chance_pct": 84,
+      "company": "Signal Processing Engineer (RF Processing & Analytics)",
+      "location": "Paris",
+      "sent_at": "2026-12-25T15:02:03.886464+00:00",
+      "title": "Embedded Software Engineer - Cybersecurity",
+      "uid": "startups:arbeitnow:embedded-software-engineer-cybersecurity-paris-115832"
     },
     "c02a752ea3b7": {
       "chance_pct": 74,
@@ -364,6 +462,14 @@
       "title": "Electronics Engineer for FCC (EP-FCC-2026-271-GRAE)",
       "uid": "eu:cern:744000166318389"
     },
+    "d42408a11347": {
+      "chance_pct": 69,
+      "company": "SMAROBIX",
+      "location": "Dresden",
+      "sent_at": "2026-12-25T15:02:03.886464+00:00",
+      "title": "Runtime Systems Engineer [M/F/D]",
+      "uid": "startups:arbeitnow:runtime-systems-engineer-dresden-398390"
+    },
     "d675002724c2": {
       "chance_pct": 57,
       "company": "encontec GmbH",
@@ -379,6 +485,14 @@
       "sent_at": "2026-12-22T15:15:02.919582+00:00",
       "title": "Field Engineer (H/F)",
       "uid": "vie:249626"
+    },
+    "ecfcf8173852": {
+      "chance_pct": 63,
+      "company": "ABB",
+      "location": "España (ES)",
+      "sent_at": "2026-12-25T15:02:03.886464+00:00",
+      "title": "Power Electronics Test & Validation Engineer",
+      "uid": "startups:adzuna:es:6020675424"
     },
     "ee8810c455e8": {
       "chance_pct": 47,
