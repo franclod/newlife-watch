@@ -868,6 +868,43 @@
       color: var(--danger);
     }
 
+    .down-reasons {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .down-reasons-label {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-right: 2px;
+    }
+
+    .reason-chip {
+      border: 1px solid var(--line);
+      background: var(--canvas);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .reason-chip:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .reason-chip.is-active {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
     .act-btn {
       border: 1px solid transparent;
       background: transparent;
@@ -1305,6 +1342,7 @@
       ghUser: String(localStorage.getItem("nl_gh_user") || "").trim(),
       pendingVotes: readJsonStorage("nl_pending_votes", {}),
       remoteVotes: {},
+      remoteReasons: {},
       syncing: false,
       syncError: "",
       syncSuccessMsg: "",
@@ -1315,6 +1353,13 @@
       jobs: [],
       generatedAt: ""
     };
+
+    const DOWNVOTE_REASONS = [
+      ["domain", "Domaine"],
+      ["location", "Lieu"],
+      ["level", "Niveau"],
+      ["company", "Entreprise"]
+    ];
 
     function persistLocal() {
       localStorage.setItem("nl_favs", JSON.stringify([...state.favorites]));
@@ -1327,6 +1372,14 @@
         return state.pendingVotes[uid].vote || null;
       }
       return state.remoteVotes[uid] || null;
+    }
+
+    function getEffectiveReason(uid) {
+      if (getEffectiveVote(uid) !== "down") return "";
+      if (Object.prototype.hasOwnProperty.call(state.pendingVotes, uid)) {
+        return state.pendingVotes[uid].reason || "";
+      }
+      return state.remoteReasons[uid] || "";
     }
 
     function unsentVoteEntries() {
@@ -1343,8 +1396,12 @@
           continue;
         }
         const remote = state.remoteVotes[uid] || "";
+        const remoteReason = state.remoteReasons[uid] || "";
         const ageMs = now - Number(entry.ts || 0);
-        if (entry.sent && (remote === (entry.vote || "") || ageMs > 24 * 3600 * 1000)) {
+        const matchesRemote =
+          remote === (entry.vote || "") &&
+          ((entry.vote || "") !== "down" || remoteReason === (entry.reason || ""));
+        if (entry.sent && (matchesRemote || ageMs > 24 * 3600 * 1000)) {
           delete state.pendingVotes[uid];
           dirty = true;
         }
@@ -1468,7 +1525,11 @@
       const snapshotTs = {};
       const delta = {};
       for (const [uid, entry] of chunk) {
-        delta[uid] = entry.vote || "";
+        if (entry.vote === "down" && entry.reason) {
+          delta[uid] = { vote: "down", reason: entry.reason };
+        } else {
+          delta[uid] = entry.vote || "";
+        }
         snapshotTs[uid] = entry.ts;
       }
 
@@ -1529,13 +1590,15 @@
       const current = getEffectiveVote(uid);
       const next = current === clicked ? "" : clicked;
       const remote = state.remoteVotes[uid] || "";
+      const remoteReason = state.remoteReasons[uid] || "";
       const prevPending = state.pendingVotes[uid];
 
-      if (next === remote && (!prevPending || !prevPending.sent)) {
+      if (next === remote && (next !== "down" || !remoteReason) && (!prevPending || !prevPending.sent)) {
         delete state.pendingVotes[uid];
       } else {
         state.pendingVotes[uid] = {
           vote: next,
+          reason: "",
           sent: false,
           ts: Date.now()
         };
@@ -1557,6 +1620,28 @@
           updateSyncUI();
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
+      }
+    }
+
+    function setVoteReason(uid, clickedReason) {
+      if (getEffectiveVote(uid) !== "down") return;
+      const currentReason = getEffectiveReason(uid);
+      const nextReason = currentReason === clickedReason ? "" : clickedReason;
+      state.pendingVotes[uid] = {
+        vote: "down",
+        reason: nextReason,
+        sent: false,
+        ts: Date.now()
+      };
+      state.syncError = "";
+      state.syncSuccessMsg = "";
+      persistLocal();
+      hapticSelect();
+      updateSyncUI();
+      render();
+
+      if (state.ghToken) {
+        scheduleVoteSync();
       }
     }
 
@@ -1728,6 +1813,17 @@
       const isNew = daysAgo(j.first_seen) <= 2;
       const isFav = state.favorites.has(j.uid);
       const vote = getEffectiveVote(j.uid);
+      const voteReason = getEffectiveReason(j.uid);
+      const downReasonsHtml = vote === "down"
+        ? `
+          <div class="down-reasons" role="group" aria-label="Préciser pourquoi cette offre ne convient pas">
+            <span class="down-reasons-label">Pourquoi ?</span>
+            ${DOWNVOTE_REASONS.map(([code, label]) => `
+              <button class="reason-chip ${voteReason === code ? "is-active" : ""}" data-vote-reason="${esc(code)}" data-uid="${esc(j.uid)}" aria-pressed="${voteReason === code}" type="button">${esc(label)}</button>
+            `).join("")}
+          </div>
+        `
+        : "";
       const trackTxt = TRACK_CLEAN[j.track] || stripLeadingSymbols(j.track_label);
       const locTxt = formatLocation(j.location);
       const contractTxt = formatContract(j.duration_or_contract);
@@ -1811,6 +1907,7 @@
               <span>Voir l'offre</span>${ICONS.external}
             </a>
           </div>
+          ${downReasonsHtml}
         </article>
       `;
     }
@@ -1945,6 +2042,10 @@
 
       container.querySelectorAll("[data-vote-down]").forEach(btn => {
         btn.addEventListener("click", () => toggleVote(btn.dataset.voteDown, "down"));
+      });
+
+      container.querySelectorAll("[data-vote-reason]").forEach(btn => {
+        btn.addEventListener("click", () => setVoteReason(btn.dataset.uid, btn.dataset.voteReason));
       });
 
       container.querySelectorAll("[data-fav]").forEach(btn => {
@@ -2170,7 +2271,11 @@
       // Avis 👍 / 👎 (Telegram + Mini App) : facultatif
       try {
         const vr = await fetch("./votes.json?v=" + Date.now());
-        if (vr.ok) state.remoteVotes = (await vr.json()).votes || {};
+        if (vr.ok) {
+          const vdata = await vr.json();
+          state.remoteVotes = vdata.votes || {};
+          state.remoteReasons = vdata.reasons || {};
+        }
       } catch (e) {}
       pruneSyncedPendingVotes();
       state.generatedAt = data.generated_at || "";

@@ -3,7 +3,7 @@
 ## 1. Public Repository Privacy & Secrets (Strict)
 - **Zero PII**: Never commit personal names, personal email addresses, phone numbers, CV files, or private notes into this public repository (`franclod/newlife-watch`).
 - **Git identity**: Always commit automated or agent changes with `NewLife Bot <bot@users.noreply.github.com>`.
-- **Secrets handling**: Never hardcode, print, or log API keys/tokens (`TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`, `ADZUNA_APP_KEY`, `FRANCETRAVAIL_CLIENT_SECRET`). Store them in GitHub Secrets via stdin (`printf '%s' ... | gh secret set ...`) and keep `sources/http_client.py:redact_secrets()` masking Telegram bot tokens, URL query secrets, and `AIza...`/`AQ....` keys.
+- **Secrets handling**: Never hardcode, print, or log API keys/tokens (`TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`, `CANDIDATE_PROFILE`, `ADZUNA_APP_KEY`, `FRANCETRAVAIL_CLIENT_SECRET`). Store them in GitHub Secrets via stdin (`printf '%s' ... | gh secret set ...`) and keep `sources/http_client.py:redact_secrets()` masking Telegram bot tokens, URL query secrets, and `AIza...`/`AQ....` keys.
 
 ## 2. Runtime & Testing Invariants
 - **Zero-dependency runtime**: Keep `watch.py`, `notifier_telegram.py`, and `sources/` strictly Python 3.12 stdlib-only (no third-party pip packages required to run the daily GitHub Action).

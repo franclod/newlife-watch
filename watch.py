@@ -50,6 +50,10 @@ from sources.feedback import (
 from sources.llm_analyzer import analyze_offers_with_llm
 from sources.matcher import US_ITAR_OR_DEFENSE_COMPANIES, compute_compatibility
 from sources.models import JobOffer, strip_accents
+from sources.preferences_analyzer import (
+    load_preferences_profile,
+    update_preferences_if_needed,
+)
 from sources.scorer import ProfileScorer
 from sources.startups_tech import fetch_startup_offers
 from sources.vie_businessfrance import fetch_vie_offers
@@ -446,6 +450,25 @@ def main() -> int:
         if o.uid not in unique_by_uid or o.score > unique_by_uid[o.uid].score:
             unique_by_uid[o.uid] = o
 
+    # Synthèse automatique des préférences (uniquement si de nouveaux votes 👍/👎 sont apparus)
+    prefs_profile_path = base_dir / "state" / "preferences_profile.json"
+    prefs_summary_path = base_dir / "state" / "preferences_summary.md"
+    prefs_profile: dict[str, Any] = {}
+    prefs_updated = False
+    prefs_tg_msg = ""
+    if not args.no_llm and resolved_votes:
+        prefs_profile, prefs_updated, prefs_tg_msg = update_preferences_if_needed(
+            resolved_votes,
+            prefs_profile_path,
+            prefs_summary_path,
+            save_files=not args.no_save_state,
+            errors=errors,
+        )
+        if prefs_updated:
+            print(f"[AI] Synthèse des préférences mise à jour : {prefs_summary_path}")
+    else:
+        prefs_profile = load_preferences_profile(prefs_profile_path)
+
     # Optional Stage-2 semantic AI evaluation (uses state/llm_cache.json; activates when GEMINI_API_KEY is set)
     llm_results: dict[str, dict[str, Any]] = {}
     if not args.no_llm:
@@ -453,7 +476,7 @@ def main() -> int:
             list(unique_by_uid.values()),
             base_dir / "state" / "llm_cache.json",
             errors=errors,
-            extra_context=preferences_prompt_section(resolved_votes),
+            extra_context=preferences_prompt_section(resolved_votes, preferences_profile=prefs_profile),
         )
         if cache_hits or newly_ai:
             print(f"[AI] Analyse sémantique : {newly_ai} nouvelles analysées, {cache_hits} en cache.")
@@ -529,6 +552,7 @@ def main() -> int:
             app_url=app_url,
             vote_index=vote_index,
             chance_by_uid=chance_by_uid,
+            llm_by_uid=llm_results,
         )
         print(f"Messages Telegram préparés/envoyés : {sent_msgs}")
         if vote_index is not None and not args.dry_run and not args.no_save_state:
@@ -546,6 +570,19 @@ def main() -> int:
                     f"✅ <b>Veille du {today_str}</b> : RAS aujourd'hui ({len(unique_by_uid)} offres actives surveillées).",
                     app_url=app_url,
                 )
+
+    if prefs_updated and prefs_tg_msg:
+        if args.dry_run:
+            print("\n--- Aperçu synthèse préférences Telegram ---\n" + prefs_tg_msg)
+        else:
+            import os
+            token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+            chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+            if token and chat_id:
+                try:
+                    send_telegram_message(token, chat_id, prefs_tg_msg)
+                except RuntimeError as exc:
+                    print(f"[WARN] Synthèse préférences non envoyée sur Telegram : {exc}", file=sys.stderr)
 
     if not args.no_save_state:
         save_seen(args.state, seen)

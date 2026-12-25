@@ -477,6 +477,7 @@ def notify_offers(
     app_url: str | None = None,
     vote_index: dict | None = None,
     chance_by_uid: dict[str, int] | None = None,
+    llm_by_uid: dict[str, dict] | None = None,
 ) -> int:
     """Envoie le récap. Si `vote_index` est fourni, chaque offre est numérotée et reçoit
     ses boutons 👍 / 👎, et l'index mémorise quelle offre se cache derrière chaque bouton."""
@@ -521,7 +522,14 @@ def notify_offers(
             markup = vote_keyboard([(n, vote_key(o.uid)) for n, o in numbered], app_url=msg_app_url)
         result = send_telegram_message(token, chat_id, msg, app_url=msg_app_url, reply_markup=markup)
         if votes_enabled and numbered and result.get("message_id") is not None:
-            register_sent_message(vote_index, result["message_id"], numbered, chance_by_uid, app_url=msg_app_url)
+            register_sent_message(
+                vote_index,
+                result["message_id"],
+                numbered,
+                chance_by_uid,
+                app_url=msg_app_url,
+                llm_by_uid=llm_by_uid,
+            )
         sent += 1
         if not is_last:
             # Respect Telegram's ~1 message/second per-chat flood guidance

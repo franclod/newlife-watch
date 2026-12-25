@@ -30,6 +30,26 @@ CALLBACK_PREFIX = "v"
 MAX_INDEXED_OFFERS = 1500
 MAX_INDEXED_MESSAGES = 400
 
+DOWNVOTE_REASONS: dict[str, str] = {
+    "domain": "Domaine / métier",
+    "location": "Lieu / zone",
+    "level": "Niveau demandé",
+    "company": "Entreprise / contexte",
+}
+
+_RICH_OFFER_FIELDS = (
+    "title",
+    "company",
+    "location",
+    "chance_pct",
+    "track",
+    "primary_domain",
+    "remote",
+    "summary_fr",
+    "fit_reasons",
+    "matched_keywords",
+)
+
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -105,22 +125,36 @@ def register_sent_message(
     numbered_offers: list[tuple[int, JobOffer]],
     chance_by_uid: dict[str, int] | None = None,
     app_url: str | None = None,
+    llm_by_uid: dict[str, dict[str, Any]] | None = None,
 ) -> None:
     """Mémorise quelles offres se trouvent derrière les boutons d'un message envoyé."""
     now = _now_iso()
     chance_by_uid = chance_by_uid or {}
+    llm_by_uid = llm_by_uid or {}
     keys: list[list[Any]] = []
     for number, offer in numbered_offers:
         key = vote_key(offer.uid)
         keys.append([number, key])
-        index["offers"][key] = {
+        ai = llm_by_uid.get(offer.uid) or {}
+        entry: dict[str, Any] = {
             "uid": offer.uid,
             "title": offer.title,
             "company": offer.company,
             "location": offer.location,
             "chance_pct": chance_by_uid.get(offer.uid),
+            "track": offer.track,
+            "remote": bool(offer.remote),
             "sent_at": now,
         }
+        if offer.matched_keywords:
+            entry["matched_keywords"] = list(offer.matched_keywords)[:6]
+        if ai.get("summary_fr"):
+            entry["summary_fr"] = str(ai["summary_fr"])[:240]
+        if ai.get("fit_reasons"):
+            entry["fit_reasons"] = list(ai["fit_reasons"])[:4]
+        if ai.get("domain_key"):
+            entry["primary_domain"] = str(ai["domain_key"])
+        index["offers"][key] = entry
     index["messages"][str(message_id)] = {"keys": keys, "app_url": app_url or "", "sent_at": now}
 
 
@@ -239,11 +273,15 @@ def apply_app_votes(
     app_votes: dict[str, Any],
     jobs_by_uid: dict[str, dict[str, Any]] | None = None,
 ) -> int:
-    """Fusionne un lot de votes venant de la Mini App (`{uid: "up" | "down" | "" | None}`).
+    """Fusionne un lot de votes venant de la Mini App.
 
-    Enregistre les métadonnées minimales (uid, titre, entreprise, lieu, chance_pct) directement
-    dans `state/votes.json` pour que les offres qui n'ont jamais été envoyées sur Telegram
-    puissent quand même alimenter `docs/votes.json` et le prompt Gemini.
+    Formats acceptés par entrée :
+    - `{uid: "up" | "down" | "" | None}` (format historique)
+    - `{uid: {"vote": "down", "reason": "domain" | "location" | "level" | "company"}}`
+
+    Enregistre les métadonnées utiles (titre, entreprise, lieu, domaine, résumé, raisons IA)
+    directement dans `state/votes.json` pour que les offres qui n'ont jamais été envoyées sur
+    Telegram puissent quand même alimenter `docs/votes.json` et l'affinage Gemini.
     """
     if not isinstance(app_votes, dict):
         return 0
@@ -257,7 +295,16 @@ def apply_app_votes(
         if not uid:
             continue
         key = vote_key(uid)
-        val = "" if raw_val is None else str(raw_val).strip().lower()
+        reason = ""
+        if isinstance(raw_val, dict):
+            raw_vote = raw_val.get("vote")
+            val = "" if raw_vote is None else str(raw_vote).strip().lower()
+            raw_reason = str(raw_val.get("reason") or "").strip().lower()
+            if raw_reason in DOWNVOTE_REASONS:
+                reason = raw_reason
+        else:
+            val = "" if raw_val is None else str(raw_val).strip().lower()
+
         if val in ("", "clear", "none", "null"):
             if key in votes:
                 votes.pop(key, None)
@@ -274,13 +321,17 @@ def apply_app_votes(
             "uid": uid,
             "source": "app",
         }
-        for field in ("title", "company", "location", "chance_pct"):
+        if val == VOTE_DOWN and reason:
+            entry["reason"] = reason
+        for field in _RICH_OFFER_FIELDS:
             if job.get(field) is not None:
                 entry[field] = job[field]
             elif prev.get(field) is not None:
                 entry[field] = prev[field]
 
-        if prev.get("vote") != val or prev.get("uid") != uid:
+        prev_reason = prev.get("reason") or ""
+        new_reason = entry.get("reason") or ""
+        if prev.get("vote") != val or prev.get("uid") != uid or prev_reason != new_reason:
             changed += 1
         votes[key] = entry
 
@@ -294,7 +345,7 @@ def resolve_votes(
     index: dict[str, Any],
     jobs_by_uid: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, dict[str, Any]]:
-    """uid -> {vote, at, title, company, location, chance_pct} pour les votes rattachables à une offre."""
+    """uid -> métadonnées enrichies + vote + motif éventuel pour les votes rattachables à une offre."""
     out: dict[str, dict[str, Any]] = {}
     offers = index.get("offers") or {}
     jobs_map = jobs_by_uid or {}
@@ -321,33 +372,91 @@ def resolve_votes(
                 )
             ),
         }
-        out[str(uid)] = {**info, "vote": v.get("vote"), "at": v.get("at", "")}
+        for field in ("track", "primary_domain", "remote", "summary_fr", "fit_reasons", "matched_keywords"):
+            val = v.get(field)
+            if val is None:
+                val = indexed.get(field)
+            if val is None:
+                val = job.get(field)
+            if val is not None:
+                info[field] = val
+
+        record: dict[str, Any] = {**info, "vote": v.get("vote"), "at": v.get("at", "")}
+        reason = str(v.get("reason") or "").strip().lower()
+        if v.get("vote") == VOTE_DOWN and reason in DOWNVOTE_REASONS:
+            record["reason"] = reason
+        out[str(uid)] = record
     return out
 
 
+def votes_fingerprint(resolved: dict[str, dict[str, Any]]) -> str:
+    """Empreinte stable de l'ensemble (uid, vote, motif) pour savoir si des avis ont changé."""
+    items = [
+        (uid, str(v.get("vote") or ""), str(v.get("reason") or ""))
+        for uid, v in sorted(resolved.items())
+        if v.get("vote") in (VOTE_UP, VOTE_DOWN)
+    ]
+    if not items:
+        return ""
+    raw = json.dumps(items, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
 def export_public_votes(path: Path, resolved: dict[str, dict[str, Any]]) -> None:
-    """docs/votes.json pour le tableau de bord : uniquement uid -> 👍/👎.
+    """docs/votes.json pour le tableau de bord : uid -> 👍/👎 (+ motifs éventuels sur 👎).
 
     Pas d'horodatage dans ce fichier : il ne change (et n'est enregistré) que si un vote change.
     """
-    payload = {
+    payload: dict[str, Any] = {
         "votes": {uid: v["vote"] for uid, v in sorted(resolved.items()) if v.get("vote") in (VOTE_UP, VOTE_DOWN)},
     }
+    reasons = {
+        uid: v["reason"]
+        for uid, v in sorted(resolved.items())
+        if v.get("vote") == VOTE_DOWN and v.get("reason") in DOWNVOTE_REASONS
+    }
+    if reasons:
+        payload["reasons"] = reasons
     _save(path, payload)
 
 
-def preferences_prompt_section(resolved: dict[str, dict[str, Any]], max_each: int = 12) -> str:
-    """Bloc ajouté au prompt Gemini : les offres que le candidat a aimées ou rejetées."""
+def preferences_prompt_section(
+    resolved: dict[str, dict[str, Any]],
+    max_each: int = 12,
+    preferences_profile: dict[str, Any] | None = None,
+) -> str:
+    """Bloc ajouté au prompt Gemini : synthèse des préférences + offres aimées/rejetées."""
     ordered = sorted(resolved.values(), key=lambda v: v.get("at", ""), reverse=True)
 
     def fmt(v: dict[str, Any]) -> str:
-        return f"- {v.get('title', '')} — {v.get('company', '')} ({v.get('location', '')})"
+        base = f"- {v.get('title', '')} — {v.get('company', '')} ({v.get('location', '')})"
+        reason = v.get("reason")
+        if reason in DOWNVOTE_REASONS:
+            base += f" [motif : {DOWNVOTE_REASONS[reason]}]"
+        return base
 
     ups = [fmt(v) for v in ordered if v.get("vote") == VOTE_UP][:max_each]
     downs = [fmt(v) for v in ordered if v.get("vote") == VOTE_DOWN][:max_each]
-    if not ups and not downs:
+
+    profile = preferences_profile if isinstance(preferences_profile, dict) else {}
+    rules = [str(r).strip() for r in (profile.get("scoring_rules") or []) if str(r).strip()]
+    likes_pat = [str(r).strip() for r in (profile.get("likes_patterns") or []) if str(r).strip()]
+    dislikes_pat = [str(r).strip() for r in (profile.get("dislikes_patterns") or []) if str(r).strip()]
+
+    if not ups and not downs and not rules and not likes_pat and not dislikes_pat:
         return ""
+
     lines = ["AVIS RÉELS DU CANDIDAT SUR DES OFFRES DÉJÀ REÇUES (à utiliser pour affiner keep et chance_pct) :"]
+    if rules:
+        lines.append("Règles synthétisées à partir de ses votes :")
+        lines.extend(f"- {r}" for r in rules[:8])
+    elif likes_pat or dislikes_pat:
+        if likes_pat:
+            lines.append("Tendances appréciées :")
+            lines.extend(f"- {r}" for r in likes_pat[:5])
+        if dislikes_pat:
+            lines.append("Tendances rejetées :")
+            lines.extend(f"- {r}" for r in dislikes_pat[:5])
     if ups:
         lines.append("Offres qu'il a aimées 👍 :")
         lines.extend(ups)

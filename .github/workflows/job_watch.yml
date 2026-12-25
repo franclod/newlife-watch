@@ -106,6 +106,8 @@ jobs:
           git add state/seen_jobs.json docs/jobs.json
           [ -f state/llm_cache.json ] && git add state/llm_cache.json || true
           [ -f state/vote_index.json ] && git add state/vote_index.json || true
+          [ -f state/preferences_profile.json ] && git add state/preferences_profile.json || true
+          [ -f state/preferences_summary.md ] && git add state/preferences_summary.md || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: update seen jobs & web app data [skip ci]"
             # Si du code a été poussé pendant la veille, on se recale dessus avant d'envoyer
