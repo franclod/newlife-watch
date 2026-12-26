@@ -1,24 +1,24 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-25T15:02:03.043271+00:00",
-  "count": 191,
+  "generated_at": "2026-12-26T14:25:34.088028+00:00",
+  "count": 137,
   "stats": {
     "by_track": {
-      "eu": 16,
+      "eu": 13,
       "islands": 1,
-      "startups": 156,
-      "vie": 18
+      "startups": 112,
+      "vie": 11
     },
     "by_zone": {
-      "🇪🇺 Europe & Institutions": 125,
-      "🌍 Afrique, Moyen-Orient & Autres": 24,
-      "🌎 Amérique du Nord": 18,
-      "🌏 Asie & Océanie": 15,
+      "🇪🇺 Europe & Institutions": 89,
+      "🌍 Afrique, Moyen-Orient & Autres": 20,
+      "🌎 Amérique du Nord": 14,
+      "🌏 Asie & Océanie": 5,
       "🌐 Remote / International": 7,
       "🏝️ Îles françaises & ZNI": 2
     },
-    "top_match_70_plus": 63,
-    "ai_verified": 0
+    "top_match_70_plus": 87,
+    "ai_verified": 97
   },
   "jobs": [
     {
@@ -45,14 +45,14 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000167688736",
       "score": 147,
-      "chance_pct": 93,
+      "chance_pct": 92,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Automatisme industriel / PLC",
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : Maîtrise parfaite de MATLAB/Simulink et du Model-Based Design / HIL",
+        "✓ Éligibilité : Junior < 2 ans diplômé d'un État membre de l'UE",
+        "✓ Compétences : Expérience appréciée sur automates Siemens et Python"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de systèmes de contrôle-commande industriels et tests HIL sous Python/Simulink pour les alimentations du CERN.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -91,14 +91,14 @@
       ],
       "url": "https://helsing.ai/jobs/4981556101?gh_jid=4981556101",
       "score": 127,
-      "chance_pct": 42,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "~ Visa UK requis (Skilled Worker)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
+        "✓ CV : modélisation multi-physique, dynamique et boucles de régulation",
+        "✓ Maîtrise de C++ et des environnements de simulation",
+        "⚠️ Contexte orienté moteurs de jeu et simulation logicielle à grande échelle"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Modélisation de dynamiques de vol, de capteurs et de boucles de régulation au sein d'une plateforme de simulation.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -137,14 +137,14 @@
       ],
       "url": "https://helsing.ai/jobs/4972086101?gh_jid=4972086101",
       "score": 127,
-      "chance_pct": 42,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "✓ Europe (accès facile)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
+        "✓ CV : modélisation de systèmes physiques, analyse de robustesse et boucles de commande",
+        "✓ Solides bases en MATLAB/Simulink et modélisation multi-physique",
+        "⚠️ Demande une expérience approfondie en dynamique des véhicules"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de modèles de dynamique de vol à 6 degrés de liberté et analyse de performance par simulation.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -181,14 +181,14 @@
       ],
       "url": "https://helsing.ai/jobs/4813822101?gh_jid=4813822101",
       "score": 127,
-      "chance_pct": 42,
+      "chance_pct": 80,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "✓ Europe (accès facile)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
+        "✓ CV : maîtrise parfaite de MATLAB/Simulink, génération SCADE et bancs HIL/SIL",
+        "✓ Citoyen UE, parfait alignement avec le profil junior R&D",
+        "✓ Domaine visé : guerre électronique et avionique"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de modèles de simulation (Simulink/SCADE) et tests HIL/SIL pour l'avionique.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -203,50 +203,6 @@
       "warnings": [],
       "desc_chars": 7981,
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
-    },
-    {
-      "uid": "startups:gh:helsing:5047139101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "Simulation Backend Engineer",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Munich - Berlin - London - Paris - Tallinn",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://helsing.ai/jobs/5047139101?gh_jid=5047139101",
-      "score": 127,
-      "chance_pct": 32,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "~ Visa UK requis (Skilled Worker)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "hil",
-        "hardware-in-the-loop",
-        "sil",
-        "simulation"
-      ],
-      "warnings": [],
-      "desc_chars": 8956,
-      "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
       "uid": "startups:gh:agilerobotsse:4964803101",
@@ -275,13 +231,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964803101",
       "score": 127,
-      "chance_pct": 93,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "✓ Europe (accès facile)"
+        "✓ CV : solides compétences en électronique de puissance et moteurs synchrones",
+        "✓ Poste technique international au sein d'une scale-up reconnue",
+        "⚠️ Mentionne le chinois comme langue de travail (à clarifier) et Altium intensif"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement et maintenance des systèmes électroniques et de la commande de moteurs BLDC pour des robots complexes.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -295,52 +252,6 @@
       ],
       "warnings": [],
       "desc_chars": 3920,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
-      "uid": "startups:gh:rocketlab:8225237003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Rocket Lab)",
-      "title": "Electric Propulsion Systems Engineer",
-      "company": "Rocket Lab",
-      "company_tag": "Spatial (Nouvelle-Zélande)",
-      "location": "Auckland, NZ",
-      "zone": "🌏 Asie & Océanie",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "modeling",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ModelisationRD",
-        "#Robotique",
-        "#Startup",
-        "#AsieOceanie"
-      ],
-      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8225237003",
-      "score": 116,
-      "chance_pct": 73,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Modélisation R&D"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "simulink",
-        "gnc",
-        "amesim",
-        "modelling",
-        "mechatronics",
-        "python"
-      ],
-      "warnings": [],
-      "desc_chars": 8027,
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
@@ -364,14 +275,14 @@
       ],
       "url": "https://helsing.ai/jobs/4995372101?gh_jid=4995372101",
       "score": 115,
-      "chance_pct": 45,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "✓ Europe (accès facile)",
-        "⚠️ Armement (hors cœur CV)"
+        "✓ CV : solide expérience en tests HIL/SIL et MATLAB/Simulink/Speedgoat",
+        "✓ Compétences directes en automatisation des tests et modélisation",
+        "✓ Parfait alignement avec le profil junior orienté Model-Based Design"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Vérification et validation de systèmes critiques via la conception de bancs de test HIL/SIL.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -386,148 +297,6 @@
       "warnings": [],
       "desc_chars": 4701,
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
-    },
-    {
-      "uid": "startups:ashby:wayve:0cb8d0c9-a6e1-448c-a242-bbaff41d53af",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Wayve)",
-      "title": "Controls Engineer",
-      "company": "Wayve",
-      "company_tag": "Scale-up Autonomie (Londres)",
-      "location": "London, United Kingdom",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "power",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#Robotique",
-        "#Startup",
-        "#Europe",
-        "#Teletravail"
-      ],
-      "url": "https://jobs.ashbyhq.com/wayve/0cb8d0c9-a6e1-448c-a242-bbaff41d53af",
-      "score": 114,
-      "chance_pct": 79,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "~ Visa UK requis (Skilled Worker)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "control theory",
-        "vehicle dynamics",
-        "powertrain",
-        "simulation",
-        "robotics",
-        "actuation"
-      ],
-      "warnings": [],
-      "desc_chars": 8853,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:gh:agilerobotsse:5033606101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Agile Robots SE)",
-      "title": "Control Engineer (m/f/d) Robotics",
-      "company": "Agile Robots SE",
-      "company_tag": "Scale-up Robotique (Munich)",
-      "location": "Munich, Bavaria, Germany",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "modeling",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#ModelisationRD",
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/5033606101",
-      "score": 114,
-      "chance_pct": 93,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "motor control",
-        "foc",
-        "mpc",
-        "modeling",
-        "simulation",
-        "embedded"
-      ],
-      "warnings": [],
-      "desc_chars": 4656,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
-      "uid": "startups:lever:verkor:10a57e22-18e4-4567-aea5-7bed017a43b9",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Lever (Verkor)",
-      "title": "Spécialiste Conception et Prototypage Électronique - Systèmes Batterie H/F",
-      "company": "Verkor",
-      "company_tag": "Scale-up Batteries (France/EU)",
-      "location": "Grenoble, Auvergne-Rhône-Alpes",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "embedded",
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://jobs.lever.co/verkor/10a57e22-18e4-4567-aea5-7bed017a43b9",
-      "score": 112,
-      "chance_pct": 88,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "electronique de puissance",
-        "dc/dc",
-        "bms",
-        "logiciel embarque",
-        "c++",
-        "c/c++"
-      ],
-      "warnings": [],
-      "desc_chars": 2387,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:gh:agilerobotsse:4964871101",
@@ -556,13 +325,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964871101",
       "score": 112,
-      "chance_pct": 93,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "✓ Europe (accès facile)"
+        "✓ CV : excellente maîtrise de la commande moteur et de l'électronique de puissance",
+        "✓ Citoyen UE : éligibilité parfaite pour ce poste en Allemagne",
+        "⚠️ Exige de la conception de PCB dédiée (compétence secondaire sur le CV)"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception et validation des systèmes électriques et de commande de moteurs pour des plateformes robotiques avancées.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -576,50 +346,6 @@
       ],
       "warnings": [],
       "desc_chars": 3232,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
-      "uid": "startups:gh:rocketlab:8223058003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Rocket Lab)",
-      "title": "Avionics Hardware Engineer - Electron",
-      "company": "Rocket Lab",
-      "company_tag": "Spatial (Nouvelle-Zélande)",
-      "location": "Auckland, NZ",
-      "zone": "🌏 Asie & Océanie",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power",
-        "robotics"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Robotique",
-        "#Startup",
-        "#AsieOceanie"
-      ],
-      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8223058003",
-      "score": 110,
-      "chance_pct": 64,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance + Robotique / Mécatronique"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics",
-        "battery management",
-        "ltspice",
-        "simulation",
-        "mechatronics",
-        "python"
-      ],
-      "warnings": [],
-      "desc_chars": 7476,
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
@@ -645,14 +371,14 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/244770",
       "score": 106,
-      "chance_pct": 84,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique + Automatisme industriel / PLC",
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : très fort alignement en automatismes, automates PLC et mise en service",
+        "✓ Mission de VIE technique et de terrain en robotique/automatismes",
+        "⚠️ Localisation aux États-Unis (nécessite l'acceptation du pays)"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Commissioning et mise en service de lignes robotisées et d'automates pour la logistique aéroportuaire aux USA.",
+      "ai_verified": true,
       "compensation": "3 069 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 18 mois",
@@ -667,54 +393,6 @@
       "warnings": [],
       "desc_chars": 4988,
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:gh:helsing:4741571101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "Software Engineer - Autonomous Air Systems",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Berlin; Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://helsing.ai/jobs/4741571101?gh_jid=4741571101",
-      "score": 106,
-      "chance_pct": 42,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "flight control",
-        "hil",
-        "hardware-in-the-loop",
-        "embedded",
-        "robotics",
-        "c++"
-      ],
-      "warnings": [],
-      "desc_chars": 8438,
-      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:adzuna:ca:6004763346",
@@ -827,14 +505,14 @@
       ],
       "url": "https://kreiosspace.jobs.personio.com/job/2706119",
       "score": 106,
-      "chance_pct": 92,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "✓ Europe (accès facile)",
-        "✓ Domaine visé : RF / radar / guerre électronique (à découvrir)"
+        "✓ Domaine visé : RF et hyperfréquences",
+        "✓ CV : électronique de puissance et tests en labo",
+        "⚠️ Expérience spécifique RF non exigée mais souhaitée"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Intégration et validation de sous-systèmes de puissance RF pour la génération de plasma spatial.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "permanent",
@@ -919,13 +597,14 @@
       ],
       "url": "https://helsing.ai/jobs/5057072101?gh_jid=5057072101",
       "score": 102,
-      "chance_pct": 89,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ CV : automatique, commande et model-based design",
+        "✓ Citoyen UE et appétence pour l'aéronautique",
+        "⚠️ Exige une maîtrise pratique des standards de certification aéronautique"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de logiciels critiques pour des systèmes de commandes de vol de type fly-by-wire.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -966,13 +645,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/proxima-fusion/3b6020ad-676c-4a8a-86e9-577be4aaa850",
       "score": 102,
-      "chance_pct": 92,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ CV : électronique de puissance, modélisation et convertisseurs",
+        "✓ Contexte R&D européen de pointe très motivant"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement et modélisation de convertisseurs de puissance et composants magnétiques pour l'énergie de fusion.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -1093,13 +772,14 @@
       ],
       "url": "https://kreiosspace.jobs.personio.com/job/2758581",
       "score": 100,
-      "chance_pct": 71,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance",
-        "✓ Europe (accès facile)"
+        "✓ CV : électronique de puissance et convertisseurs",
+        "⚠️ Exige 3+ ans d'expérience (profil junior)",
+        "✓ Localisation : Espagne (UE)"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception et validation de convertisseurs DC/DC et d'électronique de puissance haute tension pour propulsion spatiale.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "permanent",
@@ -1181,14 +861,14 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249574",
       "score": 99,
-      "chance_pct": 84,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique + Automatisme industriel / PLC",
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : compétences en automates et électricité industrielle",
+        "✓ V.I.E international accessible avec le profil",
+        "⚠️ Demande au moins 3 ans d'expérience en automatisme"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Mise en service, programmation d'automates (PLC/HMI) et support technique sur machines industrielles à Singapour.",
+      "ai_verified": true,
       "compensation": "4 064 €/mois",
       "remote": true,
       "duration_or_contract": "V.I.E 12 mois",
@@ -1205,52 +885,6 @@
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
-      "uid": "startups:gh:rocketlab:8016268003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Rocket Lab)",
-      "title": "GNC Engineer - Electron",
-      "company": "Rocket Lab",
-      "company_tag": "Spatial (Nouvelle-Zélande)",
-      "location": "Auckland, NZ",
-      "zone": "🌏 Asie & Océanie",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "modeling",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ModelisationRD",
-        "#Robotique",
-        "#Startup",
-        "#AsieOceanie"
-      ],
-      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8016268003",
-      "score": 98,
-      "chance_pct": 72,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Modélisation R&D"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "matlab",
-        "gnc",
-        "r&d",
-        "modelling",
-        "mechatronics",
-        "python"
-      ],
-      "warnings": [],
-      "desc_chars": 5876,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
       "uid": "startups:gh:marvelfusion:5031756101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -1262,6 +896,7 @@
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
       "domain_keys": [
+        "energy",
         "plc_islands"
       ],
       "hashtags": [
@@ -1271,13 +906,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/marvelfusion/jobs/5031756101",
       "score": 97,
-      "chance_pct": 63,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : Automatisme industriel / PLC",
-        "✓ Europe (accès facile)"
+        "✓ CV : électrotechnique et schémas électriques",
+        "✓ Secteur énergétique innovant et international",
+        "⚠️ Exige une maîtrise approfondie d'EPLAN"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception et documentation de systèmes électriques et armoires de commande pour des expériences de fusion.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1316,14 +952,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/marvelfusion/jobs/5086938101",
       "score": 97,
-      "chance_pct": 28,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "✓ Europe (accès facile)",
-        "⚠️ Profil Mécanique/Fluides (hors CV)"
+        "✓ CV : commande moteur, variateurs et actionneurs",
+        "✓ Poste hands-on en phase avec les essais usine",
+        "⚠️ Expérience spécifique en milieu sous vide requise"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Intégration et mise en service de systèmes électromécaniques et d'asservissements moteurs pour le vide.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1362,14 +998,14 @@
       ],
       "url": "https://helsing.ai/jobs/4741219101?gh_jid=4741219101",
       "score": 96,
-      "chance_pct": 42,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Robotique / Mécatronique",
-        "✓ Europe (accès facile)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
+        "✓ CV : excellente maîtrise de la validation HIL/SIL",
+        "✓ Solides bases en modélisation et automatisation des tests",
+        "⚠️ Contexte de défense et intégration logicielle exigeante"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement d'environnements de test SiL/HiL et de validation pour des systèmes autonomes aériens.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1383,55 +1019,6 @@
       ],
       "warnings": [],
       "desc_chars": 9258,
-      "first_seen": "2026-12-19T15:19:50.240089+00:00"
-    },
-    {
-      "uid": "startups:gh:helsing:5035676101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "Systems Engineer V&V, Software & System Integration (Air Domain)",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://helsing.ai/jobs/5035676101?gh_jid=5035676101",
-      "score": 96,
-      "chance_pct": 42,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)",
-        "⚠️ Demande 4+ ans d'XP dans la fiche",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "hil",
-        "hardware-in-the-loop",
-        "sil",
-        "modelling",
-        "simulation",
-        "embedded"
-      ],
-      "warnings": [],
-      "desc_chars": 7816,
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
@@ -1459,14 +1046,14 @@
       ],
       "url": "https://helsing.ai/jobs/4995351101?gh_jid=4995351101",
       "score": 94,
-      "chance_pct": 45,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)",
-        "⚠️ Armement (hors cœur CV)"
+        "✓ CV : maîtrise de MATLAB/Simulink et environnements temps réel",
+        "✓ Compétences en modélisation multi-physique et systèmes embarqués",
+        "✓ Adéquation forte avec les standards de l'industrie aérospatiale"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Responsabilité technique du cycle de vie des systèmes de commande d'armement aéro_",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1507,13 +1094,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/proxima-fusion/a262be92-190d-4ec9-8464-6d24c19cf1d3",
       "score": 94,
-      "chance_pct": 92,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "✓ Europe (accès facile)"
+        "✓ CV : électronique de puissance et convertisseurs",
+        "⚠️ Demande une forte expérience en conception de PCB multicouches de puissance"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de circuits imprimés (PCBs) et d'électronique intégrée pour convertisseurs de puissance de fusion.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -1554,13 +1141,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/proxima-fusion/3d6717f6-c50b-45fb-8752-d9e8134d242f",
       "score": 94,
-      "chance_pct": 92,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance",
-        "✓ Europe (accès facile)"
+        "✓ CV : commande numérique, DSP, microcontrôleurs et théorie de la commande",
+        "✓ ✓ Domaine visé : FPGA / architectures embarquées"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de logiciels temps réel et architectures de contrôle embarquées pour convertisseurs et systèmes.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -1598,15 +1185,14 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000167370349",
       "score": 93,
-      "chance_pct": 66,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : Automatisme industriel / PLC",
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur",
-        "✓ Domaine visé : RF / radar / guerre électronique (à découvrir)"
+        "✓ CV : expérience pratique en essais, armoires et automates",
+        "✓ Maîtrise des schémas électriques et de la documentation technique",
+        "✓ Nationalité UE et éligibilité junior respectées"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de schémas électriques et mise en service de systèmes de contrôle-commande par API pour l'accélérateur.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -1621,50 +1207,6 @@
       "warnings": [],
       "desc_chars": 4977,
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:gh:rocketlab:7776990003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Rocket Lab)",
-      "title": "Avionics Systems Engineer - Electron",
-      "company": "Rocket Lab",
-      "company_tag": "Spatial (Nouvelle-Zélande)",
-      "location": "Auckland, NZ",
-      "zone": "🌏 Asie & Océanie",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Robotique",
-        "#Startup",
-        "#AsieOceanie"
-      ],
-      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7776990003",
-      "score": 92,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Robotique / Mécatronique"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "matlab",
-        "gnc",
-        "mechatronics",
-        "python",
-        "rf",
-        "space"
-      ],
-      "warnings": [],
-      "desc_chars": 7173,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:gh:isaraerospace:5072269101",
@@ -1689,13 +1231,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/isaraerospace/jobs/5072269101",
       "score": 92,
-      "chance_pct": 89,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ CV : C/C++, Python, Git et systèmes embarqués",
+        "✓ Solide adéquation avec le profil junior ingénieur",
+        "✓ Expérience Model-Based Design et validation HIL appréciée"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement et validation de logiciels embarqués critiques pour les sous-systèmes avioniques et de vol des lanceurs.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1710,51 +1253,6 @@
       "warnings": [],
       "desc_chars": 5119,
       "first_seen": "2026-12-18T16:27:53.819986+00:00"
-    },
-    {
-      "uid": "startups:arbeitnow:forward-deployed-robotics-engineer-hardware-software-customer-installations-munich-254856",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Arbeitnow (Job Board EU)",
-      "title": "Forward Deployed Robotics Engineer – Hardware, Software & Customer Installations (m/f/d)",
-      "company": "Batch Robotics GmbH",
-      "company_tag": "Job Board EU / DE",
-      "location": "Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling",
-        "robotics"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.arbeitnow.com/jobs/companies/batch-robotics-gmbh/forward-deployed-robotics-engineer-hardware-software-customer-installations-munich-254856",
-      "score": 88,
-      "chance_pct": 69,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D + Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Permanent employment (unbefristeter arbe",
-      "matched_keywords": [
-        "modeling",
-        "robotics",
-        "mechatronics",
-        "hardware",
-        "plcs",
-        "field service"
-      ],
-      "warnings": [],
-      "desc_chars": 5218,
-      "first_seen": "2026-12-24T15:01:18.628395+00:00"
     },
     {
       "uid": "startups:gh:agilerobotsse:4964849101",
@@ -1781,13 +1279,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964849101",
       "score": 88,
-      "chance_pct": 91,
+      "chance_pct": 80,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ CV : compétences validées en Python, automatisation et systèmes embarqués",
+        "✓ Parfait alignement avec le profil junior pour un poste de test et validation",
+        "✓ Citoyen UE pour l'implantation à Munich"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de circuits de test, automatisation en Python et validation de prototypes robotiques en laboratoire.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -1826,13 +1325,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/proxima-fusion/88c636c2-73d3-42d3-aca4-df5111acdbf6",
       "score": 87,
-      "chance_pct": 74,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique + Automatisme industriel / PLC",
-        "✓ Europe (accès facile)"
+        "✓ CV : contrôle-commande et automates",
+        "✓ Poste idéal pour un profil jeune ingénieur attiré par l'industrie de pointe européenne"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de systèmes de contrôle et programmation PLC (Beckhoff) pour les équipements de fabrication d'aimants de fusion.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -1871,13 +1370,14 @@
       ],
       "url": "https://www.adzuna.de/details/6011432820?utm_medium=api&utm_source=db9e6c86",
       "score": 86,
-      "chance_pct": 83,
+      "chance_pct": 88,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "✓ Europe (accès facile)"
+        "✓ CV : Expertise pointue en MATLAB/Simulink et Model-Based Design",
+        "✓ Parfait alignement avec les compétences en automatique et systèmes dynamiques",
+        "✓ Domaine des énergies renouvelables très proche du profil"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de modèles MATLAB/Simulink pour tester et valider les lois de commande d'éoliennes.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -1890,100 +1390,6 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-20T13:39:52.667183+00:00"
-    },
-    {
-      "uid": "startups:arbeitnow:forward-deployed-engineer-for-robotics-munich-bavaria-97857",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Arbeitnow (Job Board EU)",
-      "title": "Forward Deployed Engineer for Robotics (m/f/d)",
-      "company": "Agilerobotsse",
-      "company_tag": "Job Board EU / DE",
-      "location": "Munich, Bavaria",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.arbeitnow.com/jobs/companies/agilerobotsse/forward-deployed-engineer-for-robotics-munich-bavaria-97857",
-      "score": 86,
-      "chance_pct": 87,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "control theory",
-        "embedded",
-        "robotics",
-        "c++",
-        "python",
-        "aerospace"
-      ],
-      "warnings": [],
-      "desc_chars": 4742,
-      "first_seen": "2026-12-24T15:01:18.628395+00:00"
-    },
-    {
-      "uid": "startups:gh:agilerobotsse:4964789101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Agile Robots SE)",
-      "title": "Forward Deployed Engineer for Robotics (m/f/d)",
-      "company": "Agile Robots SE",
-      "company_tag": "Scale-up Robotique (Munich)",
-      "location": "Munich, Bavaria, Germany",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964789101",
-      "score": 86,
-      "chance_pct": 91,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "control theory",
-        "embedded",
-        "robotics",
-        "robotique",
-        "c++",
-        "python"
-      ],
-      "warnings": [],
-      "desc_chars": 4708,
-      "first_seen": "2026-12-23T15:05:18.204138+00:00"
     },
     {
       "uid": "startups:adzuna:es:5957969195",
@@ -2079,53 +1485,6 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:gh:agilerobotsse:5057377101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Agile Robots SE)",
-      "title": "Robotics Platform Software Engineer (m/f/d)",
-      "company": "Agile Robots SE",
-      "company_tag": "Scale-up Robotique (Munich)",
-      "location": "Munich, Bavaria, Germany",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/5057377101",
-      "score": 84,
-      "chance_pct": 91,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "hil",
-        "hardware-in-the-loop",
-        "simulation",
-        "embedded",
-        "robotics",
-        "robotique"
-      ],
-      "warnings": [],
-      "desc_chars": 5246,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:adzuna:ca:5998968593",
@@ -2360,13 +1719,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/isaraerospace/jobs/4587242101",
       "score": 80,
-      "chance_pct": 62,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : Automatisme industriel / PLC",
-        "✓ Europe (accès facile)"
+        "✓ CV : contrôle-commande et automates industriels",
+        "✓ Contexte spatial européen en Suède",
+        "⚠️ Exige 2+ ans d'expérience (légèrement au-dessus du profil)"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Maintenance, dépouillement et mise à niveau des systèmes de contrôle et automates d'un banc d'essai de fusée en Suède.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2405,13 +1765,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964785101",
       "score": 78,
-      "chance_pct": 84,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
+        "✓ CV : profil junior acceptant les jeunes diplômés",
+        "✓ Compétences : expérience ROS 2, Python, C++, Linux et Git",
+        "✓ Adéquation forte avec la validation et les essais sur systèmes réels"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de logiciels de test, scripts d'automatisation et outils d'intégration continue pour systèmes robotiques.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2492,13 +1853,14 @@
       ],
       "url": "https://www.adzuna.de/details/5878773900?utm_medium=api&utm_source=db9e6c86",
       "score": 76,
-      "chance_pct": 87,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ Compétences directes en électronique, contrôle moteur et interfaces capteurs",
+        "✓ Intérêt pour la robotique et les architectures embarquées",
+        "⚠️ Intégration logicielle demandant parfois ROS2 non présent sur le CV"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception des systèmes électriques et de commande moteur pour des plateformes robotiques.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -2564,6 +1926,7 @@
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🤖 Robotique, Drones & Mécatronique",
       "domain_keys": [
+        "plc_islands",
         "robotics"
       ],
       "hashtags": [
@@ -2573,13 +1936,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964873101",
       "score": 76,
-      "chance_pct": 58,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
+        "✓ CV : électrotechnique et essais industriels",
+        "✓ Profil terrain très proche des essais usine et de la mise en service",
+        "⚠️ Connaissance des normes de sécurité machines (EN 60204)"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Mise en œuvre, intégration et validation de systèmes électriques pour machines et cellules robotisées.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2620,13 +1984,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964805101",
       "score": 76,
-      "chance_pct": 91,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ CV : bon bagage en électronique de puissance et circuits analogiques/numériques",
+        "✓ Poste accessible avec 1 an d'expérience",
+        "⚠️ Exige la maîtrise du chinois et de l'anglais comme langues de travail"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Réalisation d'essais de sécurité produit et de compatibilité électromagnétique (CEM) en laboratoire pour la robotique.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -2640,98 +2005,6 @@
       ],
       "warnings": [],
       "desc_chars": 2879,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
-      "uid": "startups:ashby:flink:24c15600-6ad2-4283-ae84-2abfcdfdd4e0",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Flink Robotics)",
-      "title": "Hardware/Robotics Engineer",
-      "company": "Flink Robotics",
-      "company_tag": "Startup Robotique ETH Zurich",
-      "location": "Zürich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power",
-        "robotics"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://jobs.ashbyhq.com/flink/24c15600-6ad2-4283-ae84-2abfcdfdd4e0",
-      "score": 76,
-      "chance_pct": 82,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance + Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "power electronics",
-        "robotics",
-        "robotique",
-        "mechatronics",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 2653,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
-      "uid": "startups:ashby:flink:77afb4f9-92b4-4e00-a003-276074931972",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Flink Robotics)",
-      "title": "Electrical Engineer",
-      "company": "Flink Robotics",
-      "company_tag": "Startup Robotique ETH Zurich",
-      "location": "Zürich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "embedded",
-        "power",
-        "robotics"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://jobs.ashbyhq.com/flink/77afb4f9-92b4-4e00-a003-276074931972",
-      "score": 76,
-      "chance_pct": 91,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "power electronics",
-        "embedded",
-        "robotics",
-        "robotique",
-        "mechatronics",
-        "aerospace"
-      ],
-      "warnings": [],
-      "desc_chars": 2914,
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
@@ -2759,13 +2032,14 @@
       ],
       "url": "https://www.adzuna.ch/details/5991920934?utm_medium=api&utm_source=db9e6c86",
       "score": 75,
-      "chance_pct": 87,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ CV : forte adéquation avec la commande moteur et l'embarqué",
+        "✓ Localisation en Suisse (citoyen UE accepté)",
+        "⚠️ Poste exigeant une forte polyvalence en robotique mobile"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de firmware pour le contrôle de moteurs de robots mobiles avancés.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -2803,13 +2077,14 @@
       ],
       "url": "https://www.adzuna.ch/details/5990914175?utm_medium=api&utm_source=db9e6c86",
       "score": 75,
-      "chance_pct": 87,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ CV : adéquation parfaite avec la commande moteur et l'embarqué",
+        "✓ Écosystème robotique et dynamique très stimulant",
+        "⚠️ Localisation en Suisse nécessitant l'adhésion au bassin local"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de firmware pour le contrôle de moteurs au sein d'une startup robotique.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -2846,15 +2121,14 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000165992699",
       "score": 74,
-      "chance_pct": 89,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
+        "✓ Domaine visé : FPGA / VHDL / RTL",
+        "✓ Compétence : Python et tests de bancs matériels",
+        "⚠️ Tranche d'expérience demandée (2-6 ans) légèrement supérieure mais position junior jouable"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Mise à niveau et test des modules HDL (VHDL) et des conceptions FPGA pour le système de mesure magnétique du CERN.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -2869,51 +2143,6 @@
       "warnings": [],
       "desc_chars": 4729,
       "first_seen": "2026-12-18T16:19:33.411827+00:00"
-    },
-    {
-      "uid": "startups:gh:auterion:8781495002",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Auterion)",
-      "title": "Hardware Engineer",
-      "company": "Auterion",
-      "company_tag": "Scale-up Drones / Flight Control (Zurich)",
-      "location": "Munich, Germany",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://auterion.com/company/careers-open-position/8781495002?gh_jid=8781495002",
-      "score": 74,
-      "chance_pct": 88,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "flight control",
-        "firmware",
-        "c++",
-        "c/c++",
-        "python",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 4384,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:adzuna:es:5972383711",
@@ -3024,14 +2253,14 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/247728",
       "score": 72,
-      "chance_pct": 95,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : électronique de puissance et mobilité électrique en parfaite adéquation",
+        "✓ Localisation idéale (Europe, Espagne) pour un VIE",
+        "✓ Maîtrise des bus CAN, contrôleurs moteurs et architectures électriques"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement, prototypage et amélioration continue des sous-systèmes électriques de véhicules partagés à Barcelone.",
+      "ai_verified": true,
       "compensation": "2 689 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 12 mois",
@@ -3067,14 +2296,14 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/244629",
       "score": 71,
-      "chance_pct": 71,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : Automatisme industriel / PLC",
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : compétences directes en automates et essais usine (FAT)",
+        "✓ Éligible au dispositif VIE et profil junior recherché",
+        "✓ Double dimension technique et gestion de projet"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Poste de VIE en automatismes et contrôle-commande industriel incluant programmation d'API, SCADA et essais FAT/SAT.",
+      "ai_verified": true,
       "compensation": "1 743 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 12 mois",
@@ -3113,13 +2342,14 @@
       ],
       "url": "https://jobs.ashbyhq.com/flink/4cc7f9eb-d49e-44a4-941f-e28da95d4a4f",
       "score": 71,
-      "chance_pct": 84,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
+        "✓ CV : commande et lois de contrôle",
+        "✓ Maîtrise de C++ et Linux",
+        "⚠️ Exige une solide expérience en contrôle optimal"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception et réglage d'algorithmes de contrôle de mouvement et d'interaction pour bras robotisés en C++ sous Linux.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -3145,7 +2375,8 @@
       "zone": "🌍 Afrique, Moyen-Orient & Autres",
       "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
       "domain_keys": [
-        "energy"
+        "energy",
+        "plc_islands"
       ],
       "hashtags": [
         "#EnergieBESS",
@@ -3154,14 +2385,14 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/248658",
       "score": 70,
-      "chance_pct": 69,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Énergie / PEMFC / BESS",
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : bagage en électrotechnique et systèmes de stockage d'énergie",
+        "✓ Opportunité internationale attractive en VIE",
+        "⚠️ Davantage orienté gestion de chantier, chiffrage et relation client que conception R&D"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Gestion d'affaires en électricité CFO/CFA, infrastructures énergétiques et stockage batteries (BESS) à Casablanca.",
+      "ai_verified": true,
       "compensation": "1 963 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 12 mois",
@@ -3197,13 +2428,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/the-exploration-company/0c733a1f-ea25-4a0f-be39-d69dfc72c9a3",
       "score": 70,
-      "chance_pct": 87,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "✓ Europe (accès facile)"
+        "✓ CV : compétences en modélisation multi-physique et rigueur méthodologique",
+        "✓ Rôle junior acceptant les bases académiques et le scripting Python"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Mise en œuvre de l'ingénierie système basée sur les modèles (MBSE) pour des missions spatiales en orbite.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -3217,52 +2448,6 @@
       "warnings": [],
       "desc_chars": 4489,
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:gh:helsing:4972255101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "Simulation Engineer - Space",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Munich - Berlin",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://helsing.ai/jobs/4972255101?gh_jid=4972255101",
-      "score": 70,
-      "chance_pct": 42,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Modélisation R&D",
-        "✓ Europe (accès facile)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "hardware-in-the-loop",
-        "modelling",
-        "simulation",
-        "c++",
-        "python",
-        "rust"
-      ],
-      "warnings": [],
-      "desc_chars": 6304,
-      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:ashby:inbolt.com:3b0b6b21-5d07-428d-ae00-251d8bae5036",
@@ -3288,13 +2473,14 @@
       ],
       "url": "https://jobs.ashbyhq.com/inbolt.com/3b0b6b21-5d07-428d-ae00-251d8bae5036",
       "score": 70,
-      "chance_pct": 73,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : Modélisation R&D + Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
+        "✓ CV : essais et mise en service sur site (FAT/SAT)",
+        "✓ Expérience en programmation d'automates et robots",
+        "✓ Localisation à Paris avec déplacements européens"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Déploiement sur site, configuration et mise en service de systèmes de vision 3D pour robots industriels en Europe.",
+      "ai_verified": true,
       "compensation": "",
       "remote": true,
       "duration_or_contract": "FullTime",
@@ -3352,46 +2538,6 @@
       "first_seen": "2026-12-25T15:02:03.043236+00:00"
     },
     {
-      "uid": "startups:gh:helsing:4924433101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "Electronics Engineer",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "London; Oxford",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
-      "hashtags": [
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://helsing.ai/jobs/4924433101?gh_jid=4924433101",
-      "score": 68,
-      "chance_pct": 12,
-      "fit_reasons": [
-        "~ Visa UK requis (Skilled Worker)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "ltspice",
-        "simulation",
-        "rf",
-        "power systems",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 6809,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
       "uid": "startups:gh:helsing:4972029101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -3402,20 +2548,23 @@
       "location": "Munich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "power"
+      ],
       "hashtags": [
         "#Startup",
         "#Europe"
       ],
       "url": "https://helsing.ai/jobs/4972029101?gh_jid=4972029101",
       "score": 68,
-      "chance_pct": 17,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ Europe (accès facile)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
+        "✓ CV : électronique de puissance et convertisseurs",
+        "✓ Citoyen UE pour secteur défense en Europe",
+        "⚠️ Demande une expérience confirmée en conception de PCB"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de cartes électroniques, d'architectures de puissance et de systèmes embarqués pour des plateformes de défense.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -3454,13 +2603,14 @@
       ],
       "url": "https://www.adzuna.ch/details/5987217090?utm_medium=api&utm_source=db9e6c86",
       "score": 66,
-      "chance_pct": 81,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ CV : solides bases en modulation et conversion d'énergie",
+        "✓ Rôle d'ingénieur système complet sur des produits de puissance",
+        "⚠️ Profil plutôt orienté ingénieur confirmé selon le périmètre"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Gestion de fonctions de puissance de l'exigence au test, modulation et architecture système.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -3496,13 +2646,14 @@
       ],
       "url": "https://www.adzuna.ch/details/6018688558?utm_medium=api&utm_source=db9e6c86",
       "score": 66,
-      "chance_pct": 81,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ CV : maîtrise de la simulation et de l'électronique de puissance",
+        "✓ Interface transverse entre matériel, logiciel et test",
+        "⚠️ Rôle système exigeant une vision globale de l'architecture"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement et simulation de fonctions de puissance, modulation et vérification système.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -3514,46 +2665,6 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-24T15:01:18.628395+00:00"
-    },
-    {
-      "uid": "startups:adzuna:gb:5980924825",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
-      "title": "Power Electronics & Motor Drives Engineer – PhD/Postdoctoral Programme",
-      "company": "Ampere Recruitment",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Grangetown, Cardiff (GB)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.adzuna.co.uk/jobs/details/5980924825?utm_medium=api&utm_source=db9e6c86",
-      "score": 66,
-      "chance_pct": 70,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Élec. de puissance"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "motor control",
-        "power electronics"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
       "uid": "startups:ashby:the-exploration-company:a6f7e9a8-3ce1-4e49-8547-2c047ec83d4f",
@@ -3568,7 +2679,8 @@
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "embedded"
+        "embedded",
+        "power"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
@@ -3578,13 +2690,14 @@
       ],
       "url": "https://jobs.ashbyhq.com/the-exploration-company/a6f7e9a8-3ce1-4e49-8547-2c047ec83d4f",
       "score": 66,
-      "chance_pct": 87,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ CV : compétences solides en validation HIL, MATLAB/Simulink et électronique de puissance",
+        "✓ Écosystème spatial européen recherché avec un excellent profil junior",
+        "✓ Proche de l'électronique et des bancs de test matériels"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception et maintenance des bancs de test électriques et environnements HIL pour sous-systèmes spatiaux.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -3599,43 +2712,6 @@
       "warnings": [],
       "desc_chars": 6452,
       "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "vie:249797",
-      "track": "vie",
-      "track_label": "🌍 V.I.E",
-      "source": "Business France",
-      "title": "Ingénieur Performance Industrielle (H/F)",
-      "company": "FLEURY MICHON",
-      "company_tag": "PME / Scale-up (189p)",
-      "location": "RIGAUD -QC, CANADA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
-      "hashtags": [
-        "#VIE",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://mon-vie-via.businessfrance.fr/offres/249797",
-      "score": 66,
-      "chance_pct": 54,
-      "fit_reasons": [
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "2 649 €/mois",
-      "remote": false,
-      "duration_or_contract": "V.I.E 24 mois",
-      "matched_keywords": [
-        "r&d",
-        "mise en service",
-        "performance industrielle"
-      ],
-      "warnings": [],
-      "desc_chars": 3580,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
       "uid": "startups:adzuna:es:5960857971",
@@ -3678,50 +2754,6 @@
       "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
-      "uid": "startups:gh:rocketlab:8231423003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Rocket Lab)",
-      "title": "Propulsion and Fluids Test Engineer",
-      "company": "Rocket Lab",
-      "company_tag": "Spatial (Nouvelle-Zélande)",
-      "location": "Auckland, NZ",
-      "zone": "🌏 Asie & Océanie",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling",
-        "robotics"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#Robotique",
-        "#Startup",
-        "#AsieOceanie"
-      ],
-      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8231423003",
-      "score": 64,
-      "chance_pct": 52,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D + Robotique / Mécatronique"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "modelling",
-        "mechatronics",
-        "python",
-        "space",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 6939,
-      "first_seen": "2026-12-24T15:01:18.628395+00:00"
-    },
-    {
       "uid": "eu:cern:744000166318389",
       "track": "eu",
       "track_label": "🇪🇺 Europe & Recherche",
@@ -3734,7 +2766,8 @@
       "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
         "embedded",
-        "eu"
+        "eu",
+        "power"
       ],
       "hashtags": [
         "#Embarque",
@@ -3743,14 +2776,14 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000166318389",
       "score": 64,
-      "chance_pct": 64,
+      "chance_pct": 80,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : électrotechnique et électronique de puissance",
+        "✓ Éligibilité : citoyen UE avec expérience junior compatible",
+        "⚠️ Expérience spécifique sur les détecteurs (MAPS/SiPM) absente mais profil adaptable"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception et test de l'architecture d'alimentation et de lecture pour les futurs détecteurs du collisionneur du CERN.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -3788,13 +2821,14 @@
       ],
       "url": "https://www.adzuna.de/details/5991388588?utm_medium=api&utm_source=db9e6c86",
       "score": 64,
-      "chance_pct": 83,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ CV : compétences en commande moteur et test matériel",
+        "✓ Contexte international et dynamique en Allemagne",
+        "⚠️ Poste axé sur les tests et bancs d'essai matériels"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Définition et exécution des tests logiciels et firmware pour des mains robotiques sur bancs d'essai.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -3806,52 +2840,6 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:gh:helsing:4902679101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "Systems Engineer (EW)",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://helsing.ai/jobs/4902679101?gh_jid=4902679101",
-      "score": 64,
-      "chance_pct": 42,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Embarqué / C++",
-        "✓ Europe (accès facile)",
-        "✓ Domaine visé : RF / radar / guerre électronique (à découvrir)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "sil",
-        "embedded",
-        "electronic warfare",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 6899,
-      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:gh:agilerobotsse:4976243101",
@@ -3876,13 +2864,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4976243101",
       "score": 64,
-      "chance_pct": 73,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
+        "✓ CV : compétences en C++/Python, analyse de données et systèmes automatisés",
+        "✓ Profil junior idéal pour la validation et l'instrumentation de bancs de test",
+        "⚠️ Exige la maîtrise du chinois et de l'anglais au quotidien"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de solutions logicielles et de bancs de test pour la caractérisation de systèmes mécatroniques complexes.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -3897,218 +2886,6 @@
       "warnings": [],
       "desc_chars": 3030,
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
-    },
-    {
-      "uid": "startups:gh:isaraerospace:4950964101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Isar Aerospace)",
-      "title": "Mechanical Ground Systems Engineer (f/m/d)",
-      "company": "Isar Aerospace",
-      "company_tag": "Scale-up Spatial EU (Munich)",
-      "location": "Parsdorf, Bavaria, Germany",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
-      "domain_keys": [
-        "robotics"
-      ],
-      "hashtags": [
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://job-boards.eu.greenhouse.io/isaraerospace/jobs/4950964101",
-      "score": 64,
-      "chance_pct": 19,
-      "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique",
-        "✓ Europe (accès facile)",
-        "⚠️ Profil Mécanique/Fluides (hors CV)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "r&d",
-        "actuation",
-        "space",
-        "aerospace",
-        "hardware",
-        "commissioning"
-      ],
-      "warnings": [],
-      "desc_chars": 6193,
-      "first_seen": "2026-12-22T15:15:02.049223+00:00"
-    },
-    {
-      "uid": "startups:adzuna:ch:5886850336",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (CH)",
-      "title": "Scientist in AI-Driven Power Electronics (f/m/d)",
-      "company": "Hitachi",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Schweiz (CH)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "modeling",
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe",
-        "#Teletravail"
-      ],
-      "url": "https://www.adzuna.ch/details/5886850336?utm_medium=api&utm_source=db9e6c86",
-      "score": 64,
-      "chance_pct": 80,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance + Modélisation R&D",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "power electronics",
-        "research scientist"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:ashby:sereact:a8755452-ace3-4d71-bdf1-4659feb43496",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Sereact)",
-      "title": "Robotics Deployment Engineer (m/f/d)",
-      "company": "Sereact",
-      "company_tag": "Startup Robotique (Stuttgart/Zurich)",
-      "location": "Stuttgart Schockenriedstr. 17",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
-      "domain_keys": [
-        "robotics"
-      ],
-      "hashtags": [
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://jobs.ashbyhq.com/sereact/a8755452-ace3-4d71-bdf1-4659feb43496",
-      "score": 64,
-      "chance_pct": 57,
-      "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "robotics",
-        "robotique",
-        "c++",
-        "python",
-        "hardware",
-        "commissioning"
-      ],
-      "warnings": [],
-      "desc_chars": 3162,
-      "first_seen": "2026-12-22T15:15:02.049223+00:00"
-    },
-    {
-      "uid": "startups:adzuna:gb:5978501978",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
-      "title": "Power Electronics Engineer",
-      "company": "Lynx Recruitment Limited",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Didcot, Oxfordshire (GB)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "embedded",
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.co.uk/jobs/details/5978501978?utm_medium=api&utm_source=db9e6c86",
-      "score": 63,
-      "chance_pct": 81,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics",
-        "simulation",
-        "pcb"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "vie:250028",
-      "track": "vie",
-      "track_label": "🌍 V.I.E",
-      "source": "Business France",
-      "title": "Connectivity Operations & Continuous Improvement Project Coordinator (H/F)",
-      "company": "FONROCHE LIGHTING",
-      "company_tag": "PME / Scale-up (129p)",
-      "location": "FORT WORTH -TX-, ETATS-UNIS",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#VIE",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://mon-vie-via.businessfrance.fr/offres/250028",
-      "score": 62,
-      "chance_pct": 70,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "3 814 €/mois",
-      "remote": false,
-      "duration_or_contract": "V.I.E 24 mois",
-      "matched_keywords": [
-        "r&d",
-        "systemes embarques",
-        "firmware"
-      ],
-      "warnings": [],
-      "desc_chars": 4452,
-      "first_seen": "2026-12-23T15:05:18.204138+00:00"
     },
     {
       "uid": "eu:cern:744000167126479",
@@ -4132,15 +2909,14 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000167126479",
       "score": 60,
-      "chance_pct": 74,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur",
-        "✓ Domaine visé : RF / radar / guerre électronique (à découvrir)"
+        "✓ CV : bases solides en électronique de puissance",
+        "✓ Maîtrise de Python et des mesures en laboratoire",
+        "✓ ✓ Domaine visé : RF et hyperfréquences"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Opération, test et conception de sources de puissance RF et de composants pour le futur injecteur FCC-ee.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -4218,13 +2994,14 @@
       ],
       "url": "https://www.adzuna.ch/details/6000058581?utm_medium=api&utm_source=db9e6c86",
       "score": 59,
-      "chance_pct": 45,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance + Embarqué / C++",
-        "⚠️ Visa US (H-1B difficile junior)"
+        "✓ CV : compétences en électronique de puissance et systèmes embarqués",
+        "✓ Entreprise innovante dans le domaine spatial en Suisse",
+        "⚠️ Domaine spatial exigeant de la rigueur sur le cycle de test"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de sous-systèmes électriques et de conversion de puissance pour missions spatiales.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -4261,12 +3038,14 @@
       ],
       "url": "https://jobs.ashbyhq.com/wayve/f4e9b0b3-f7c2-42d7-a9ed-67548a5b8073",
       "score": 58,
-      "chance_pct": 57,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique"
+        "✓ Compétences en C/C++ et systèmes embarqués",
+        "✓ Appétence forte pour la mobilité électrique et l'autonomie",
+        "⚠️ Localisation en Israël / contexte international exigeant"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception logicielle C++ embarqué et middleware pour systèmes de conduite autonome sur plateformes automobiles.",
+      "ai_verified": true,
       "compensation": "",
       "remote": true,
       "duration_or_contract": "FullTime",
@@ -4322,43 +3101,6 @@
       "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
-      "uid": "vie:247526",
-      "track": "vie",
-      "track_label": "🌍 V.I.E",
-      "source": "Business France",
-      "title": "Chef de projet Industriel & Excellence opérationnelle (H/F)",
-      "company": "FLEURY MICHON",
-      "company_tag": "PME / Scale-up (189p)",
-      "location": "RIGAUD -QC, CANADA",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
-      "hashtags": [
-        "#VIE",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://mon-vie-via.businessfrance.fr/offres/247526",
-      "score": 58,
-      "chance_pct": 54,
-      "fit_reasons": [
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "2 649 €/mois",
-      "remote": false,
-      "duration_or_contract": "V.I.E 24 mois",
-      "matched_keywords": [
-        "r&d",
-        "mise en service",
-        "performance industrielle"
-      ],
-      "warnings": [],
-      "desc_chars": 2043,
-      "first_seen": "2026-12-22T15:15:02.049223+00:00"
-    },
-    {
       "uid": "vie:247439",
       "track": "vie",
       "track_label": "🌍 V.I.E",
@@ -4371,7 +3113,8 @@
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
         "energy",
-        "modeling"
+        "modeling",
+        "plc_islands"
       ],
       "hashtags": [
         "#ModelisationRD",
@@ -4381,14 +3124,14 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/247439",
       "score": 58,
-      "chance_pct": 83,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : Modélisation R&D + Énergie / PEMFC / BESS",
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : profil ingénieur électricien rigoureux pour du suivi technique sur site",
+        "✓ Belle opportunité de VIE industriel grand format en Asie",
+        "⚠️ Davantage orienté conseil technique et chantier que R&D pure"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Assistance technique et contrôle de construction de cuves de GNL sur les chantiers navaux en Chine.",
+      "ai_verified": true,
       "compensation": "3 004 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 24 mois",
@@ -4399,89 +3142,6 @@
       ],
       "warnings": [],
       "desc_chars": 6005,
-      "first_seen": "2026-12-22T15:15:02.049223+00:00"
-    },
-    {
-      "uid": "startups:gh:rocketlab:7989768003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Rocket Lab)",
-      "title": "Systems Engineer - Mechanical",
-      "company": "Rocket Lab",
-      "company_tag": "Spatial (Nouvelle-Zélande)",
-      "location": "Auckland, NZ",
-      "zone": "🌏 Asie & Océanie",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Startup",
-        "#AsieOceanie"
-      ],
-      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7989768003",
-      "score": 57,
-      "chance_pct": 51,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "gnc",
-        "space",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 7549,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
-      "uid": "eu:cern:744000168488119",
-      "track": "eu",
-      "track_label": "🇪🇺 Europe & Recherche",
-      "source": "CERN",
-      "title": "RICH Detector Physicist (EP-LCB-DP-2026-197-GRAP)",
-      "company": "CERN",
-      "company_tag": "Recherche Internationale (Entry Level)",
-      "location": "Geneva, ch",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "eu"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#EuropeUE",
-        "#Europe"
-      ],
-      "url": "https://jobs.smartrecruiters.com/CERN/744000168488119",
-      "score": 57,
-      "chance_pct": 64,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Full-time",
-      "matched_keywords": [
-        "firmware",
-        "c++",
-        "python",
-        "commissioning"
-      ],
-      "warnings": [],
-      "desc_chars": 4720,
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
@@ -4534,20 +3194,23 @@
       "location": "EAST HANOVER - NJ-, ETATS-UNIS",
       "zone": "🌎 Amérique du Nord",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "plc_islands"
+      ],
       "hashtags": [
         "#VIE",
         "#AmeriqueDuNord"
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249363",
       "score": 54,
-      "chance_pct": 54,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : solide expérience en essais usine FAT et contrôle-commande",
+        "✓ VIE aux États-Unis ouvert aux profils juniors",
+        "⚠️ Poste axé maintenance pure et gestion GMAO plutôt que R&D"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Mise en service et maintenance d'équipements industriels et d'automatismes sur un site de production aux États-Unis.",
+      "ai_verified": true,
       "compensation": "4 269 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 18 mois",
@@ -4580,14 +3243,14 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249367",
       "score": 54,
-      "chance_pct": 70,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Automatisme industriel / PLC",
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ Compétences en contrôle-commande et automates industriels",
+        "✓ Citoyen UE pour ce VIE/poste en Belgique",
+        "⚠️ Demande d'expérience sur architectures automates (Siemens/Rockwell)"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de projets d'automatisation, programmation d'automates, supervision et mise en service chez les clients.",
+      "ai_verified": true,
       "compensation": "2 979 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 24 mois",
@@ -4611,19 +3274,22 @@
       "location": "Munich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "power"
+      ],
       "hashtags": [
         "#Startup",
         "#Europe"
       ],
       "url": "https://jobs.ashbyhq.com/the-exploration-company/5560b779-1857-4cb2-a588-8494f75b819e",
       "score": 54,
-      "chance_pct": 45,
+      "chance_pct": 80,
       "fit_reasons": [
-        "✓ Europe (accès facile)"
+        "✓ CV : solide bagage en essais, câblage et mise en service matérielle",
+        "✓ Adéquation parfaite avec le profil junior attiré par le secteur spatial européen"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Support à la conception électrique, aux équipements de test et aux procédures de validation fonctionnelle de véhicules spatiaux.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -4659,13 +3325,14 @@
       ],
       "url": "https://www.adzuna.de/details/5727342587?utm_medium=api&utm_source=db9e6c86",
       "score": 53,
-      "chance_pct": 65,
+      "chance_pct": 80,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance",
-        "✓ Europe (accès facile)"
+        "✓ Excellent alignement avec la commande moteur et l'électronique de puissance",
+        "✓ Utilisation de la simulation et du dimensionnement topologique",
+        "⚠️ Maîtrise de l'allemand parfois exigée pour les échanges locaux"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement d'onduleurs et de convertisseurs pour des chaînes de traction électrique.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -4676,89 +3343,6 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-20T13:39:52.667183+00:00"
-    },
-    {
-      "uid": "startups:gh:rocketlab:8231419003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Rocket Lab)",
-      "title": "Propulsion Mechatronics Engineer",
-      "company": "Rocket Lab",
-      "company_tag": "Spatial (Nouvelle-Zélande)",
-      "location": "Auckland, NZ",
-      "zone": "🌏 Asie & Océanie",
-      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
-      "domain_keys": [
-        "robotics"
-      ],
-      "hashtags": [
-        "#Robotique",
-        "#Startup",
-        "#AsieOceanie"
-      ],
-      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8231419003",
-      "score": 52,
-      "chance_pct": 37,
-      "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "mechatronics",
-        "c++",
-        "c/c++",
-        "python",
-        "space",
-        "aerospace"
-      ],
-      "warnings": [],
-      "desc_chars": 7056,
-      "first_seen": "2026-12-24T15:01:18.628395+00:00"
-    },
-    {
-      "uid": "startups:gh:rocketlab:8007422003",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Rocket Lab)",
-      "title": "Systems Engineer – Configuration and Change Management",
-      "company": "Rocket Lab",
-      "company_tag": "Spatial (Nouvelle-Zélande)",
-      "location": "Auckland, NZ",
-      "zone": "🌏 Asie & Océanie",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Startup",
-        "#AsieOceanie"
-      ],
-      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8007422003",
-      "score": 52,
-      "chance_pct": 41,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "embedded",
-        "python",
-        "space",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 7595,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:arbeitnow:iot-embedded-systems-engineer-bern-154802",
@@ -4781,13 +3365,14 @@
       ],
       "url": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/iot-embedded-systems-engineer-bern-154802",
       "score": 52,
-      "chance_pct": 57,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ Europe (accès facile)"
+        "✓ CV : C/C++, microcontrôleurs et électronique",
+        "⚠️ Exige plusieurs années d'expérience et notions d'allemand",
+        "✓ Localisation en Suisse (UE/AELE)"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de systèmes IoT embarqués, architecture logicielle et intégration firmware sur microcontrôleurs.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Experienced, fulltime permanent",
@@ -4802,51 +3387,6 @@
       "warnings": [],
       "desc_chars": 2753,
       "first_seen": "2026-12-23T15:05:18.204138+00:00"
-    },
-    {
-      "uid": "startups:wttj:bf4feee5-4c02-4504-a026-ccc310551464",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Welcome to the Jungle",
-      "title": "Robotics Control Engineer — Whole-Body Control & Teleoperation",
-      "company": "Humanoid",
-      "company_tag": "Startup / PME (250p)",
-      "location": "Cambridge (GB)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling",
-        "robotics"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/humanoid-1/jobs/robotics-control-engineer-whole-body-control-teleoperation_cambridge_br64sfgi",
-      "score": 52,
-      "chance_pct": 72,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D + Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "modelling",
-        "robotics",
-        "ros2",
-        "c++",
-        "python",
-        "space"
-      ],
-      "warnings": [],
-      "desc_chars": 6626,
-      "first_seen": "2026-12-24T15:01:18.628395+00:00"
     },
     {
       "uid": "startups:adzuna:es:5660799444",
@@ -4907,16 +3447,16 @@
         "#Startup",
         "#Europe"
       ],
-      "url": "https://www.adzuna.de/land/ad/5990009753?se=5v65FnQA8hG2b-p5ZLn6Ew&utm_medium=api&utm_source=db9e6c86&v=5A42777CCCDAFACE7A1498339D77AF72F1FFA0CB",
+      "url": "https://www.adzuna.de/land/ad/5990009753?se=RMGO6TcB8hG9T98GgRMdPQ&utm_medium=api&utm_source=db9e6c86&v=5A42777CCCDAFACE7A1498339D77AF72F1FFA0CB",
       "score": 52,
-      "chance_pct": 57,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ Europe (accès facile)",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
+        "✓ Domaine visé : FPGA / VHDL / temps réel",
+        "✓ CV : Solide bagage en génie électrique et simulation numérique",
+        "⚠️ Poste exigeant une double compétence FPGA et simulation complexe"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement matériel et logiciel FPGA / HPC pour la simulation temps réel de réseaux électriques.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -4928,6 +3468,49 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-20T13:39:52.667183+00:00"
+    },
+    {
+      "uid": "startups:arbeitnow:softwareentwickler-embedded-systems-dresden-76154",
+      "track": "startups",
+      "track_label": "🚀 Startup Tech",
+      "source": "Arbeitnow (Job Board EU)",
+      "title": "Softwareentwickler Embedded Systems (m/w/d)",
+      "company": "MY Humancapital GmbH",
+      "company_tag": "Job Board EU / DE",
+      "location": "Dresden",
+      "zone": "🇪🇺 Europe & Institutions",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#Startup",
+        "#Europe"
+      ],
+      "url": "https://www.arbeitnow.com/jobs/companies/my-humancapital-gmbh/softwareentwickler-embedded-systems-dresden-76154",
+      "score": 52,
+      "chance_pct": 80,
+      "fit_reasons": [
+        "✓ CV : Maîtrise de C/C++, Python et bases en systèmes embarqués",
+        "✓ Nationalité UE : Éligible sans contrainte pour l'Allemagne",
+        "⚠️ Manque d'expérience professionnelle confirmée (poste ouvert aux juniors)"
+      ],
+      "summary_fr": "Développement de logiciels embarqués et d'architectures systèmes distribuées en C/C++ et Python.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Unbefristeter arbeitsvertrag, berufserfa",
+      "matched_keywords": [
+        "embedded",
+        "c++",
+        "c/c++",
+        "python",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 2069,
+      "first_seen": "2026-12-26T14:25:34.087990+00:00"
     },
     {
       "uid": "startups:arbeitnow:runtime-systems-engineer-dresden-398390",
@@ -4952,13 +3535,13 @@
       ],
       "url": "https://www.arbeitnow.com/jobs/companies/smarobix/runtime-systems-engineer-dresden-398390",
       "score": 52,
-      "chance_pct": 69,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
+        "✓ CV : Solides bases en C/C++, Linux et systèmes temps réel",
+        "⚠️ Exige une expérience professionnelle significative en ROS2/DDS"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Ingénierie des systèmes temps réel, instrumentation et analyse de performance pour la robotique.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Permanent employment (unbefristeter arbe",
@@ -4998,13 +3581,14 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000168171739",
       "score": 52,
-      "chance_pct": 74,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Modélisation R&D",
-        "✓ État membre UE / Recherche (0 visa)"
+        "✓ Domaine visé : Forte motivation pour bifurquer vers le FPGA / VHDL / RTL",
+        "✓ CV : Solides bases en traitement du signal et électronique numérique",
+        "⚠️ Contexte : Poste exigeant une expérience significative en design FPGA"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement et test de firmwares FPGA critiques pour l'instrumentation de faisceau et la protection du LHC.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Contract",
@@ -5042,15 +3626,14 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000166900869",
       "score": 52,
-      "chance_pct": 64,
+      "chance_pct": 80,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
+        "✓ Nationalité UE et éligibilité au programme junior",
+        "✓ Bases de programmation en C, Python et contrôle de version Git",
+        "✓ ✓ Domaine visé : FPGA et conception VHDL/RTL"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de modules HDL sur FPGA (VHDL) et de logiciels embarqués pour les systèmes de synchronisation.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -5086,14 +3669,14 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000166320039",
       "score": 52,
-      "chance_pct": 48,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur",
-        "✓ Domaine visé : RF / radar / guerre électronique (à découvrir)"
+        "✓ CV : compétences en électromagnétisme et programmation Python",
+        "✓ Cadre idéal pour un jeune diplômé en R&D internationale",
+        "✓ ✓ Domaine visé : RF et hyperfréquences"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Simulation électromagnétique et R&D sur les sources de puissance RF à haute efficacité pour le FCC-ee.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -5109,50 +3692,6 @@
       "first_seen": "2026-12-18T16:19:33.411827+00:00"
     },
     {
-      "uid": "eu:cern:744000166308589",
-      "track": "eu",
-      "track_label": "🇪🇺 Europe & Recherche",
-      "source": "CERN",
-      "title": "Applied Physicist for Vacuum Simulations (TE-VSC-VSM-2026-189-GRAP)",
-      "company": "CERN",
-      "company_tag": "Recherche Internationale (Entry Level)",
-      "location": "Geneva, ch",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "eu",
-        "modeling"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#EuropeUE",
-        "#Europe"
-      ],
-      "url": "https://jobs.smartrecruiters.com/CERN/744000166308589",
-      "score": 52,
-      "chance_pct": 63,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D",
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Full-time",
-      "matched_keywords": [
-        "modelling",
-        "simulation",
-        "c++",
-        "python",
-        "rust"
-      ],
-      "warnings": [],
-      "desc_chars": 5598,
-      "first_seen": "2026-12-18T16:19:33.411827+00:00"
-    },
-    {
       "uid": "eu:cern:744000164960189",
       "track": "eu",
       "track_label": "🇪🇺 Europe & Recherche",
@@ -5164,6 +3703,7 @@
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
+        "energy",
         "eu",
         "modeling"
       ],
@@ -5174,14 +3714,13 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000164960189",
       "score": 52,
-      "chance_pct": 63,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Modélisation R&D",
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : bases solides en électrotechnique et réseaux électriques",
+        "⚠️ Forte orientation gestion de chantier / câblage plutôt que conception R&D pure"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Gestion de projets et études techniques pour l'installation et le dimensionnement de câbles de puissance et de signal.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -5218,14 +3757,13 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000164011029",
       "score": 52,
-      "chance_pct": 59,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
+        "✓ Domaine visé : FPGA / VHDL et traitement numérique",
+        "⚠️ Demande une expérience confirmée en acquisition et traitement de données"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de systèmes de déclenchement et d'acquisition de données en temps réel combinant FPGA, accélérateur et IA.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Contract",
@@ -5240,45 +3778,6 @@
       "warnings": [],
       "desc_chars": 8049,
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
-    },
-    {
-      "uid": "startups:personio:ienai-space-personio.jobs.personio.com:2702868",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Personio (IENAI SPACE)",
-      "title": "Fluidic Systems Engineer",
-      "company": "IENAI SPACE",
-      "company_tag": "Startup Propulsion Électrique (Madrid)",
-      "location": "Leganés",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://ienai-space-personio.jobs.personio.com/job/2702868",
-      "score": 52,
-      "chance_pct": 53,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "power electronics",
-        "space",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 4644,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:wttj:e52a8557-05b0-456a-8b7b-0985ae5e2e60",
@@ -5301,15 +3800,14 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/lodestar/jobs/avionics-hardware-engineer_london_4t2pxe63",
       "score": 52,
-      "chance_pct": 23,
+      "chance_pct": 55,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "~ Visa UK requis (Skilled Worker)",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)",
-        "⚠️ Exige Hardware/PCB pur (hors CV)"
+        "✓ CV : électronique et tests matériels en laboratoire",
+        "⚠️ Exige 3+ ans d'expérience",
+        "⚠️ Visa UK requis pour le Royaume-Uni"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception et test de cartes avioniques et de systèmes embarqués pour des applications spatiales autonomes.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -5345,13 +3843,14 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/humanoid-1/jobs/software-control-teleoperation-engineer_london_hzwbsno2",
       "score": 52,
-      "chance_pct": 43,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique",
-        "~ Visa UK requis (Skilled Worker)"
+        "✓ CV : automatique, contrôle-commande et programmation",
+        "✓ Ouvert aux profils juniors",
+        "⚠️ Visa UK requis pour le Royaume-Uni"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de logiciels de téléopération et d'interfaces de contrôle en temps réel pour robots avancés.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -5379,7 +3878,8 @@
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
-        "modeling"
+        "modeling",
+        "power"
       ],
       "hashtags": [
         "#ModelisationRD",
@@ -5388,14 +3888,14 @@
       ],
       "url": "https://helsing.ai/jobs/4865559101?gh_jid=4865559101",
       "score": 52,
-      "chance_pct": 32,
+      "chance_pct": 60,
       "fit_reasons": [
-        "✓ CV : Modélisation R&D",
-        "✓ Europe (accès facile)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
+        "✓ CV : compétences en électronique de puissance, filtrage et systèmes électriques",
+        "✓ Citoyen UE pour entreprise européenne de défense",
+        "⚠️ Rôle orienté CEM/antennes plus que pure commande moteur"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Ingénierie EMI/EMC et modélisation électromagnétique pour plateformes aéronautiques de défense.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -5411,129 +3911,6 @@
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
-      "uid": "startups:ashby:the-exploration-company:9f301f24-71a1-462c-a999-343e2d73b674",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (The Exploration Company)",
-      "title": "Launcher Propulsion Functional Engineer",
-      "company": "The Exploration Company",
-      "company_tag": "Scale-up Spatial EU (Munich/Bordeaux)",
-      "location": "Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://jobs.ashbyhq.com/the-exploration-company/9f301f24-71a1-462c-a999-343e2d73b674",
-      "score": 52,
-      "chance_pct": 60,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "modelling",
-        "simulation",
-        "python",
-        "space",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 5563,
-      "first_seen": "2026-12-23T15:05:18.204138+00:00"
-    },
-    {
-      "uid": "startups:ashby:proxima-fusion:0186dc7c-d6b1-44e0-aa35-dee6536eac78",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Proxima Fusion)",
-      "title": "Software Engineer - Simulation Platform",
-      "company": "Proxima Fusion",
-      "company_tag": "Startup Fusion EU (Munich/Zurich)",
-      "location": "Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
-      "hashtags": [
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://jobs.ashbyhq.com/proxima-fusion/0186dc7c-d6b1-44e0-aa35-dee6536eac78",
-      "score": 52,
-      "chance_pct": 45,
-      "fit_reasons": [
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "r&d",
-        "simulation",
-        "python",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 4866,
-      "first_seen": "2026-12-19T15:12:08.319404+00:00"
-    },
-    {
-      "uid": "startups:arbeitnow:launcher-propulsion-functional-engineer-munich-464021",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Arbeitnow (Job Board EU)",
-      "title": "Launcher Propulsion Functional Engineer",
-      "company": "The Exploration Company",
-      "company_tag": "Job Board EU / DE",
-      "location": "Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.arbeitnow.com/jobs/companies/the-exploration-company/launcher-propulsion-functional-engineer-munich-464021",
-      "score": 52,
-      "chance_pct": 56,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Full Time",
-      "matched_keywords": [
-        "modelling",
-        "simulation",
-        "python",
-        "space",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 5541,
-      "first_seen": "2026-12-24T15:01:18.628395+00:00"
-    },
-    {
       "uid": "startups:gh:helsing:4972262101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -5545,6 +3922,7 @@
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
+        "eu",
         "modeling"
       ],
       "hashtags": [
@@ -5554,14 +3932,14 @@
       ],
       "url": "https://helsing.ai/jobs/4972262101?gh_jid=4972262101",
       "score": 52,
-      "chance_pct": 32,
+      "chance_pct": 55,
       "fit_reasons": [
-        "✓ CV : Modélisation R&D",
-        "✓ Europe (accès facile)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
+        "✓ CV : solides compétences en modélisation et Python",
+        "✓ Citoyen UE pour environnement international",
+        "⚠️ Expérience spatiale et mécanique orbitale non présente sur le CV"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Analyse de mission spatiale, modélisation d'orbites et d'architectures de satellites.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -5576,94 +3954,6 @@
       "warnings": [],
       "desc_chars": 6185,
       "first_seen": "2026-12-19T15:19:50.240089+00:00"
-    },
-    {
-      "uid": "startups:gh:agilerobotsse:4990806101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Agile Robots SE)",
-      "title": "AgileCore Robotics Engineer - Humanoid Motion Planning (all genders)",
-      "company": "Agile Robots SE",
-      "company_tag": "Scale-up Robotique (Munich)",
-      "location": "Munich, Bavaria, Germany",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling",
-        "robotics"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4990806101",
-      "score": 52,
-      "chance_pct": 72,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D + Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "modeling",
-        "simulation",
-        "robotics",
-        "robotique",
-        "c++",
-        "aerospace"
-      ],
-      "warnings": [],
-      "desc_chars": 4163,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
-      "uid": "startups:gh:agilerobotsse:5006103101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Agile Robots SE)",
-      "title": "Robotics Data Engineer (m/f/d) Data Generation & Curation",
-      "company": "Agile Robots SE",
-      "company_tag": "Scale-up Robotique (Munich)",
-      "location": "Munich, Bavaria, Germany",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
-      "domain_keys": [
-        "robotics"
-      ],
-      "hashtags": [
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/5006103101",
-      "score": 52,
-      "chance_pct": 57,
-      "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "simulation",
-        "robotics",
-        "robotique",
-        "c++",
-        "python",
-        "aerospace"
-      ],
-      "warnings": [],
-      "desc_chars": 4020,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
       "uid": "startups:gh:agilerobotsse:5057293101",
@@ -5688,13 +3978,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/5057293101",
       "score": 52,
-      "chance_pct": 73,
+      "chance_pct": 68,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
+        "✓ CV : profil junior en génie électrique et robotique bien adapté",
+        "✓ Compétences : maîtrise de Linux, Python/C++ et ROS 2",
+        "⚠️ Demande idéalement 2 ans d'expérience professionnelle"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement et optimisation des environnements logiciels et flux de données pour plateformes robotiques mobiles.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -5731,13 +4022,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4991117101",
       "score": 52,
-      "chance_pct": 57,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
+        "✓ CV : excellente adéquation avec la commande, les régulateurs et l'automatique",
+        "✓ Compétences : C++, dynamique, cinématique et réglage de boucles de régulation",
+        "✓ Travail technique direct sur le hardware et les actionneurs"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement en C++ de logiciels de commande pour bras robotisés, de la cinématique au réglage des contrôleurs.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -5751,49 +4043,6 @@
       ],
       "warnings": [],
       "desc_chars": 3771,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
-      "uid": "startups:gh:agilerobotsse:5060222101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Agile Robots SE)",
-      "title": "VLA Robotics Engineer (m/f/d)",
-      "company": "Agile Robots SE",
-      "company_tag": "Scale-up Robotique (Munich)",
-      "location": "Munich, Bavaria, Germany",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
-      "domain_keys": [
-        "robotics"
-      ],
-      "hashtags": [
-        "#Robotique",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/5060222101",
-      "score": 52,
-      "chance_pct": 57,
-      "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "robotics",
-        "robotique",
-        "ros2",
-        "c++",
-        "python",
-        "aerospace"
-      ],
-      "warnings": [],
-      "desc_chars": 4455,
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
@@ -5819,12 +4068,13 @@
       ],
       "url": "https://www.adzuna.nl/details/5958350170?utm_medium=api&utm_source=db9e6c86",
       "score": 52,
-      "chance_pct": 53,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique"
+        "✓ CV : commande moteur et automatique",
+        "✓ Environnement international de premier plan aux Pays-Bas"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de logiciels embarqués et de contrôle de mouvement pour systèmes mécatroniques de pointe.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -5859,13 +4109,14 @@
       ],
       "url": "https://kreiosspace.jobs.personio.com/job/2942903",
       "score": 52,
-      "chance_pct": 60,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Modélisation R&D",
-        "✓ Europe (accès facile)"
+        "✓ CV : modélisation multi-physique et essais en laboratoire",
+        "✓ Ouvert à des profils variés avec master ou équivalent",
+        "✓ Localisation : Espagne (UE)"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Modélisation de plasma, conception et essais au banc de systèmes de propulsion électrique spatiale.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "permanent",
@@ -5905,13 +4156,13 @@
       ],
       "url": "https://www.arbeitnow.fr/jobs/companies/signal-processing-engineer-rf-processing-analytics/embedded-software-engineer-cybersecurity-paris-115832",
       "score": 52,
-      "chance_pct": 84,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Modélisation R&D",
-        "✓ Europe (accès facile)"
+        "✓ CV : Solides compétences en C/C++ embarqué et Python",
+        "⚠️ Exige une expertise ciblée en cybersécurité embarquée"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception et implémentation de mesures de sécurité et de chiffrement pour logiciels embarqués.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full Time",
@@ -5924,91 +4175,8 @@
         "c++"
       ],
       "warnings": [],
-      "desc_chars": 3158,
+      "desc_chars": 3180,
       "first_seen": "2026-12-25T15:02:03.043236+00:00"
-    },
-    {
-      "uid": "startups:ashby:inbolt.com:7baf7020-c40a-4a25-ab45-8dff56811609",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Inbolt)",
-      "title": "Robotics Application Engineer (Japan)",
-      "company": "Inbolt",
-      "company_tag": "Startup Robotique (Paris)",
-      "location": "Tokyo, Japan",
-      "zone": "🌏 Asie & Océanie",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling",
-        "robotics"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#Robotique",
-        "#Startup",
-        "#AsieOceanie"
-      ],
-      "url": "https://jobs.ashbyhq.com/inbolt.com/7baf7020-c40a-4a25-ab45-8dff56811609",
-      "score": 52,
-      "chance_pct": 56,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D + Robotique / Mécatronique"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "r&d",
-        "modelling",
-        "robotics",
-        "robotique",
-        "python"
-      ],
-      "warnings": [],
-      "desc_chars": 3828,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
-      "uid": "startups:ashby:inbolt.com:7b336bf1-5345-45a4-926a-0c7f6ea31009",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Ashby (Inbolt)",
-      "title": "Robotics Application Engineer (Tokyo)",
-      "company": "Inbolt",
-      "company_tag": "Startup Robotique (Paris)",
-      "location": "Tokyo, Japan",
-      "zone": "🌏 Asie & Océanie",
-      "primary_domain": "🤖 Robotique, Drones & Mécatronique",
-      "domain_keys": [
-        "robotics"
-      ],
-      "hashtags": [
-        "#Robotique",
-        "#Startup",
-        "#AsieOceanie"
-      ],
-      "url": "https://jobs.ashbyhq.com/inbolt.com/7b336bf1-5345-45a4-926a-0c7f6ea31009",
-      "score": 52,
-      "chance_pct": 41,
-      "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "r&d",
-        "robotics",
-        "robotique",
-        "python"
-      ],
-      "warnings": [],
-      "desc_chars": 1936,
-      "first_seen": "2026-12-23T15:05:18.204138+00:00"
     },
     {
       "uid": "startups:adzuna:es:5954161624",
@@ -6071,13 +4239,14 @@
       ],
       "url": "https://www.adzuna.de/details/5862344618?utm_medium=api&utm_source=db9e6c86",
       "score": 51,
-      "chance_pct": 67,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "✓ Europe (accès facile)"
+        "✓ CV : Maîtrise parfaite de la modélisation, simulation et commande (PID/régulateurs)",
+        "✓ Adéquation idéale avec le profil en automatique et dynamique des systèmes",
+        "⚠️ Maîtrise de l'allemand souvent utile sur site"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception end-to-end d'algorithmes et d'architectures de vol pour drones (UAV), de la simulation au vol.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -6149,13 +4318,14 @@
       ],
       "url": "https://www.adzuna.ch/details/5925146680?utm_medium=api&utm_source=db9e6c86",
       "score": 51,
-      "chance_pct": 65,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance",
-        "✓ Europe (accès facile)"
+        "✓ CV : excellente formation en électronique de puissance",
+        "✓ Poste innovant dans le secteur de l'énergie de pointe",
+        "⚠️ Exigence potentielle d'un profil plus expérimenté"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception et développement de systèmes d'électronique de puissance pour la fusion nucléaire.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -6178,19 +4348,23 @@
       "location": "Canso, Nova Scotia, Canada",
       "zone": "🌎 Amérique du Nord",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "plc_islands"
+      ],
       "hashtags": [
         "#Startup",
         "#AmeriqueDuNord"
       ],
       "url": "https://job-boards.eu.greenhouse.io/isaraerospace/jobs/5004862101",
       "score": 50,
-      "chance_pct": 31,
+      "chance_pct": 62,
       "fit_reasons": [
-        "~ Visa requis (PVT / sponsor possible)"
+        "✓ CV : électrotechnique et schémas électriques",
+        "⚠️ Exige 2 ans d'expérience sur normes canadiennes (CEC/CSA)",
+        "⚠️ Localisation au Canada (hors UE)"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Planification, câblage et mise en service des systèmes électriques et armoires de contrôle sur le site de lancement au Canada.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -6253,19 +4427,23 @@
       "location": "Parsdorf, Bavaria, Germany",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "plc_islands"
+      ],
       "hashtags": [
         "#Startup",
         "#Europe"
       ],
       "url": "https://job-boards.eu.greenhouse.io/isaraerospace/jobs/5082748101",
       "score": 50,
-      "chance_pct": 45,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ Europe (accès facile)"
+        "✓ CV : électrotechnique et armoires électriques",
+        "⚠️ Exige 3 ans d'expérience avec logiciels ECAD",
+        "⚠️ Profil technicien/maître spécifié dans les prérequis"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Planification et mise en service des systèmes électriques et armoires de contrôle pour les bancs d'essais et pads de tir.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -6360,7 +4538,7 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
-      "uid": "startups:adzuna:gb:6016100050",
+      "uid": "startups:adzuna:gb:6016213941",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
       "source": "Adzuna (GB)",
@@ -6378,7 +4556,7 @@
         "#Startup",
         "#AfriqueMO"
       ],
-      "url": "https://www.adzuna.co.uk/jobs/land/ad/6016100050?se=juQqHXQA8hG9T98GgRMdPQ&utm_medium=api&utm_source=db9e6c86&v=A513B616EE263880A39552F9D42F92E99CE67CC8",
+      "url": "https://www.adzuna.co.uk/jobs/details/6016213941?utm_medium=api&utm_source=db9e6c86",
       "score": 49,
       "chance_pct": 48,
       "fit_reasons": [
@@ -6395,7 +4573,7 @@
       ],
       "warnings": [],
       "desc_chars": 495,
-      "first_seen": "2026-12-22T15:15:02.049223+00:00"
+      "first_seen": "2026-12-26T14:25:34.087990+00:00"
     },
     {
       "uid": "startups:adzuna:es:5961452492",
@@ -6457,13 +4635,14 @@
       ],
       "url": "https://helsing.ai/jobs/4743310101?gh_jid=4743310101",
       "score": 49,
-      "chance_pct": 70,
+      "chance_pct": 60,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "✓ Europe (accès facile)"
+        "✓ CV : théorie de la commande et modélisation multi-physique",
+        "✓ Citoyen UE pour postes de défense européens",
+        "⚠️ Poste plutôt orienté sénior avec prise en charge de la certification complète"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Ingénierie système et architecture des commandes de vol pour des plateformes aéronautiques de défense.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -6668,47 +4847,6 @@
       "first_seen": "2026-12-21T17:06:44.448615+00:00"
     },
     {
-      "uid": "startups:adzuna:gb:5994757546",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
-      "title": "Electrical Panel Design Engineer",
-      "company": "Inspired Recruitment",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Manchester, Greater Manchester (GB)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
-      "domain_keys": [
-        "auto_simulink",
-        "plc_islands"
-      ],
-      "hashtags": [
-        "#AutomatismePLC",
-        "#AutomatiqueSimulink",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.co.uk/jobs/land/ad/5994757546?se=BqyfHXQA8hG9T98GgRMdPQ&utm_medium=api&utm_source=db9e6c86&v=76B8E50F46F5B20737BDE29FA88DCEF5FA065CDA",
-      "score": 48,
-      "chance_pct": 68,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink + Automatisme industriel / PLC",
-        "~ Visa UK requis (Skilled Worker)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "motor control",
-        "plc"
-      ],
-      "warnings": [],
-      "desc_chars": 499,
-      "first_seen": "2026-12-25T15:02:03.043236+00:00"
-    },
-    {
       "uid": "startups:gh:agilerobotsse:4964869101",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -6720,6 +4858,7 @@
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🤖 Robotique, Drones & Mécatronique",
       "domain_keys": [
+        "plc_islands",
         "robotics"
       ],
       "hashtags": [
@@ -6729,13 +4868,14 @@
       ],
       "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4964869101",
       "score": 47,
-      "chance_pct": 56,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Robotique / Mécatronique",
-        "✓ Europe (accès facile)"
+        "✓ CV : contrôle-commande industriel et armoires",
+        "✓ Appétence pour les phases de test et mise en service",
+        "⚠️ Maîtrise d'EPLAN et allemand professionnel requis"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Design électrique et intégration de systèmes d'automatisation et de robotique industrielle sur mesure.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -6747,42 +4887,6 @@
       "warnings": [],
       "desc_chars": 3901,
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
-    },
-    {
-      "uid": "vie:249218",
-      "track": "vie",
-      "track_label": "🌍 V.I.E",
-      "source": "Business France",
-      "title": "Ingénieur Process H/F (H/F)",
-      "company": "NEXIRA",
-      "company_tag": "PME / Scale-up (201p)",
-      "location": "CASABLANCA, MAROC",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
-      "hashtags": [
-        "#VIE",
-        "#AfriqueMO"
-      ],
-      "url": "https://mon-vie-via.businessfrance.fr/offres/249218",
-      "score": 46,
-      "chance_pct": 53,
-      "fit_reasons": [
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "1 963 €/mois",
-      "remote": false,
-      "duration_or_contract": "V.I.E 12 mois",
-      "matched_keywords": [
-        "mise en service",
-        "performance industrielle"
-      ],
-      "warnings": [],
-      "desc_chars": 2663,
-      "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
       "uid": "startups:adzuna:es:5972378405",
@@ -6834,6 +4938,7 @@
       "zone": "🌍 Afrique, Moyen-Orient & Autres",
       "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
       "domain_keys": [
+        "auto_simulink",
         "power"
       ],
       "hashtags": [
@@ -6843,12 +4948,13 @@
       ],
       "url": "https://www.adzuna.co.uk/jobs/details/5980852200?utm_medium=api&utm_source=db9e6c86",
       "score": 46,
-      "chance_pct": 48,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance"
+        "✓ Maîtrise parfaite du Model-Based Design et de MATLAB/Simulink",
+        "⚠️ Contrainte de visa pour le Royaume-Uni"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement par modèle (Model-Based Design) de systèmes de contrôle pour chargeurs de batteries avancés.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -6900,48 +5006,6 @@
       "first_seen": "2026-12-25T15:02:03.043236+00:00"
     },
     {
-      "uid": "startups:arbeitnow:doctorant-experimental-geomechanics-for-induced-seismicity-and-control-palaiseau-250359",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Arbeitnow (Job Board EU)",
-      "title": "Doctorant : “Experimental Geomechanics for Induced Seismicity and Control”",
-      "company": "ECOLE NATIONALE SUPERIEURE DE TECHNIQUES AVANCEES",
-      "company_tag": "Job Board EU / DE",
-      "location": "Palaiseau, Île-de-France, France",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "energy",
-        "modeling"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#EnergieBESS",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.arbeitnow.fr/jobs/companies/ecole-nationale-superieure-de-techniques-avancees/doctorant-experimental-geomechanics-for-induced-seismicity-and-control-palaiseau-250359",
-      "score": 46,
-      "chance_pct": 69,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D + Énergie / PEMFC / BESS",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Entry, fulltime fixed term",
-      "matched_keywords": [
-        "modelisation",
-        "python",
-        "stockage d'energie"
-      ],
-      "warnings": [],
-      "desc_chars": 8257,
-      "first_seen": "2026-12-25T15:02:03.043236+00:00"
-    },
-    {
       "uid": "startups:ashby:proxima-fusion:f34d7ac8-7fd4-49b5-98ec-1df0638c377d",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -6952,19 +5016,22 @@
       "location": "Zurich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "power"
+      ],
       "hashtags": [
         "#Startup",
         "#Europe"
       ],
       "url": "https://jobs.ashbyhq.com/proxima-fusion/f34d7ac8-7fd4-49b5-98ec-1df0638c377d",
       "score": 46,
-      "chance_pct": 44,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ Europe (accès facile)"
+        "✓ CV : électrotechnique et réseaux / systèmes électriques",
+        "⚠️ Poste très orienté haute tension pure et coordination d'isolement"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Ingénierie, simulation et intégration de systèmes électriques haute tension pour les technologies de plasma.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "FullTime",
@@ -6975,48 +5042,6 @@
       ],
       "warnings": [],
       "desc_chars": 4183,
-      "first_seen": "2026-12-22T15:15:02.049223+00:00"
-    },
-    {
-      "uid": "vie:249626",
-      "track": "vie",
-      "track_label": "🌍 V.I.E",
-      "source": "Business France",
-      "title": "Field Engineer (H/F)",
-      "company": "ALSTOM TRANSPORT SA",
-      "company_tag": "Grand Groupe",
-      "location": "DENVER -CO-, ETATS-UNIS",
-      "zone": "🌎 Amérique du Nord",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#VIE",
-        "#AmeriqueDuNord"
-      ],
-      "url": "https://mon-vie-via.businessfrance.fr/offres/249626",
-      "score": 44,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "3 430 €/mois",
-      "remote": false,
-      "duration_or_contract": "V.I.E 12 mois",
-      "matched_keywords": [
-        "embedded",
-        "python",
-        "hardware",
-        "commissioning"
-      ],
-      "warnings": [],
-      "desc_chars": 4188,
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
@@ -7039,14 +5064,14 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000167093689",
       "score": 44,
-      "chance_pct": 47,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur",
-        "✓ Domaine visé : RF / radar / guerre électronique (à découvrir)"
+        "✓ CV : compétences en modélisation numérique et Python",
+        "✓ Adéquation avec le profil junior de recherche appliquée",
+        "✓ ✓ Domaine visé : RF et physique des accélérateurs"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Études de dynamique des faisceaux et de rétrocompatibilité avec les systèmes RF pour le projet FCC-ee.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -7060,90 +5085,6 @@
       "first_seen": "2026-12-18T16:19:33.411827+00:00"
     },
     {
-      "uid": "vie:250019",
-      "track": "vie",
-      "track_label": "🌍 V.I.E",
-      "source": "Business France",
-      "title": "Data Science & AI Consultant (H/F)",
-      "company": "SIA PARTNERS",
-      "company_tag": "Grande ETI (1568p)",
-      "location": "AMSTERDAM, PAYS-BAS",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#VIE",
-        "#Europe"
-      ],
-      "url": "https://mon-vie-via.businessfrance.fr/offres/250019",
-      "score": 43,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "3 396 €/mois",
-      "remote": false,
-      "duration_or_contract": "V.I.E 12 mois",
-      "matched_keywords": [
-        "matlab",
-        "simulation",
-        "c++",
-        "python"
-      ],
-      "warnings": [],
-      "desc_chars": 1905,
-      "first_seen": "2026-12-23T15:05:18.204138+00:00"
-    },
-    {
-      "uid": "vie:249999",
-      "track": "vie",
-      "track_label": "🌍 V.I.E",
-      "source": "Business France",
-      "title": "Data Science & AI Consultant (H/F)",
-      "company": "SIA PARTNERS",
-      "company_tag": "Grande ETI (1568p)",
-      "location": "BRUXELLES, BELGIQUE",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#VIE",
-        "#Europe"
-      ],
-      "url": "https://mon-vie-via.businessfrance.fr/offres/249999",
-      "score": 43,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "2 979 €/mois",
-      "remote": false,
-      "duration_or_contract": "V.I.E 12 mois",
-      "matched_keywords": [
-        "matlab",
-        "simulation",
-        "c++",
-        "python"
-      ],
-      "warnings": [],
-      "desc_chars": 1905,
-      "first_seen": "2026-12-23T15:05:18.204138+00:00"
-    },
-    {
       "uid": "startups:adzuna:nl:5929239859",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
@@ -7154,7 +5095,9 @@
       "location": "Nederland (NL)",
       "zone": "🌐 Remote / International",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "embedded"
+      ],
       "hashtags": [
         "#Startup",
         "#Remote",
@@ -7162,10 +5105,14 @@
       ],
       "url": "https://www.adzuna.nl/details/5929239859?utm_medium=api&utm_source=db9e6c86",
       "score": 43,
-      "chance_pct": 24,
-      "fit_reasons": [],
-      "summary_fr": "",
-      "ai_verified": false,
+      "chance_pct": 65,
+      "fit_reasons": [
+        "✓ CV : compétences en électronique et systèmes embarqués",
+        "⚠️ Poste ciblant plutôt des profils Middle / Senior",
+        "✓ Contexte R&D dynamique et boucles de rétroaction rapides"
+      ],
+      "summary_fr": "Développement matériel et électronique pour des systèmes autonomes et de défense.",
+      "ai_verified": true,
       "compensation": "",
       "remote": true,
       "duration_or_contract": "full_time",
@@ -7176,47 +5123,6 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:gh:helsing:5040262101",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Greenhouse (Helsing)",
-      "title": "Specialist Export Control / ITAR",
-      "company": "Helsing",
-      "company_tag": "Scale-up Deeptech EU",
-      "location": "Berlin; London, England, United Kingdom; Munich",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://helsing.ai/jobs/5040262101?gh_jid=5040262101",
-      "score": 42,
-      "chance_pct": 18,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "~ Visa UK requis (Skilled Worker)",
-        "⚠️ Exige Rust + RL / IA (hors CV)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "dsp",
-        "aerospace",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 7399,
-      "first_seen": "2026-12-19T15:19:50.240089+00:00"
     },
     {
       "uid": "startups:adzuna:nl:5809555622",
@@ -7239,50 +5145,14 @@
       ],
       "url": "https://www.adzuna.nl/details/5809555622?utm_medium=api&utm_source=db9e6c86",
       "score": 42,
-      "chance_pct": 48,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance"
+        "✓ CV : bases solides en actionneurs et conversion d'énergie",
+        "✓ Projets orientés vers la mécatronique et les entraînements industriels",
+        "⚠️ Mention de technologies hydrauliques en complément des entraînements électriques"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
-      "uid": "startups:adzuna:de:4572551183",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (DE)",
-      "title": "PhD Thesis: Sustainable power electronics",
-      "company": "Siemens",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Deutschland (DE)",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.adzuna.de/details/4572551183?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
-      "chance_pct": 64,
-      "fit_reasons": [
-        "✓ CV : Élec. de puissance",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de solutions d'entraînement et d'électronique de puissance sur mesure pour l'industrie.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -7314,13 +5184,14 @@
       ],
       "url": "https://www.adzuna.de/details/6015347945?utm_medium=api&utm_source=db9e6c86",
       "score": 42,
-      "chance_pct": 64,
+      "chance_pct": 80,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance",
-        "✓ Europe (accès facile)"
+        "✓ Fort attrait pour l'aéronautique et les systèmes électriques embarqués",
+        "✓ Compétences en modélisation multi-physique et conversion d'énergie",
+        "⚠️ Contexte industriel exigeant de l'autonomie rapide"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de systèmes de propulsion électrique haute performance pour l'aéronautique.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -7369,46 +5240,6 @@
       "first_seen": "2026-12-19T17:10:36.149026+00:00"
     },
     {
-      "uid": "startups:arbeitnow:energy-markets-france-cdd-paris-338639",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Arbeitnow (Job Board EU)",
-      "title": "Energy Markets - France (CDD)",
-      "company": "Axle Careers",
-      "company_tag": "Job Board EU / DE",
-      "location": "France",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#Startup",
-        "#Europe"
-      ],
-      "url": "https://www.arbeitnow.fr/jobs/companies/axle-careers/energy-markets-france-cdd-paris-338639",
-      "score": 42,
-      "chance_pct": 55,
-      "fit_reasons": [
-        "✓ CV : Modélisation R&D",
-        "✓ Europe (accès facile)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Full Time",
-      "matched_keywords": [
-        "modelling",
-        "python",
-        "battery"
-      ],
-      "warnings": [],
-      "desc_chars": 3963,
-      "first_seen": "2026-12-24T15:01:18.628395+00:00"
-    },
-    {
       "uid": "eu:cern:744000167631209",
       "track": "eu",
       "track_label": "🇪🇺 Europe & Recherche",
@@ -7428,13 +5259,14 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000167631209",
       "score": 42,
-      "chance_pct": 47,
+      "chance_pct": 80,
       "fit_reasons": [
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ Nationalité UE et profil junior éligible pour le CERN",
+        "✓ Compétences en Python et automatisation de processus",
+        "✓ Contexte scientifique international de premier plan"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de logiciels et d'outils d'analyse pour les mesures et corrections optiques des faisceaux du LHC.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
@@ -7448,14 +5280,14 @@
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
-      "uid": "startups:adzuna:gb:6018530681",
+      "uid": "startups:adzuna:nl:6021740334",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
+      "source": "Adzuna (NL)",
       "title": "Power Electronics Engineer",
-      "company": "Zenovo",
+      "company": "Elektronicabanen.nl",
       "company_tag": "Job Board Agrégateur EU",
-      "location": "Hyde Park, Leeds (GB)",
+      "location": "Nederland (NL)",
       "zone": "🌍 Afrique, Moyen-Orient & Autres",
       "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
       "domain_keys": [
@@ -7466,33 +5298,35 @@
         "#Startup",
         "#AfriqueMO"
       ],
-      "url": "https://www.adzuna.co.uk/jobs/details/6018530681?utm_medium=api&utm_source=db9e6c86",
+      "url": "https://www.adzuna.nl/land/ad/6021740334?se=ttnk6jcB8hGZYdK6z4Ms1g&utm_medium=api&utm_source=db9e6c86&v=08D70D002D9E8DCF877A6E0570FCB4C2AFAD8F3F",
       "score": 42,
-      "chance_pct": 48,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance"
+        "✓ CV : alignement parfait avec l'électronique de puissance et la modélisation",
+        "✓ Localisation aux Pays-Bas dans un écosystème high-tech dynamique",
+        "✓ Poste junior compatible avec le profil"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception, modélisation et test de systèmes et circuits de conversion d'énergie.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "full_time",
+      "duration_or_contract": "",
       "matched_keywords": [
         "power electronics"
       ],
       "warnings": [],
       "desc_chars": 500,
-      "first_seen": "2026-12-24T15:01:18.628395+00:00"
+      "first_seen": "2026-12-26T14:25:34.087990+00:00"
     },
     {
-      "uid": "startups:adzuna:gb:6018777339",
+      "uid": "startups:adzuna:nl:6021740241",
       "track": "startups",
       "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (GB)",
+      "source": "Adzuna (NL)",
       "title": "Power Electronics Engineer",
-      "company": "ZENOVO LTD",
+      "company": "Elektronicabanen.nl",
       "company_tag": "Job Board Agrégateur EU",
-      "location": "Leeds, West Yorkshire (GB)",
+      "location": "Nederland (NL)",
       "zone": "🌍 Afrique, Moyen-Orient & Autres",
       "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
       "domain_keys": [
@@ -7503,23 +5337,25 @@
         "#Startup",
         "#AfriqueMO"
       ],
-      "url": "https://www.adzuna.co.uk/jobs/land/ad/6018777339?se=juQqHXQA8hG9T98GgRMdPQ&utm_medium=api&utm_source=db9e6c86&v=EAE6D4E3EA4444BD70A381B0825AF4ACE4A88DB9",
+      "url": "https://www.adzuna.nl/land/ad/6021740241?se=ttnk6jcB8hGZYdK6z4Ms1g&utm_medium=api&utm_source=db9e6c86&v=83A458425B00D3639FCAC5B881744D3572FE160E",
       "score": 42,
-      "chance_pct": 48,
+      "chance_pct": 80,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance"
+        "✓ CV : compétences solides en conversion et schémas électriques",
+        "✓ Collaboration multidisciplinaire avec des spécialistes thermiques et mécaniques",
+        "⚠️ Forte orientation intégration système et validation industrielle"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Intégration et développement de systèmes de conversion de puissance mégawatt.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "full_time",
+      "duration_or_contract": "",
       "matched_keywords": [
         "power electronics"
       ],
       "warnings": [],
       "desc_chars": 500,
-      "first_seen": "2026-12-24T15:01:18.628395+00:00"
+      "first_seen": "2026-12-26T14:25:34.087990+00:00"
     },
     {
       "uid": "startups:adzuna:de:6013647623",
@@ -7540,15 +5376,16 @@
         "#Startup",
         "#Europe"
       ],
-      "url": "https://www.adzuna.de/land/ad/6013647623?se=5v65FnQA8hG2b-p5ZLn6Ew&utm_medium=api&utm_source=db9e6c86&v=BA88AB49239C2E60951165FF9CBEFC0F78A825D7",
+      "url": "https://www.adzuna.de/land/ad/6013647623?se=RMGO6TcB8hG9T98GgRMdPQ&utm_medium=api&utm_source=db9e6c86&v=BA88AB49239C2E60951165FF9CBEFC0F78A825D7",
       "score": 42,
-      "chance_pct": 64,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance",
-        "✓ Europe (accès facile)"
+        "✓ CV : Solides compétences en électronique de puissance et convertisseurs",
+        "✓ Passion pour la mobilité électrique et les entraînements synchrones",
+        "⚠️ Contexte aéronautique exigeant de la rigueur en modélisation multi-physique"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de systèmes de propulsion électrique haute performance, notamment pour l'aviation.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -7580,14 +5417,14 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/247506",
       "score": 42,
-      "chance_pct": 65,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : compétences en C, Python et systèmes embarqués",
+        "⚠️ Demande 3 ans d'expérience (stages et alternance inclus)",
+        "✓ Mission de R&D internationale attractive pour un jeune diplômé"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement et validation de solutions logicielles et applicatives pour contrôleurs tactiles en Corée du Sud.",
+      "ai_verified": true,
       "compensation": "2 500 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 24 mois",
@@ -7660,13 +5497,14 @@
       ],
       "url": "https://www.adzuna.de/details/5993534643?utm_medium=api&utm_source=db9e6c86",
       "score": 42,
-      "chance_pct": 64,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance",
-        "✓ Europe (accès facile)"
+        "✓ Solides bases en électronique de puissance et convertisseurs",
+        "✓ Citoyen UE pour un poste en Allemagne",
+        "⚠️ Expérience junior en conception pure de convertisseurs"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de convertisseurs DC/DC et alimentations à découpage bidirectionnelles.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -7698,13 +5536,14 @@
       ],
       "url": "https://www.adzuna.de/details/5993194126?utm_medium=api&utm_source=db9e6c86",
       "score": 42,
-      "chance_pct": 64,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : Élec. de puissance",
-        "✓ Europe (accès facile)"
+        "✓ Adéquation avec les compétences en électronique de puissance",
+        "✓ Localisation en Allemagne accessible avec la nationalité européenne",
+        "⚠️ Profil débutant sur la partie industrielle pure"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception et développement de systèmes d'alimentation et convertisseurs DC/DC.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -7726,19 +5565,23 @@
       "location": "Berlin",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "power"
+      ],
       "hashtags": [
         "#Startup",
         "#Europe"
       ],
       "url": "https://reflex-aerospace-gmbh.jobs.personio.de/job/2321273",
       "score": 41,
-      "chance_pct": 44,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ Europe (accès facile)"
+        "✓ CV : solide bagage en électronique de puissance et modélisation multi-physique",
+        "✓ Citoyen UE pour travailler en Allemagne",
+        "⚠️ Expérience spécifique spatiale (EPS) non détaillée sur le CV"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception et test des sous-systèmes de puissance pour satellites (EPS) en environnement startup aérospatial.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "permanent",
@@ -7801,7 +5644,8 @@
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
-        "auto_simulink"
+        "auto_simulink",
+        "embedded"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
@@ -7810,13 +5654,14 @@
       ],
       "url": "https://www.adzuna.de/details/5945972492?utm_medium=api&utm_source=db9e6c86",
       "score": 40,
-      "chance_pct": 66,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Automatique / Simulink",
-        "✓ Europe (accès facile)"
+        "✓ CV : Solide formation d'ingénieur en automatique et dynamique du vol",
+        "✓ Profil junior compatible avec une startup technologique en forte croissance",
+        "⚠️ Environnement de défense européen exigeant"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Développement de technologies de défense et systèmes de vol hypersoniques au sein d'une équipe agile.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -7838,19 +5683,23 @@
       "location": "Munich",
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "eu"
+      ],
       "hashtags": [
         "#Startup",
         "#Europe"
       ],
       "url": "https://helsing.ai/jobs/4995384101?gh_jid=4995384101",
       "score": 39,
-      "chance_pct": 44,
+      "chance_pct": 50,
       "fit_reasons": [
-        "✓ Europe (accès facile)"
+        "✓ Domaine visé : hyperfréquences et radars / signature",
+        "✓ Citoyen UE, profil ingénieur rigoureux",
+        "⚠️ Demande une expérience spécifique en mesures RCS et équipements RF"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Spécification et test des performances de faible observabilité (RCS/IR) pour aéronefs.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "",
@@ -7864,45 +5713,6 @@
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
-      "uid": "startups:adzuna:nl:5119720915",
-      "track": "startups",
-      "track_label": "🚀 Startup Tech",
-      "source": "Adzuna (NL)",
-      "title": "Hardware PCB Design Engineer",
-      "company": "EnErgo*",
-      "company_tag": "Job Board Agrégateur EU",
-      "location": "Nederland (NL)",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Startup",
-        "#AfriqueMO"
-      ],
-      "url": "https://www.adzuna.nl/details/5119720915?utm_medium=api&utm_source=db9e6c86",
-      "score": 39,
-      "chance_pct": 16,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "⚠️ Exige Hardware/PCB pur (hors CV)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "hardware",
-        "pcb"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-19T17:10:36.149026+00:00"
-    },
-    {
       "uid": "vie:249106",
       "track": "vie",
       "track_label": "🌍 V.I.E",
@@ -7913,20 +5723,23 @@
       "location": "ANG MO KIO, SINGAPOUR",
       "zone": "🌏 Asie & Océanie",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "embedded"
+      ],
       "hashtags": [
         "#VIE",
         "#AsieOceanie"
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249106",
       "score": 35,
-      "chance_pct": 49,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : formation solide en génie électrique et électronique",
+        "✓ Poste junior parfaitement adapté pour un premier pas à l'international (VIE)",
+        "⚠️ Connaissances en C++ / Java demandées (partiellement couvert par le profil)"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Support technique, industrialisation et analyse de données pour de nouveaux produits semi-conducteurs à Singapour.",
+      "ai_verified": true,
       "compensation": "4 064 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 24 mois",
@@ -7949,20 +5762,23 @@
       "location": "KIRKOP, MALTE",
       "zone": "🏝️ Îles françaises & ZNI",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "eu"
+      ],
       "hashtags": [
         "#VIE",
         "#IlesZNI"
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/247498",
       "score": 34,
-      "chance_pct": 49,
+      "chance_pct": 80,
       "fit_reasons": [
-        "✓ V.I.E (visa géré Business France)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ Éligible au V.I.E et citoyen UE",
+        "✓ Bon niveau d'anglais validé",
+        "✓ Profil junior adapté à un poste en interface R&D et production"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Support technique R&D et interface de production pour le développement de boîtiers microélectroniques avancés à Malte.",
+      "ai_verified": true,
       "compensation": "2 225 €/mois",
       "remote": false,
       "duration_or_contract": "V.I.E 24 mois",
@@ -7994,13 +5810,14 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/edf/jobs/expert-systeme-numerique-de-controle-commande-f-h_paris",
       "score": 32,
-      "chance_pct": 56,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : Automatisme industriel / PLC",
-        "✓ Territoire FR (0 visa)"
+        "✓ CV : Expérience pertinente en contrôle-commande et automates",
+        "✓ Localisation : Poste idéal basé en Guyane française",
+        "⚠️ Contexte : Environnement thermique nécessitant de la rigueur sur site"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Pilotage des évolutions du contrôle-commande et appui technique pour des centrales thermiques/bioénergie en Outre-Mer.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -8014,44 +5831,6 @@
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
-      "uid": "eu:cern:744000168484860",
-      "track": "eu",
-      "track_label": "🇪🇺 Europe & Recherche",
-      "source": "CERN",
-      "title": "Applied Physicist - ATLAS Tier-0 Operations and Coordination (EP-ATL-CO-2026-226-LD)",
-      "company": "CERN",
-      "company_tag": "Recherche Internationale (Not Applicable)",
-      "location": "Geneva, ch",
-      "zone": "🇪🇺 Europe & Institutions",
-      "primary_domain": "🇪🇺 Institutions & Recherche UE",
-      "domain_keys": [
-        "eu"
-      ],
-      "hashtags": [
-        "#EuropeUE",
-        "#Europe"
-      ],
-      "url": "https://jobs.smartrecruiters.com/CERN/744000168484860",
-      "score": 30,
-      "chance_pct": 42,
-      "fit_reasons": [
-        "✓ État membre UE / Recherche (0 visa)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Contract",
-      "matched_keywords": [
-        "simulation",
-        "python",
-        "commissioning"
-      ],
-      "warnings": [],
-      "desc_chars": 7182,
-      "first_seen": "2026-12-22T15:15:02.049223+00:00"
-    },
-    {
       "uid": "eu:cern:744000168858759",
       "track": "eu",
       "track_label": "🇪🇺 Europe & Recherche",
@@ -8063,6 +5842,7 @@
       "zone": "🇪🇺 Europe & Institutions",
       "primary_domain": "🇪🇺 Institutions & Recherche UE",
       "domain_keys": [
+        "energy",
         "eu"
       ],
       "hashtags": [
@@ -8071,13 +5851,14 @@
       ],
       "url": "https://jobs.smartrecruiters.com/CERN/744000168858759",
       "score": 25,
-      "chance_pct": 47,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ État membre UE / Recherche (0 visa)",
-        "✓ Niveau Jeune Ingénieur"
+        "✓ CV : Solides bases en électrotechnique et réseaux électriques",
+        "✓ Éligibilité : Citoyen UE avec moins de 2 ans d'expérience",
+        "⚠️ Outils : Maîtrise de Caneco BT / AutoCAD à acquérir rapidement"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception et dimensionnement de réseaux de distribution basse tension et de câblage pour les infrastructures du CERN.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "Full-time",
