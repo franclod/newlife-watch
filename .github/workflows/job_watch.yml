@@ -119,6 +119,11 @@ jobs:
             exit 1
           fi
 
+      - name: Synchroniser la Web App NewLife
+        if: inputs.dry_run != 'true'
+        run: |
+          curl -sf --max-time 25 "https://newlife-watch-1071805340335.us-east1.run.app/api/watch/status" > /dev/null || true
+
       - name: Alerte Telegram si la veille a planté
         if: failure()
         env:

@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "JobOfferRecord": {
+      "title": "Job Offer",
+      "description": "Public engineering job offer synced from the daily NewLife Watch pipeline.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 200 },
+        "track": { "type": "string", "maxLength": 40 },
+        "track_label": { "type": "string", "maxLength": 80 },
+        "source": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 300 },
+        "company": { "type": "string", "maxLength": 180 },
+        "company_tag": { "type": "string", "maxLength": 180 },
+        "location": { "type": "string", "maxLength": 200 },
+        "zone": { "type": "string", "maxLength": 100 },
+        "primary_domain": { "type": "string", "maxLength": 120 },
+        "domain_keys": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "url": { "type": "string", "maxLength": 600 },
+        "score": { "type": "number" },
+        "chance_pct": { "type": "number" },
+        "fit_reasons": { "type": "array" },
+        "summary_fr": { "type": "string", "maxLength": 800 },
+        "ai_verified": { "type": "boolean" },
+        "compensation": { "type": "string", "maxLength": 160 },
+        "remote": { "type": "boolean" },
+        "duration_or_contract": { "type": "string", "maxLength": 120 },
+        "matched_keywords": { "type": "array" },
+        "warnings": { "type": "array" },
+        "desc_chars": { "type": "number" },
+        "first_seen": { "type": "string", "maxLength": 50 },
+        "syncedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["uid", "track", "title", "company", "url", "score", "chance_pct"]
+    },
+    "WatchMetadata": {
+      "title": "Watch Metadata",
+      "description": "Latest aggregated job catalog statistics, source health, and AI preference synthesis.",
+      "type": "object",
+      "properties": {
+        "generatedAt": { "type": "string", "maxLength": 50 },
+        "syncedAt": { "type": "string", "maxLength": 50 },
+        "count": { "type": "number" },
+        "stats": { "type": "object" },
+        "preferencesProfile": { "type": "object" },
+        "sourceFeedUrl": { "type": "string", "maxLength": 300 }
+      },
+      "required": ["generatedAt", "syncedAt", "count"]
+    },
+    "JobInteraction": {
+      "title": "Job Interaction",
+      "description": "Per-user vote, downvote reason, favorite flag, hidden flag, application pipeline status, and private notes for a job offer.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "jobUid": { "type": "string", "maxLength": 200 },
+        "jobTitle": { "type": "string", "maxLength": 300 },
+        "jobCompany": { "type": "string", "maxLength": 180 },
+        "jobLocation": { "type": "string", "maxLength": 200 },
+        "jobUrl": { "type": "string", "maxLength": 600 },
+        "jobZone": { "type": "string", "maxLength": 100 },
+        "jobTrack": { "type": "string", "maxLength": 40 },
+        "jobChancePct": { "type": "number" },
+        "vote": { "type": "string", "pattern": "^(|up|down)$" },
+        "voteReason": { "type": "string", "pattern": "^(|domain|location|level|company)$" },
+        "favorite": { "type": "boolean" },
+        "hidden": { "type": "boolean" },
+        "status": { "type": "string", "pattern": "^(none|to_apply|applied|interview|offer|rejected)$" },
+        "notes": { "type": "string", "maxLength": 4000 },
+        "appliedAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["ownerId", "jobUid", "vote", "voteReason", "favorite", "hidden", "status", "notes", "updatedAt"]
+    },
+    "WatchRun": {
+      "title": "Watch Run",
+      "description": "Server-recorded history entry for a manual catalog sync or watch dispatch triggered by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "pattern": "^(sync_catalog|dispatch_watch|dispatch_votes)$" },
+        "status": { "type": "string", "pattern": "^(success|queued|error)$" },
+        "jobsCount": { "type": "number" },
+        "message": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["ownerId", "action", "status", "message", "createdAt"]
+    },
+    "UserSettings": {
+      "title": "User Settings",
+      "description": "Personal dashboard filters, active watch tracks, and display preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "enabledTracks": { "type": "array" },
+        "minMatchThreshold": { "type": "number" },
+        "defaultRecentDays": { "type": "number" },
+        "defaultSort": { "type": "string", "pattern": "^(chance|score|date|zone|domain)$" },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["ownerId", "enabledTracks", "minMatchThreshold", "defaultRecentDays", "defaultSort", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/jobs/{jobId}": {
+      "schema": "JobOfferRecord",
+      "description": "Public synced catalog of engineering job offers (server-written, public read)."
+    },
+    "/watchMeta/{docId}": {
+      "schema": "WatchMetadata",
+      "description": "Latest watch statistics and AI preference synthesis snapshot (server-written, public read)."
+    },
+    "/jobInteractions/{interactionId}": {
+      "schema": "JobInteraction",
+      "description": "Private per-user votes, favorites, hidden items, application status, and personal notes."
+    },
+    "/watchRuns/{runId}": {
+      "schema": "WatchRun",
+      "description": "Per-user history of syncs and watch triggers (server-written, owner read)."
+    },
+    "/userSettings/{userId}": {
+      "schema": "UserSettings",
+      "description": "Per-user watch track filters and display defaults."
+    }
+  }
+}

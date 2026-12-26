@@ -1,0 +1,184 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection jobs (ID: sha1 hash of job uid) -> public synced engineering job postings (server-written only via Admin SDK, zero PII).
+// - Collection watchMeta (ID: 'latest') -> public aggregated catalog stats & anonymous AI preference patterns (server-written only via Admin SDK).
+// - Collection jobInteractions (ID: '{uid}_{jobDocId}') -> fields: ownerId (string, immutable, <=128), jobUid (string, immutable, <=200),
+//   jobTitle (string, <=300), jobCompany (string, <=180), jobLocation (string, <=200), jobUrl (string, <=600),
+//   jobZone (string, <=100), jobTrack (string, <=40), jobChancePct (number, 0..100), vote (''|'up'|'down'),
+//   voteReason (''|'domain'|'location'|'level'|'company'), favorite (bool), hidden (bool),
+//   status ('none'|'to_apply'|'applied'|'interview'|'offer'|'rejected'), notes (string, <=4000),
+//   appliedAt (string, <=40), updatedAt (string, 10..50).
+// - Collection watchRuns (ID: auto) -> fields: ownerId (string), action, status, jobsCount, message, createdAt (server-written only).
+// - Collection userSettings (ID: userId) -> fields: ownerId (string, immutable, == userId), enabledTracks (list of 1..4 unique track keys),
+//   minMatchThreshold (number, 0..100), defaultRecentDays (number, 1..9999), defaultSort ('chance'|'score'|'date'|'zone'|'domain'),
+//   updatedAt (string, 10..50).
+//
+// Access Matrix:
+// - /jobs/{jobId}: get, list -> public (non-PII catalog shown before sign-in); create, update, delete -> server only (denied to clients).
+// - /watchMeta/{docId}: get -> public only for docId == 'latest'; list, create, update, delete -> denied to clients.
+// - /jobInteractions/{interactionId}: get, list, delete -> owner (resource.data.ownerId == request.auth.uid);
+//   create -> authenticated owner binding ownerId == request.auth.uid + isValidJobInteraction;
+//   update -> owner + isValidJobInteraction + immutable ['ownerId', 'jobUid'].
+// - /watchRuns/{runId}: get, list -> owner (resource.data.ownerId == request.auth.uid); create, update, delete -> server only (denied to clients).
+// - /userSettings/{userId}: get, delete -> owner (request.auth.uid == userId); list -> denied;
+//   create -> owner with ownerId == userId + isValidUserSettings;
+//   update -> owner + isValidUserSettings + immutable ['ownerId'].
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidUrl(url) {
+      return url is string
+        && url.size() <= 600
+        && (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidJobInteraction(data) {
+      return hasRequiredFields(data, [
+          'ownerId', 'jobUid', 'jobTitle', 'jobCompany', 'jobLocation',
+          'jobUrl', 'jobZone', 'jobTrack', 'jobChancePct', 'vote',
+          'voteReason', 'favorite', 'hidden', 'status', 'notes',
+          'appliedAt', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields(data, [
+          'ownerId', 'jobUid', 'jobTitle', 'jobCompany', 'jobLocation',
+          'jobUrl', 'jobZone', 'jobTrack', 'jobChancePct', 'vote',
+          'voteReason', 'favorite', 'hidden', 'status', 'notes',
+          'appliedAt', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.jobUid is string
+        && data.jobUid.size() >= 1
+        && data.jobUid.size() <= 200
+        && data.jobTitle is string
+        && data.jobTitle.size() <= 300
+        && data.jobCompany is string
+        && data.jobCompany.size() <= 180
+        && data.jobLocation is string
+        && data.jobLocation.size() <= 200
+        && data.jobUrl is string
+        && data.jobUrl.size() <= 600
+        && (data.jobUrl == '' || data.jobUrl == '#' || isValidUrl(data.jobUrl))
+        && data.jobZone is string
+        && data.jobZone.size() <= 100
+        && data.jobTrack is string
+        && data.jobTrack.size() <= 40
+        && data.jobChancePct is number
+        && data.jobChancePct >= 0
+        && data.jobChancePct <= 100
+        && data.vote is string
+        && data.vote in ['', 'up', 'down']
+        && data.voteReason is string
+        && data.voteReason in ['', 'domain', 'location', 'level', 'company']
+        && (data.vote == 'down' || data.voteReason == '')
+        && data.favorite is bool
+        && data.hidden is bool
+        && data.status is string
+        && data.status in ['none', 'to_apply', 'applied', 'interview', 'offer', 'rejected']
+        && data.notes is string
+        && data.notes.size() <= 4000
+        && data.appliedAt is string
+        && data.appliedAt.size() <= 40
+        && data.updatedAt is string
+        && data.updatedAt.size() >= 10
+        && data.updatedAt.size() <= 50;
+    }
+
+    function isValidUserSettings(data) {
+      return hasRequiredFields(data, [
+          'ownerId', 'enabledTracks', 'minMatchThreshold',
+          'defaultRecentDays', 'defaultSort', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields(data, [
+          'ownerId', 'enabledTracks', 'minMatchThreshold',
+          'defaultRecentDays', 'defaultSort', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.enabledTracks is list
+        && data.enabledTracks.size() >= 1
+        && data.enabledTracks.size() <= 4
+        && data.enabledTracks.toSet().size() == data.enabledTracks.size()
+        && data.enabledTracks.hasOnly(['vie', 'islands', 'eu', 'startups'])
+        && data.minMatchThreshold is number
+        && data.minMatchThreshold >= 0
+        && data.minMatchThreshold <= 100
+        && data.defaultRecentDays is number
+        && data.defaultRecentDays >= 1
+        && data.defaultRecentDays <= 9999
+        && data.defaultSort is string
+        && data.defaultSort in ['chance', 'score', 'date', 'zone', 'domain']
+        && data.updatedAt is string
+        && data.updatedAt.size() >= 10
+        && data.updatedAt.size() <= 50;
+    }
+
+    match /jobs/{jobId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /watchMeta/{docId} {
+      allow get: if docId == 'latest';
+      allow list, create, update, delete: if false;
+    }
+
+    match /jobInteractions/{interactionId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && interactionId.size() > request.auth.uid.size() + 1
+        && interactionId.size() <= 200
+        && interactionId[0:request.auth.uid.size() + 1] == request.auth.uid + '_'
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidJobInteraction(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidJobInteraction(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'jobUid']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /watchRuns/{runId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /userSettings/{userId} {
+      allow get, delete: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && request.resource.data.ownerId == userId
+        && isValidUserSettings(request.resource.data);
+      allow update: if isOwner(userId)
+        && isValidUserSettings(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId']);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

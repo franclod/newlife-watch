@@ -3,7 +3,9 @@
     "max_alerts_per_run": 12,
     "notify_when_empty": false,
     "group_by": "zone",
-    "app_url": "https://franclod.github.io/newlife-watch/",
+    "app_url": "https://newlife-watch-1071805340335.us-east1.run.app",
+    "legacy_mini_app_url": "https://franclod.github.io/newlife-watch/",
+    "votes_enabled": false,
     "zone_order": [
       "🏝️ Îles françaises & ZNI",
       "🇪🇺 Europe & Institutions",

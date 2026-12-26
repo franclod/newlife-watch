@@ -422,8 +422,8 @@ def send_telegram_message(
         body_obj["reply_markup"] = {
             "inline_keyboard": [[
                 {
-                    "text": "📱 Ouvrir NewLife (Récentes · Trier · Favoris)",
-                    "web_app": {"url": app_url},
+                    "text": "🌐 Ouvrir la Web App NewLife",
+                    "url": app_url,
                 }
             ]]
         }
