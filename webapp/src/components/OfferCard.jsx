@@ -1,9 +1,9 @@
 import React from 'react';
 import {
   AlertTriangle,
+  ArrowRight,
   Check,
   EyeOff,
-  ExternalLink,
   FileText,
   Star,
   ThumbsDown,
@@ -76,8 +76,28 @@ export default function OfferCard({
     .filter((v, idx, arr) => v && arr.indexOf(v) === idx)
     .slice(0, 3);
 
+  function handleCardClick(e) {
+    if (e.target.closest('button, a, select, input, textarea, [data-no-card-open="true"]')) {
+      return;
+    }
+    onOpenDetail(job);
+  }
+
   return (
-    <article className="offer">
+    <article
+      className="offer offer-clickable"
+      onClick={handleCardClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          if (e.target === e.currentTarget) {
+            e.preventDefault();
+            onOpenDetail(job);
+          }
+        }
+      }}
+    >
       <div className="offer-head">
         <h3 className="offer-title">
           <button
@@ -197,15 +217,17 @@ export default function OfferCard({
             <option value="rejected">Refusé / clos</option>
           </select>
 
-          <button
-            type="button"
-            className="act-btn"
-            onClick={() => onOpenDetail(job)}
-            title="Voir la fiche et mes notes"
-          >
-            <FileText size={15} />
-            <span>{hasNotes ? 'Notes ✓' : 'Détails'}</span>
-          </button>
+          {hasNotes && (
+            <button
+              type="button"
+              className="act-btn"
+              onClick={() => onOpenDetail(job)}
+              title="Voir mes notes"
+            >
+              <FileText size={15} />
+              <span>Notes ✓</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -217,15 +239,14 @@ export default function OfferCard({
           </button>
         </div>
 
-        <a
+        <button
+          type="button"
           className="btn-primary"
-          href={job.url}
-          target="_blank"
-          rel="noopener noreferrer"
+          onClick={() => onOpenDetail(job)}
         >
-          <span>Voir l'offre</span>
-          <ExternalLink size={14} />
-        </a>
+          <span>Ouvrir la fiche</span>
+          <ArrowRight size={14} />
+        </button>
       </div>
 
       {vote === 'down' && (

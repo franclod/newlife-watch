@@ -43,7 +43,7 @@ import {
   stripLeadingSymbols,
 } from './constants.js';
 import OfferCard from './components/OfferCard.jsx';
-import OfferDrawer from './components/OfferDrawer.jsx';
+import OfferDetailView from './components/OfferDetailView.jsx';
 import PipelineView from './components/PipelineView.jsx';
 import AnalyticsAIView from './components/AnalyticsAIView.jsx';
 import WatchControlView from './components/WatchControlView.jsx';
@@ -87,12 +87,23 @@ export default function App() {
   const [remoteOnly, setRemoteOnly] = useState(false);
   const [likedOnly, setLikedOnly] = useState(false);
 
-  const [drawerJob, setDrawerJob] = useState(null);
+  const [selectedJob, setSelectedJob] = useState(null);
   const [syncingCatalog, setSyncingCatalog] = useState(false);
   const [dispatchingWatch, setDispatchingWatch] = useState(false);
   const [pushingVotes, setPushingVotes] = useState(false);
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
+
+  function openOfferDetail(job) {
+    setSelectedJob(job);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function switchTab(tabId) {
+    setSelectedJob(null);
+    setActiveTab(tabId);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 
   useEffect(() => {
     normalizeLocalhostIfNeeded();
@@ -742,7 +753,7 @@ export default function App() {
                 onToggleFavorite={handleToggleFavorite}
                 onHide={handleHide}
                 onStatusChange={handleStatusChange}
-                onOpenDetail={setDrawerJob}
+                onOpenDetail={openOfferDetail}
               />
             ))}
           </div>
@@ -763,12 +774,31 @@ export default function App() {
             onToggleFavorite={handleToggleFavorite}
             onHide={handleHide}
             onStatusChange={handleStatusChange}
-            onOpenDetail={setDrawerJob}
+            onOpenDetail={openOfferDetail}
           />
         ))}
       </div>
     );
   }
+
+  const activeOfferList =
+    activeTab === 'recent'
+      ? recentList
+      : activeTab === 'match'
+      ? matchList
+      : activeTab === 'explore'
+      ? exploreList
+      : activeTab === 'favorites'
+      ? favoriteList
+      : [];
+
+  const selectedIndex = selectedJob
+    ? activeOfferList.findIndex((j) => j.uid === selectedJob.uid)
+    : -1;
+
+  const liveSelectedJob = selectedJob
+    ? jobsByUid.get(selectedJob.uid) || selectedJob
+    : null;
 
   return (
     <div className="app-layout">
@@ -797,7 +827,7 @@ export default function App() {
                     key={item.id}
                     type="button"
                     className={`nav-item ${activeTab === item.id ? 'is-active' : ''}`}
-                    onClick={() => setActiveTab(item.id)}
+                    onClick={() => switchTab(item.id)}
                   >
                     <span className="nav-item-left">
                       <Icon size={16} />
@@ -820,7 +850,7 @@ export default function App() {
                     key={item.id}
                     type="button"
                     className={`nav-item ${activeTab === item.id ? 'is-active' : ''}`}
-                    onClick={() => setActiveTab(item.id)}
+                    onClick={() => switchTab(item.id)}
                   >
                     <span className="nav-item-left">
                       <Icon size={16} />
@@ -886,7 +916,7 @@ export default function App() {
               type="button"
               className="btn-secondary"
               style={{ padding: '5px 9px', fontSize: '0.78rem' }}
-              onClick={() => setActiveTab('watch')}
+              onClick={() => switchTab('watch')}
             >
               <Radio size={14} />
               <span>Veille</span>
@@ -914,303 +944,330 @@ export default function App() {
         </header>
 
         <main className="content-wrap">
-          <div className="page-header">
-            <div>
-              <h2 className="page-title">{pageMeta.title}</h2>
-              <p className="page-sub">{pageMeta.sub}</p>
-            </div>
-            <div className="page-actions">
-              <button
-                type="button"
-                className="btn-secondary"
-                disabled={syncingCatalog}
-                onClick={handleSyncCatalog}
-              >
-                <RefreshCw size={14} />
-                <span>{syncingCatalog ? 'Synchro…' : 'Actualiser'}</span>
-              </button>
-            </div>
-          </div>
+          {liveSelectedJob ? (
+            <OfferDetailView
+              job={liveSelectedJob}
+              interaction={interactions[liveSelectedJob.uid]}
+              currentIndex={selectedIndex}
+              totalCount={activeOfferList.length}
+              onBack={() => setSelectedJob(null)}
+              onPrev={() => {
+                if (selectedIndex > 0) openOfferDetail(activeOfferList[selectedIndex - 1]);
+              }}
+              onNext={() => {
+                if (selectedIndex >= 0 && selectedIndex < activeOfferList.length - 1) {
+                  openOfferDetail(activeOfferList[selectedIndex + 1]);
+                }
+              }}
+              onVote={handleVote}
+              onVoteReason={handleVoteReason}
+              onToggleFavorite={handleToggleFavorite}
+              onHide={handleHide}
+              onSavePipelineAndNotes={handleSavePipelineAndNotes}
+            />
+          ) : (
+            <>
+              <div className="page-header">
+                <div>
+                  <h2 className="page-title">{pageMeta.title}</h2>
+                  <p className="page-sub">{pageMeta.sub}</p>
+                </div>
+                <div className="page-actions">
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    disabled={syncingCatalog}
+                    onClick={handleSyncCatalog}
+                  >
+                    <RefreshCw size={14} />
+                    <span>{syncingCatalog ? 'Synchro…' : 'Actualiser'}</span>
+                  </button>
+                </div>
+              </div>
 
-          {authError && (
-            <div className="notice-banner is-error" role="alert">
-              <span>{authError}</span>
-              {authFallbackUrl && (
-                <a
-                  className="btn-secondary"
-                  href={authFallbackUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Ouvrir dans le navigateur pour se connecter</span>
-                  <ExternalLink size={14} />
-                </a>
+              {authError && (
+                <div className="notice-banner is-error" role="alert">
+                  <span>{authError}</span>
+                  {authFallbackUrl && (
+                    <a
+                      className="btn-secondary"
+                      href={authFallbackUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>Ouvrir dans le navigateur pour se connecter</span>
+                      <ExternalLink size={14} />
+                    </a>
+                  )}
+                </div>
               )}
-            </div>
-          )}
 
-          {!user && authFallbackUrl && !authError && (
-            <div className="notice-banner is-warn">
-              <span>
-                Aperçu intégré détecté : ouvre l'application dans un onglet navigateur pour te
-                connecter avec Google.
-              </span>
-              <a
-                className="btn-secondary"
-                href={authFallbackUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Open in Browser to Sign In</span>
-                <ExternalLink size={14} />
-              </a>
-            </div>
-          )}
-
-          {activeTab === 'recent' && (
-            <>
-              <div className="controls-bar">
-                <div className="segmented">
-                  {[
-                    [2, '48 h'],
-                    [7, '7 jours'],
-                    [30, '30 jours'],
-                    [9999, 'Toutes'],
-                  ].map(([days, label]) => (
-                    <button
-                      key={days}
-                      type="button"
-                      className="pill-btn"
-                      aria-pressed={recentDays === days}
-                      onClick={() => setRecentDays(days)}
-                    >
-                      {label}
-                    </button>
-                  ))}
+              {!user && authFallbackUrl && !authError && (
+                <div className="notice-banner is-warn">
+                  <span>
+                    Aperçu intégré détecté : ouvre l'application dans un onglet navigateur pour te
+                    connecter avec Google.
+                  </span>
+                  <a
+                    className="btn-secondary"
+                    href={authFallbackUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Open in Browser to Sign In</span>
+                    <ExternalLink size={14} />
+                  </a>
                 </div>
-                <span className="meta-note">
-                  {recentList.length} offre{recentList.length > 1 ? 's' : ''}
-                </span>
-              </div>
-              {renderOfferList(recentList, false)}
-            </>
-          )}
+              )}
 
-          {activeTab === 'match' && (
-            <>
-              <div className="controls-bar">
-                <div className="segmented">
-                  {[
-                    [70, '≥ 70 %'],
-                    [55, '≥ 55 %'],
-                    [0, 'Toutes'],
-                  ].map(([min, label]) => (
-                    <button
-                      key={min}
-                      type="button"
-                      className="pill-btn"
-                      aria-pressed={matchMin === min}
-                      onClick={() => setMatchMin(min)}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <span className="meta-note">Profil R&amp;D · Chances réalistes</span>
-              </div>
-              {renderOfferList(matchList, true)}
-            </>
-          )}
-
-          {activeTab === 'explore' && (
-            <>
-              <div className="explore-bar">
-                <div className="search-field">
-                  <Search size={16} />
-                  <input
-                    type="search"
-                    className="search-input"
-                    placeholder="Poste, boîte, ville, Simulink, convertisseur…"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-                </div>
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  aria-expanded={filtersOpen}
-                  onClick={() => setFiltersOpen((v) => !v)}
-                >
-                  <SlidersHorizontal size={15} />
-                  <span>{activeFilterCount > 0 ? `Filtres (${activeFilterCount})` : 'Filtres'}</span>
-                </button>
-                <select
-                  className="select-input"
-                  aria-label="Trier par"
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
-                >
-                  <option value="chance">Tri : Meilleures chances</option>
-                  <option value="score">Tri : Score technique</option>
-                  <option value="date">Tri : Plus récentes</option>
-                  <option value="zone">Tri : Par zone</option>
-                  <option value="domain">Tri : Par domaine</option>
-                </select>
-              </div>
-
-              {filtersOpen && (
-                <div className="filter-drawer">
-                  <div>
-                    <p className="filter-label">Zone</p>
-                    <div className="chip-wrap">
-                      {availableZones.map((z) => {
-                        const cnt = visibleCatalog.filter((j) => j.zone === z).length;
-                        return (
-                          <button
-                            key={z}
-                            type="button"
-                            className="pill-btn"
-                            aria-pressed={selectedZones.includes(z)}
-                            onClick={() => toggleArrayItem(setSelectedZones, z)}
-                          >
-                            {stripLeadingSymbols(z)} <span className="pill-n">{cnt}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  <div>
-                    <p className="filter-label">Domaine</p>
-                    <div className="chip-wrap">
-                      {DOMAIN_DEFS.map((d) => {
-                        const cnt = visibleCatalog.filter((j) =>
-                          (j.domain_keys || []).includes(d.key)
-                        ).length;
-                        return (
-                          <button
-                            key={d.key}
-                            type="button"
-                            className="pill-btn"
-                            aria-pressed={selectedDomains.includes(d.key)}
-                            onClick={() => toggleArrayItem(setSelectedDomains, d.key)}
-                          >
-                            {d.label} <span className="pill-n">{cnt}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  <div>
-                    <p className="filter-label">Piste &amp; format</p>
-                    <div className="chip-wrap">
-                      {Object.entries(TRACK_CLEAN).map(([key, label]) => (
+              {activeTab === 'recent' && (
+                <>
+                  <div className="controls-bar">
+                    <div className="segmented">
+                      {[
+                        [2, '48 h'],
+                        [7, '7 jours'],
+                        [30, '30 jours'],
+                        [9999, 'Toutes'],
+                      ].map(([days, label]) => (
                         <button
-                          key={key}
+                          key={days}
                           type="button"
                           className="pill-btn"
-                          aria-pressed={selectedTracks.includes(key)}
-                          onClick={() => toggleArrayItem(setSelectedTracks, key)}
+                          aria-pressed={recentDays === days}
+                          onClick={() => setRecentDays(days)}
                         >
                           {label}
                         </button>
                       ))}
-                      <button
-                        type="button"
-                        className="pill-btn"
-                        aria-pressed={remoteOnly}
-                        onClick={() => setRemoteOnly((v) => !v)}
-                      >
-                        Télétravail
-                      </button>
-                      <button
-                        type="button"
-                        className="pill-btn"
-                        aria-pressed={likedOnly}
-                        onClick={() => setLikedOnly((v) => !v)}
-                      >
-                        Aimées (👍)
-                      </button>
                     </div>
+                    <span className="meta-note">
+                      {recentList.length} offre{recentList.length > 1 ? 's' : ''}
+                    </span>
                   </div>
-                </div>
+                  {renderOfferList(recentList, false)}
+                </>
               )}
 
-              <div className="controls-bar">
-                <span className="meta-note">
-                  {exploreList.length} offre{exploreList.length > 1 ? 's' : ''}
-                </span>
-                {(activeFilterCount > 0 || search.trim()) && (
-                  <button type="button" className="btn-ghost" onClick={resetExploreFilters}>
-                    Réinitialiser les filtres
-                  </button>
-                )}
-              </div>
+              {activeTab === 'match' && (
+                <>
+                  <div className="controls-bar">
+                    <div className="segmented">
+                      {[
+                        [70, '≥ 70 %'],
+                        [55, '≥ 55 %'],
+                        [0, 'Toutes'],
+                      ].map(([min, label]) => (
+                        <button
+                          key={min}
+                          type="button"
+                          className="pill-btn"
+                          aria-pressed={matchMin === min}
+                          onClick={() => setMatchMin(min)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    <span className="meta-note">Profil R&amp;D · Chances réalistes</span>
+                  </div>
+                  {renderOfferList(matchList, true)}
+                </>
+              )}
 
-              {renderOfferList(
-                exploreList,
-                sortBy === 'chance',
-                sortBy === 'zone' || sortBy === 'domain'
+              {activeTab === 'explore' && (
+                <>
+                  <div className="explore-bar">
+                    <div className="search-field">
+                      <Search size={16} />
+                      <input
+                        type="search"
+                        className="search-input"
+                        placeholder="Poste, boîte, ville, Simulink, convertisseur…"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      aria-expanded={filtersOpen}
+                      onClick={() => setFiltersOpen((v) => !v)}
+                    >
+                      <SlidersHorizontal size={15} />
+                      <span>
+                        {activeFilterCount > 0 ? `Filtres (${activeFilterCount})` : 'Filtres'}
+                      </span>
+                    </button>
+                    <select
+                      className="select-input"
+                      aria-label="Trier par"
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                    >
+                      <option value="chance">Tri : Meilleures chances</option>
+                      <option value="score">Tri : Score technique</option>
+                      <option value="date">Tri : Plus récentes</option>
+                      <option value="zone">Tri : Par zone</option>
+                      <option value="domain">Tri : Par domaine</option>
+                    </select>
+                  </div>
+
+                  {filtersOpen && (
+                    <div className="filter-drawer">
+                      <div>
+                        <p className="filter-label">Zone</p>
+                        <div className="chip-wrap">
+                          {availableZones.map((z) => {
+                            const cnt = visibleCatalog.filter((j) => j.zone === z).length;
+                            return (
+                              <button
+                                key={z}
+                                type="button"
+                                className="pill-btn"
+                                aria-pressed={selectedZones.includes(z)}
+                                onClick={() => toggleArrayItem(setSelectedZones, z)}
+                              >
+                                {stripLeadingSymbols(z)} <span className="pill-n">{cnt}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      <div>
+                        <p className="filter-label">Domaine</p>
+                        <div className="chip-wrap">
+                          {DOMAIN_DEFS.map((d) => {
+                            const cnt = visibleCatalog.filter((j) =>
+                              (j.domain_keys || []).includes(d.key)
+                            ).length;
+                            return (
+                              <button
+                                key={d.key}
+                                type="button"
+                                className="pill-btn"
+                                aria-pressed={selectedDomains.includes(d.key)}
+                                onClick={() => toggleArrayItem(setSelectedDomains, d.key)}
+                              >
+                                {d.label} <span className="pill-n">{cnt}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      <div>
+                        <p className="filter-label">Piste &amp; format</p>
+                        <div className="chip-wrap">
+                          {Object.entries(TRACK_CLEAN).map(([key, label]) => (
+                            <button
+                              key={key}
+                              type="button"
+                              className="pill-btn"
+                              aria-pressed={selectedTracks.includes(key)}
+                              onClick={() => toggleArrayItem(setSelectedTracks, key)}
+                            >
+                              {label}
+                            </button>
+                          ))}
+                          <button
+                            type="button"
+                            className="pill-btn"
+                            aria-pressed={remoteOnly}
+                            onClick={() => setRemoteOnly((v) => !v)}
+                          >
+                            Télétravail
+                          </button>
+                          <button
+                            type="button"
+                            className="pill-btn"
+                            aria-pressed={likedOnly}
+                            onClick={() => setLikedOnly((v) => !v)}
+                          >
+                            Aimées (👍)
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="controls-bar">
+                    <span className="meta-note">
+                      {exploreList.length} offre{exploreList.length > 1 ? 's' : ''}
+                    </span>
+                    {(activeFilterCount > 0 || search.trim()) && (
+                      <button type="button" className="btn-ghost" onClick={resetExploreFilters}>
+                        Réinitialiser les filtres
+                      </button>
+                    )}
+                  </div>
+
+                  {renderOfferList(
+                    exploreList,
+                    sortBy === 'chance',
+                    sortBy === 'zone' || sortBy === 'domain'
+                  )}
+                </>
+              )}
+
+              {activeTab === 'favorites' && (
+                <>
+                  <div className="controls-bar">
+                    <span className="meta-note">
+                      {user
+                        ? 'Synchronisés sur ton compte Google'
+                        : 'Connecte-toi pour enregistrer et retrouver tes favoris'}
+                    </span>
+                    {hiddenCount > 0 && (
+                      <button type="button" className="btn-ghost" onClick={handleRestoreHidden}>
+                        Réafficher les masquées ({hiddenCount})
+                      </button>
+                    )}
+                  </div>
+                  {renderOfferList(favoriteList, true)}
+                </>
+              )}
+
+              {activeTab === 'pipeline' && (
+                <PipelineView
+                  user={user}
+                  jobsByUid={jobsByUid}
+                  interactions={interactions}
+                  onSignIn={ensureSignedIn}
+                  onStatusChange={handleStatusChange}
+                  onOpenDetail={openOfferDetail}
+                  onSwitchToExplore={() => switchTab('explore')}
+                />
+              )}
+
+              {activeTab === 'analytics' && (
+                <AnalyticsAIView
+                  jobs={visibleCatalog}
+                  meta={meta}
+                  interactions={interactions}
+                  user={user}
+                  onSignIn={ensureSignedIn}
+                  onPushVotesToWatch={handlePushVotesToWatch}
+                  pushingVotes={pushingVotes}
+                />
+              )}
+
+              {activeTab === 'watch' && (
+                <WatchControlView
+                  user={user}
+                  meta={meta}
+                  jobs={jobs}
+                  watchStatus={watchStatus}
+                  watchRuns={watchRuns}
+                  userSettings={userSettings}
+                  syncingCatalog={syncingCatalog}
+                  dispatchingWatch={dispatchingWatch}
+                  onSignIn={ensureSignedIn}
+                  onSyncCatalog={handleSyncCatalog}
+                  onDispatchWatch={handleDispatchWatch}
+                  onSaveSettings={handleSaveSettings}
+                />
               )}
             </>
-          )}
-
-          {activeTab === 'favorites' && (
-            <>
-              <div className="controls-bar">
-                <span className="meta-note">
-                  {user
-                    ? 'Synchronisés sur ton compte Google'
-                    : 'Connecte-toi pour enregistrer et retrouver tes favoris'}
-                </span>
-                {hiddenCount > 0 && (
-                  <button type="button" className="btn-ghost" onClick={handleRestoreHidden}>
-                    Réafficher les masquées ({hiddenCount})
-                  </button>
-                )}
-              </div>
-              {renderOfferList(favoriteList, true)}
-            </>
-          )}
-
-          {activeTab === 'pipeline' && (
-            <PipelineView
-              user={user}
-              jobsByUid={jobsByUid}
-              interactions={interactions}
-              onSignIn={ensureSignedIn}
-              onStatusChange={handleStatusChange}
-              onOpenDetail={setDrawerJob}
-              onSwitchToExplore={() => setActiveTab('explore')}
-            />
-          )}
-
-          {activeTab === 'analytics' && (
-            <AnalyticsAIView
-              jobs={visibleCatalog}
-              meta={meta}
-              interactions={interactions}
-              user={user}
-              onSignIn={ensureSignedIn}
-              onPushVotesToWatch={handlePushVotesToWatch}
-              pushingVotes={pushingVotes}
-            />
-          )}
-
-          {activeTab === 'watch' && (
-            <WatchControlView
-              user={user}
-              meta={meta}
-              jobs={jobs}
-              watchStatus={watchStatus}
-              watchRuns={watchRuns}
-              userSettings={userSettings}
-              syncingCatalog={syncingCatalog}
-              dispatchingWatch={dispatchingWatch}
-              onSignIn={ensureSignedIn}
-              onSyncCatalog={handleSyncCatalog}
-              onDispatchWatch={handleDispatchWatch}
-              onSaveSettings={handleSaveSettings}
-            />
           )}
         </main>
       </div>
@@ -1223,7 +1280,7 @@ export default function App() {
               key={item.id}
               type="button"
               className={`mobile-nav-btn ${activeTab === item.id ? 'is-active' : ''}`}
-              onClick={() => setActiveTab(item.id)}
+              onClick={() => switchTab(item.id)}
             >
               <Icon size={17} />
               <span>{item.label.split(' ')[0]}</span>
@@ -1231,18 +1288,6 @@ export default function App() {
           );
         })}
       </nav>
-
-      {drawerJob && (
-        <OfferDrawer
-          job={drawerJob}
-          interaction={interactions[drawerJob.uid]}
-          onClose={() => setDrawerJob(null)}
-          onVote={handleVote}
-          onVoteReason={handleVoteReason}
-          onToggleFavorite={handleToggleFavorite}
-          onSavePipelineAndNotes={handleSavePipelineAndNotes}
-        />
-      )}
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">

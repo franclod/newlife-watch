@@ -186,7 +186,7 @@ async function syncCatalogToFirestore({ force = false } = {}) {
       for (let i = 0; i < ops.length; i += CHUNK) {
         const batch = db.batch();
         for (const op of ops.slice(i, i + CHUNK)) {
-          if (op.type === 'set') batch.set(op.ref, op.data);
+          if (op.type === 'set') batch.set(op.ref, op.data, { merge: true });
           else batch.delete(op.ref);
         }
         await batch.commit();
@@ -221,6 +221,233 @@ async function syncCatalogToFirestore({ force = false } = {}) {
   }
 }
 
+function decodeHtmlEntities(str) {
+  return String(str || '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#(\d+);/g, (_, code) => {
+      const n = Number(code);
+      return Number.isFinite(n) ? String.fromCharCode(n) : '';
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const n = parseInt(hex, 16);
+      return Number.isFinite(n) ? String.fromCharCode(n) : '';
+    });
+}
+
+function htmlToCleanLines(rawHtml) {
+  if (!rawHtml) return [];
+  let text = decodeHtmlEntities(decodeHtmlEntities(String(rawHtml)));
+  text = text
+    .replace(/<(script|style|noscript|svg|iframe)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<(li)\b[^>]*>/gi, '\n• ')
+    .replace(/<(h[1-6]|p|div|section|article|br|tr)\b[^>]*>/gi, '\n')
+    .replace(/<\/(h[1-6]|p|div|li|section|article|ul|ol)>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ');
+  text = decodeHtmlEntities(text);
+  const rawLines = text
+    .split(/\r?\n/)
+    .map((l) => l.replace(/\s+/g, ' ').trim())
+    .filter((l) => l.length > 1);
+
+  const deduped = [];
+  for (const line of rawLines) {
+    if (deduped.length && deduped[deduped.length - 1] === line) continue;
+    deduped.push(line);
+  }
+  return deduped;
+}
+
+function extractJobPostingJsonLd(pageHtml) {
+  const regex = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let match;
+  while ((match = regex.exec(pageHtml || '')) !== null) {
+    try {
+      const parsed = JSON.parse(match[1].trim());
+      const items = Array.isArray(parsed) ? parsed : [parsed];
+      for (const item of items) {
+        if (!item || typeof item !== 'object') continue;
+        if (item['@type'] === 'JobPosting') return item;
+        if (Array.isArray(item['@graph'])) {
+          const found = item['@graph'].find((n) => n && n['@type'] === 'JobPosting');
+          if (found) return found;
+        }
+      }
+    } catch {
+      // ignore invalid JSON-LD block
+    }
+  }
+  return null;
+}
+
+function classifySectionHeading(line) {
+  const clean = line
+    .replace(/^[•\-–—*\d.)\s]+/, '')
+    .replace(/[:：]+$/, '')
+    .trim();
+  if (!clean || clean.length > 75 || clean.split(' ').length > 10) return null;
+  const norm = clean
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+  if (
+    /^(missions?|responsabilites?|votre role|vos missions|le poste|descriptif du poste|description du poste|activites|what you.?ll do|what you will do|your role|the role|key responsibilities|responsibilities|job description|your impact|day[- ]to[- ]day|what we.?re working on|in this role)/.test(
+      norm
+    )
+  ) {
+    return 'missions';
+  }
+  if (
+    /^(profil|votre profil|competences|qualifications|prerequis|formation|requirements|what you bring|what we.?re looking for|who you are|your background|your profile|skills|experience|must have|nice to have|preferred qualifications|minimum qualifications|basic qualifications|technical skills|eligibility)/.test(
+      norm
+    )
+  ) {
+    return 'requirements';
+  }
+  if (
+    /^(avantages|ce que nous offrons|pourquoi nous rejoindre|remuneration|conditions|benefits|what we offer|perks|why join|compensation|working conditions|our offer|what.?s in it for you|relocation|location)/.test(
+      norm
+    )
+  ) {
+    return 'benefits';
+  }
+  if (
+    /^(a propos|qui sommes[- ]nous|l.?entreprise|contexte|presentation|about us|about the team|about the company|about |company overview|who we are|overview|introduction)/.test(
+      norm
+    )
+  ) {
+    return 'overview';
+  }
+  return null;
+}
+
+function structureLinesIntoSections(lines) {
+  const sections = {
+    overview: [],
+    missions: [],
+    requirements: [],
+    benefits: [],
+  };
+  let current = 'overview';
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const headingBucket = classifySectionHeading(line);
+    if (headingBucket) {
+      current = headingBucket;
+      continue;
+    }
+    const cleanItem = line.replace(/^[•\-–—*]\s*/, '').trim();
+    if (cleanItem.length < 3) continue;
+    if (sections[current].length < 14) {
+      sections[current].push(cleanItem.slice(0, 500));
+    }
+  }
+
+  // If everything landed in overview (no recognized headings), keep overview clean
+  return {
+    overview: sections.overview.slice(0, 6),
+    missions: sections.missions.slice(0, 12),
+    requirements: sections.requirements.slice(0, 12),
+    benefits: sections.benefits.slice(0, 10),
+  };
+}
+
+async function fetchAndStructureJobOffer(jobUrl) {
+  if (!jobUrl || !/^https?:\/\//i.test(jobUrl)) {
+    return { available: false, reason: 'Lien source invalide.' };
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 11000);
+  try {
+    const resp = await fetch(jobUrl, {
+      signal: controller.signal,
+      redirect: 'follow',
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        Accept: 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'fr-FR,fr;q=0.9,en;q=0.8',
+      },
+    });
+    if (!resp.ok) {
+      return { available: false, reason: `Source temporairement inaccessible (HTTP ${resp.status}).` };
+    }
+    const html = await resp.text();
+    const jsonLd = extractJobPostingJsonLd(html);
+
+    let lines = [];
+    let sourceType = 'html';
+
+    if (jsonLd && (jsonLd.description || jsonLd.responsibilities || jsonLd.qualifications)) {
+      sourceType = 'jsonld';
+      const chunks = [];
+      if (jsonLd.description) chunks.push(...htmlToCleanLines(jsonLd.description));
+      if (jsonLd.responsibilities) {
+        chunks.push('Responsibilities');
+        chunks.push(...htmlToCleanLines(jsonLd.responsibilities));
+      }
+      if (jsonLd.qualifications || jsonLd.experienceRequirements || jsonLd.skills) {
+        chunks.push('Qualifications');
+        if (jsonLd.qualifications) chunks.push(...htmlToCleanLines(jsonLd.qualifications));
+        if (jsonLd.experienceRequirements) {
+          chunks.push(...htmlToCleanLines(jsonLd.experienceRequirements));
+        }
+        if (jsonLd.skills) chunks.push(...htmlToCleanLines(jsonLd.skills));
+      }
+      if (jsonLd.jobBenefits) {
+        chunks.push('Benefits');
+        chunks.push(...htmlToCleanLines(jsonLd.jobBenefits));
+      }
+      lines = chunks;
+    } else {
+      // Fallback: focus on <main> or <article> when available
+      const strippedChrome = html
+        .replace(/<(header|footer|nav|aside|form)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
+      const mainMatch =
+        strippedChrome.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) ||
+        strippedChrome.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
+      const targetHtml = mainMatch ? mainMatch[1] : strippedChrome;
+      lines = htmlToCleanLines(targetHtml).filter((l) => l.length >= 4);
+    }
+
+    const sections = structureLinesIntoSections(lines);
+    const totalItems =
+      sections.overview.length +
+      sections.missions.length +
+      sections.requirements.length +
+      sections.benefits.length;
+
+    if (totalItems === 0) {
+      return {
+        available: false,
+        reason: 'Cette annonce nécessite le site officiel pour afficher son texte complet.',
+      };
+    }
+
+    return {
+      available: true,
+      sourceType,
+      fetchedAt: new Date().toISOString(),
+      ...sections,
+    };
+  } catch (err) {
+    return {
+      available: false,
+      reason: 'Impossible de récupérer le texte complet depuis la source pour le moment.',
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function verifyBearerUser(req, res, next) {
   const header = req.headers.authorization || '';
   const match = header.match(/^Bearer\s+(.+)$/i);
@@ -241,6 +468,33 @@ app.use(express.json({ limit: '1mb' }));
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, time: new Date().toISOString() });
+});
+
+app.get('/api/jobs/:docId/details', async (req, res) => {
+  const docId = String(req.params.docId || '').trim();
+  if (!/^[a-f0-9]{10,40}$/i.test(docId)) {
+    return res.status(400).json({ error: 'Identifiant offre invalide.' });
+  }
+
+  try {
+    const ref = db.collection('jobs').doc(docId);
+    const snap = await ref.get();
+    if (!snap.exists) {
+      return res.status(404).json({ error: 'Offre introuvable.' });
+    }
+    const job = snap.data();
+    if (job.structuredDetails && job.structuredDetails.available) {
+      return res.json({ cached: true, details: job.structuredDetails });
+    }
+
+    const details = await fetchAndStructureJobOffer(job.url);
+    if (details.available) {
+      await ref.set({ structuredDetails: details }, { merge: true }).catch(() => {});
+    }
+    return res.json({ cached: false, details });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
 });
 
 // Trigger background sync if stale when users check status
