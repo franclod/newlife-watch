@@ -448,6 +448,162 @@ async function fetchAndStructureJobOffer(jobUrl) {
   }
 }
 
+const GEMINI_MODELS = [
+  process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+  'gemini-3-flash-preview',
+  'gemini-3.5-flash',
+];
+
+const AI_BRIEF_SYSTEM_PROMPT = `Tu es un assistant carrière qui synthétise des offres d'emploi d'ingénieur en français clair, sobre et ultra-lisible.
+
+À partir des métadonnées et du texte extrait d'une offre (souvent en anglais ou en français), produis UNIQUEMENT un objet JSON valide avec EXACTEMENT ces clés :
+- "pitch_fr": string (2 phrases max, <= 280 caractères) résumant concrètement le rôle, le projet et le contexte de l'entreprise en français naturel.
+- "missions_fr": tableau de 3 à 5 chaînes courtes en français (<= 140 caractères chacune), verbes d'action à l'infinitif, résumant le vrai travail quotidien.
+- "profil_fr": tableau de 3 à 5 chaînes courtes en français (<= 140 caractères chacune) résumant le diplôme, le niveau d'expérience, les compétences techniques exigées et les langues.
+- "stack_fr": tableau de 3 à 8 mots-clés courts (outils, logiciels, langages, domaines techniques cités dans l'offre, ex: "Simulink", "MATLAB", "Électronique de puissance", "C++", "PLC Siemens").
+- "conditions_fr": tableau de 2 à 4 chaînes courtes en français résumant les modalités pratiques (type de contrat / durée, lieu, télétravail, salaire ou avantages si mentionnés).
+- "verdict_fr": string (1 à 2 phrases, <= 240 caractères) donnant un éclairage franc et utile pour un jeune ingénieur (Automatique / Commande / Électronique de puissance / R&D) : pourquoi le poste est intéressant et quel est le principal point de vigilance s'il y en a un.
+
+Règles strictes :
+- Traduis TOUT en français naturel et professionnel (garde uniquement les acronymes/noms d'outils standards).
+- N'invente jamais une information absente de l'offre (ex: ne devine pas un salaire non mentionné).
+- Aucune donnée personnelle. Aucun Markdown, aucun préfixe de puce ("-", "•") dans les chaînes.
+- Réponds UNIQUEMENT avec l'objet JSON.`;
+
+function extractJsonObject(text) {
+  let cleaned = String(text || '').trim();
+  if (cleaned.startsWith('```')) {
+    const lines = cleaned.split(/\r?\n/);
+    if (lines[0]?.startsWith('```')) lines.shift();
+    if (lines[lines.length - 1]?.trim() === '```') lines.pop();
+    cleaned = lines.join('\n').trim();
+  }
+  return JSON.parse(cleaned);
+}
+
+function sanitizeStringArray(arr, maxItems, maxLen) {
+  if (!Array.isArray(arr)) return [];
+  return arr
+    .map((s) => String(s || '').replace(/^[•\-–—*]\s*/, '').trim().slice(0, maxLen))
+    .filter((s) => s.length >= 2)
+    .slice(0, maxItems);
+}
+
+async function generateAiFrenchBrief(job, extractedDetails) {
+  const apiKey = String(process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey) {
+    return { available: false, reason: 'missing_api_key' };
+  }
+
+  const rawContentParts = [];
+  if (extractedDetails?.available) {
+    if (extractedDetails.overview?.length) {
+      rawContentParts.push('OVERVIEW:\n' + extractedDetails.overview.join('\n'));
+    }
+    if (extractedDetails.missions?.length) {
+      rawContentParts.push('MISSIONS:\n' + extractedDetails.missions.join('\n'));
+    }
+    if (extractedDetails.requirements?.length) {
+      rawContentParts.push('REQUIREMENTS:\n' + extractedDetails.requirements.join('\n'));
+    }
+    if (extractedDetails.benefits?.length) {
+      rawContentParts.push('BENEFITS:\n' + extractedDetails.benefits.join('\n'));
+    }
+  }
+
+  const offerInput = {
+    title: job.title,
+    company: job.company,
+    company_tag: job.company_tag,
+    location: job.location,
+    zone: job.zone,
+    track: job.track,
+    source: job.source,
+    contract: job.duration_or_contract,
+    compensation: job.compensation,
+    remote: Boolean(job.remote),
+    primary_domain: job.primary_domain,
+    matched_keywords: job.matched_keywords || [],
+    fit_reasons: job.fit_reasons || [],
+    warnings: job.warnings || [],
+    summary_fr_existing: job.summary_fr || '',
+    extracted_text: rawContentParts.join('\n\n').slice(0, 6500),
+  };
+
+  const body = JSON.stringify({
+    system_instruction: { parts: [{ text: AI_BRIEF_SYSTEM_PROMPT }] },
+    contents: [
+      {
+        role: 'user',
+        parts: [
+          {
+            text:
+              "Résume cette offre d'emploi en français selon le schéma JSON exact demandé :\n" +
+              JSON.stringify(offerInput),
+          },
+        ],
+      },
+    ],
+    generationConfig: {
+      temperature: 0.15,
+      responseMimeType: 'application/json',
+    },
+  });
+
+  const triedModels = [...new Set(GEMINI_MODELS.filter(Boolean))];
+  let lastError = 'Erreur Gemini inconnue';
+
+  for (const model of triedModels) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    try {
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+        {
+          method: 'POST',
+          signal: controller.signal,
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
+          body,
+        }
+      );
+
+      if ([404, 429, 503].includes(resp.status)) {
+        lastError = `Modèle ${model} indisponible (HTTP ${resp.status})`;
+        continue;
+      }
+      if (!resp.ok) {
+        lastError = `Erreur API Gemini (HTTP ${resp.status})`;
+        break;
+      }
+
+      const data = await resp.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const parsed = extractJsonObject(text);
+
+      return {
+        available: true,
+        model,
+        generatedAt: new Date().toISOString(),
+        pitch_fr: String(parsed.pitch_fr || '').trim().slice(0, 400),
+        missions_fr: sanitizeStringArray(parsed.missions_fr, 6, 220),
+        profil_fr: sanitizeStringArray(parsed.profil_fr, 6, 220),
+        stack_fr: sanitizeStringArray(parsed.stack_fr, 10, 50),
+        conditions_fr: sanitizeStringArray(parsed.conditions_fr, 5, 180),
+        verdict_fr: String(parsed.verdict_fr || '').trim().slice(0, 320),
+      };
+    } catch (err) {
+      lastError = err?.message || 'Erreur réseau Gemini';
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  return { available: false, reason: lastError };
+}
+
 async function verifyBearerUser(req, res, next) {
   const header = req.headers.authorization || '';
   const match = header.match(/^Bearer\s+(.+)$/i);
@@ -467,11 +623,16 @@ const app = express();
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, time: new Date().toISOString() });
+  res.json({
+    ok: true,
+    aiEnabled: Boolean(process.env.GEMINI_API_KEY),
+    time: new Date().toISOString(),
+  });
 });
 
 app.get('/api/jobs/:docId/details', async (req, res) => {
   const docId = String(req.params.docId || '').trim();
+  const forceRefresh = req.query.refresh === '1';
   if (!/^[a-f0-9]{10,40}$/i.test(docId)) {
     return res.status(400).json({ error: 'Identifiant offre invalide.' });
   }
@@ -483,15 +644,38 @@ app.get('/api/jobs/:docId/details', async (req, res) => {
       return res.status(404).json({ error: 'Offre introuvable.' });
     }
     const job = snap.data();
-    if (job.structuredDetails && job.structuredDetails.available) {
-      return res.json({ cached: true, details: job.structuredDetails });
+
+    let details = job.structuredDetails || null;
+    let detailsCached = Boolean(details && details.available);
+    if (!detailsCached || forceRefresh) {
+      details = await fetchAndStructureJobOffer(job.url);
+      detailsCached = false;
     }
 
-    const details = await fetchAndStructureJobOffer(job.url);
-    if (details.available) {
-      await ref.set({ structuredDetails: details }, { merge: true }).catch(() => {});
+    let aiBrief = job.aiBriefFr || null;
+    let aiCached = Boolean(aiBrief && aiBrief.available);
+    if (!aiCached || forceRefresh) {
+      aiBrief = await generateAiFrenchBrief(job, details);
+      aiCached = false;
     }
-    return res.json({ cached: false, details });
+
+    const patch = {};
+    if (details && details.available && !detailsCached) {
+      patch.structuredDetails = details;
+    }
+    if (aiBrief && aiBrief.available && !aiCached) {
+      patch.aiBriefFr = aiBrief;
+    }
+    if (Object.keys(patch).length > 0) {
+      await ref.set(patch, { merge: true }).catch(() => {});
+    }
+
+    return res.json({
+      cached: detailsCached && aiCached,
+      aiEnabled: Boolean(process.env.GEMINI_API_KEY),
+      details,
+      aiBrief,
+    });
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
