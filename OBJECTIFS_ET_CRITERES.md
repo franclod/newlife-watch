@@ -9,7 +9,7 @@
 
 Trouver un **poste d'ingénieur junior / jeune diplômé (0–2 ans d'expérience)** réellement compatible, techniquement stimulant et bien rémunéré, via une veille quotidienne automatisée (08h30 heure de Paris) avec :
 - **Analyse honnête sur description complète** (score technique + probabilité réaliste `chance_pct` vérifiée par IA Gemini, sans réécriture de CV).
-- **Web App dédiée** (`https://newlife-watch-1071805340335.us-east1.run.app`) pour trier, noter (👍 / 👎 + motifs), suivre ses candidatures (Kanban) et piloter la veille.
+- **Web App dédiée** (`https://newlife-watch-1071805340335.us-east1.run.app`) épurée et orientée lecture : navigation unifiée en 5 onglets, tri/recherche/filtre salaire, notation (👍 / 👎 + motifs), et **file de candidatures pour l'agent** (*sélection en 1 clic « Postuler (Agent) », consigne privée par offre, export Markdown du brief et endpoint authentifié `/api/agent-queue`*) pour préparer les candidatures déléguées à l'agent.
 - **Passerelle Telegram** pour recevoir les meilleures nouvelles offres du jour avec lien direct vers la Web App.
 
 ---
@@ -83,3 +83,6 @@ LinkedIn n'est pas utilisé (pas d'API ouverte, blocages anti-bot sur CI, risque
   - Suppression stricte de **toutes les ESN / sociétés de prestation / cabinets de recrutement** et exclusion des grands groupes traditionnels sur la piste France.
   - Priorité aux **entreprises jeunes & dynamiques (startups / PME ≤ 600p)**, au **Sud de la France (Bordeaux, Toulouse, Montpellier et autour)** et aux **postes bien rémunérés**.
   - Ajout des connecteurs directs **Teamtailor** (Delair, Exotrail, Quantum Surgical, Entech, Wandercraft, Pasqal), **Recruitee** (MaiaSpace) et **Taleez** (Ascendance), ainsi que le logo minimaliste NewLife sur la Web App.
+- **2026-12-27 (Refonte UI & File de candidatures agent)** :
+  - Refonte complète de la Web App selon `impeccable-distill` : 5 onglets unifiés (`Offres`, `Candidatures`, `Favoris`, `Stats & IA`, `Veille`), cartes d'offres allégées à une seule action principale, fiche éditoriale aérée, suppression du code/CSS mort.
+  - Préparation des **candidatures déléguées à l'agent** : bouton en 1 clic `Postuler (Agent)` sur chaque offre, espace dédié `Sélection à faire postuler par l'agent` avec consigne privée par offre, bouton `Copier le brief pour l'agent` et API authentifiée `GET /api/agent-queue`.

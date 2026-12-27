@@ -10,7 +10,6 @@ import {
 } from 'firebase/firestore';
 import {
   BarChart3,
-  Briefcase,
   Compass,
   ExternalLink,
   LogIn,
@@ -18,10 +17,9 @@ import {
   Radio,
   RefreshCw,
   Search,
+  Send,
   SlidersHorizontal,
-  Sparkles,
   Star,
-  Target,
 } from 'lucide-react';
 import {
   OperationType,
@@ -49,13 +47,11 @@ import AnalyticsAIView from './components/AnalyticsAIView.jsx';
 import WatchControlView from './components/WatchControlView.jsx';
 
 const NAV_ITEMS = [
-  { id: 'recent', label: 'Récentes', group: 'offers', icon: Sparkles },
-  { id: 'match', label: 'Top Match', group: 'offers', icon: Target },
-  { id: 'explore', label: 'Explorer', group: 'offers', icon: Compass },
-  { id: 'favorites', label: 'Favoris', group: 'offers', icon: Star },
-  { id: 'pipeline', label: 'Candidatures', group: 'space', icon: Briefcase },
-  { id: 'analytics', label: 'Stats & IA', group: 'space', icon: BarChart3 },
-  { id: 'watch', label: 'Veille & Sources', group: 'space', icon: Radio },
+  { id: 'offers', label: 'Offres', mobileLabel: 'Offres', icon: Compass },
+  { id: 'pipeline', label: 'Candidatures', mobileLabel: 'Agent', icon: Send },
+  { id: 'favorites', label: 'Favoris', mobileLabel: 'Favoris', icon: Star },
+  { id: 'analytics', label: 'Stats & IA', mobileLabel: 'Stats', icon: BarChart3 },
+  { id: 'watch', label: 'Veille', mobileLabel: 'Veille', icon: Radio },
 ];
 
 function BrandLogo({ size = 28 }) {
@@ -102,11 +98,13 @@ export default function App() {
   const [watchRuns, setWatchRuns] = useState([]);
   const [userSettings, setUserSettings] = useState(null);
 
-  const [activeTab, setActiveTab] = useState('recent');
-  const [recentDays, setRecentDays] = useState(2);
+  // Unified 5-tab navigation + sub-view inside Offres
+  const [activeTab, setActiveTab] = useState('offers');
+  const [offersView, setOffersView] = useState('match'); // 'match' | 'recent' | 'all'
+  const [recentDays, setRecentDays] = useState(7);
   const [matchMin, setMatchMin] = useState(70);
 
-  // Explore filters
+  // Offer search & filters
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState('chance');
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -114,6 +112,7 @@ export default function App() {
   const [selectedDomains, setSelectedDomains] = useState([]);
   const [selectedTracks, setSelectedTracks] = useState([]);
   const [remoteOnly, setRemoteOnly] = useState(false);
+  const [salaryOnly, setSalaryOnly] = useState(false);
   const [likedOnly, setLikedOnly] = useState(false);
 
   const [selectedJob, setSelectedJob] = useState(null);
@@ -337,7 +336,7 @@ export default function App() {
       voteReason: nextVote === 'down' ? interactions[job.uid]?.voteReason || '' : '',
     });
     if (ok && nextVote) {
-      showToast(nextVote === 'up' ? 'Avis 👍 enregistré' : 'Avis 👎 enregistré');
+      showToast(nextVote === 'up' ? 'Avis positif enregistré' : 'Offre écartée');
     }
   }
 
@@ -352,6 +351,19 @@ export default function App() {
     const ok = await upsertInteraction(job, { favorite: nextFav });
     if (ok) {
       showToast(nextFav ? 'Ajoutée aux favoris' : 'Retirée des favoris');
+    }
+  }
+
+  async function handleToggleAgentQueue(job) {
+    const currentlyQueued = interactions[job.uid]?.status === 'to_apply';
+    const nextStatus = currentlyQueued ? 'none' : 'to_apply';
+    const ok = await upsertInteraction(job, { status: nextStatus });
+    if (ok) {
+      if (currentlyQueued) {
+        showToast('Retirée de la sélection agent');
+      } else {
+        showToast('Ajoutée à la file de l’agent', 'Voir la file', () => switchTab('pipeline'));
+      }
     }
   }
 
@@ -380,14 +392,16 @@ export default function App() {
         : interactions[job.uid]?.appliedAt || '';
     const ok = await upsertInteraction(job, { status: nextStatus, appliedAt });
     if (ok) {
-      showToast('Statut de candidature mis à jour');
+      showToast(
+        nextStatus === 'none' ? 'Offre retirée du suivi' : 'Statut de candidature mis à jour'
+      );
     }
   }
 
   async function handleSavePipelineAndNotes(job, { status, notes, appliedAt }) {
     const ok = await upsertInteraction(job, { status, notes, appliedAt });
     if (ok) {
-      showToast('Fiche et notes enregistrées');
+      showToast('Consigne et suivi enregistrés');
     }
   }
 
@@ -470,7 +484,7 @@ export default function App() {
     const activeUser = await ensureSignedIn();
     if (!activeUser) return;
     const token = window.prompt(
-      'Colle ton jeton GitHub (Actions : Read and write) pour transmettre tes avis 👍/👎 à la veille IA :'
+      'Colle ton jeton GitHub (Actions : Read and write) pour transmettre tes avis à la veille IA :'
     );
     if (!token || !token.trim()) return;
 
@@ -482,7 +496,7 @@ export default function App() {
       }
     }
     if (Object.keys(delta).length === 0) {
-      showToast('Aucun avis 👍/👎 à transmettre');
+      showToast('Aucun avis à transmettre');
       return;
     }
 
@@ -532,28 +546,25 @@ export default function App() {
     });
   }, [jobs, interactions, allowedTracksSet]);
 
-  const recentList = useMemo(() => {
-    return visibleCatalog
-      .filter((j) => daysAgo(j.first_seen) <= recentDays)
-      .sort(
-        (a, b) =>
-          new Date(b.first_seen || 0) - new Date(a.first_seen || 0) ||
-          (b.chance_pct || 0) - (a.chance_pct || 0)
-      );
-  }, [visibleCatalog, recentDays]);
+  const matchCount = useMemo(
+    () => visibleCatalog.filter((j) => (j.chance_pct || 0) >= matchMin).length,
+    [visibleCatalog, matchMin]
+  );
 
-  const matchList = useMemo(() => {
-    return visibleCatalog
-      .filter((j) => (j.chance_pct || 0) >= matchMin)
-      .sort((a, b) => (b.chance_pct || 0) - (a.chance_pct || 0) || b.score - a.score);
-  }, [visibleCatalog, matchMin]);
+  const recentCount = useMemo(
+    () => visibleCatalog.filter((j) => daysAgo(j.first_seen) <= recentDays).length,
+    [visibleCatalog, recentDays]
+  );
 
-  const exploreList = useMemo(() => {
+  const filteredOffers = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = visibleCatalog.filter((j) => {
+      if (offersView === 'match' && (j.chance_pct || 0) < matchMin) return false;
+      if (offersView === 'recent' && daysAgo(j.first_seen) > recentDays) return false;
       if (selectedZones.length && !selectedZones.includes(j.zone)) return false;
       if (selectedTracks.length && !selectedTracks.includes(j.track)) return false;
       if (remoteOnly && !j.remote) return false;
+      if (salaryOnly && !(j.compensation && String(j.compensation).trim())) return false;
       if (likedOnly && interactions[j.uid]?.vote !== 'up') return false;
       if (selectedDomains.length) {
         const keys = j.domain_keys || [];
@@ -578,21 +589,23 @@ export default function App() {
       return true;
     });
 
-    if (sortBy === 'chance') {
+    const effectiveSort = offersView === 'recent' && sortBy === 'chance' ? 'date' : sortBy;
+
+    if (effectiveSort === 'chance') {
       list.sort((a, b) => (b.chance_pct || 0) - (a.chance_pct || 0) || b.score - a.score);
-    } else if (sortBy === 'date') {
+    } else if (effectiveSort === 'date') {
       list.sort(
         (a, b) =>
           new Date(b.first_seen || 0) - new Date(a.first_seen || 0) ||
           (b.chance_pct || 0) - (a.chance_pct || 0)
       );
-    } else if (sortBy === 'zone') {
+    } else if (effectiveSort === 'zone') {
       list.sort(
         (a, b) =>
           stripLeadingSymbols(a.zone).localeCompare(stripLeadingSymbols(b.zone)) ||
           (b.chance_pct || 0) - (a.chance_pct || 0)
       );
-    } else if (sortBy === 'domain') {
+    } else if (effectiveSort === 'domain') {
       list.sort(
         (a, b) =>
           stripLeadingSymbols(a.primary_domain).localeCompare(
@@ -605,11 +618,15 @@ export default function App() {
     return list;
   }, [
     visibleCatalog,
+    offersView,
+    matchMin,
+    recentDays,
     search,
     selectedZones,
     selectedDomains,
     selectedTracks,
     remoteOnly,
+    salaryOnly,
     likedOnly,
     sortBy,
     interactions,
@@ -626,7 +643,12 @@ export default function App() {
     [interactions]
   );
 
-  const pipelineCount = useMemo(
+  const agentQueueCount = useMemo(
+    () => Object.values(interactions).filter((it) => it.status === 'to_apply').length,
+    [interactions]
+  );
+
+  const pipelineTotalCount = useMemo(
     () => Object.values(interactions).filter((it) => it.status && it.status !== 'none').length,
     [interactions]
   );
@@ -636,25 +658,18 @@ export default function App() {
     [jobs]
   );
 
-  const navCounts = {
-    recent: recentList.length,
-    match: matchList.length,
-    explore: exploreList.length,
-    favorites: favoriteList.length,
-    pipeline: pipelineCount,
-  };
-
   function toggleArrayItem(setter, val) {
     setter((prev) => (prev.includes(val) ? prev.filter((x) => x !== val) : [...prev, val]));
   }
 
-  function resetExploreFilters() {
+  function resetOfferFilters() {
     setSearch('');
     setSortBy('chance');
     setSelectedZones([]);
     setSelectedDomains([]);
     setSelectedTracks([]);
     setRemoteOnly(false);
+    setSalaryOnly(false);
     setLikedOnly(false);
   }
 
@@ -663,45 +678,37 @@ export default function App() {
     selectedDomains.length +
     selectedTracks.length +
     (remoteOnly ? 1 : 0) +
+    (salaryOnly ? 1 : 0) +
     (likedOnly ? 1 : 0);
 
   const pageMeta = {
-    recent: {
-      title: 'Offres récentes',
-      sub: 'Nouvelles opportunités détectées sur tes 4 pistes de veille.',
-    },
-    match: {
-      title: 'Top Match',
-      sub: 'Offres classées par probabilité réaliste de sélection selon ton profil R&D.',
-    },
-    explore: {
-      title: 'Explorer le catalogue',
-      sub: 'Recherche plein texte et filtres croisés par zone, domaine et piste.',
-    },
-    favorites: {
-      title: 'Favoris enregistrés',
-      sub: 'Sélection personnelle synchronisée sur ton compte.',
+    offers: {
+      title: 'Offres',
+      sub: 'Startups & PME France, DOM-TOM et V.I.E — sélectionne celles à confier à l’agent.',
     },
     pipeline: {
-      title: 'Suivi de candidatures',
-      sub: 'Avancement de tes démarches et notes privées par offre.',
+      title: 'Candidatures',
+      sub: 'Ta file de candidatures pour l’agent et le suivi des envois.',
+    },
+    favorites: {
+      title: 'Favoris',
+      sub: 'Offres mises de côté sur ton compte.',
     },
     analytics: {
-      title: 'Statistiques & Préférences IA',
-      sub: 'Vue d’ensemble du marché suivi et règles apprises de tes avis 👍 / 👎.',
+      title: 'Stats & IA',
+      sub: 'Vue du marché suivi et préférences apprises de tes avis.',
     },
     watch: {
-      title: 'Veille & Sources',
-      sub: 'Santé des connecteurs, synchronisation du catalogue et pilotage quotidien.',
+      title: 'Veille',
+      sub: 'Synchronisation du catalogue, pistes actives et préférences.',
     },
   }[activeTab];
 
-  function renderOfferList(list, showAllReasons, grouped = false) {
+  function renderOfferList(list, grouped = false) {
     if (!jobsLoaded) {
       return (
         <div className="state-box">
           <p className="state-title">Chargement des offres…</p>
-          <p className="state-desc">Récupération du catalogue NewLife en cours.</p>
         </div>
       );
     }
@@ -712,38 +719,33 @@ export default function App() {
           <div className="state-box">
             <p className="state-title">Aucun favori enregistré</p>
             <p className="state-desc">
-              Clique sur Favori sur une offre pour la retrouver ici à tout moment.
+              Clique sur l’étoile d’une offre pour la retrouver ici à tout moment.
             </p>
-          </div>
-        );
-      }
-      if (activeTab === 'recent' && recentDays < 9999) {
-        return (
-          <div className="state-box">
-            <p className="state-title">Aucune nouvelle offre sur cette fenêtre</p>
-            <p className="state-desc">
-              Élargis la période pour consulter les offres détectées ces derniers jours.
-            </p>
-            <button type="button" className="btn-secondary" onClick={() => setRecentDays(9999)}>
-              Afficher toutes les offres
-            </button>
           </div>
         );
       }
       return (
         <div className="state-box">
           <p className="state-title">Aucune offre ne correspond</p>
-          <p className="state-desc">Ajuste tes filtres ou élargis les critères de recherche.</p>
-          {activeTab === 'explore' && (
-            <button type="button" className="btn-secondary" onClick={resetExploreFilters}>
-              Réinitialiser les filtres
-            </button>
-          )}
-          {activeTab === 'match' && matchMin > 55 && (
-            <button type="button" className="btn-secondary" onClick={() => setMatchMin(55)}>
-              Voir dès 55 %
-            </button>
-          )}
+          <p className="state-desc">
+            Élargis la sélection ou réinitialise tes filtres pour afficher le catalogue complet.
+          </p>
+          <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
+            {offersView !== 'all' && (
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => setOffersView('all')}
+              >
+                Voir toutes les offres
+              </button>
+            )}
+            {(activeFilterCount > 0 || search.trim()) && (
+              <button type="button" className="btn-secondary" onClick={resetOfferFilters}>
+                Réinitialiser les filtres
+              </button>
+            )}
+          </div>
         </div>
       );
     }
@@ -776,12 +778,11 @@ export default function App() {
                 key={j.uid}
                 job={j}
                 interaction={interactions[j.uid]}
-                showAllReasons={showAllReasons}
                 onVote={handleVote}
                 onVoteReason={handleVoteReason}
                 onToggleFavorite={handleToggleFavorite}
                 onHide={handleHide}
-                onStatusChange={handleStatusChange}
+                onToggleAgentQueue={handleToggleAgentQueue}
                 onOpenDetail={openOfferDetail}
               />
             ))}
@@ -797,12 +798,11 @@ export default function App() {
             key={j.uid}
             job={j}
             interaction={interactions[j.uid]}
-            showAllReasons={showAllReasons}
             onVote={handleVote}
             onVoteReason={handleVoteReason}
             onToggleFavorite={handleToggleFavorite}
             onHide={handleHide}
-            onStatusChange={handleStatusChange}
+            onToggleAgentQueue={handleToggleAgentQueue}
             onOpenDetail={openOfferDetail}
           />
         ))}
@@ -811,34 +811,21 @@ export default function App() {
   }
 
   const activeOfferList =
-    activeTab === 'recent'
-      ? recentList
-      : activeTab === 'match'
-      ? matchList
-      : activeTab === 'explore'
-      ? exploreList
-      : activeTab === 'favorites'
-      ? favoriteList
-      : [];
+    activeTab === 'offers' ? filteredOffers : activeTab === 'favorites' ? favoriteList : [];
 
   const selectedIndex = selectedJob
     ? activeOfferList.findIndex((j) => j.uid === selectedJob.uid)
     : -1;
 
-  const liveSelectedJob = selectedJob
-    ? jobsByUid.get(selectedJob.uid) || selectedJob
-    : null;
+  const liveSelectedJob = selectedJob ? jobsByUid.get(selectedJob.uid) || selectedJob : null;
 
   return (
     <div className="app-layout">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <div className="brand-row">
-            <div className="brand-mark">
-              <BrandLogo size={28} />
-              <h1 className="brand-name">NewLife</h1>
-            </div>
-            <span className="nav-count">{jobs.length}</span>
+          <div className="brand-mark">
+            <BrandLogo size={28} />
+            <h1 className="brand-name">NewLife</h1>
           </div>
           <p className="brand-sub">
             {meta?.generatedAt ? `Màj ${formatDateTime(meta.generatedAt)}` : 'Veille Ingénieur'}
@@ -846,52 +833,37 @@ export default function App() {
         </div>
 
         <nav className="sidebar-nav" aria-label="Navigation principale">
-          <div>
-            <p className="nav-group-label">Offres</p>
-            <div className="nav-list">
-              {NAV_ITEMS.filter((n) => n.group === 'offers').map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`nav-item ${activeTab === item.id ? 'is-active' : ''}`}
-                    onClick={() => switchTab(item.id)}
-                  >
-                    <span className="nav-item-left">
-                      <Icon size={16} />
-                      <span>{item.label}</span>
+          <div className="nav-list">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const badge =
+                item.id === 'offers'
+                  ? visibleCatalog.length
+                  : item.id === 'pipeline'
+                  ? agentQueueCount || pipelineTotalCount
+                  : item.id === 'favorites'
+                  ? favoriteList.length
+                  : null;
+              const highlightBadge = item.id === 'pipeline' && agentQueueCount > 0;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`nav-item ${activeTab === item.id ? 'is-active' : ''}`}
+                  onClick={() => switchTab(item.id)}
+                >
+                  <span className="nav-item-left">
+                    <Icon size={16} />
+                    <span>{item.label}</span>
+                  </span>
+                  {badge !== null && badge > 0 && (
+                    <span className={`nav-count ${highlightBadge ? 'is-accent' : ''}`}>
+                      {badge}
                     </span>
-                    <span className="nav-count">{navCounts[item.id] ?? 0}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div>
-            <p className="nav-group-label">Mon espace</p>
-            <div className="nav-list">
-              {NAV_ITEMS.filter((n) => n.group === 'space').map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`nav-item ${activeTab === item.id ? 'is-active' : ''}`}
-                    onClick={() => switchTab(item.id)}
-                  >
-                    <span className="nav-item-left">
-                      <Icon size={16} />
-                      <span>{item.label}</span>
-                    </span>
-                    {navCounts[item.id] !== undefined && (
-                      <span className="nav-count">{navCounts[item.id]}</span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </nav>
 
@@ -937,25 +909,17 @@ export default function App() {
       <div className="main-area">
         <header className="mobile-topbar">
           <div className="brand-mark">
-            <BrandLogo size={28} />
+            <BrandLogo size={26} />
             <span className="brand-name">NewLife</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <button
-              type="button"
-              className="btn-secondary"
-              style={{ padding: '5px 9px', fontSize: '0.78rem' }}
-              onClick={() => switchTab('watch')}
-            >
-              <Radio size={14} />
-              <span>Veille</span>
-            </button>
             {user ? (
               <button
                 type="button"
                 className="btn-ghost"
                 onClick={signOutUser}
                 title="Se déconnecter"
+                aria-label="Se déconnecter"
               >
                 <LogOut size={16} />
               </button>
@@ -992,6 +956,7 @@ export default function App() {
               onVoteReason={handleVoteReason}
               onToggleFavorite={handleToggleFavorite}
               onHide={handleHide}
+              onToggleAgentQueue={handleToggleAgentQueue}
               onSavePipelineAndNotes={handleSavePipelineAndNotes}
             />
           ) : (
@@ -1001,17 +966,30 @@ export default function App() {
                   <h2 className="page-title">{pageMeta.title}</h2>
                   <p className="page-sub">{pageMeta.sub}</p>
                 </div>
-                <div className="page-actions">
-                  <button
-                    type="button"
-                    className="btn-secondary"
-                    disabled={syncingCatalog}
-                    onClick={handleSyncCatalog}
-                  >
-                    <RefreshCw size={14} />
-                    <span>{syncingCatalog ? 'Synchro…' : 'Actualiser'}</span>
-                  </button>
-                </div>
+                {activeTab === 'offers' && (
+                  <div className="page-actions">
+                    {agentQueueCount > 0 && (
+                      <button
+                        type="button"
+                        className="btn-accent"
+                        onClick={() => switchTab('pipeline')}
+                      >
+                        <Send size={14} />
+                        <span>File agent ({agentQueueCount})</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      disabled={syncingCatalog}
+                      onClick={handleSyncCatalog}
+                      title="Actualiser le catalogue"
+                    >
+                      <RefreshCw size={14} />
+                      <span>{syncingCatalog ? 'Synchro…' : 'Actualiser'}</span>
+                    </button>
+                  </div>
+                )}
               </div>
 
               {authError && (
@@ -1024,7 +1002,7 @@ export default function App() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <span>Ouvrir dans le navigateur pour se connecter</span>
+                      <span>Ouvrir dans le navigateur</span>
                       <ExternalLink size={14} />
                     </a>
                   )}
@@ -1033,97 +1011,99 @@ export default function App() {
 
               {!user && authFallbackUrl && !authError && (
                 <div className="notice-banner is-warn">
-                  <span>
-                    Aperçu intégré détecté : ouvre l'application dans un onglet navigateur pour te
-                    connecter avec Google.
-                  </span>
+                  <span>Ouvre l’application dans un onglet navigateur pour te connecter.</span>
                   <a
                     className="btn-secondary"
                     href={authFallbackUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span>Open in Browser to Sign In</span>
+                    <span>Ouvrir dans le navigateur</span>
                     <ExternalLink size={14} />
                   </a>
                 </div>
               )}
 
-              {activeTab === 'recent' && (
+              {activeTab === 'offers' && (
                 <>
+                  {/* Unified view tabs + contextual sub-filter */}
                   <div className="controls-bar">
-                    <div className="segmented">
-                      {[
-                        [2, '48 h'],
-                        [7, '7 jours'],
-                        [30, '30 jours'],
-                        [9999, 'Toutes'],
-                      ].map(([days, label]) => (
-                        <button
-                          key={days}
-                          type="button"
-                          className="pill-btn"
-                          aria-pressed={recentDays === days}
-                          onClick={() => setRecentDays(days)}
-                        >
-                          {label}
-                        </button>
-                      ))}
+                    <div className="segmented" role="tablist" aria-label="Vue des offres">
+                      <button
+                        type="button"
+                        className="pill-btn"
+                        aria-pressed={offersView === 'match'}
+                        onClick={() => setOffersView('match')}
+                      >
+                        Top Match <span className="pill-n">{matchCount}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="pill-btn"
+                        aria-pressed={offersView === 'recent'}
+                        onClick={() => setOffersView('recent')}
+                      >
+                        Récentes <span className="pill-n">{recentCount}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="pill-btn"
+                        aria-pressed={offersView === 'all'}
+                        onClick={() => setOffersView('all')}
+                      >
+                        Toutes <span className="pill-n">{visibleCatalog.length}</span>
+                      </button>
                     </div>
-                    <span className="meta-note">
-                      {recentList.length} offre{recentList.length > 1 ? 's' : ''}
-                    </span>
-                  </div>
-                  {renderOfferList(recentList, false)}
-                </>
-              )}
 
-              {activeTab === 'match' && (
-                <>
-                  <div className="controls-bar">
-                    <div className="segmented">
-                      {[
-                        [70, '≥ 70 %'],
-                        [55, '≥ 55 %'],
-                        [0, 'Toutes'],
-                      ].map(([min, label]) => (
-                        <button
-                          key={min}
-                          type="button"
-                          className="pill-btn"
-                          aria-pressed={matchMin === min}
-                          onClick={() => setMatchMin(min)}
+                    <div className="controls-right">
+                      {offersView === 'recent' && (
+                        <select
+                          className="select-input compact-select"
+                          aria-label="Fenêtre de temps"
+                          value={recentDays}
+                          onChange={(e) => setRecentDays(Number(e.target.value))}
                         >
-                          {label}
-                        </button>
-                      ))}
+                          <option value={2}>48 h</option>
+                          <option value={7}>7 jours</option>
+                          <option value={30}>30 jours</option>
+                        </select>
+                      )}
+                      {offersView === 'match' && (
+                        <select
+                          className="select-input compact-select"
+                          aria-label="Seuil de compatibilité"
+                          value={matchMin}
+                          onChange={(e) => setMatchMin(Number(e.target.value))}
+                        >
+                          <option value={70}>≥ 70 %</option>
+                          <option value={55}>≥ 55 %</option>
+                        </select>
+                      )}
+                      <span className="meta-note">
+                        {filteredOffers.length} résultat{filteredOffers.length > 1 ? 's' : ''}
+                      </span>
                     </div>
-                    <span className="meta-note">Profil R&amp;D · Chances réalistes</span>
                   </div>
-                  {renderOfferList(matchList, true)}
-                </>
-              )}
 
-              {activeTab === 'explore' && (
-                <>
+                  {/* Clean search + filters + sort row */}
                   <div className="explore-bar">
                     <div className="search-field">
-                      <Search size={16} />
+                      <Search size={15} />
                       <input
                         type="search"
                         className="search-input"
-                        placeholder="Poste, boîte, ville, Simulink, convertisseur…"
+                        placeholder="Rechercher un poste, une ville, une entreprise, Simulink…"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                       />
                     </div>
                     <button
                       type="button"
-                      className="btn-secondary"
+                      className={`btn-secondary ${activeFilterCount > 0 ? 'is-filter-active' : ''}`}
                       aria-expanded={filtersOpen}
                       onClick={() => setFiltersOpen((v) => !v)}
                     >
-                      <SlidersHorizontal size={15} />
+                      <SlidersHorizontal size={14} />
                       <span>
                         {activeFilterCount > 0 ? `Filtres (${activeFilterCount})` : 'Filtres'}
                       </span>
@@ -1134,11 +1114,11 @@ export default function App() {
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value)}
                     >
-                      <option value="chance">Tri : Meilleures chances</option>
-                      <option value="score">Tri : Score technique</option>
-                      <option value="date">Tri : Plus récentes</option>
-                      <option value="zone">Tri : Par zone</option>
-                      <option value="domain">Tri : Par domaine</option>
+                      <option value="chance">Meilleures chances</option>
+                      <option value="date">Plus récentes</option>
+                      <option value="score">Score technique</option>
+                      <option value="zone">Par zone</option>
+                      <option value="domain">Par domaine</option>
                     </select>
                   </div>
 
@@ -1170,6 +1150,7 @@ export default function App() {
                             const cnt = visibleCatalog.filter((j) =>
                               (j.domain_keys || []).includes(d.key)
                             ).length;
+                            if (cnt === 0 && !selectedDomains.includes(d.key)) return null;
                             return (
                               <button
                                 key={d.key}
@@ -1185,7 +1166,7 @@ export default function App() {
                         </div>
                       </div>
                       <div>
-                        <p className="filter-label">Piste &amp; format</p>
+                        <p className="filter-label">Piste &amp; critères</p>
                         <div className="chip-wrap">
                           {Object.entries(TRACK_CLEAN).map(([key, label]) => (
                             <button
@@ -1201,6 +1182,14 @@ export default function App() {
                           <button
                             type="button"
                             className="pill-btn"
+                            aria-pressed={salaryOnly}
+                            onClick={() => setSalaryOnly((v) => !v)}
+                          >
+                            Salaire affiché
+                          </button>
+                          <button
+                            type="button"
+                            className="pill-btn"
                             aria-pressed={remoteOnly}
                             onClick={() => setRemoteOnly((v) => !v)}
                           >
@@ -1212,27 +1201,26 @@ export default function App() {
                             aria-pressed={likedOnly}
                             onClick={() => setLikedOnly((v) => !v)}
                           >
-                            Aimées (👍)
+                            Aimées
                           </button>
                         </div>
                       </div>
+                      {(activeFilterCount > 0 || search.trim()) && (
+                        <div>
+                          <button
+                            type="button"
+                            className="btn-ghost"
+                            onClick={resetOfferFilters}
+                          >
+                            Réinitialiser les filtres
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )}
 
-                  <div className="controls-bar">
-                    <span className="meta-note">
-                      {exploreList.length} offre{exploreList.length > 1 ? 's' : ''}
-                    </span>
-                    {(activeFilterCount > 0 || search.trim()) && (
-                      <button type="button" className="btn-ghost" onClick={resetExploreFilters}>
-                        Réinitialiser les filtres
-                      </button>
-                    )}
-                  </div>
-
                   {renderOfferList(
-                    exploreList,
-                    sortBy === 'chance',
+                    filteredOffers,
                     sortBy === 'zone' || sortBy === 'domain'
                   )}
                 </>
@@ -1240,19 +1228,17 @@ export default function App() {
 
               {activeTab === 'favorites' && (
                 <>
-                  <div className="controls-bar">
-                    <span className="meta-note">
-                      {user
-                        ? 'Synchronisés sur ton compte Google'
-                        : 'Connecte-toi pour enregistrer et retrouver tes favoris'}
-                    </span>
-                    {hiddenCount > 0 && (
+                  {hiddenCount > 0 && (
+                    <div className="controls-bar">
+                      <span className="meta-note">
+                        {favoriteList.length} favori{favoriteList.length > 1 ? 's' : ''}
+                      </span>
                       <button type="button" className="btn-ghost" onClick={handleRestoreHidden}>
                         Réafficher les masquées ({hiddenCount})
                       </button>
-                    )}
-                  </div>
-                  {renderOfferList(favoriteList, true)}
+                    </div>
+                  )}
+                  {renderOfferList(favoriteList)}
                 </>
               )}
 
@@ -1263,8 +1249,10 @@ export default function App() {
                   interactions={interactions}
                   onSignIn={ensureSignedIn}
                   onStatusChange={handleStatusChange}
+                  onSavePipelineAndNotes={handleSavePipelineAndNotes}
                   onOpenDetail={openOfferDetail}
-                  onSwitchToExplore={() => switchTab('explore')}
+                  onSwitchToOffers={() => switchTab('offers')}
+                  onNotify={(msg) => showToast(msg)}
                 />
               )}
 
@@ -1302,8 +1290,9 @@ export default function App() {
       </div>
 
       <nav className="mobile-nav" aria-label="Navigation mobile">
-        {NAV_ITEMS.filter((n) => n.id !== 'watch').map((item) => {
+        {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
+          const showDot = item.id === 'pipeline' && agentQueueCount > 0;
           return (
             <button
               key={item.id}
@@ -1311,8 +1300,11 @@ export default function App() {
               className={`mobile-nav-btn ${activeTab === item.id ? 'is-active' : ''}`}
               onClick={() => switchTab(item.id)}
             >
-              <Icon size={17} />
-              <span>{item.label.split(' ')[0]}</span>
+              <span className="mobile-nav-icon">
+                <Icon size={18} />
+                {showDot && <span className="mobile-nav-badge">{agentQueueCount}</span>}
+              </span>
+              <span>{item.mobileLabel}</span>
             </button>
           );
         })}

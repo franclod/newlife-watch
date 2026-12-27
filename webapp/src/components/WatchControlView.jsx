@@ -1,17 +1,6 @@
 import React, { useState } from 'react';
-import {
-  Bell,
-  ExternalLink,
-  Play,
-  RefreshCw,
-  Save,
-  Settings,
-} from 'lucide-react';
-import {
-  DOMAIN_DEFS,
-  TRACK_DEFS,
-  formatDateTime,
-} from '../constants.js';
+import { ExternalLink, Play, RefreshCw, Save, Settings } from 'lucide-react';
+import { DOMAIN_DEFS, TRACK_DEFS, formatDateTime } from '../constants.js';
 
 export default function WatchControlView({
   user,
@@ -34,20 +23,23 @@ export default function WatchControlView({
   const [ghToken, setGhToken] = useState('');
 
   const [enabledTracks, setEnabledTracks] = useState(
-    userSettings?.enabledTracks || ['vie', 'islands', 'eu', 'startups']
+    userSettings?.enabledTracks || ['startups', 'islands', 'vie']
   );
   const [minMatchThreshold, setMinMatchThreshold] = useState(
     userSettings?.minMatchThreshold ?? 70
   );
   const [defaultRecentDays, setDefaultRecentDays] = useState(
-    userSettings?.defaultRecentDays ?? 2
+    userSettings?.defaultRecentDays ?? 7
   );
   const [defaultSort, setDefaultSort] = useState(userSettings?.defaultSort || 'chance');
   const [savingSettings, setSavingSettings] = useState(false);
 
   React.useEffect(() => {
     if (!userSettings) return;
-    if (Array.isArray(userSettings.enabledTracks)) setEnabledTracks(userSettings.enabledTracks);
+    if (Array.isArray(userSettings.enabledTracks)) {
+      const cleaned = userSettings.enabledTracks.filter((k) => k !== 'eu');
+      setEnabledTracks(cleaned.length ? cleaned : ['startups', 'islands', 'vie']);
+    }
     if (typeof userSettings.minMatchThreshold === 'number') {
       setMinMatchThreshold(userSettings.minMatchThreshold);
     }
@@ -96,18 +88,30 @@ export default function WatchControlView({
   const recentWorkflows = watchStatus?.recentWorkflows || [];
 
   return (
-    <div>
+    <div className="view-stack">
       <div className="two-col">
         <section className="panel-card">
-          <h3 className="panel-title">État des pistes de veille</h3>
-          <p className="panel-desc">
-            Dernière collecte : {formatDateTime(meta?.generatedAt)} · Dernière synchro web app :{' '}
-            {formatDateTime(meta?.syncedAt)}
-          </p>
-          <div className="run-list">
+          <div className="panel-head-row">
+            <div>
+              <h3 className="panel-title">Pistes de veille actives</h3>
+              <p className="panel-desc" style={{ marginBottom: 0 }}>
+                Auto 08h30 Paris (alertes Telegram) · Collecte {formatDateTime(meta?.generatedAt)}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn-accent"
+              disabled={syncingCatalog}
+              onClick={onSyncCatalog}
+            >
+              <RefreshCw size={14} />
+              <span>{syncingCatalog ? 'Synchro…' : 'Synchroniser'}</span>
+            </button>
+          </div>
+
+          <div className="run-list" style={{ marginTop: 14 }}>
             {TRACK_DEFS.map((t) => {
-              const count =
-                byTrack[t.key] ?? jobs.filter((j) => j.track === t.key).length;
+              const count = byTrack[t.key] ?? jobs.filter((j) => j.track === t.key).length;
               const isHealthy = count > 0;
               return (
                 <div key={t.key} className="run-row">
@@ -120,155 +124,27 @@ export default function WatchControlView({
                       </div>
                     </div>
                   </div>
-                  <strong>{count} offre{count > 1 ? 's' : ''}</strong>
+                  <strong>
+                    {count} offre{count > 1 ? 's' : ''}
+                  </strong>
                 </div>
               );
             })}
           </div>
-
-          <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="btn-accent"
-              disabled={syncingCatalog}
-              onClick={onSyncCatalog}
-            >
-              <RefreshCw size={15} />
-              <span>{syncingCatalog ? 'Synchronisation…' : 'Actualiser le catalogue'}</span>
-            </button>
-          </div>
         </section>
 
         <section className="panel-card">
-          <h3 className="panel-title" style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-            <Bell size={16} />
-            <span>Passerelle Telegram (transition douce)</span>
+          <h3 className="panel-title inline-title">
+            <Settings size={15} />
+            <span>Préférences d’affichage</span>
           </h3>
-          <p className="panel-desc">
-            La veille quotidienne automatique (08h30 heure de Paris) reste active sur Telegram comme
-            canal d'alerte rapide et renvoie désormais directement vers cette web app.
-          </p>
-          <div className="run-list">
-            <div className="run-row">
-              <span>Planification quotidienne</span>
-              <strong>08h30 Paris (tous les jours)</strong>
-            </div>
-            <div className="run-row">
-              <span>Rôle de Telegram</span>
-              <strong>Alertes du jour + lien direct</strong>
-            </div>
-            <div className="run-row">
-              <span>Rôle de la Web App</span>
-              <strong>Tri, votes, suivi &amp; notes privées</strong>
-            </div>
-          </div>
-        </section>
-      </div>
 
-      <div className="two-col">
-        <section className="panel-card">
-          <h3 className="panel-title" style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-            <Play size={16} />
-            <span>Lancer une veille à la demande</span>
-          </h3>
-          <p className="panel-desc">
-            Déclenche immédiatement le workflow <code>job_watch.yml</code> sur GitHub Actions. Le
-            jeton n'est jamais stocké sur le serveur.
-          </p>
-
-          <form onSubmit={handleTriggerSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div className="form-grid">
-              <div className="field-group">
-                <label className="field-label" htmlFor="watchDomain">
-                  Domaine ciblé
-                </label>
-                <select
-                  id="watchDomain"
-                  className="select-input"
-                  style={{ width: '100%' }}
-                  value={domain}
-                  onChange={(e) => setDomain(e.target.value)}
-                >
-                  <option value="all">Tous les domaines</option>
-                  {DOMAIN_DEFS.map((d) => (
-                    <option key={d.key} value={d.key}>
-                      {d.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="field-group">
-                <label className="field-label" htmlFor="watchGroupBy">
-                  Regroupement alerte Telegram
-                </label>
-                <select
-                  id="watchGroupBy"
-                  className="select-input"
-                  style={{ width: '100%' }}
-                  value={groupBy}
-                  onChange={(e) => setGroupBy(e.target.value)}
-                >
-                  <option value="zone">Par zone géographique</option>
-                  <option value="domain">Par domaine technique</option>
-                </select>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: '0.84rem' }}>
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-                <input
-                  type="checkbox"
-                  checked={includeSeen}
-                  onChange={(e) => setIncludeSeen(e.target.checked)}
-                />
-                Inclure les offres déjà vues
-              </label>
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-                <input
-                  type="checkbox"
-                  checked={dryRun}
-                  onChange={(e) => setDryRun(e.target.checked)}
-                />
-                Mode test (sans notification Telegram)
-              </label>
-            </div>
-
+          <form
+            onSubmit={handleSaveSettings}
+            style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 12 }}
+          >
             <div className="field-group">
-              <label className="field-label" htmlFor="watchGhToken">
-                Jeton GitHub ponctuel (Actions : Read &amp; write)
-              </label>
-              <input
-                id="watchGhToken"
-                type="password"
-                className="text-input"
-                placeholder="github_pat_…"
-                value={ghToken}
-                onChange={(e) => setGhToken(e.target.value)}
-                autoComplete="off"
-              />
-            </div>
-
-            <div>
-              <button type="submit" className="btn-primary" disabled={dispatchingWatch}>
-                <Play size={14} />
-                <span>{dispatchingWatch ? 'Lancement…' : 'Lancer la veille maintenant'}</span>
-              </button>
-            </div>
-          </form>
-        </section>
-
-        <section className="panel-card">
-          <h3 className="panel-title" style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-            <Settings size={16} />
-            <span>Mes préférences d'affichage &amp; pistes</span>
-          </h3>
-          <p className="panel-desc">
-            Choisis les pistes visibles par défaut et tes seuils de filtrage dans l'application.
-          </p>
-
-          <form onSubmit={handleSaveSettings} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div className="field-group">
-              <span className="field-label">Pistes actives dans mes vues</span>
+              <span className="field-label">Pistes visibles</span>
               <div className="chip-wrap">
                 {TRACK_DEFS.map((t) => {
                   const active = enabledTracks.includes(t.key);
@@ -290,7 +166,7 @@ export default function WatchControlView({
             <div className="form-grid">
               <div className="field-group">
                 <label className="field-label" htmlFor="prefMatch">
-                  Seuil Top Match par défaut (%)
+                  Seuil Top Match
                 </label>
                 <select
                   id="prefMatch"
@@ -306,7 +182,7 @@ export default function WatchControlView({
               </div>
               <div className="field-group">
                 <label className="field-label" htmlFor="prefDays">
-                  Fenêtre Récentes par défaut
+                  Fenêtre Récentes
                 </label>
                 <select
                   id="prefDays"
@@ -318,14 +194,13 @@ export default function WatchControlView({
                   <option value={2}>48 h</option>
                   <option value={7}>7 jours</option>
                   <option value={30}>30 jours</option>
-                  <option value={9999}>Toutes</option>
                 </select>
               </div>
             </div>
 
             <div className="field-group">
               <label className="field-label" htmlFor="prefSort">
-                Tri par défaut dans Explorer
+                Tri par défaut
               </label>
               <select
                 id="prefSort"
@@ -343,9 +218,9 @@ export default function WatchControlView({
             </div>
 
             <div>
-              <button type="submit" className="btn-accent" disabled={savingSettings}>
+              <button type="submit" className="btn-primary" disabled={savingSettings}>
                 <Save size={14} />
-                <span>{savingSettings ? 'Enregistrement…' : 'Enregistrer mes préférences'}</span>
+                <span>{savingSettings ? 'Enregistrement…' : 'Enregistrer'}</span>
               </button>
             </div>
           </form>
@@ -354,13 +229,14 @@ export default function WatchControlView({
 
       <div className="two-col">
         <section className="panel-card">
-          <h3 className="panel-title">Dernières exécutions GitHub Actions</h3>
-          <p className="panel-desc">Statut en direct de la veille automatique quotidienne.</p>
+          <h3 className="panel-title">Exécutions GitHub Actions</h3>
           {recentWorkflows.length === 0 ? (
-            <p className="meta-note">Aucun historique récent récupéré.</p>
+            <p className="meta-note" style={{ margin: 0 }}>
+              Aucun historique récent récupéré.
+            </p>
           ) : (
-            <div className="run-list">
-              {recentWorkflows.slice(0, 6).map((wf) => {
+            <div className="run-list" style={{ marginTop: 10 }}>
+              {recentWorkflows.slice(0, 5).map((wf) => {
                 const dot =
                   wf.conclusion === 'success'
                     ? 'success'
@@ -396,19 +272,20 @@ export default function WatchControlView({
 
         <section className="panel-card">
           <h3 className="panel-title">Historique de tes actions</h3>
-          <p className="panel-desc">Synchronisations manuelles et veilles déclenchées depuis cette app.</p>
           {!user ? (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-              <span className="meta-note">Connecte-toi pour consulter ton historique.</span>
+            <div className="panel-head-row" style={{ marginTop: 10 }}>
+              <span className="meta-note">Connecte-toi pour voir ton historique.</span>
               <button type="button" className="btn-secondary" onClick={onSignIn}>
                 Se connecter
               </button>
             </div>
           ) : watchRuns.length === 0 ? (
-            <p className="meta-note">Aucune action manuelle enregistrée pour le moment.</p>
+            <p className="meta-note" style={{ margin: '10px 0 0' }}>
+              Aucune action manuelle enregistrée.
+            </p>
           ) : (
-            <div className="run-list">
-              {watchRuns.slice(0, 8).map((r) => (
+            <div className="run-list" style={{ marginTop: 10 }}>
+              {watchRuns.slice(0, 5).map((r) => (
                 <div key={r.id} className="run-row">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
                     <span className={`status-dot ${r.status || 'success'}`} />
@@ -425,6 +302,104 @@ export default function WatchControlView({
           )}
         </section>
       </div>
+
+      {/* Progressive disclosure for rare manual GitHub Actions trigger */}
+      <details className="panel-card panel-disclosure">
+        <summary className="panel-disclosure-summary">
+          <span className="inline-title">
+            <Play size={15} />
+            <span>Déclencher une veille manuelle sur GitHub Actions</span>
+          </span>
+          <span className="meta-note">Avancé</span>
+        </summary>
+
+        <form
+          onSubmit={handleTriggerSubmit}
+          style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 14 }}
+        >
+          <p className="panel-desc" style={{ marginBottom: 0 }}>
+            Lance <code>job_watch.yml</code> immédiatement. Ton jeton GitHub n’est jamais stocké.
+          </p>
+
+          <div className="form-grid">
+            <div className="field-group">
+              <label className="field-label" htmlFor="watchDomain">
+                Domaine
+              </label>
+              <select
+                id="watchDomain"
+                className="select-input"
+                style={{ width: '100%' }}
+                value={domain}
+                onChange={(e) => setDomain(e.target.value)}
+              >
+                <option value="all">Tous les domaines</option>
+                {DOMAIN_DEFS.map((d) => (
+                  <option key={d.key} value={d.key}>
+                    {d.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="field-group">
+              <label className="field-label" htmlFor="watchGroupBy">
+                Regroupement Telegram
+              </label>
+              <select
+                id="watchGroupBy"
+                className="select-input"
+                style={{ width: '100%' }}
+                value={groupBy}
+                onChange={(e) => setGroupBy(e.target.value)}
+              >
+                <option value="zone">Par zone</option>
+                <option value="domain">Par domaine</option>
+              </select>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: '0.84rem' }}>
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={includeSeen}
+                onChange={(e) => setIncludeSeen(e.target.checked)}
+              />
+              Inclure les offres déjà vues
+            </label>
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={dryRun}
+                onChange={(e) => setDryRun(e.target.checked)}
+              />
+              Mode test (sans Telegram)
+            </label>
+          </div>
+
+          <div className="field-group">
+            <label className="field-label" htmlFor="watchGhToken">
+              Jeton GitHub ponctuel (Actions : Read &amp; write)
+            </label>
+            <input
+              id="watchGhToken"
+              type="password"
+              className="text-input"
+              placeholder="github_pat_…"
+              value={ghToken}
+              onChange={(e) => setGhToken(e.target.value)}
+              autoComplete="off"
+            />
+          </div>
+
+          <div>
+            <button type="submit" className="btn-primary" disabled={dispatchingWatch}>
+              <Play size={14} />
+              <span>{dispatchingWatch ? 'Lancement…' : 'Lancer maintenant'}</span>
+            </button>
+          </div>
+        </form>
+      </details>
     </div>
   );
 }

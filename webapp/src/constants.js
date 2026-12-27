@@ -6,20 +6,18 @@ export const DOMAIN_DEFS = [
   { key: 'robotics', label: 'Robotique' },
   { key: 'energy', label: 'Énergie / BESS / H2' },
   { key: 'plc_islands', label: 'Automatisme / PLC' },
-  { key: 'eu', label: 'UE / CERN / ESA' },
 ];
 
 export const TRACK_DEFS = [
-  { key: 'startups', label: 'France', desc: 'Métropole · WTTJ, France Travail, Adzuna FR & ATS tech FR' },
+  { key: 'startups', label: 'France', desc: 'Startups & PME · Sud de la France prioritaire' },
   { key: 'islands', label: 'DOM-TOM & Îles', desc: 'La Réunion, Antilles, Guyane, Mayotte, Pacifique, Corse' },
   { key: 'vie', label: 'V.I.E à l’étranger', desc: 'Business France · Missions V.I.E hors France' },
 ];
 
 export const TRACK_CLEAN = {
-  vie: 'V.I.E',
-  islands: 'DOM-TOM & Îles',
-  eu: 'Europe & Recherche',
   startups: 'France',
+  islands: 'DOM-TOM & Îles',
+  vie: 'V.I.E',
 };
 
 export const DOWNVOTE_REASONS = [
@@ -30,7 +28,6 @@ export const DOWNVOTE_REASONS = [
 ];
 
 export const PIPELINE_STAGES = [
-  { key: 'to_apply', label: 'À postuler', short: 'À postuler', tone: 'neutral' },
   { key: 'applied', label: 'Postulé', short: 'Postulé', tone: 'accent' },
   { key: 'interview', label: 'Entretien', short: 'Entretien', tone: 'caution' },
   { key: 'offer', label: 'Offre reçue', short: 'Offre', tone: 'success' },
@@ -39,7 +36,7 @@ export const PIPELINE_STAGES = [
 
 export const STATUS_LABELS = {
   none: 'Aucun statut',
-  to_apply: 'À postuler',
+  to_apply: 'File agent',
   applied: 'Postulé',
   interview: 'Entretien',
   offer: 'Offre reçue',

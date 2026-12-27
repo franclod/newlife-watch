@@ -816,6 +816,60 @@ app.post('/api/watch/dispatch', verifyBearerUser, async (req, res) => {
   }
 });
 
+// Authenticated agent application queue (offers marked status === 'to_apply')
+app.get('/api/agent-queue', verifyBearerUser, async (req, res) => {
+  try {
+    const snap = await db
+      .collection('jobInteractions')
+      .where('ownerId', '==', req.user.uid)
+      .where('status', '==', 'to_apply')
+      .get();
+
+    const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    items.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+
+    const enriched = await Promise.all(
+      items.map(async (it) => {
+        const docId = jobDocId(it.jobUid);
+        let live = null;
+        try {
+          const jobSnap = await db.collection('jobs').doc(docId).get();
+          if (jobSnap.exists) live = jobSnap.data();
+        } catch {
+          live = null;
+        }
+        return {
+          interactionId: it.id,
+          jobUid: it.jobUid,
+          jobDocId: docId,
+          title: live?.title || it.jobTitle || '',
+          company: live?.company || it.jobCompany || '',
+          location: live?.location || it.jobLocation || '',
+          zone: live?.zone || it.jobZone || '',
+          track: live?.track || it.jobTrack || 'startups',
+          url: live?.url || it.jobUrl || '',
+          source: live?.source || '',
+          compensation: live?.compensation || '',
+          contract: live?.duration_or_contract || '',
+          remote: Boolean(live?.remote),
+          chancePct: Number(live?.chance_pct ?? it.jobChancePct ?? 0),
+          summaryFr: live?.summary_fr || '',
+          instructions: String(it.notes || '').trim(),
+          updatedAt: it.updatedAt || '',
+        };
+      })
+    );
+
+    res.json({
+      count: enriched.length,
+      generatedAt: new Date().toISOString(),
+      queue: enriched,
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Serve static built frontend
 const distDir = path.join(__dirname, 'dist');
 app.use(express.static(distDir));

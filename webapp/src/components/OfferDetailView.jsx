@@ -9,6 +9,7 @@ import {
   EyeOff,
   RefreshCw,
   Save,
+  Send,
   Sparkles,
   Star,
   ThumbsDown,
@@ -19,7 +20,6 @@ import {
   STATUS_LABELS,
   TRACK_CLEAN,
   formatContract,
-  formatDateTime,
   formatLocation,
   scoreTone,
   stripLeadingSymbols,
@@ -37,6 +37,7 @@ export default function OfferDetailView({
   onVoteReason,
   onToggleFavorite,
   onHide,
+  onToggleAgentQueue,
   onSavePipelineAndNotes,
 }) {
   const [status, setStatus] = useState(interaction?.status || 'none');
@@ -114,11 +115,12 @@ export default function OfferDetailView({
   const vote = interaction?.vote || '';
   const voteReason = interaction?.voteReason || '';
   const isFav = Boolean(interaction?.favorite);
+  const liveStatus = interaction?.status || 'none';
+  const isQueuedForAgent = liveStatus === 'to_apply';
   const chancePct = Math.max(0, Math.min(100, Number(job.chance_pct || 0)));
 
-  const trackTxt = TRACK_CLEAN[job.track] || stripLeadingSymbols(job.track_label) || '—';
+  const trackTxt = TRACK_CLEAN[job.track] || stripLeadingSymbols(job.track_label) || 'France';
   const locTxt = formatLocation(job.location) || 'Non précisée';
-  const zoneTxt = stripLeadingSymbols(job.zone) || '—';
   const domainTxt = stripLeadingSymbols(job.primary_domain) || '—';
   const contractTxt = formatContract(job.duration_or_contract) || 'Temps plein';
   const compensationTxt = job.compensation || 'Non précisée';
@@ -126,6 +128,8 @@ export default function OfferDetailView({
   const rawReasons = Array.isArray(job.fit_reasons) ? job.fit_reasons : [];
   const strengths = rawReasons.filter((r) => String(r).startsWith('✓'));
   const cautions = rawReasons.filter((r) => !String(r).startsWith('✓'));
+
+  const showDateField = status === 'applied' || status === 'interview' || status === 'offer';
 
   async function handleSave(e) {
     e.preventDefault();
@@ -151,7 +155,6 @@ export default function OfferDetailView({
 
   return (
     <div className="brief-page">
-      {/* Barre de navigation sticky ultra-sobre */}
       <div className="brief-topbar">
         <button type="button" className="btn-secondary" onClick={onBack}>
           <ArrowLeft size={15} />
@@ -189,31 +192,52 @@ export default function OfferDetailView({
 
           {job.url && job.url !== '#' && (
             <a
-              className="btn-primary"
+              className="btn-secondary"
               href={job.url}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>Postuler</span>
+              <span>Annonce</span>
               <ExternalLink size={14} />
             </a>
           )}
+
+          <button
+            type="button"
+            className={isQueuedForAgent ? 'btn-accent is-queued-btn' : 'btn-accent'}
+            aria-pressed={isQueuedForAgent}
+            onClick={() => onToggleAgentQueue(job)}
+          >
+            {isQueuedForAgent ? (
+              <>
+                <Check size={15} />
+                <span>Dans la file agent</span>
+              </>
+            ) : (
+              <>
+                <Send size={14} />
+                <span>Confier à l’agent</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 
-      {/* Grille 2 colonnes : fiche éditoriale à gauche, colonne décision & suivi à droite */}
       <div className="brief-grid">
         <article className="brief-main">
-          {/* En-tête éditorial */}
           <header className="brief-header">
             <div className="brief-kicker">
               <span className="brief-pill">{trackTxt}</span>
-              <span>{job.source || 'Veille'}</span>
-              <span className="fact-sep">·</span>
               <span>{locTxt}</span>
-              {status !== 'none' && (
-                <span className={`token status-pill status-${status}`}>
-                  {STATUS_LABELS[status] || status}
+              {job.source && (
+                <>
+                  <span className="fact-sep">·</span>
+                  <span>{job.source}</span>
+                </>
+              )}
+              {liveStatus !== 'none' && (
+                <span className={`token status-pill status-${liveStatus}`}>
+                  {STATUS_LABELS[liveStatus] || liveStatus}
                 </span>
               )}
             </div>
@@ -225,13 +249,13 @@ export default function OfferDetailView({
               {job.company_tag ? ` — ${job.company_tag}` : ''}
             </p>
 
-            {/* Barre d'actions rapides */}
             <div className="brief-action-strip">
               <div className="vote-group" role="group" aria-label="Donner un avis">
                 <button
                   type="button"
                   className={`vote-btn ${vote === 'up' ? 'is-up' : ''}`}
                   aria-pressed={vote === 'up'}
+                  title="Intéressé"
                   onClick={() => onVote(job, 'up')}
                 >
                   <ThumbsUp size={15} />
@@ -240,6 +264,7 @@ export default function OfferDetailView({
                   type="button"
                   className={`vote-btn ${vote === 'down' ? 'is-down' : ''}`}
                   aria-pressed={vote === 'down'}
+                  title="Pas intéressé"
                   onClick={() => onVote(job, 'down')}
                 >
                   <ThumbsDown size={15} />
@@ -284,7 +309,7 @@ export default function OfferDetailView({
 
             {vote === 'down' && (
               <div className="down-reasons">
-                <span className="down-reasons-label">Motif du rejet :</span>
+                <span className="down-reasons-label">Motif :</span>
                 {DOWNVOTE_REASONS.map((r) => (
                   <button
                     key={r.code}
@@ -299,39 +324,29 @@ export default function OfferDetailView({
             )}
           </header>
 
-          {/* Corps uniformisé : chargement ou résumé IA en français */}
           {loading ? (
             <div className="brief-loading">
               <div className="brief-loading-head">
-                <Sparkles size={16} />
-                <span>Rédaction du résumé structuré en français…</span>
+                <Sparkles size={15} />
+                <span>Synthèse du poste en français…</span>
               </div>
               <div className="detail-skeleton">
                 <div className="skel-bar" style={{ width: '92%' }} />
                 <div className="skel-bar" style={{ width: '78%' }} />
                 <div className="skel-bar" style={{ width: '35%', marginTop: 12 }} />
                 <div className="skel-bar" style={{ width: '88%' }} />
-                <div className="skel-bar" style={{ width: '82%' }} />
-                <div className="skel-bar" style={{ width: '70%' }} />
+                <div className="skel-bar" style={{ width: '76%' }} />
               </div>
             </div>
           ) : hasAi ? (
             <div className="brief-sections">
-              {/* 1. L'essentiel */}
               <section className="brief-callout">
-                <div className="brief-callout-label">
-                  <Sparkles size={14} />
-                  <span>L'essentiel du poste (résumé IA en français)</span>
-                </div>
                 <p className="brief-pitch">{aiBrief.pitch_fr}</p>
-                {aiBrief.verdict_fr && (
-                  <p className="brief-verdict">{aiBrief.verdict_fr}</p>
-                )}
+                {aiBrief.verdict_fr && <p className="brief-verdict">{aiBrief.verdict_fr}</p>}
               </section>
 
-              {/* 2. Missions principales */}
               <section className="brief-section">
-                <h2 className="brief-section-title">Missions principales</h2>
+                <h2 className="brief-section-title">Missions</h2>
                 {aiBrief.missions_fr?.length > 0 ? (
                   <ul className="brief-list">
                     {aiBrief.missions_fr.map((m, idx) => (
@@ -339,13 +354,12 @@ export default function OfferDetailView({
                     ))}
                   </ul>
                 ) : (
-                  <p className="meta-note">Missions non détaillées dans l'annonce.</p>
+                  <p className="meta-note">Missions non détaillées dans l’annonce.</p>
                 )}
               </section>
 
-              {/* 3. Profil & compétences */}
               <section className="brief-section">
-                <h2 className="brief-section-title">Profil &amp; compétences attendues</h2>
+                <h2 className="brief-section-title">Profil &amp; stack</h2>
                 {aiBrief.profil_fr?.length > 0 ? (
                   <ul className="brief-list">
                     {aiBrief.profil_fr.map((p, idx) => (
@@ -353,7 +367,7 @@ export default function OfferDetailView({
                     ))}
                   </ul>
                 ) : (
-                  <p className="meta-note">Prérequis non détaillés dans l'annonce.</p>
+                  <p className="meta-note">Prérequis non détaillés dans l’annonce.</p>
                 )}
 
                 {stackItems.length > 0 && (
@@ -367,9 +381,8 @@ export default function OfferDetailView({
                 )}
               </section>
 
-              {/* 4. Conditions & cadre pratique */}
               <section className="brief-section">
-                <h2 className="brief-section-title">Conditions &amp; cadre pratique</h2>
+                <h2 className="brief-section-title">Conditions</h2>
                 {aiBrief.conditions_fr?.length > 0 ? (
                   <ul className="brief-list">
                     {aiBrief.conditions_fr.map((c, idx) => (
@@ -378,15 +391,15 @@ export default function OfferDetailView({
                   </ul>
                 ) : (
                   <p className="meta-note">
-                    {contractTxt} · {locTxt} · {job.remote ? 'Télétravail possible' : 'Présentiel / non précisé'}.
+                    {contractTxt} · {locTxt} ·{' '}
+                    {job.remote ? 'Télétravail possible' : 'Présentiel / non précisé'}.
                   </p>
                 )}
               </section>
 
-              {/* Texte original repliable pour vérification rapide */}
               {details?.available && (
                 <details className="brief-raw-details">
-                  <summary>Consulter le texte extrait de l'annonce originale</summary>
+                  <summary>Voir le texte extrait de l’annonce</summary>
                   <div className="brief-raw-body">
                     {[
                       ...(details.overview || []),
@@ -401,23 +414,9 @@ export default function OfferDetailView({
               )}
             </div>
           ) : (
-            /* Repli propre si la clé IA n'est pas encore active ou indisponible */
             <div className="brief-sections">
-              {!aiEnabled && (
-                <div className="notice-banner is-warn" style={{ marginBottom: 0 }}>
-                  <span>
-                    Le résumé automatique en français s'activera dès que la clé API IA sera
-                    connectée au serveur. En attendant, voici la fiche structurée extraite.
-                  </span>
-                </div>
-              )}
-
               {job.summary_fr && (
                 <section className="brief-callout">
-                  <div className="brief-callout-label">
-                    <Sparkles size={14} />
-                    <span>Résumé rapide</span>
-                  </div>
                   <p className="brief-pitch">{job.summary_fr}</p>
                 </section>
               )}
@@ -426,7 +425,7 @@ export default function OfferDetailView({
                 <>
                   {details.overview?.length > 0 && (
                     <section className="brief-section">
-                      <h2 className="brief-section-title">Contexte &amp; présentation</h2>
+                      <h2 className="brief-section-title">Présentation</h2>
                       {details.overview.map((p, i) => (
                         <p key={i} className="structured-para">
                           {p}
@@ -436,7 +435,7 @@ export default function OfferDetailView({
                   )}
                   {details.missions?.length > 0 && (
                     <section className="brief-section">
-                      <h2 className="brief-section-title">Missions principales</h2>
+                      <h2 className="brief-section-title">Missions</h2>
                       <ul className="brief-list">
                         {details.missions.map((m, i) => (
                           <li key={i}>{m}</li>
@@ -446,7 +445,7 @@ export default function OfferDetailView({
                   )}
                   {details.requirements?.length > 0 && (
                     <section className="brief-section">
-                      <h2 className="brief-section-title">Profil &amp; compétences attendues</h2>
+                      <h2 className="brief-section-title">Profil attendu</h2>
                       <ul className="brief-list">
                         {details.requirements.map((r, i) => (
                           <li key={i}>{r}</li>
@@ -456,7 +455,7 @@ export default function OfferDetailView({
                   )}
                   {details.benefits?.length > 0 && (
                     <section className="brief-section">
-                      <h2 className="brief-section-title">Conditions &amp; avantages</h2>
+                      <h2 className="brief-section-title">Conditions</h2>
                       <ul className="brief-list">
                         {details.benefits.map((b, i) => (
                           <li key={i}>{b}</li>
@@ -467,10 +466,9 @@ export default function OfferDetailView({
                 </>
               ) : (
                 <section className="brief-section">
-                  <h2 className="brief-section-title">Annonce originale</h2>
+                  <h2 className="brief-section-title">Annonce complète</h2>
                   <p className="meta-note">
-                    {details?.reason ||
-                      'Ouvre le site officiel pour consulter le descriptif complet.'}
+                    {details?.reason || 'Ouvre le site officiel pour consulter le descriptif complet.'}
                   </p>
                 </section>
               )}
@@ -478,13 +476,12 @@ export default function OfferDetailView({
           )}
         </article>
 
-        {/* Colonne latérale : Compatibilité + Fiche clé + Suivi privé */}
         <aside className="brief-rail">
-          {/* Carte 1 : Compatibilité */}
+          {/* Card 1: Match & essential facts combined */}
           <section className="panel-card brief-rail-card">
             <div className="rail-score-head">
               <div>
-                <div className="rail-label">Compatibilité estimée</div>
+                <div className="rail-label">Compatibilité</div>
                 <div className="rail-score-num">{chancePct} %</div>
               </div>
               <span className={`score-badge ${scoreTone(chancePct)}`}>
@@ -501,19 +498,14 @@ export default function OfferDetailView({
               />
             </div>
 
-            {strengths.length > 0 && (
-              <ul className="reasons" style={{ marginTop: 0, marginBottom: cautions.length ? 10 : 0 }}>
+            {(strengths.length > 0 || cautions.length > 0 || (job.warnings && job.warnings.length > 0)) && (
+              <ul className="reasons rail-reasons">
                 {strengths.map((r, idx) => (
-                  <li key={idx} className="reason ok">
+                  <li key={`s-${idx}`} className="reason ok">
                     <Check size={14} />
                     <span>{stripLeadingSymbols(r)}</span>
                   </li>
                 ))}
-              </ul>
-            )}
-
-            {(cautions.length > 0 || (job.warnings && job.warnings.length > 0)) && (
-              <ul className="reasons" style={{ marginTop: 0 }}>
                 {cautions.map((r, idx) => (
                   <li key={`c-${idx}`} className="reason warn">
                     <AlertTriangle size={14} />
@@ -528,20 +520,8 @@ export default function OfferDetailView({
                 ))}
               </ul>
             )}
-          </section>
 
-          {/* Carte 2 : Repères rapides */}
-          <section className="panel-card brief-rail-card">
-            <h2 className="rail-title">Repères clés</h2>
-            <dl className="rail-kv">
-              <div>
-                <dt>Lieu</dt>
-                <dd>{locTxt}</dd>
-              </div>
-              <div>
-                <dt>Zone</dt>
-                <dd>{zoneTxt}</dd>
-              </div>
+            <dl className="rail-kv rail-kv-compact">
               <div>
                 <dt>Domaine</dt>
                 <dd>{domainTxt}</dd>
@@ -551,24 +531,20 @@ export default function OfferDetailView({
                 <dd>{contractTxt}</dd>
               </div>
               <div>
-                <dt>Rémunération</dt>
+                <dt>Salaire</dt>
                 <dd>{compensationTxt}</dd>
               </div>
               <div>
                 <dt>Télétravail</dt>
                 <dd>{job.remote ? 'Oui / Hybride' : 'Non précisé'}</dd>
               </div>
-              <div>
-                <dt>Détectée</dt>
-                <dd>{formatDateTime(job.first_seen)}</dd>
-              </div>
             </dl>
           </section>
 
-          {/* Carte 3 : Suivi & notes privées */}
+          {/* Card 2: Agent instructions & private tracking */}
           <section className="panel-card brief-rail-card">
-            <h2 className="rail-title">Suivi &amp; notes privées</h2>
-            <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <h2 className="rail-title">Candidature &amp; consigne agent</h2>
+            <form onSubmit={handleSave} className="rail-form">
               <div className="field-group">
                 <label className="field-label" htmlFor="railStatus">
                   Statut
@@ -581,7 +557,7 @@ export default function OfferDetailView({
                   onChange={(e) => setStatus(e.target.value)}
                 >
                   <option value="none">Aucun statut</option>
-                  <option value="to_apply">À postuler</option>
+                  <option value="to_apply">File agent (à postuler)</option>
                   <option value="applied">Postulé</option>
                   <option value="interview">Entretien</option>
                   <option value="offer">Offre reçue</option>
@@ -589,35 +565,37 @@ export default function OfferDetailView({
                 </select>
               </div>
 
-              <div className="field-group">
-                <label className="field-label" htmlFor="railDate">
-                  Date candidature / relance
-                </label>
-                <input
-                  id="railDate"
-                  type="date"
-                  className="text-input"
-                  value={appliedAt}
-                  onChange={(e) => setAppliedAt(e.target.value)}
-                />
-              </div>
+              {showDateField && (
+                <div className="field-group">
+                  <label className="field-label" htmlFor="railDate">
+                    Date
+                  </label>
+                  <input
+                    id="railDate"
+                    type="date"
+                    className="text-input"
+                    value={appliedAt}
+                    onChange={(e) => setAppliedAt(e.target.value)}
+                  />
+                </div>
+              )}
 
               <div className="field-group">
                 <label className="field-label" htmlFor="railNotes">
-                  Notes personnelles
+                  Consigne pour l’agent / notes privées
                 </label>
                 <textarea
                   id="railNotes"
                   className="textarea-input"
                   style={{ minHeight: 96 }}
                   maxLength={4000}
-                  placeholder="Contact, points techniques à préparer, ressenti…"
+                  placeholder="Ex : insister sur mes projets Simulink / commande moteur, dispo immédiate, prétentions…"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                 />
               </div>
 
-              <button type="submit" className="btn-accent" disabled={saving}>
+              <button type="submit" className="btn-primary" disabled={saving}>
                 <Save size={14} />
                 <span>{saving ? 'Enregistrement…' : 'Enregistrer'}</span>
               </button>
