@@ -7,6 +7,7 @@
     "legacy_mini_app_url": "https://franclod.github.io/newlife-watch/",
     "votes_enabled": false,
     "zone_order": [
+      "🇫🇷 France (Métropole)",
       "🏝️ Îles françaises & ZNI",
       "🇪🇺 Europe & Institutions",
       "🌏 Asie & Océanie",
@@ -26,7 +27,7 @@
     "tracks_enabled": {
       "vie": true,
       "islands": true,
-      "eu": true,
+      "eu": false,
       "startups": true
     }
   },
@@ -434,8 +435,9 @@
   },
   "islands": {
     "min_score": 18,
+    "france_only": true,
     "smartrecruiters_boards": [
-      {"name": "Akuo Energy", "slug": "Akuo", "tag": "PME/ETI Énergie & Stockage ZNI"}
+      {"name": "Akuo Energy", "slug": "Akuo", "tag": "PME/ETI Énergie & Stockage FR/ZNI"}
     ]
   },
   "eu_institutions": {
@@ -443,44 +445,30 @@
     "always_include_epso_ad": true
   },
   "startups": {
-    "min_score": 38,
+    "min_score": 36,
     "exclude_us": true,
+    "france_only": true,
+    "exclude_esn": false,
+    "adzuna_countries": ["fr"],
+    "enable_arbeitnow": false,
+    "enable_france_travail": true,
     "greenhouse_boards": [
-      {"name": "Helsing", "slug": "helsing", "tag": "Scale-up Deeptech EU"},
-      {"name": "Isar Aerospace", "slug": "isaraerospace", "tag": "Scale-up Spatial EU (Munich)"},
-      {"name": "Auterion", "slug": "auterion", "tag": "Scale-up Drones / Flight Control (Zurich)"},
-      {"name": "Marvel Fusion", "slug": "marvelfusion", "tag": "Startup Fusion EU (Munich)"},
-      {"name": "Agile Robots SE", "slug": "agilerobotsse", "tag": "Scale-up Robotique (Munich)"},
-      {"name": "Rocket Lab", "slug": "rocketlab", "tag": "Spatial (Nouvelle-Zélande)"}
+      {"name": "Helsing", "slug": "helsing", "tag": "Scale-up Deeptech / Défense (Paris)"}
     ],
     "ashby_boards": [
-      {"name": "The Exploration Company", "slug": "the-exploration-company", "tag": "Scale-up Spatial EU (Munich/Bordeaux)"},
-      {"name": "Proxima Fusion", "slug": "proxima-fusion", "tag": "Startup Fusion EU (Munich/Zurich)"},
-      {"name": "Flink Robotics", "slug": "flink", "tag": "Startup Robotique ETH Zurich"},
+      {"name": "The Exploration Company", "slug": "the-exploration-company", "tag": "Scale-up Spatial (Bordeaux)"},
       {"name": "Inbolt", "slug": "inbolt.com", "tag": "Startup Robotique (Paris)"},
-      {"name": "Sereact", "slug": "sereact", "tag": "Startup Robotique (Stuttgart/Zurich)"},
-      {"name": "Wayve", "slug": "wayve", "tag": "Scale-up Autonomie (Londres)"},
-      {"name": "1X Robotics", "slug": "1x", "tag": "Startup Robotique (Norvège)"},
-      {"name": "Enpal", "slug": "enpal", "tag": "Scale-up Énergie / BESS (Berlin)"}
+      {"name": "Harmattan AI", "slug": "harmattan-ai", "tag": "Scale-up Drones & Embarqué (France)"}
     ],
     "lever_boards": [
-      {"name": "ANYbotics", "slug": "anybotics", "tag": "Scale-up Robotique (Zurich)"},
-      {"name": "Verkor", "slug": "verkor", "tag": "Scale-up Batteries (France/EU)"}
+      {"name": "Verkor", "slug": "verkor", "tag": "Scale-up Batteries (Grenoble/Dunkerque)"},
+      {"name": "Loft Orbital", "slug": "loftorbital", "tag": "Scale-up Spatial (Toulouse)"},
+      {"name": "Alice & Bob", "slug": "alice-bob", "tag": "Startup Quantique / RF / Contrôle (Paris)"}
     ],
-    "personio_boards": [
-      {"name": "Reflex Aerospace", "slug": "reflex-aerospace-gmbh.jobs.personio.de", "tag": "Startup Spatial / AOCS (Berlin/Munich)"},
-      {"name": "IENAI SPACE", "slug": "ienai-space-personio.jobs.personio.com", "tag": "Startup Propulsion Électrique (Madrid)"},
-      {"name": "Kreios Space", "slug": "kreiosspace.jobs.personio.com", "tag": "Startup Propulsion & Puissance (Barcelone)"},
-      {"name": "DeltaVision", "slug": "deltavision.jobs.personio.com", "tag": "Startup Électronique Spatiale (Allemagne)"},
-      {"name": "Wingcopter", "slug": "wingcopter.jobs.personio.de", "tag": "Scale-up Drones (Allemagne)"},
-      {"name": "TWAICE", "slug": "twaice.jobs.personio.de", "tag": "Scale-up Modélisation Batteries (Munich)"},
-      {"name": "Franka Robotics", "slug": "franka-robotics.jobs.personio.de", "tag": "Robotique (Munich)"}
-    ],
+    "personio_boards": [],
     "workable_boards": [
-      {"name": "Exotec", "slug": "exotec", "tag": "Scale-up Robotique (France/EU)"},
-      {"name": "ZeroAvia", "slug": "zeroavia", "tag": "Aviation Hydrogène / Électrique (UK/EU)"},
-      {"name": "Flyability", "slug": "flyability", "tag": "Scale-up Drones (Lausanne)"},
-      {"name": "Tokamak Energy", "slug": "tokamak-energy", "tag": "Startup Fusion / Puissance (Oxford UK)"}
+      {"name": "Exotec", "slug": "exotec", "tag": "Scale-up Robotique (Lille/France)"},
+      {"name": "Quandela", "slug": "quandela", "tag": "Startup Quantique / Hardware (Massy)"}
     ]
   }
 }

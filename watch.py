@@ -406,10 +406,10 @@ def main() -> int:
     is_first_run = len(seen) == 0
 
     connectors = [
-        ("vie", "V.I.E Business France", fetch_vie_offers),
-        ("islands", "Îles françaises & ZNI", fetch_island_offers),
+        ("vie", "V.I.E Business France (Étranger)", fetch_vie_offers),
+        ("islands", "DOM-TOM & Corse (Îles & ZNI)", fetch_island_offers),
         ("eu", "Institutions & Recherche UE", fetch_eu_institution_offers),
-        ("startups", "Startups & Scale-ups Tech", fetch_startup_offers),
+        ("startups", "France (Métropole)", fetch_startup_offers),
     ]
 
     all_offers: list[JobOffer] = []

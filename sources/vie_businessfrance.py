@@ -116,6 +116,8 @@ def fetch_vie_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[JobO
         country = clean_ws(o.get("countryName") or "")
         city = clean_ws(o.get("cityName") or "")
         country_norm = strip_accents(country)
+        if country_norm == "france":
+            continue
         is_island = any(ic in country_norm for ic in island_countries)
         is_europe = any(ec == country_norm or ec in country_norm for ec in eu_countries) and not is_island
 

@@ -10,17 +10,16 @@ export const DOMAIN_DEFS = [
 ];
 
 export const TRACK_DEFS = [
-  { key: 'vie', label: 'V.I.E', desc: 'Business France · Hors Europe & Îles' },
-  { key: 'islands', label: 'Îles & ZNI', desc: 'La Réunion, Antilles, Corse, Pacifique' },
-  { key: 'eu', label: 'Europe & Recherche', desc: 'CERN, ESA, institutions & recherche UE' },
-  { key: 'startups', label: 'Startups Tech', desc: 'Scale-ups R&D contrôle, puissance, robotique' },
+  { key: 'startups', label: 'France', desc: 'Métropole · WTTJ, France Travail, Adzuna FR & ATS tech FR' },
+  { key: 'islands', label: 'DOM-TOM & Îles', desc: 'La Réunion, Antilles, Guyane, Mayotte, Pacifique, Corse' },
+  { key: 'vie', label: 'V.I.E à l’étranger', desc: 'Business France · Missions V.I.E hors France' },
 ];
 
 export const TRACK_CLEAN = {
   vie: 'V.I.E',
-  islands: 'Îles & ZNI',
+  islands: 'DOM-TOM & Îles',
   eu: 'Europe & Recherche',
-  startups: 'Startup',
+  startups: 'France',
 };
 
 export const DOWNVOTE_REASONS = [

@@ -16,10 +16,11 @@ from sources.models import JobOffer, strip_accents
 TELEGRAM_MAX_LEN = 3900
 
 DEFAULT_ZONE_ORDER = [
+    "🇫🇷 France (Métropole)",
     "🏝️ Îles françaises & ZNI",
-    "🌎 Amérique du Nord",
-    "🌏 Asie & Océanie",
     "🇪🇺 Europe & Institutions",
+    "🌏 Asie & Océanie",
+    "🌎 Amérique du Nord",
     "🌍 Afrique, Moyen-Orient & Autres",
     "🌐 Remote / International",
 ]
@@ -38,10 +39,28 @@ ZONE_RULES: list[tuple[str, tuple[str, ...]]] = [
     (
         "🏝️ Îles françaises & ZNI",
         (
-            "reunion", "guadeloupe", "martinique", "corse", "polynesie",
-            "nouvelle-caledonie", "mayotte", "guyane", "matoury", "cayenne",
-            "fort-de-france", "baie-mahault", "saint-denis", "antilles",
+            "reunion", "guadeloupe", "martinique", "corse", "ajaccio", "bastia",
+            "polynesie", "nouvelle-caledonie", "mayotte", "guyane", "matoury",
+            "cayenne", "fort-de-france", "baie-mahault", "pointe-a-pitre",
+            "saint-denis", "noumea", "papeete", "antilles", "outre-mer",
             "maurice", "mauritius", "malte", "malta", "chypre", "cyprus",
+        ),
+    ),
+    (
+        "🇫🇷 France (Métropole)",
+        (
+            "france", "fr", "ile-de-france", "auvergne-rhone-alpes", "auvergne",
+            "rhone-alpes", "occitanie", "nouvelle-aquitaine", "hauts-de-france",
+            "provence-alpes", "bretagne", "pays de la loire", "grand est", "normandie",
+            "paris", "toulouse", "grenoble", "lyon", "bordeaux", "nantes", "lille",
+            "croix", "marseille", "aix-en-provence", "sophia antipolis", "nice",
+            "rennes", "strasbourg", "montpellier", "massy", "saclay", "palaiseau",
+            "velizy", "dunkerque", "bourbourg", "aubervilliers", "merignac",
+            "blagnac", "labege", "clermont-ferrand", "nancy", "metz", "rouen",
+            "caen", "brest", "tours", "orleans", "dijon", "besancon", "annecy",
+            "toulon", "pau", "boulogne-billancourt", "issy-les-moulineaux",
+            "courbevoie", "nanterre", "clichy", "saint-ouen", "meudon", "elancourt",
+            "guyancourt", "les ulis", "versailles", "amiens", "reims", "angers",
         ),
     ),
     (
@@ -83,8 +102,7 @@ ZONE_RULES: list[tuple[str, tuple[str, ...]]] = [
             "italie", "italy", "milan", "frascati", "ispra", "turin", "rome",
             "portugal", "porto", "lisbon", "irlande", "ireland", "dublin",
             "autriche", "austria", "vienna", "graz", "luxembourg", "pologne", "poland", "roumanie",
-            "europe", "ue", "fr", "france", "paris", "toulouse", "grenoble", "lyon", "bordeaux",
-            "nantes", "lille", "auvergne", "rhone-alpes",
+            "europe", "ue",
         ),
     ),
     (
@@ -99,6 +117,7 @@ ZONE_RULES: list[tuple[str, tuple[str, ...]]] = [
 ]
 
 ZONE_HASHTAGS = {
+    "🇫🇷 France (Métropole)": "#France",
     "🏝️ Îles françaises & ZNI": "#IlesZNI",
     "🌎 Amérique du Nord": "#AmeriqueDuNord",
     "🌏 Asie & Océanie": "#AsieOceanie",
@@ -247,7 +266,7 @@ def classify_domains(offer: JobOffer) -> tuple[str, list[str], set[str]]:
     if not primary_label:
         primary_label = "📐 Modélisation & R&D Physique"
 
-    track_tag = {"vie": "#VIE", "islands": "#IlesZNI", "eu": "#EuropeUE", "startups": "#Startup"}.get(offer.track)
+    track_tag = {"vie": "#VIE", "islands": "#IlesZNI", "eu": "#EuropeUE", "startups": "#France"}.get(offer.track)
     if track_tag and track_tag not in hashtags:
         hashtags.append(track_tag)
     zone_tag = ZONE_HASHTAGS.get(classify_zone(offer))

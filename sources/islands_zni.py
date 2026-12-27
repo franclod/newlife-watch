@@ -35,30 +35,37 @@ ISLAND_FACET = (
     '"offices.state:La Réunion","offices.state:Réunion",'
     '"offices.state:Guadeloupe","offices.state:Martinique",'
     '"offices.state:Corse","offices.state:Mayotte","offices.state:Guyane",'
+    '"offices.state:Nouvelle-Calédonie","offices.state:Polynésie française",'
     '"offices.country_code:RE","offices.country_code:GP",'
     '"offices.country_code:MQ","offices.country_code:PF",'
     '"offices.country_code:NC","offices.country_code:YT",'
-    '"offices.country_code:GF","offices.country_code:MU"'
-    ']]'
+    '"offices.country_code:GF"'
+    '],["contract_type:full_time","contract_type:temporary"]]'
 )
 
 WTTJ_QUERIES = [
     "controle commande",
     "automatisme",
+    "automatique",
     "electronique de puissance",
+    "electronique",
     "stockage energie",
     "photovoltaique",
     "solaire",
     "essais",
     "electrique",
     "ingenieur energie",
+    "ingenieur systeme",
     "embarque",
     "hydrogene",
+    "rf radar",
+    "fpga",
 ]
 
 ENG_OR_ENERGY_RE = re.compile(
     r"\b(ingenieur|engineer|expert|responsable d.etudes|controle[- ]commande|"
-    r"automat|electr|energie|solaire|photovoltaique|stockage|bess|essais|fat|embarque)\b",
+    r"automat\w*|electr\w*|energie|energy|solaire|photovoltaique|stockage|bess|"
+    r"essais|fat|embarque|embedded|hydrogene|microgrid|simulink|fpga|vhdl|rf|radar|systeme\w*)\b",
     re.I,
 )
 
@@ -106,8 +113,9 @@ def _fetch_smartrecruiters_zni(
     tag: str,
     min_score: int,
     scorer: ProfileScorer,
+    france_only: bool = True,
 ) -> list[JobOffer]:
-    """Fetch ZNI / European renewable-energy postings from SmartRecruiters (e.g. Akuo Energy)."""
+    """Fetch France & DOM-TOM/ZNI renewable-energy postings from SmartRecruiters (e.g. Akuo Energy)."""
     results: list[JobOffer] = []
     try:
         data = json.loads(
@@ -124,6 +132,10 @@ def _fetch_smartrecruiters_zni(
         if not pid or scorer.is_excluded_title(title):
             continue
         if not ENG_OR_ENERGY_RE.search(strip_accents(title)):
+            continue
+        loc_obj = item.get("location") or {}
+        cc = str(loc_obj.get("country") or "").strip().lower()
+        if france_only and cc and cc not in ("fr", "re", "gp", "mq", "gf", "yt", "nc", "pf"):
             continue
         candidates.append(item)
 
@@ -152,15 +164,18 @@ def _fetch_smartrecruiters_zni(
         pid = str(item.get("id") or "")
         title = clean_ws(item.get("name") or "")
         loc_obj = item.get("location") or {}
+        cc = str(loc_obj.get("country") or "").strip().lower()
         loc = clean_ws(f"{loc_obj.get('city') or ''}, {loc_obj.get('country') or ''}".strip(", "))
         if any(u in strip_accents(loc) for u in ("united states", ", us", "(us)")):
+            continue
+        if france_only and cc not in ("fr", "re", "gp", "mq", "gf", "yt", "nc", "pf"):
             continue
         full_desc = descs.get(pid, "")
         if scorer.requires_senior_experience(full_desc):
             continue
-        is_island = any(
+        is_island = cc in ("re", "gp", "mq", "gf", "yt", "nc", "pf") or any(
             k in strip_accents(f"{loc} {full_desc[:500]}")
-            for k in ("reunion", "guadeloupe", "martinique", "corse", "guyane", "mayotte", "maurice", "caledonie", "polynesie", "zni")
+            for k in ("reunion", "guadeloupe", "martinique", "corse", "guyane", "mayotte", "caledonie", "polynesie", "zni")
         )
         tech_score, matched, warnings = scorer.score_text(title, full_desc, penalize_plc=not is_island)
         if tech_score + 10 < min_score:
@@ -170,11 +185,11 @@ def _fetch_smartrecruiters_zni(
             JobOffer(
                 uid=f"islands:sr:{slug}:{pid}",
                 track="islands" if is_island else "startups",
-                track_label="🏝️ Îles & ZNI" if is_island else "🚀 Startup Tech",
+                track_label="🏝️ Îles & ZNI" if is_island else "🇫🇷 France",
                 source=f"SmartRecruiters ({company_name})",
                 title=title,
                 company=company_name,
-                location=loc or "Europe / ZNI",
+                location=loc or "France / ZNI",
                 url=f"https://jobs.smartrecruiters.com/{slug}/{pid}",
                 score=tech_score + 10,
                 company_tag=tag,
@@ -188,12 +203,16 @@ def _fetch_smartrecruiters_zni(
     return results
 
 
-def _fetch_france_travail_islands(min_score: int, scorer: ProfileScorer) -> list[JobOffer]:
-    """Optional free official France Travail API v2 for French overseas islands & Corsica."""
+def get_france_travail_token() -> str | None:
+    """Obtain an OAuth2 access token for official France Travail Offres d'emploi API v2."""
+    import sys
+
+    from .http_client import redact_secrets
+
     cid = os.environ.get("FRANCETRAVAIL_CLIENT_ID", "").strip()
     csec = os.environ.get("FRANCETRAVAIL_CLIENT_SECRET", "").strip()
     if not cid or not csec:
-        return []
+        return None
 
     try:
         token_data = urllib.parse.urlencode({
@@ -210,14 +229,34 @@ def _fetch_france_travail_islands(min_score: int, scorer: ProfileScorer) -> list
             timeout=15,
         )
         access_token = json.loads(raw_tok.decode("utf-8")).get("access_token")
-        if not access_token:
-            return []
-    except (urllib.error.URLError, RuntimeError, json.JSONDecodeError):
+        return str(access_token) if access_token else None
+    except (urllib.error.URLError, RuntimeError, json.JSONDecodeError) as exc:
+        print(
+            f"[WARN] France Travail OAuth2 échoué ({redact_secrets(str(exc))[:180]}) — "
+            "vérifier l'abonnement 'Offres d'emploi v2' sur francetravail.io.",
+            file=sys.stderr,
+        )
+        return None
+
+
+def _fetch_france_travail_islands(min_score: int, scorer: ProfileScorer) -> list[JobOffer]:
+    """Optional free official France Travail API v2 for French overseas islands & Corsica."""
+    access_token = get_france_travail_token()
+    if not access_token:
         return []
 
     headers = {"Authorization": f"Bearer {access_token}", "Accept": "application/json"}
     depts = "971,972,973,974,976,2A,2B"
-    keywords = ("ingenieur controle commande", "ingenieur automatisme", "ingenieur energie solaire", "electronique de puissance")
+    keywords = (
+        "ingenieur controle commande",
+        "ingenieur automatisme",
+        "ingenieur energie solaire",
+        "electronique de puissance",
+        "ingenieur electronique",
+        "ingenieur automatique",
+        "ingenieur embarque",
+        "stockage energie photovoltaique",
+    )
     results: list[JobOffer] = []
     seen: set[str] = set()
 
@@ -263,7 +302,7 @@ def _fetch_france_travail_islands(min_score: int, scorer: ProfileScorer) -> list
                     uid=f"islands:ft:{oid}",
                     track="islands",
                     track_label="🏝️ Îles & ZNI",
-                    source="France Travail (Îles)",
+                    source="France Travail (DOM-TOM)",
                     title=title,
                     company=company,
                     location=loc,
@@ -283,9 +322,10 @@ def _fetch_france_travail_islands(min_score: int, scorer: ProfileScorer) -> list
 def fetch_island_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[JobOffer]:
     isl_cfg = config.get("islands", {})
     min_score = int(isl_cfg.get("min_score", 22))
+    france_only = bool(isl_cfg.get("france_only", True))
     results: list[JobOffer] = []
 
-    # 1. Welcome to the Jungle (French islands & Mauritius)
+    # 1. Welcome to the Jungle (DOM-TOM & Corse)
     seen_wttj: set[str] = set()
     wttj_candidates: list[tuple[dict[str, Any], str]] = []
     for q in WTTJ_QUERIES:
@@ -295,7 +335,7 @@ def fetch_island_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[J
                 {
                     "requests": [{
                         "indexName": "wttj_jobs_production_fr",
-                        "params": f"query={q}&hitsPerPage=35&{ISLAND_FACET}",
+                        "params": f"query={urllib.parse.quote(q)}&hitsPerPage=35&{ISLAND_FACET}",
                     }]
                 },
                 headers=WTTJ_HEADERS,
@@ -335,6 +375,8 @@ def fetch_island_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[J
         _, _, page_desc = wttj_details.get(url, ("", "", ""))
         algolia_txt = "\n".join(str(h.get(k) or "") for k in ("summary", "profile", "description") if h.get(k))
         full_desc = "\n".join(p for p in (algolia_txt, page_desc) if p).strip()
+        if scorer.requires_senior_experience(full_desc):
+            continue
 
         tech_score, matched, warnings = scorer.score_text(title, full_desc, penalize_plc=False)
         t_norm = strip_accents(f"{title} {full_desc}")
@@ -425,9 +467,18 @@ def fetch_island_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[J
     except (urllib.error.URLError, RuntimeError):
         pass
 
-    # 3. SmartRecruiters ZNI / Energy companies (e.g. Akuo Energy)
+    # 3. SmartRecruiters FR & DOM-TOM/ZNI Energy companies (e.g. Akuo Energy)
     for b in isl_cfg.get("smartrecruiters_boards", []):
-        results.extend(_fetch_smartrecruiters_zni(b["name"], b["slug"], b.get("tag", "Énergie ZNI"), min_score, scorer))
+        results.extend(
+            _fetch_smartrecruiters_zni(
+                b["name"],
+                b["slug"],
+                b.get("tag", "Énergie FR/ZNI"),
+                min_score,
+                scorer,
+                france_only=france_only,
+            )
+        )
 
     # 4. France Travail API v2 (activates automatically when free API credentials are set)
     results.extend(_fetch_france_travail_islands(min_score, scorer))

@@ -27,13 +27,13 @@ PROFILE_ENV_VAR = "CANDIDATE_PROFILE"
 SCORING_INSTRUCTIONS = """CONSIGNES DE NOTATION STRICTES :
 Pour chaque offre fournie dans le tableau JSON, LIS attentivement la distinction entre prérequis OBLIGATOIRES et "Nice to have", puis renvoie un objet JSON dans le tableau `results` avec EXACTEMENT ces clés :
 - "uid": string (identique à l'entrée)
-- "keep": boolean (false si c'est un faux positif : ex. poste Rust+RL/IA, mécanique/thermique/fluides, Senior >= 4-5 ans exigés, pure paperasse/management sans technique, ou purement US)
-- "chance_pct": integer 15..95 (probabilité RÉALISTE d'être retenu compte tenu du CV, du niveau junior et du visa : 80-95 = quasi parfait CV + UE/VIE/Îles ; 65-79 = bon fit crédible ; 45-64 = jouable mais lacune ou visa UK/hors-UE ; <45 = difficile ou gros gap)
+- "keep": boolean (false si c'est un faux positif : ex. poste Rust+RL/IA, mécanique/thermique/fluides, Senior >= 4-5 ans exigés, pure paperasse/management sans technique, ou poste hors France/DOM-TOM qui n'est PAS un V.I.E — seuls les postes en France métropolitaine, dans les DOM-TOM/Corse, et les V.I.E à l'étranger avec track="vie" doivent être conservés)
+- "chance_pct": integer 15..95 (probabilité RÉALISTE d'être retenu compte tenu du CV, du niveau junior et du visa : 80-95 = quasi parfait CV + France/DOM-TOM/V.I.E ; 65-79 = bon fit crédible ; 45-64 = jouable mais lacune ; <45 = difficile ou gros gap)
 - FPGA / VHDL / Verilog et RF / hyperfréquences / radar / guerre électronique : le candidat n'y a pas d'expérience mais VEUT s'y orienter. Garde ces offres (keep=true), ne baisse pas chance_pct pour ce seul motif et signale-le en "✓ Domaine visé : …" plutôt qu'en "⚠️".
 - Les postes d'automatisme industriel (PLC, automates, armoires, SCADA, mise en service) ne sont PAS des faux positifs : garde-les (keep=true), note-les normalement et classe-les en "plc_islands".
 - "domain_key": un seul parmi ["auto_simulink", "power", "embedded", "modeling", "robotics", "energy", "plc_islands", "eu"]
 - "summary_fr": string courte (1 à 2 phrases max, <= 160 caractères) en français résumant le VRAI travail quotidien du poste
-- "fit_reasons": tableau de 2 à 3 chaînes courtes commençant par "✓ " (vrai atout CV/visa) ou "⚠️ " (vrai blocage/écart détecté dans la fiche, ex: "⚠️ Exige Rust + RL", "⚠️ Demande 4+ ans XP", "⚠️ Visa UK requis")
+- "fit_reasons": tableau de 2 à 3 chaînes courtes commençant par "✓ " (vrai atout CV/visa) ou "⚠️ " (vrai blocage/écart détecté dans la fiche, ex: "⚠️ Exige Rust + RL", "⚠️ Demande 4+ ans XP")
 
 CONFIDENTIALITÉ : les résumés et raisons sont publiés sur une page publique. Ne cite JAMAIS le nom de l'école, du diplôme, d'un employeur ou d'une ville d'études du candidat : écris par exemple "✓ CV : commande moteur" et non le nom d'un établissement.
 
@@ -42,7 +42,7 @@ Réponds UNIQUEMENT avec un objet JSON valide de la forme {"results": [...]}.
 
 
 # À incrémenter quand les consignes changent : les offres déjà notées sont réévaluées une fois.
-PROMPT_VERSION = "2"
+PROMPT_VERSION = "3"
 
 
 def build_system_prompt(profile: str, extra_context: str = "") -> str:

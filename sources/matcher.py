@@ -90,7 +90,10 @@ def compute_compatibility(
     has_itar_or_no_sponsor = bool(_ITAR_OR_NO_SPONSOR_RE.search(body_low))
     if o.track == "islands":
         visa_pts = 30
-        reasons.append("✓ Territoire FR (0 visa)")
+        reasons.append("✓ Territoire FR / DOM-TOM (0 visa)")
+    elif zone == "🇫🇷 France (Métropole)":
+        visa_pts = 30
+        reasons.append("✓ France (0 visa)")
     elif o.track == "vie":
         visa_pts = 28
         reasons.append("✓ V.I.E (visa géré Business France)")

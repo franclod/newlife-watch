@@ -99,7 +99,7 @@ export default function WatchControlView({
     <div>
       <div className="two-col">
         <section className="panel-card">
-          <h3 className="panel-title">État des 4 pistes de veille</h3>
+          <h3 className="panel-title">État des pistes de veille</h3>
           <p className="panel-desc">
             Dernière collecte : {formatDateTime(meta?.generatedAt)} · Dernière synchro web app :{' '}
             {formatDateTime(meta?.syncedAt)}
