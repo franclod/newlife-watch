@@ -24,8 +24,11 @@ const adminAuth = getAuth(adminApp);
 const db = getFirestore(adminApp, firebaseConfig.firestoreDatabaseId);
 
 const GH_REPO = process.env.NEWLIFE_GH_REPO || 'franclod/newlife-watch';
-const LIVE_JOBS_URL =
-  process.env.NEWLIFE_JOBS_URL || 'https://franclod.github.io/newlife-watch/jobs.json';
+const LIVE_RAW_JOBS_URL = `https://raw.githubusercontent.com/${GH_REPO}/main/docs/jobs.json`;
+const LIVE_PAGES_JOBS_URL = 'https://franclod.github.io/newlife-watch/jobs.json';
+const LIVE_JOBS_URLS = process.env.NEWLIFE_JOBS_URL
+  ? [process.env.NEWLIFE_JOBS_URL, LIVE_RAW_JOBS_URL, LIVE_PAGES_JOBS_URL]
+  : [LIVE_RAW_JOBS_URL, LIVE_PAGES_JOBS_URL];
 const LIVE_PREFS_URL =
   process.env.NEWLIFE_PREFS_URL ||
   `https://raw.githubusercontent.com/${GH_REPO}/main/state/preferences_profile.json`;
@@ -34,7 +37,7 @@ const LIVE_VOTES_URL =
 const SEED_JOBS_PATH = path.join(__dirname, 'seed', 'jobs.json');
 const FALLBACK_DOCS_JOBS_PATH = path.join(__dirname, '..', 'docs', 'jobs.json');
 
-const AUTO_SYNC_INTERVAL_MS = 15 * 60 * 1000;
+const AUTO_SYNC_INTERVAL_MS = 2 * 60 * 1000;
 let lastSyncAttemptMs = 0;
 let syncInFlight = null;
 
@@ -42,13 +45,17 @@ export function jobDocId(uid) {
   return crypto.createHash('sha1').update(String(uid)).digest('hex').slice(0, 20);
 }
 
-async function fetchJsonSafe(url, timeoutMs = 12000) {
+async function fetchJsonSafe(url, timeoutMs = 15000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const resp = await fetch(url, {
       signal: controller.signal,
-      headers: { Accept: 'application/json', 'User-Agent': 'NewLife-Watch-WebApp/1.0' },
+      headers: {
+        Accept: 'application/json',
+        'Cache-Control': 'no-cache',
+        'User-Agent': 'NewLife-Watch-WebApp/1.0',
+      },
     });
     if (!resp.ok) {
       throw new Error(`HTTP ${resp.status} sur ${url}`);
@@ -101,6 +108,22 @@ function normalizeJobForFirestore(raw, syncedAt) {
   };
 }
 
+async function fetchLiveJobsFeed() {
+  const errors = [];
+  for (const baseUrl of [...new Set(LIVE_JOBS_URLS)]) {
+    try {
+      const payload = await fetchJsonSafe(`${baseUrl}?v=${Date.now()}`, 15000);
+      if (payload && Array.isArray(payload.jobs)) {
+        return { payload, sourceUsed: baseUrl };
+      }
+      errors.push(`${baseUrl}: format invalide`);
+    } catch (err) {
+      errors.push(`${baseUrl}: ${err.message}`);
+    }
+  }
+  throw new Error(errors.join(' | '));
+}
+
 async function syncCatalogToFirestore({ force = false } = {}) {
   if (syncInFlight) return syncInFlight;
   const now = Date.now();
@@ -111,19 +134,63 @@ async function syncCatalogToFirestore({ force = false } = {}) {
 
   syncInFlight = (async () => {
     const syncedAt = new Date().toISOString();
+    const metaRef = db.collection('watchMeta').doc('latest');
+    const [existingMetaSnap, existingJobsCountSnap] = await Promise.all([
+      metaRef.get(),
+      db.collection('jobs').limit(1).get(),
+    ]);
+    const existingMeta = existingMetaSnap.exists ? existingMetaSnap.data() : null;
+    const dbIsEmpty = existingJobsCountSnap.empty;
+
     let payload = null;
-    let sourceUsed = LIVE_JOBS_URL;
+    let sourceUsed = LIVE_RAW_JOBS_URL;
 
     try {
-      payload = await fetchJsonSafe(`${LIVE_JOBS_URL}?v=${Date.now()}`);
+      const live = await fetchLiveJobsFeed();
+      payload = live.payload;
+      sourceUsed = live.sourceUsed;
     } catch (err) {
-      console.warn('Live jobs feed unreachable, falling back to local seed:', err.message);
+      console.warn('All live jobs feeds unreachable:', err.message);
+      // Never overwrite an already-populated Firestore catalog with a local seed
+      if (!dbIsEmpty && existingMeta) {
+        lastSyncAttemptMs = 0;
+        return {
+          synced: false,
+          keptExisting: true,
+          count: Number(existingMeta.count || 0),
+          generatedAt: existingMeta.generatedAt || syncedAt,
+          syncedAt: existingMeta.syncedAt || syncedAt,
+          sourceUsed: existingMeta.sourceFeedUrl || 'firestore-existing',
+        };
+      }
       payload = loadLocalSeedJobs();
       sourceUsed = 'seed';
     }
 
     if (!payload || !Array.isArray(payload.jobs)) {
       throw new Error('Flux offres invalide ou indisponible.');
+    }
+
+    const incomingGeneratedAt = String(payload.generated_at || syncedAt);
+    const incomingTs = Date.parse(incomingGeneratedAt);
+    const existingTs = Date.parse(existingMeta?.generatedAt || '');
+
+    // Guard against downgrading Firestore to an older snapshot
+    if (
+      !dbIsEmpty &&
+      !force &&
+      Number.isFinite(incomingTs) &&
+      Number.isFinite(existingTs) &&
+      incomingTs < existingTs
+    ) {
+      return {
+        synced: false,
+        skippedOlder: true,
+        count: Number(existingMeta.count || 0),
+        generatedAt: existingMeta.generatedAt,
+        syncedAt: existingMeta.syncedAt || syncedAt,
+        sourceUsed: existingMeta.sourceFeedUrl || sourceUsed,
+      };
     }
 
     let preferencesProfile = null;
@@ -149,21 +216,16 @@ async function syncCatalogToFirestore({ force = false } = {}) {
     const jobs = payload.jobs.filter((j) => j && j.uid);
     const activeIds = new Set();
 
-    // Check whether catalog actually changed before rewriting all job docs
-    const metaRef = db.collection('watchMeta').doc('latest');
-    const existingMetaSnap = await metaRef.get();
-    const existingMeta = existingMetaSnap.exists ? existingMetaSnap.data() : null;
-    const incomingGeneratedAt = String(payload.generated_at || syncedAt);
-    const existingJobsCountSnap = await db.collection('jobs').limit(1).get();
+    const existingSnap = await db.collection('jobs').select('uid').get();
     const needsJobWrite =
       force ||
-      existingJobsCountSnap.empty ||
+      dbIsEmpty ||
       !existingMeta ||
       existingMeta.generatedAt !== incomingGeneratedAt ||
-      Number(existingMeta.count || 0) !== jobs.length;
+      Number(existingMeta.count || 0) !== jobs.length ||
+      existingSnap.size !== jobs.length;
 
     if (needsJobWrite) {
-      const existingSnap = await db.collection('jobs').select('uid').get();
       const ops = [];
 
       for (const raw of jobs) {
@@ -202,7 +264,8 @@ async function syncCatalogToFirestore({ force = false } = {}) {
       legacyVotesCount: Object.keys(legacyVotes.votes || {}).length,
       sourceFeedUrl: sourceUsed,
     };
-    await metaRef.set(metaDoc, { merge: true });
+    // Full replace so stale nested keys (e.g. legacy stats.by_track.eu) are removed
+    await metaRef.set(metaDoc);
 
     return {
       synced: true,
@@ -681,11 +744,11 @@ app.get('/api/jobs/:docId/details', async (req, res) => {
   }
 });
 
-// Trigger background sync if stale when users check status
+// Sync catalog if stale before reading latest meta (prevents Cloud Run post-response CPU throttling)
 app.get('/api/watch/status', async (_req, res) => {
   try {
-    syncCatalogToFirestore({ force: false }).catch((err) => {
-      console.error('Background sync error:', err.message);
+    await syncCatalogToFirestore({ force: false }).catch((err) => {
+      console.error('Auto sync error:', err.message);
     });
 
     const [metaSnap, ghRuns] = await Promise.all([
