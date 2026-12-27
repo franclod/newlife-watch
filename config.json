@@ -450,7 +450,7 @@
       "proman", "crit", "kelly services", "externatic", "silkhom",
       "fed group", "fed ingenierie", "harry hope", "volta executive",
       "bluecoders", "page personnel", "michael page", "hays", "robert walters",
-      "lynx rh", "winsearch", "s&you", "spring", "bureaudestalents"
+      "lynx rh", "winsearch", "s&you", "spring", "bureaudestalents", "nexton"
     ]
   },
   "islands": {
@@ -472,8 +472,8 @@
     "exclude_esn": true,
     "exclude_large_corps": true,
     "max_employees": 600,
-    "toulouse_bonus": 16,
-    "occitanie_bonus": 8,
+    "south_france_bonus": 16,
+    "south_france_wide_bonus": 12,
     "adzuna_countries": ["fr"],
     "enable_arbeitnow": false,
     "enable_france_travail": true,
@@ -496,8 +496,10 @@
       {"name": "Quandela", "slug": "quandela", "tag": "Startup Quantique / Hardware (Massy)"}
     ],
     "teamtailor_boards": [
-      {"name": "Delair", "slug": "delair", "tag": "PME Drones & R&D (Labège / Toulouse Sud)"},
+      {"name": "Delair", "slug": "delair", "tag": "PME Drones & R&D (Labège / Toulouse)"},
       {"name": "Exotrail", "slug": "exotrail", "tag": "Scale-up Spatial & Propulsion (Toulouse/Massy)"},
+      {"name": "Quantum Surgical", "slug": "quantumsurgical", "tag": "Scale-up Robotique Médicale (Montpellier)"},
+      {"name": "Entech", "slug": "entech", "tag": "PME Stockage BESS & Puissance (Occitanie / FR)"},
       {"name": "Wandercraft", "slug": "wandercraft", "tag": "Scale-up Robotique (Paris)"},
       {"name": "Pasqal", "slug": "pasqal", "tag": "Scale-up Quantique & Contrôle (Massy)"}
     ],

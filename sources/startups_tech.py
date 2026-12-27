@@ -169,16 +169,33 @@ def _should_reject_plc_body(title: str, body: str, matched: list[str], scorer: P
     return not any(k in matched for k in strong_rd)
 
 
-_TOULOUSE_METRO_TOKENS = (
+_SOUTH_FRANCE_CORE_TOKENS = (
+    # Toulouse & Haute-Garonne
     "toulouse", "labege", "ramonville", "castanet", "auzeville", "escalquens",
     "muret", "portet", "cugnaux", "francazal", "montaudran", "balma",
     "blagnac", "colomiers", "tournefeuille", "saint-orens", "basso cambo",
-    "haute-garonne", "(31)",
+    "rangueil", "rangueuil", "haute-garonne", "(31)",
+    # Bordeaux & Gironde / Nouvelle-Aquitaine Sud
+    "bordeaux", "merignac", "pessac", "talence", "begles", "blanquefort",
+    "gradignan", "le haillan", "saint-medard", "bruges", "canejan",
+    "villenave-d'ornon", "arcachon", "gironde", "(33)",
+    "pau", "bayonne", "biarritz", "anglet", "tarbes", "lourdes", "agen", "dax",
+    # Montpellier, Hérault, Gard & Occitanie
+    "montpellier", "clapiers", "castelnau-le-lez", "perols",
+    "saint-clement-de-riviere", "lattes", "mauguio", "herault", "(34)",
+    "nimes", "gard", "(30)", "perpignan", "beziers", "sete", "albi",
+    "castres", "montauban", "carcassonne", "narbonne", "rodez",
+    "occitanie", "nouvelle-aquitaine",
 )
 
-_OCCITANIE_TOKENS = (
-    "occitanie", "montpellier", "tarbes", "albi", "castres", "montauban",
-    "perpignan", "nimes", "beziers", "clapiers", "saint-clement-de-riviere",
+_SOUTH_FRANCE_WIDE_TOKENS = (
+    "marseille", "aix-en-provence", "aubagne", "gemenos", "gardanne", "vitrolles",
+    "marignane", "istres", "salon-de-provence", "la ciotat", "meyreuil",
+    "toulon", "la seyne", "six-fours", "hyeres", "ollioules",
+    "nice", "sophia antipolis", "valbonne", "biot", "cannes", "antibes",
+    "mougins", "carros", "grasse", "avignon", "cadarache", "manosque",
+    "provence-alpes", "paca", "cote d'azur", "bouches-du-rhone", "alpes-maritimes", "var",
+    "la rochelle", "poitiers", "limoges", "angouleme", "niort", "brive",
 )
 
 _ESN_BODY_RE = re.compile(
@@ -207,15 +224,21 @@ def is_esn_body(desc: str) -> bool:
     return bool(_ESN_BODY_RE.search(norm))
 
 
-def toulouse_geo_bonus(location: str, toulouse_bonus: int = 16, occitanie_bonus: int = 8) -> int:
+def south_france_geo_bonus(location: str, core_bonus: int = 16, wide_bonus: int = 12) -> int:
+    """Reward offers in South of France (Bordeaux, Toulouse, Montpellier & surroundings)."""
     norm = strip_accents(location)
     if not norm:
         return 0
-    if any(tok in norm for tok in _TOULOUSE_METRO_TOKENS):
-        return toulouse_bonus
-    if any(tok in norm for tok in _OCCITANIE_TOKENS):
-        return occitanie_bonus
+    if any(tok in norm for tok in _SOUTH_FRANCE_CORE_TOKENS):
+        return core_bonus
+    if any(tok in norm for tok in _SOUTH_FRANCE_WIDE_TOKENS):
+        return wide_bonus
     return 0
+
+
+def toulouse_geo_bonus(location: str, toulouse_bonus: int = 16, occitanie_bonus: int = 12) -> int:
+    """Backwards-compatible alias for south_france_geo_bonus."""
+    return south_france_geo_bonus(location, toulouse_bonus, occitanie_bonus)
 
 
 def format_salary_range(sal_min: Any, sal_max: Any, currency: str = "EUR", period: str = "yearly") -> str:
@@ -927,8 +950,8 @@ def _fetch_wttj_europe_startups(
         fr_facet = 'facetFilters=[["offices.country_code:FR"],["contract_type:full_time","contract_type:temporary"]]'
         search_batches.append((fr_queries, fr_facet))
 
-        # Dedicated Toulouse / Sud de Toulouse / Occitanie pass so local startups aren't crowded out by Paris
-        tls_queries = [
+        # Dedicated South of France passes (Bordeaux, Toulouse, Montpellier & surroundings)
+        south_queries = [
             "electronique",
             "embarque",
             "puissance",
@@ -941,14 +964,25 @@ def _fetch_wttj_europe_startups(
             "fpga",
             "rf",
         ]
-        tls_facet = (
+        occitanie_facet = (
             'facetFilters=[["offices.country_code:FR"],'
             '["offices.state:Occitanie","offices.city:Toulouse","offices.city:Labège",'
             '"offices.city:Ramonville-Saint-Agne","offices.city:Blagnac","offices.city:Balma",'
-            '"offices.city:Colomiers","offices.city:Escalquens","offices.city:Cugnaux","offices.city:Muret"],'
+            '"offices.city:Colomiers","offices.city:Cugnaux","offices.city:Muret",'
+            '"offices.city:Montpellier","offices.city:Clapiers","offices.city:Castelnau-le-Lez",'
+            '"offices.city:Saint-Clément-de-Rivière","offices.city:Nîmes","offices.city:Perpignan"],'
             '["contract_type:full_time","contract_type:temporary"]]'
         )
-        search_batches.append((tls_queries, tls_facet))
+        na_paca_facet = (
+            'facetFilters=[["offices.country_code:FR"],'
+            '["offices.state:Nouvelle-Aquitaine","offices.state:Provence-Alpes-Côte d\'Azur",'
+            '"offices.city:Bordeaux","offices.city:Mérignac","offices.city:Pessac","offices.city:Blanquefort",'
+            '"offices.city:Talence","offices.city:Bègles","offices.city:Pau","offices.city:Bayonne",'
+            '"offices.city:Marseille","offices.city:Aix-en-Provence","offices.city:Nice","offices.city:Sophia Antipolis","offices.city:Toulon"],'
+            '["contract_type:full_time","contract_type:temporary"]]'
+        )
+        search_batches.append((south_queries, occitanie_facet))
+        search_batches.append((south_queries, na_paca_facet))
     else:
         eu_queries = [
             "simulink", "power electronics", "electronique de puissance",
@@ -1144,12 +1178,18 @@ def _fetch_adzuna_eu(
         ("rf radar", ""),
         ("stockage energie", ""),
         ("robotique embarque", ""),
-        # Dedicated Toulouse / Sud de Toulouse pass
+        # Dedicated South of France passes (Toulouse, Bordeaux, Montpellier & surroundings)
         ("electronique", "Toulouse"),
         ("embarque", "Toulouse"),
         ("automatique simulink", "Toulouse"),
         ("robotique drone", "Toulouse"),
         ("energie puissance", "Toulouse"),
+        ("electronique", "Bordeaux"),
+        ("embarque", "Bordeaux"),
+        ("automatique energie", "Bordeaux"),
+        ("electronique", "Montpellier"),
+        ("embarque", "Montpellier"),
+        ("automatique energie", "Montpellier"),
     ]
     intl_queries = [("simulink control", ""), ("power electronics", ""), ("motor control", "")]
 
@@ -1219,7 +1259,7 @@ def _fetch_france_travail_france(
     exclude_large_corps: bool = True,
     large_corp_patterns: tuple[re.Pattern[str], ...] = (),
     toulouse_bonus: int = 16,
-    occitanie_bonus: int = 8,
+    occitanie_bonus: int = 12,
 ) -> list[JobOffer]:
     """Official free France Travail API v2 across metropolitan France (activates when credentials are set)."""
     from .islands_zni import get_france_travail_token
@@ -1239,16 +1279,16 @@ def _fetch_france_travail_france(
         ("ingenieur rf radar", ""),
         ("stockage energie bess", ""),
         ("ingenieur systemes embarques", ""),
-        # Dedicated Haute-Garonne (31) pass for Toulouse & Sud de Toulouse
-        ("ingenieur electronique", "31"),
-        ("ingenieur embarque", "31"),
-        ("ingenieur automatique", "31"),
+        # Dedicated South of France pass: Toulouse (31), Bordeaux (33), Montpellier (34)
+        ("ingenieur electronique", "31,33,34"),
+        ("ingenieur embarque", "31,33,34"),
+        ("ingenieur automatique", "31,33,34"),
     )
     results: list[JobOffer] = []
     seen: set[str] = set()
 
     for kw, dept in queries:
-        dept_param = f"&departement={dept}" if dept else ""
+        dept_param = f"&departement={urllib.parse.quote(dept)}" if dept else ""
         url = (
             "https://api.francetravail.io/partenaire/offresdemploi/v2/offres/search?"
             f"motsCles={urllib.parse.quote(kw)}{dept_param}&typeContrat=CDI,CDD&range=0-24"
@@ -1313,8 +1353,8 @@ def fetch_startup_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[
     exclude_esn = bool(st_cfg.get("exclude_esn", True))
     exclude_large_corps = bool(st_cfg.get("exclude_large_corps", True))
     max_employees = int(st_cfg.get("max_employees", 600))
-    toulouse_bonus = int(st_cfg.get("toulouse_bonus", 16))
-    occitanie_bonus = int(st_cfg.get("occitanie_bonus", 8))
+    south_core_bonus = int(st_cfg.get("south_france_bonus", st_cfg.get("toulouse_bonus", 16)))
+    south_wide_bonus = int(st_cfg.get("south_france_wide_bonus", st_cfg.get("occitanie_bonus", 12)))
 
     esn_patterns = compile_company_patterns(config.get("vie", {}).get("esn_names", []))
     large_corp_patterns = compile_company_patterns(config.get("vie", {}).get("large_corps", []))
@@ -1336,27 +1376,27 @@ def fetch_startup_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[
     for b in st_cfg.get("workable_boards", []):
         tasks.append((_fetch_workable_board, (b["name"], b["slug"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only)))
     for b in st_cfg.get("teamtailor_boards", []):
-        tasks.append((_fetch_teamtailor_board, (b["name"], b["slug"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only, toulouse_bonus, occitanie_bonus)))
+        tasks.append((_fetch_teamtailor_board, (b["name"], b["slug"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only, south_core_bonus, south_wide_bonus)))
     for b in st_cfg.get("recruitee_boards", []):
-        tasks.append((_fetch_recruitee_board, (b["name"], b["slug"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only, toulouse_bonus, occitanie_bonus)))
+        tasks.append((_fetch_recruitee_board, (b["name"], b["slug"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only, south_core_bonus, south_wide_bonus)))
     for b in st_cfg.get("taleez_career_pages", []):
-        tasks.append((_fetch_taleez_career_page, (b["name"], b["url"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only, toulouse_bonus, occitanie_bonus)))
+        tasks.append((_fetch_taleez_career_page, (b["name"], b["url"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only, south_core_bonus, south_wide_bonus)))
 
     tasks.append((
         _fetch_wttj_europe_startups,
-        (min_score, exclude_us, scorer, france_only, exclude_esn, esn_patterns, exclude_large_corps, large_corp_patterns, max_employees, toulouse_bonus, occitanie_bonus),
+        (min_score, exclude_us, scorer, france_only, exclude_esn, esn_patterns, exclude_large_corps, large_corp_patterns, max_employees, south_core_bonus, south_wide_bonus),
     ))
     if enable_arbeitnow:
         tasks.append((_fetch_arbeitnow_eu, (min_score, exclude_us, scorer, france_only)))
     if adzuna_countries:
         tasks.append((
             _fetch_adzuna_eu,
-            (min_score, exclude_us, scorer, adzuna_countries, france_only, exclude_esn, esn_patterns, exclude_large_corps, large_corp_patterns, toulouse_bonus, occitanie_bonus),
+            (min_score, exclude_us, scorer, adzuna_countries, france_only, exclude_esn, esn_patterns, exclude_large_corps, large_corp_patterns, south_core_bonus, south_wide_bonus),
         ))
     if enable_france_travail:
         tasks.append((
             _fetch_france_travail_france,
-            (min_score, scorer, exclude_esn, esn_patterns, exclude_large_corps, large_corp_patterns, toulouse_bonus, occitanie_bonus),
+            (min_score, scorer, exclude_esn, esn_patterns, exclude_large_corps, large_corp_patterns, south_core_bonus, south_wide_bonus),
         ))
 
     offers: list[JobOffer] = []
@@ -1368,8 +1408,8 @@ def fetch_startup_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[
             except Exception:
                 continue
 
-    # Apply Toulouse/Occitanie bonus to legacy ATS board offers that don't take geo bonus params directly
+    # Apply South of France bonus to legacy ATS board offers that don't take geo bonus params directly
     for o in offers:
         if any(o.uid.startswith(p) for p in ("startups:gh:", "startups:ashby:", "startups:lever:", "startups:personio:", "startups:workable:")):
-            o.score += toulouse_geo_bonus(o.location, toulouse_bonus, occitanie_bonus)
+            o.score += south_france_geo_bonus(o.location, south_core_bonus, south_wide_bonus)
     return offers

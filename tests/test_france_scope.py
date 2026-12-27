@@ -216,7 +216,10 @@ def test_esn_exclusion_blocks_capgemini_cs_exalt_without_blocking_startups(score
         assert res.compensation == "45–52 k€/an"
 
     assert toulouse_geo_bonus("Labège, France") == 16
-    assert toulouse_geo_bonus("Cugnaux, Occitanie, France") == 16
-    assert toulouse_geo_bonus("Montpellier, Occitanie") == 8
+    assert toulouse_geo_bonus("Bordeaux, Nouvelle-Aquitaine, France") == 16
+    assert toulouse_geo_bonus("Mérignac, France") == 16
+    assert toulouse_geo_bonus("Montpellier, Occitanie") == 16
+    assert toulouse_geo_bonus("Clapiers, France") == 16
+    assert toulouse_geo_bonus("Aix-en-Provence, France") == 12
     assert toulouse_geo_bonus("Paris, France") == 0
 
