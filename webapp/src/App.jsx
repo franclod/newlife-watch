@@ -58,6 +58,35 @@ const NAV_ITEMS = [
   { id: 'watch', label: 'Veille & Sources', group: 'space', icon: Radio },
 ];
 
+function BrandLogo({ size = 28 }) {
+  return (
+    <svg
+      className="brand-logo"
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect width="64" height="64" rx="16" fill="#136647" />
+      <path
+        d="M17.5 44V21L41.5 44V20.5"
+        stroke="#FFFFFF"
+        strokeWidth="5.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M35.5 25.5L41.5 19.5L47.5 25.5"
+        stroke="#A7E8CB"
+        strokeWidth="5.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export default function App() {
   const [user, setUser] = useState(null);
   const [authReady, setAuthReady] = useState(false);
@@ -806,7 +835,7 @@ export default function App() {
         <div className="sidebar-brand">
           <div className="brand-row">
             <div className="brand-mark">
-              <span className="brand-dot">NL</span>
+              <BrandLogo size={28} />
               <h1 className="brand-name">NewLife</h1>
             </div>
             <span className="nav-count">{jobs.length}</span>
@@ -908,7 +937,7 @@ export default function App() {
       <div className="main-area">
         <header className="mobile-topbar">
           <div className="brand-mark">
-            <span className="brand-dot">NL</span>
+            <BrandLogo size={28} />
             <span className="brand-name">NewLife</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>

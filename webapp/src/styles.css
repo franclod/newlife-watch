@@ -129,6 +129,11 @@ textarea:focus-visible {
   letter-spacing: -0.02em;
 }
 
+.brand-logo {
+  display: block;
+  flex-shrink: 0;
+}
+
 .brand-name {
   margin: 0;
   font-size: 1.05rem;
