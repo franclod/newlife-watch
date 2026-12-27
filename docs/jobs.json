@@ -1,23 +1,23 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T14:22:32.270893+00:00",
-  "count": 54,
+  "generated_at": "2026-12-27T14:29:12.704044+00:00",
+  "count": 59,
   "stats": {
     "by_track": {
       "islands": 1,
-      "startups": 41,
-      "vie": 12
+      "startups": 47,
+      "vie": 11
     },
     "by_zone": {
       "🇪🇺 Europe & Institutions": 2,
-      "🇫🇷 France (Métropole)": 41,
-      "🌍 Afrique, Moyen-Orient & Autres": 3,
+      "🇫🇷 France (Métropole)": 47,
+      "🌍 Afrique, Moyen-Orient & Autres": 2,
       "🌎 Amérique du Nord": 2,
       "🌏 Asie & Océanie": 4,
       "🏝️ Îles françaises & ZNI": 2
     },
     "top_match_70_plus": 44,
-    "ai_verified": 54
+    "ai_verified": 59
   },
   "jobs": [
     {
@@ -27,7 +27,7 @@
       "source": "Teamtailor (Delair)",
       "title": "Ingénieur développement de systèmes autonomes – Drones H/F",
       "company": "Delair",
-      "company_tag": "PME Drones & R&D (Labège / Toulouse Sud)",
+      "company_tag": "PME Drones & R&D (Labège / Toulouse)",
       "location": "Labège, Occitanie , FR",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
@@ -40,13 +40,13 @@
       ],
       "url": "https://delair.teamtailor.com/jobs/8328006-ingenieur-developpement-de-systemes-autonomes-drones-h-f",
       "score": 158,
-      "chance_pct": 88,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : automatique, filtrage et traitement du signal",
-        "✓ PME innovante sur Toulouse Sud / Labège",
-        "✓ Implémentation en C/C++ embarqué"
+        "✓ CV : excellent profil en théorie de la commande, filtrage et C/C++",
+        "✓ Localisation : PME technologique dans le Sud-Ouest",
+        "✓ Parfait alignement avec les compétences d'automatique et traitement du signal"
       ],
-      "summary_fr": "Développement d'algorithmes d'estimation d'état, fusion de capteurs et filtres de Kalman pour drones.",
+      "summary_fr": "Concevoir des algorithmes d'estimation d'état et de fusion de données capteurs pour des drones autonomes.",
       "ai_verified": true,
       "compensation": "45 k€/an",
       "remote": false,
@@ -87,13 +87,13 @@
       ],
       "url": "https://taleez.com/apply/edrive-ingineer-toulouse-ascendance-cdi",
       "score": 155,
-      "chance_pct": 92,
+      "chance_pct": 90,
       "fit_reasons": [
-        "✓ CV : parfait accord avec l'électronique de puissance et l'aéronautique",
-        "✓ Localisation idéale (Toulouse) dans une startup innovante",
-        "✓ Rôle technique central sur la motorisation électrique"
+        "✓ CV : électronique de puissance et commande moteur",
+        "✓ Startup aéronautique innovante basée à Toulouse",
+        "✓ Utilisation de bancs de test et validation HIL"
       ],
-      "summary_fr": "Spécification, intégration et test des chaînes de traction électriques et onduleurs pour l'aviation hybride.",
+      "summary_fr": "Spécification et intégration de chaînes de traction électrique et électronique de puissance pour l'aviation hybride.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -124,8 +124,7 @@
       "domain_keys": [
         "auto_simulink",
         "embedded",
-        "modeling",
-        "power"
+        "modeling"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
@@ -135,13 +134,13 @@
       ],
       "url": "https://careers.exotrail.com/jobs/8836768-propulsion-system-engineer-f-h",
       "score": 142,
-      "chance_pct": 78,
+      "chance_pct": 82,
       "fit_reasons": [
+        "✓ CV : modélisation et architecture système",
         "✓ Scale-up spatiale dynamique basée à Toulouse",
-        "✓ CV : électrotechnique et dimensionnement de systèmes",
-        "⚠️ Forte composante mécanique/fluide purement spatiale"
+        "✓ Aligné avec la maîtrise des systèmes multi-physiques"
       ],
-      "summary_fr": "Spécification et design des sous-systèmes de propulsion pour missions spatiales et transfert orbital.",
+      "summary_fr": "Conception, architecture et intégration de sous-systèmes de propulsion spatiale hybride, électrique et chimique.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -180,11 +179,11 @@
       "score": 135,
       "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : automatique, théorie de la commande et validation HIL/MIL",
-        "✓ Scale-up spatiale européenne innovante",
-        "✓ Maîtrise des outils de modélisation et simulation"
+        "✓ CV : théorie de la commande et Model-Based Design",
+        "✓ Scale-up innovante dans le domaine spatial",
+        "✓ Validation HIL/SIL et simulation MATLAB/Simulink"
       ],
-      "summary_fr": "Synthèse des lois de commande, guidage et validation HIL pour mini-lanceur spatial réutilisable.",
+      "summary_fr": "Synthèse de lois de commande, développement d'algorithmes GNC et validation HIL/MIL pour lanceur spatial.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -223,12 +222,12 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/60cb11db-860c-4de5-b068-301ef71a9fa7",
       "score": 127,
-      "chance_pct": 80,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : régulateurs PID/IP, modélisation multi-physique et MATLAB/Simulink",
-        "✓ Parfait alignement avec l'automatique et la commande moteur / vol"
+        "✓ CV : parfait match avec la théorie de la commande, régulateurs et modélisation",
+        "✓ Scale-up en forte croissance en France sur des projets de pointe"
       ],
-      "summary_fr": "Conception et réglage de lois de commande de vol et d'identification système pour des plateformes autonomes.",
+      "summary_fr": "Conception de lois de commande de vol, identification système et réglage de boucles pour aéronefs.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -269,11 +268,11 @@
       "score": 121,
       "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : expérience concrète en armoires électriques et essais",
-        "✓ Contexte stimulant dans une scale-up spatiale",
-        "⚠️ Demande une forte exposition à la câblerie et aux schémas électriques"
+        "✓ Postes d'automatisme et contrôle-commande industriel",
+        "✓ Connaissance des schémas électriques et câblages",
+        "✓ Intégration matérielle et essais de mise en service"
       ],
-      "summary_fr": "Conception, câblage et mise en service des architectures matérielles et armoires électriques pour les bancs de test spatiaux.",
+      "summary_fr": "Spécification et intégration de matériels d'automatisme, armoires électriques et réseaux industriels pour EGSE.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -312,13 +311,13 @@
       ],
       "url": "https://careers.maia-space.com/o/control-command-software-engineer-scada-plc-egse",
       "score": 108,
-      "chance_pct": 82,
+      "chance_pct": 80,
       "fit_reasons": [
-        "✓ CV : fort alignement avec les automates industriels et le contrôle-commande",
-        "✓ Scale-up spatiale dynamique en France",
-        "⚠️ Exige une maîtrise approfondie de TIA Portal et WinCC OA"
+        "✓ Postes d'automatisme et contrôle-commande industriel",
+        "✓ Expérience pratique en automatismes et armoires",
+        "✓ Environnement Siemens TIA Portal et WinCC OA"
       ],
-      "summary_fr": "Développement et validation de logiciels SCADA et automates (PLC) Siemens pour les bancs de test et de lancement.",
+      "summary_fr": "Développement et intégration de logiciels SCADA et automates Siemens pour bancs de test et de lancement.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -359,11 +358,11 @@
       "score": 108,
       "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : compétences en programmation C, Linux et Git",
-        "✓ Poste technique au sein d'une scale-up innovante",
-        "⚠️ Demande rigueur sur les standards logiciels type MISRA"
+        "✓ CV : programmation C et environnement Linux",
+        "✓ Expérience en intégration sur plateformes de test",
+        "⚠️ Demande un focus logiciel pur en C"
       ],
-      "summary_fr": "Développement de logiciels embarqués en C sur Linux pour les équipements de support sol et bancs de test de lanceurs.",
+      "summary_fr": "Développement logiciel embarqué en langage C sur Linux pour les bancs de test et équipements EGSE.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -405,11 +404,10 @@
       "score": 106,
       "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : automates, entraînements et mise en service",
-        "✓ PME française innovante (robotique adaptive)",
-        "✓ V.I.E technique de haut niveau aux États-Unis"
+        "✓ CV : automatisme, tests et mise en service",
+        "✓ Superbe opportunité technique en V.I.E dans une entreprise de robotique reconnue"
       ],
-      "summary_fr": "Mise en service d'équipements robotisés et de lignes de tri automatisées (robots, automates, entraînements).",
+      "summary_fr": "Mise en service, tests d'intégration et démarrage de lignes robotisées et automatisées à l'international.",
       "ai_verified": true,
       "compensation": "3 069 €/mois",
       "remote": false,
@@ -448,13 +446,13 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/sysnav/jobs/ingenieur-electronique-et-firmware-f-h_vernon",
       "score": 106,
-      "chance_pct": 72,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : solides bases en C/C++, MATLAB/Simulink et électronique",
-        "✓ Startup technologique dynamique",
-        "⚠️ Exige une maîtrise de la conception de circuits imprimés (Altium)"
+        "✓ CV : excellente maîtrise de MATLAB/Simulink et C/C++",
+        "✓ PME/Startup dynamique en électronique et embarqué",
+        "✓ Domaine visé : appétence pour l'électronique RF et les FPGA"
       ],
-      "summary_fr": "Conception de cartes électroniques, systèmes embarqués et firmware C/C++ pour des dispositifs médicaux et de localisation.",
+      "summary_fr": "Conception d'électronique et de firmware pour des dispositifs médicaux et systèmes embarqués innovants.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -498,11 +496,11 @@
       "score": 104,
       "chance_pct": 85,
       "fit_reasons": [
-        "✓ Poste idéal à Toulouse dans une scale-up de pointe",
-        "✓ Maîtrise du C, de Python et de l'environnement Linux",
-        "✓ Excellente adéquation profil junior / R&D"
+        "✓ CV : solide maîtrise du C, Python et des bancs HIL",
+        "✓ Startup / PME innovante basée à Toulouse",
+        "✓ Excellent alignement avec le profil junior"
       ],
-      "summary_fr": "Développement logiciel embarqué pour calculateurs critiques dans la mobilité autonome.",
+      "summary_fr": "Développement logiciel embarqué critique en C/Python pour des véhicules autonomes, incluant tests et validation HIL.",
       "ai_verified": true,
       "compensation": "",
       "remote": true,
@@ -543,13 +541,13 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249574",
       "score": 99,
-      "chance_pct": 70,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : expériences en automates et mise en service industrielle",
-        "✓ Mission internationale attractive en V.I.E avec dimension technique",
-        "⚠️ Exige 3 ans d'expérience minimum en automatisme"
+        "✓ CV : compétences en automates et mise en service industrielle",
+        "✓ Mission internationale attractive pour un jeune diplômé",
+        "⚠️ Demande 3 ans d'expérience (mais profil junior très motivé jouable)"
       ],
-      "summary_fr": "Mise en service, programmation d'automates et support technique sur des machines spéciales.",
+      "summary_fr": "Mise en service, tests et programmation d'automates sur des lignes de conditionnement à l'international.",
       "ai_verified": true,
       "compensation": "4 064 €/mois",
       "remote": true,
@@ -580,6 +578,7 @@
       "domain_keys": [
         "auto_simulink",
         "embedded",
+        "eu",
         "modeling"
       ],
       "hashtags": [
@@ -590,13 +589,13 @@
       ],
       "url": "https://jobs.lever.co/loftorbital/25cfe3e3-319b-4f8f-ae0f-11e9e5df4dbc",
       "score": 98,
-      "chance_pct": 75,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ Domaine visé : RF et traitement du signal",
-        "✓ Utilisation de MATLAB et outils de simulation pour les algorithmes",
-        "⚠️ Exige 2+ ans d'expérience en ingénierie RF"
+        "✓ Domaine visé : RF et hyperfréquences",
+        "✓ CV : modélisation MATLAB et traitement du signal",
+        "⚠️ Demande 2 ans d'expérience en RF systems engineering"
       ],
-      "summary_fr": "Conception, intégration et analyse de performance des systèmes RF et de traitement du signal pour charges utiles.",
+      "summary_fr": "Conception, intégration et analyse de performance des systèmes RF et charges utiles pour satellites.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -635,13 +634,13 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/greenerwave/jobs/rf-research-engineer-f-m_paris_GREEN_RDKroA8",
       "score": 88,
-      "chance_pct": 70,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ Domaine visé : RF et hyperfréquences",
-        "✓ Utilisation de MATLAB et Python",
-        "⚠️ Demande 3 ans d'expérience en milieu industriel"
+        "✓ Maîtrise de Python et MATLAB pour la simulation",
+        "✓ ✓ Domaine visé : forte attirance pour la RF et les hyperfréquences",
+        "⚠️ Expérience industrielle de 3 ans demandée en R&D RF"
       ],
-      "summary_fr": "Conception et simulation de composants RF et métasurfaces reconfigurables.",
+      "summary_fr": "Conception, simulation et caractérisation de composants et systèmes radiofréquences en environnement R&D.",
       "ai_verified": true,
       "compensation": "",
       "remote": true,
@@ -665,13 +664,12 @@
       "source": "Teamtailor (Delair)",
       "title": "Ingénieur / Docteur UI & Robotique — Essaims de Drones H/F",
       "company": "Delair",
-      "company_tag": "PME Drones & R&D (Labège / Toulouse Sud)",
+      "company_tag": "PME Drones & R&D (Labège / Toulouse)",
       "location": "Grenoble, Auvergne Rhones Alpes, FR",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "embedded",
         "modeling",
         "robotics"
       ],
@@ -683,12 +681,13 @@
       ],
       "url": "https://delair.teamtailor.com/jobs/8539956-ingenieur-docteur-ui-robotique-essaims-de-drones-h-f",
       "score": 87,
-      "chance_pct": 75,
+      "chance_pct": 68,
       "fit_reasons": [
-        "✓ CV : automatique et systèmes autonomes",
-        "✓ PME innovante en robotique et drones"
+        "✓ CV : bagage en automatique et systèmes embarqués",
+        "✓ Poste polyvalent au sein d'une équipe R&D agile",
+        "⚠️ Axé également sur l'IHM et l'UI/UX"
       ],
-      "summary_fr": "Conception d'interfaces utilisateurs et contribution aux briques de navigation pour essaims de drones.",
+      "summary_fr": "Développer les interfaces utilisateur et contribuer aux briques de navigation pour essaims de drones.",
       "ai_verified": true,
       "compensation": "45 k€/an",
       "remote": false,
@@ -727,13 +726,12 @@
       ],
       "url": "https://jobs.lever.co/verkor/4b5f4e70-c912-4b1b-bc00-2985080e6d11",
       "score": 74,
-      "chance_pct": 82,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ Correspond parfaitement à l'expérience en contrôle-commande industriel et automates",
-        "✓ Scale-up industrielle de premier plan dans la transition énergétique",
-        "⚠️ Poste orienté terrain et maintenance industrielle"
+        "✓ Adéquation parfaite avec l'expérience en automatisme et contrôle-industriel",
+        "✓ Scale-up dynamique dans le secteur de l'énergie et mobilité électrique"
       ],
-      "summary_fr": "Pilotage, support et maintenance des architectures d'automatismes et de la ligne pilote de batteries.",
+      "summary_fr": "Pilotage des systèmes d'automatismes, automates et support technique sur une ligne de production de batteries.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -774,11 +772,11 @@
       "score": 74,
       "chance_pct": 55,
       "fit_reasons": [
-        "✓ CV : électronique de puissance et conversion d'énergie",
         "✓ Domaine visé : RF et hyperfréquences",
-        "⚠️ Expérience junior un peu juste pour un poste de conception hautement spécialisé"
+        "✓ CV : Solides bases en électronique de puissance et conversion",
+        "⚠️ Poste exigeant une forte expertise en design RF matériel"
       ],
-      "summary_fr": "Conception de front-ends RF et d'alimentations haute puissance pour des systèmes de guerre électronique.",
+      "summary_fr": "Conception de front-ends RF, alimentations haute puissance et systèmes électroniques pour la défense.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -808,8 +806,7 @@
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "embedded",
-        "power"
+        "embedded"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
@@ -818,13 +815,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/b0c93f99-5802-47d2-8155-279b67554a42",
       "score": 74,
-      "chance_pct": 72,
+      "chance_pct": 55,
       "fit_reasons": [
-        "✓ Domaine visé : RF et électronique de puissance",
+        "✓ Domaine visé : RF, hyperfréquences et électronique de puissance",
         "✓ Solides bases en électronique de puissance et convertisseurs",
-        "⚠️ Poste très exigeant en conception RF avancée"
+        "⚠️ Expérience spécifique en design RF matériel exigée"
       ],
-      "summary_fr": "Conception de front-ends RF et d'alimentations haute puissance pour des systèmes de défense embarqués.",
+      "summary_fr": "Conception matérielle RF, front-ends et alimentations haute puissance pour la guerre électronique.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -868,13 +865,13 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/247728",
       "score": 72,
-      "chance_pct": 90,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : compétences directes en électronique de puissance, contrôleurs moteurs et architectures basse tension",
-        "✓ Scale-up dynamique en Europe (Barcelone) offrant un cadre stimulant pour un jeune ingénieur",
-        "✓ Maîtrise de l'anglais et notions d'espagnol parfaitement adaptées au contexte"
+        "✓ CV : électrotechnique et électronique de puissance parfaitement en phase avec la mobilité électrique",
+        "✓ V.I.E attractif basé à Barcelone dans une scale-up de la mobilité",
+        "✓ Maîtrise de l'anglais et notions d'espagnol (A2) appréciées"
       ],
-      "summary_fr": "Développement, prototypage et amélioration continue des sous-systèmes électriques et électroniques de véhicules partagés.",
+      "summary_fr": "Développement, amélioration et fiabilité des composants de mobilité électrique (contrôleurs moteurs, basse tension).",
       "ai_verified": true,
       "compensation": "2 689 €/mois",
       "remote": false,
@@ -903,7 +900,7 @@
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "eu",
+        "embedded",
         "modeling",
         "robotics"
       ],
@@ -915,13 +912,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/21374bc3-1c49-4cce-8805-e85a46b7ff81",
       "score": 72,
-      "chance_pct": 65,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ Domaine visé : RF / Hyperfréquences / Radars",
-        "✓ Belle scale-up technologique en défense",
-        "⚠️ Demande une forte spécialisation en traitement du signal et filtrage de Kalman"
+        "✓ Domaine visé : RF, hyperfréquences et traitement du signal",
+        "✓ Solides bases mathématiques et algorithmiques issues de la formation ingénieur",
+        "⚠️ Attendu un profil avec spécialisation en traitement du signal ou filtrage avancé"
       ],
-      "summary_fr": "Développer et optimiser des algorithmes de détection, de suivi radar et de fusion de données pour des systèmes anti-drones.",
+      "summary_fr": "Développement d'algorithmes de traitement du signal radar et de filtrage (Kalman/tracking).",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -951,7 +948,6 @@
       "domain_keys": [
         "auto_simulink",
         "embedded",
-        "modeling",
         "robotics"
       ],
       "hashtags": [
@@ -962,13 +958,12 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/f70f750a-8b70-4d19-8ace-9b8f26ade516",
       "score": 72,
-      "chance_pct": 75,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : modélisation, MATLAB/Simulink et théorie de la commande",
-        "✓ Scale-up en forte croissance",
-        "✓ Domaine visé : RF / hyperfréquences / guerre électronique"
+        "✓ CV : solide bagage en automatique et théorie de la commande",
+        "✓ Scale-up innovante en systèmes autonomes"
       ],
-      "summary_fr": "Développement d'algorithmes de navigation de précision et de fusion capteurs pour des systèmes autonomes.",
+      "summary_fr": "Conception d'algorithmes de navigation et de fusion capteurs (IMU/GNSS, filtres de Kalman) pour drones.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1010,11 +1005,10 @@
       "score": 72,
       "chance_pct": 65,
       "fit_reasons": [
-        "✓ Startup robotique innovante et dynamique",
-        "✓ Bonnes compétences en C++ et Python",
-        "⚠️ Exige au moins 3 ans d'expérience"
+        "✓ Forte culture robotique et goût pour les essais sur le terrain",
+        "⚠️ Demande 3 ans d'expérience en logiciel robotique/véhicule autonome"
       ],
-      "summary_fr": "Développement et validation des fonctions logicielles embarquées pour des robots autonomes de transport.",
+      "summary_fr": "Développement des fonctions embarquées, intégration de capteurs et tests sur le terrain pour des robots autonomes.",
       "ai_verified": true,
       "compensation": "",
       "remote": true,
@@ -1043,7 +1037,7 @@
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
-        "embedded",
+        "eu",
         "modeling"
       ],
       "hashtags": [
@@ -1052,13 +1046,13 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/loft-orbital/jobs/rf-systems-engineer_toulouse_LO_gaWeaGz",
       "score": 71,
-      "chance_pct": 82,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ Localisation idéale à Toulouse et contexte scale-up spatiale dynamique",
-        "✓ Domaine visé : RF, hyperfréquences et traitement du signal",
-        "✓ Solides bases en modélisation et mathématiques appliquées"
+        "✓ Domaine visé : RF et systèmes spatiaux",
+        "✓ Localisation à Toulouse dans une scale-up dynamique",
+        "⚠️ Demande des compétences spécifiques en traitement du signal RF"
       ],
-      "summary_fr": "Conception et développement de systèmes de communication et traitement du signal RF pour satellites.",
+      "summary_fr": "Conception, architecture et intégration de systèmes de communication RF pour satellites.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1095,10 +1089,11 @@
       "score": 71,
       "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : compétences solides en automatisme et schémas électrotechniques",
-        "✓ Parfait alignement avec le profil et les missions en contrôle-commande"
+        "✓ CV : compétences en automatisme et architectures de contrôle-commande",
+        "✓ Structure à taille humaine (TPE) dynamique",
+        "✓ Double dimension technique et gestion de projet"
       ],
-      "summary_fr": "Conception d'architectures de contrôle-commande, programmation d'automates et gestion de projets.",
+      "summary_fr": "Conception, programmation d'automates et soutien à la gestion de projets en intégration industrielle.",
       "ai_verified": true,
       "compensation": "1 743 €/mois",
       "remote": false,
@@ -1127,8 +1122,7 @@
       "zone": "🌍 Afrique, Moyen-Orient & Autres",
       "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
       "domain_keys": [
-        "energy",
-        "power"
+        "energy"
       ],
       "hashtags": [
         "#EnergieBESS",
@@ -1139,10 +1133,11 @@
       "score": 70,
       "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : bagage solide en génie électrique et systèmes de stockage/puissance",
-        "✓ Structure à taille humaine (TPE/Startup) offrant des responsabilités directes"
+        "✓ Goût pour les installations électriques et les systèmes de stockage d'énergie",
+        "✓ Mission internationale valorisante (V.I.E) dans une structure à taille humaine",
+        "⚠️ Rôle orienté gestion d'affaires et chiffrage plutôt que conception R&D pure"
       ],
-      "summary_fr": "Gestion d'affaires en électricité CFO/CFA et infrastructures énergétiques/photovoltaïques à Casablanca.",
+      "summary_fr": "Gestion d'affaires en électricité CFO/CFA et infrastructures énergétiques à Casablanca.",
       "ai_verified": true,
       "compensation": "1 963 €/mois",
       "remote": false,
@@ -1178,13 +1173,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/e5cb09fb-a003-4084-8939-e2c0581584e3",
       "score": 70,
-      "chance_pct": 78,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : électronique de puissance, C/C++ et systèmes embarqués",
-        "✓ Scale-up dynamique et technophile",
-        "⚠️ Poste très orienté firmware bas niveau / matériel"
+        "✓ CV : compétences en C/C++ et électronique",
+        "✓ Scale-up dynamique en défense et systèmes autonomes en France",
+        "⚠️ Demande une expérience solide en bring-up hardware"
       ],
-      "summary_fr": "Conception de firmware et d'architecture temps réel sur microcontrôleurs pour des systèmes embarqués de pointe.",
+      "summary_fr": "Architecture et développement de firmware embarqué sur microcontrôleurs pour systèmes critiques.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1199,6 +1194,53 @@
       ],
       "warnings": [],
       "desc_chars": 4061,
+      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+    },
+    {
+      "uid": "startups:ashby:harmattan-ai:34738901-8da0-46c1-b152-062b82d2f795",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Ashby (Harmattan AI)",
+      "title": "Signal Processing Engineer (Radar)",
+      "company": "Harmattan AI",
+      "company_tag": "Scale-up Drones & Embarqué (France)",
+      "location": "Paris",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "embedded",
+        "modeling"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Embarque",
+        "#ModelisationRD",
+        "#France"
+      ],
+      "url": "https://jobs.ashbyhq.com/harmattan-ai/34738901-8da0-46c1-b152-062b82d2f795",
+      "score": 70,
+      "chance_pct": 50,
+      "fit_reasons": [
+        "✓ Domaine visé : Radars et traitement du signal",
+        "✓ Solides bases mathématiques et algorithmiques",
+        "⚠️ Exige 2 à 5 ans d'expérience confirmée en radar"
+      ],
+      "summary_fr": "Développement d'algorithmes de traitement du signal pour radars embarqués et systèmes de poursuite.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "FullTime",
+      "matched_keywords": [
+        "hardware-in-the-loop",
+        "embedded",
+        "signal processing",
+        "rf",
+        "radar",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 3004,
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
@@ -1226,11 +1268,11 @@
       "score": 70,
       "chance_pct": 78,
       "fit_reasons": [
-        "✓ Superbe startup robotique dynamique à Paris",
-        "✓ Proche des compétences en automatisme et mise en service",
-        "⚠️ Demande des déplacements fréquents sur sites industriels"
+        "✓ Startup deeptech dynamique basée à Paris",
+        "✓ Excellent pont entre robotique, automatismes et mise en service terrain",
+        "✓ Expérience en essais et mise en service valorisée"
       ],
-      "summary_fr": "Déployer des solutions de guidage robotique 3D en usine, calibrer les cellules et programmer les automates et robots.",
+      "summary_fr": "Déploiement et calibration de solutions de guidage robotique 3D en milieu industriel.",
       "ai_verified": true,
       "compensation": "",
       "remote": true,
@@ -1248,61 +1290,17 @@
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:lever:loftorbital:a1a4fb23-bf7d-4eda-9a27-82130e8ead99",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Lever (Loft Orbital)",
-      "title": "Flight Dynamics Software Engineer",
-      "company": "Loft Orbital",
-      "company_tag": "Scale-up Spatial (Toulouse)",
-      "location": "Toulouse, Occitanie",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "embedded",
-        "modeling"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#France"
-      ],
-      "url": "https://jobs.lever.co/loftorbital/a1a4fb23-bf7d-4eda-9a27-82130e8ead99",
-      "score": 68,
-      "chance_pct": 72,
-      "fit_reasons": [
-        "✓ CV : bases solides en programmation Python et méthodes numériques",
-        "✓ Localisation à Toulouse dans une scale-up spatiale dynamique",
-        "⚠️ Exige 2+ ans d'expérience spécifique en dynamique du vol"
-      ],
-      "summary_fr": "Développement de logiciels de dynamique du vol et d'astrodynamique pour une flotte de satellites en orbite.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Full time",
-      "matched_keywords": [
-        "modeling",
-        "simulation",
-        "python",
-        "space",
-        "satellite"
-      ],
-      "warnings": [],
-      "desc_chars": 4896,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
       "uid": "startups:tt:delair:8540143",
       "track": "startups",
       "track_label": "🇫🇷 France",
       "source": "Teamtailor (Delair)",
       "title": "Ingénieur / Docteur en Robotique & Automatique – Essaims de Drones (H/F)",
       "company": "Delair",
-      "company_tag": "PME Drones & R&D (Labège / Toulouse Sud)",
+      "company_tag": "PME Drones & R&D (Labège / Toulouse)",
       "location": "Grenoble, Auvergne Rhones Alpes, FR",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
-        "auto_simulink",
         "modeling",
         "robotics"
       ],
@@ -1313,13 +1311,13 @@
       ],
       "url": "https://delair.teamtailor.com/jobs/8540143-ingenieur-docteur-en-robotique-automatique-essaims-de-drones-h-f",
       "score": 67,
-      "chance_pct": 82,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : automatique, modélisation dynamique et lois de commande",
-        "✓ PME innovante en robotique aérienne",
-        "⚠️ Contexte Linux embarqué / C++ natif"
+        "✓ CV : solides bases en automatique, modélisation dynamique et C/C++",
+        "✓ Entreprise : R&D innovante en robotique",
+        "⚠️ Mentionne 2 ans d'expérience (accessible pour un junior motivé)"
       ],
-      "summary_fr": "Conception et simulation d'algorithmes de guidage et contrôle pour essaims de drones en C/C++.",
+      "summary_fr": "Concevoir des algorithmes de guidage et des simulateurs pour des essaims de drones.",
       "ai_verified": true,
       "compensation": "45 k€/an",
       "remote": false,
@@ -1357,12 +1355,12 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/df92927e-3006-44ee-b95a-e8af3fc95751",
       "score": 66,
-      "chance_pct": 75,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : automatique, théorie de la commande et modélisation",
-        "✓ Scale-up de premier plan avec forte autonomie technique"
+        "✓ CV : excellente adéquation avec l'automatique et la commande",
+        "✓ Scale-up dynamique sur des sujets techniques complexes"
       ],
-      "summary_fr": "Conception de la planification de trajectoire et des lois de guidage pour des vecteurs aériens autonomes.",
+      "summary_fr": "Développement de la planification de trajectoire et des lois de guidage pour vol autonome.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1378,46 +1376,162 @@
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
-      "uid": "startups:lever:loftorbital:c2e9d2f6-6488-4b07-b42f-27325af1bcf9",
+      "uid": "startups:wttj:c33193fe-a5e1-4f5c-bb92-b69897a54b4d",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Lever (Loft Orbital)",
-      "title": "Software Engineer - Dynamics",
-      "company": "Loft Orbital",
-      "company_tag": "Scale-up Spatial (Toulouse)",
-      "location": "Toulouse, Occitanie",
+      "source": "Welcome to the Jungle",
+      "title": "Chef de Projet Robotique – Déploiement & Expertise Technique",
+      "company": "KORBEN",
+      "company_tag": "Startup (36p)",
+      "location": "Paris (FR)",
       "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "📐 Modélisation & R&D Physique",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
         "embedded",
-        "modeling"
+        "robotics"
       ],
       "hashtags": [
-        "#ModelisationRD",
+        "#Embarque",
+        "#Robotique",
         "#France"
       ],
-      "url": "https://jobs.lever.co/loftorbital/c2e9d2f6-6488-4b07-b42f-27325af1bcf9",
-      "score": 63,
-      "chance_pct": 68,
+      "url": "https://www.welcometothejungle.com/fr/companies/korben/jobs/chef-de-projet-robotique-deploiement-expertise-technique_paris",
+      "score": 66,
+      "chance_pct": 60,
       "fit_reasons": [
-        "✓ Solides compétences en algorithmique, Python et bases de données",
-        "✓ Environnement scale-up stimulant basé à Toulouse",
-        "⚠️ Profil orienté pur backend/optimisation logicielle"
+        "✓ Bon profil polyvalent en programmation et prototypage",
+        "⚠️ Expérience de 3 à 5 ans demandée en robotique ou intégration"
       ],
-      "summary_fr": "Optimisation des services backend et des algorithmes d'allocation de contacts pour la flotte de satellites.",
+      "summary_fr": "Déploiement de solutions robotiques, création de prototypes et intégration de systèmes clients.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "Full time",
+      "duration_or_contract": "full_time",
       "matched_keywords": [
-        "modeling",
-        "python",
-        "space",
-        "satellite"
+        "systemes embarques",
+        "robotique",
+        "python"
       ],
       "warnings": [],
-      "desc_chars": 4963,
+      "desc_chars": 2019,
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
+    },
+    {
+      "uid": "startups:adzuna:fr:5993407239",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Adzuna (FR)",
+      "title": "Automaticien GTB F/H",
+      "company": "METIGA",
+      "company_tag": "PME / Entreprise FR",
+      "location": "Bordeaux, Gironde (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
+      "domain_keys": [
+        "plc_islands"
+      ],
+      "hashtags": [
+        "#AutomatismePLC",
+        "#France"
+      ],
+      "url": "https://www.adzuna.fr/details/5993407239?utm_medium=api&utm_source=db9e6c86",
+      "score": 60,
+      "chance_pct": 75,
+      "fit_reasons": [
+        "✓ Expérience appréciée en automates PLC et mise en service",
+        "✓ Localisation à Bordeaux",
+        "⚠️ Poste axé sur la GTB tertiaire/industrielle"
+      ],
+      "summary_fr": "Programmation d'automates, architectures GTB et mise en service sur site.",
+      "ai_verified": true,
+      "compensation": "35 k€/an",
+      "remote": false,
+      "duration_or_contract": "permanent",
+      "matched_keywords": [
+        "mise en service",
+        "automaticien"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-27T14:29:12.704009+00:00"
+    },
+    {
+      "uid": "startups:adzuna:fr:6008337507",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Adzuna (FR)",
+      "title": "Automaticien GTB (H/F)",
+      "company": "METIGA",
+      "company_tag": "PME / Entreprise FR",
+      "location": "Gironde, Nouvelle-Aquitaine (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
+      "domain_keys": [
+        "plc_islands"
+      ],
+      "hashtags": [
+        "#AutomatismePLC",
+        "#France"
+      ],
+      "url": "https://www.adzuna.fr/details/6008337507?utm_medium=api&utm_source=db9e6c86",
+      "score": 60,
+      "chance_pct": 75,
+      "fit_reasons": [
+        "✓ Expérience appréciée en automates PLC et mise en service",
+        "✓ Localisation dans le Sud de la France (Gironde)",
+        "⚠️ Poste axé sur la GTB tertiaire/industrielle"
+      ],
+      "summary_fr": "Programmation d'automates, architectures GTB et mise en service sur site.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "mise en service",
+        "automaticien"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-27T14:29:12.704009+00:00"
+    },
+    {
+      "uid": "startups:adzuna:fr:5988021086",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Adzuna (FR)",
+      "title": "Développeur Linux embarqué F/H",
+      "company": "SECLAB FR",
+      "company_tag": "PME / Entreprise FR",
+      "location": "Montpellier, Hérault (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#France"
+      ],
+      "url": "https://www.adzuna.fr/details/5988021086?utm_medium=api&utm_source=db9e6c86",
+      "score": 60,
+      "chance_pct": 75,
+      "fit_reasons": [
+        "✓ Domaine visé : FPGA et systèmes embarqués",
+        "✓ Localisation : Montpellier",
+        "✓ Expérience en C/C++ et esprit R&D"
+      ],
+      "summary_fr": "Développement et intégration de Linux embarqué sur des plateformes matérielles à base de SoC FPGA.",
+      "ai_verified": true,
+      "compensation": "40–50 k€/an",
+      "remote": false,
+      "duration_or_contract": "permanent",
+      "matched_keywords": [
+        "fpga",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-27T14:29:12.704009+00:00"
     },
     {
       "uid": "startups:tt:delair:8779413",
@@ -1426,25 +1540,25 @@
       "source": "Teamtailor (Delair)",
       "title": "Ingénieur d'essais en vol DT-46 H/F",
       "company": "Delair",
-      "company_tag": "PME Drones & R&D (Labège / Toulouse Sud)",
+      "company_tag": "PME Drones & R&D (Labège / Toulouse)",
       "location": "Labège, Occitanie , FR",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
-        "modeling"
+        "auto_simulink"
       ],
       "hashtags": [
         "#France"
       ],
       "url": "https://delair.teamtailor.com/jobs/8779413-ingenieur-d-essais-en-vol-dt-46-h-f",
       "score": 58,
-      "chance_pct": 65,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ PME innovante en région toulousaine (Labège)",
-        "✓ Goût pour les essais et la validation multi-physique",
+        "✓ CV : goût prononcé pour les essais et la mise en service terrain",
+        "✓ Entreprise : PME R&D dynamique basée près de Toulouse",
         "⚠️ Demande une expérience confirmée en essais en vol"
       ],
-      "summary_fr": "Pilotage des campagnes d'essais en vol du projet de drone DT-46 et analyse des données associées.",
+      "summary_fr": "Piloter et préparer les campagnes d'essais en vol de drones professionnels au sein d'une PME innovante.",
       "ai_verified": true,
       "compensation": "50–60 k€/an",
       "remote": false,
@@ -1463,25 +1577,25 @@
       "source": "Teamtailor (Delair)",
       "title": "Ingénieur d'essais en vol DT-61 H/F",
       "company": "Delair",
-      "company_tag": "PME Drones & R&D (Labège / Toulouse Sud)",
+      "company_tag": "PME Drones & R&D (Labège / Toulouse)",
       "location": "Labège, Occitanie , FR",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
-        "modeling"
+        "auto_simulink"
       ],
       "hashtags": [
         "#France"
       ],
       "url": "https://delair.teamtailor.com/jobs/8779141-ingenieur-d-essais-en-vol-dt-61-h-f",
       "score": 58,
-      "chance_pct": 65,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ Proche de Toulouse (Labège) dans le secteur des drones",
-        "✓ Culture technique forte en instrumentation et essais",
-        "⚠️ Expérience spécifique en essais en vol requise"
+        "✓ CV : appétence forte pour les essais et le travail technique de terrain",
+        "✓ Localisation : poste basé en Occitanie",
+        "⚠️ Exige une expérience spécifique en essais en vol"
       ],
-      "summary_fr": "Gestion et conduite des campagnes d'essais en vol pour la gamme de drones DT-61.",
+      "summary_fr": "Conduire et planifier les essais en vol pour un programme de drones industriels.",
       "ai_verified": true,
       "compensation": "50–60 k€/an",
       "remote": false,
@@ -1506,8 +1620,7 @@
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
         "energy",
-        "modeling",
-        "plc_islands"
+        "modeling"
       ],
       "hashtags": [
         "#ModelisationRD",
@@ -1517,13 +1630,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/247439",
       "score": 58,
-      "chance_pct": 70,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ PME / scale-up industrielle de premier plan",
-        "✓ V.I.E technique avec forte exposition internationale",
-        "⚠️ Secteur maritime / GNL très spécifique"
+        "✓ CV : formation d'ingénieur en génie électrique et énergétique",
+        "✓ Mission de terrain internationale sur des technologies énergétiques innovantes"
       ],
-      "summary_fr": "Assistance technique, inspection et support à la mise en service de cuves de GNL sur les chantiers en Chine.",
+      "summary_fr": "Assistance technique, inspection et supervision de la construction de cuves de transport de GNL.",
       "ai_verified": true,
       "compensation": "3 004 €/mois",
       "remote": false,
@@ -1557,13 +1669,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249363",
       "score": 54,
-      "chance_pct": 75,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : essais usine FAT et contrôle-commande",
-        "✓ V.I.E international éligible pour le profil",
-        "⚠️ Poste basé aux États-Unis (visa V.I.E spécifique)"
+        "✓ CV : essais usine (FAT) et mise en service",
+        "✓ Mission de terrain internationale (V.I.E)"
       ],
-      "summary_fr": "Participation à l'installation, aux FAT/SAT et à la mise en service d'un nouveau site industriel aux États-Unis.",
+      "summary_fr": "Mise en service d'équipements industriels, essais FAT/SAT et maintenance d'un nouveau site de production.",
       "ai_verified": true,
       "compensation": "4 269 €/mois",
       "remote": false,
@@ -1597,12 +1708,13 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249367",
       "score": 54,
-      "chance_pct": 80,
+      "chance_pct": 84,
       "fit_reasons": [
-        "✓ CV : compétences en automates programmables et systèmes de supervision",
-        "✓ Structure à taille humaine idéale pour un jeune ingénieur"
+        "✓ CV : maîtrise des automates programmables et de la programmation",
+        "✓ Société à taille humaine en forte croissance",
+        "✓ Implication complète de l'analyse au support technique"
       ],
-      "summary_fr": "Intégration de solutions en automation, informatique industrielle et efficacité énergétique.",
+      "summary_fr": "Intégration de solutions d'automation, informatique industrielle et mise en service chez les clients.",
       "ai_verified": true,
       "compensation": "2 979 €/mois",
       "remote": false,
@@ -1617,50 +1729,48 @@
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
-      "uid": "startups:ashby:harmattan-ai:2f9773a7-3e19-4c85-bb9c-b3a74752b33b",
+      "uid": "startups:workable:quandela:1C64297968",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Ashby (Harmattan AI)",
-      "title": "Embedded Software Engineer - Cybersecurity",
-      "company": "Harmattan AI",
-      "company_tag": "Scale-up Drones & Embarqué (France)",
-      "location": "Paris",
+      "source": "Workable (Quandela)",
+      "title": "Software & Hardware Integration QA Engineer",
+      "company": "Quandela",
+      "company_tag": "Startup Quantique / Hardware (Massy)",
+      "location": "Massy, France",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
         "embedded",
-        "modeling",
         "robotics"
       ],
       "hashtags": [
         "#Embarque",
-        "#ModelisationRD",
         "#Robotique",
         "#France"
       ],
-      "url": "https://jobs.ashbyhq.com/harmattan-ai/2f9773a7-3e19-4c85-bb9c-b3a74752b33b",
+      "url": "https://apply.workable.com/quandela/j/1C64297968/",
       "score": 52,
-      "chance_pct": 70,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : compétences en C/C++ et systèmes embarqués",
-        "✓ Scale-up dynamique du secteur de la défense autonome",
-        "⚠️ Rôle spécialisé en cybersécurité demandant des prérequis pointus"
+        "✓ Startup matérielle de pointe en France",
+        "✓ CV : Python, C/C++ et tests d'intégration HIL",
+        "⚠️ Poste orienté QA / intégration plutôt que R&D pure"
       ],
-      "summary_fr": "Concevoir, implémenter et vérifier la sécurité des systèmes embarqués critiques et des firmwares sécurisés.",
+      "summary_fr": "Validation, tests d'intégration et automatisation QA entre logiciels et composants optiques/électroniques.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "FullTime",
+      "duration_or_contract": "full",
       "matched_keywords": [
-        "modeling",
         "embedded",
-        "embedded software",
         "firmware",
         "robotics",
-        "c++"
+        "algorithm",
+        "python",
+        "aerospace"
       ],
       "warnings": [],
-      "desc_chars": 3153,
+      "desc_chars": 5770,
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
@@ -1685,13 +1795,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/15d363b2-4020-42b8-a9b6-a88a5b82d2a3",
       "score": 52,
-      "chance_pct": 72,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ CV : solide culture en modélisation, contrôle et systèmes embarqués",
-        "✓ Scale-up de pointe en robotique et défense",
-        "⚠️ Demande d'expérience en validation un peu large (2-5 ans)"
+        "✓ CV : essais et validation",
+        "✓ Scale-up innovante",
+        "⚠️ Demande 2 à 5 ans d'expérience"
       ],
-      "summary_fr": "Planifier et exécuter les campagnes de tests et de validation de systèmes de drones en conditions réelles.",
+      "summary_fr": "Planification et exécution de campagnes de tests et validation pour des systèmes de drones.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1730,13 +1840,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/967d7426-9e9a-44f2-8ee5-567f0984e68c",
       "score": 52,
-      "chance_pct": 78,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : maîtrise du C/C++ et des environnements embarqués / Linux",
-        "✓ Scale-up innovante avec une forte exposition technique",
-        "⚠️ Contexte exigeant nécessitant une grande autonomie"
+        "✓ CV : C/C++, Python et Git",
+        "✓ Scale-up dynamique",
+        "⚠️ Expérience étendue en systèmes embarqués demandée"
       ],
-      "summary_fr": "Développer les logiciels embarqués, intégrer les capteurs et configurer les OS pour des systèmes autonomes.",
+      "summary_fr": "Développement logiciel embarqué, intégration de capteurs et configuration d'OS pour drones.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1775,13 +1885,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/8629cdec-292f-4c79-9ab7-0150d2ae2b8a",
       "score": 52,
-      "chance_pct": 75,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : compétences en électronique, microcontrôleurs et firmware C/C++",
-        "✓ Scale-up en forte croissance sur des produits innovants",
-        "⚠️ Poste ciblant la couche IHM et radio de stations de contrôle"
+        "✓ CV : C/C++ et électronique",
+        "✓ Scale-up innovante",
+        "⚠️ Profil master/expérimenté requis"
       ],
-      "summary_fr": "Développer le firmware et les logiciels temps réel pour des stations de contrôle au sol portables.",
+      "summary_fr": "Développement de firmware temps réel pour les stations de contrôle au sol de drones.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1810,20 +1920,19 @@
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
-        "eu"
+        "power"
       ],
       "hashtags": [
         "#France"
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/83791ae6-a8ea-4da3-a979-49c9c57d54fb",
       "score": 52,
-      "chance_pct": 68,
+      "chance_pct": 55,
       "fit_reasons": [
         "✓ Domaine visé : RF et hyperfréquences",
-        "✓ Scale-up dynamique et innovante",
-        "⚠️ Demande une expérience confirmée en conception d'antennes"
+        "⚠️ Exige 3+ ans d'expérience en conception d'antennes"
       ],
-      "summary_fr": "Concevoir et valider des antennes large bande et des composants RF pour des systèmes autonomes.",
+      "summary_fr": "Conception et test d'antennes et composants RF pour systèmes autonomes.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1860,13 +1969,12 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/61d05640-c0af-4dfd-8f57-2f45c919d74e",
       "score": 52,
-      "chance_pct": 70,
+      "chance_pct": 60,
       "fit_reasons": [
-        "✓ Maîtrise de C/C++ et Python pour l'embarqué",
-        "✓ Scale-up dynamique dans le secteur de la défense autonome",
-        "⚠️ Expérience approfondie en middleware robotique demandée"
+        "✓ Maîtrise de C++ et Python pour le logiciel embarqué",
+        "⚠️ Exige une expérience significative en architecture logicielle robotique"
       ],
-      "summary_fr": "Développement du middleware robotique et intégration d'algorithmes embarqués sur Linux.",
+      "summary_fr": "Développement de middleware robotique et intégration logicielle pour systèmes autonomes embarqués.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1890,24 +1998,25 @@
       "source": "Teamtailor (Delair)",
       "title": "Télépilote d'essais H/F",
       "company": "Delair",
-      "company_tag": "PME Drones & R&D (Labège / Toulouse Sud)",
+      "company_tag": "PME Drones & R&D (Labège / Toulouse)",
       "location": "Grenoble, Auvergne Rhones Alpes, FR",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
-        "modeling"
+        "auto_simulink"
       ],
       "hashtags": [
         "#France"
       ],
       "url": "https://delair.teamtailor.com/jobs/8787636-telepilote-d-essais-h-f",
       "score": 51,
-      "chance_pct": 60,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ Appétence pour le terrain et l'aéronautique",
-        "⚠️ Posté à Grenoble et demande une forte expérience en pilotage FPV"
+        "✓ PME innovante basée dans le Sud de la France",
+        "✓ CV : bases en automatique, électronique et goût pour les essais",
+        "⚠️ Demande une expérience confirmée en pilotage et télépilotage"
       ],
-      "summary_fr": "Préparation et réalisation des essais en vol pour valider les évolutions matérielles et logicielles des drones.",
+      "summary_fr": "Préparation et réalisation d'essais en vol pour le développement de systèmes de drones professionnels.",
       "ai_verified": true,
       "compensation": "42–50 k€/an",
       "remote": false,
@@ -1919,6 +2028,44 @@
       "warnings": [],
       "desc_chars": 3326,
       "first_seen": "2026-12-27T14:22:32.270857+00:00"
+    },
+    {
+      "uid": "startups:adzuna:fr:6005739629",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Adzuna (FR)",
+      "title": "Ingénieur architecture logiciel embarqué F/H",
+      "company": "X721 FRANCE",
+      "company_tag": "PME / Entreprise FR",
+      "location": "Mérignac, Bordeaux (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#France"
+      ],
+      "url": "https://www.adzuna.fr/details/6005739629?utm_medium=api&utm_source=db9e6c86",
+      "score": 48,
+      "chance_pct": 82,
+      "fit_reasons": [
+        "✓ PME technologique dynamique dans le Sud de la France",
+        "✓ CV : compétences en C/C++, Python et systèmes embarqués",
+        "✓ Adéquation forte avec le profil orienté R&D"
+      ],
+      "summary_fr": "Conception et architecture logicielle embarquée pour un drone stratosphérique innovant.",
+      "ai_verified": true,
+      "compensation": "38 k€/an",
+      "remote": false,
+      "duration_or_contract": "permanent",
+      "matched_keywords": [
+        "logiciel embarque"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-27T14:29:12.704009+00:00"
     },
     {
       "uid": "startups:ashby:harmattan-ai:96d3169b-40a2-4832-87a9-2b44ed53f911",
@@ -1940,13 +2087,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/96d3169b-40a2-4832-87a9-2b44ed53f911",
       "score": 48,
-      "chance_pct": 65,
+      "chance_pct": 55,
       "fit_reasons": [
-        "✓ CV : formation d'ingénieur en électronique et systèmes embarqués",
-        "✓ Domaine visé : RF / hyperfréquences",
-        "⚠️ Demande une expérience de 2 à 5 ans en développement de cartes"
+        "✓ Domaine visé : RF et conception de cartes électroniques",
+        "⚠️ Exige 2 à 5 ans d'expérience en développement de cartes",
+        "⚠️ Demande une maîtrise avancée d'Altium et de l'intégration RF"
       ],
-      "summary_fr": "Conception de cartes électroniques et intégration de liens radio sans fil pour drones.",
+      "summary_fr": "Conception de cartes électroniques RF et intégration de systèmes sans fil pour drones autonomes.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1979,13 +2126,13 @@
       ],
       "url": "https://www.adzuna.fr/details/6002287843?utm_medium=api&utm_source=db9e6c86",
       "score": 47,
-      "chance_pct": 72,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : fort bagage en électronique de puissance et systèmes électriques",
-        "✓ Localisation à Toulouse dans une structure industrielle dynamique",
-        "⚠️ Intitulé architecte mais accessible aux profils passionnés motivés"
+        "✓ PME / Entreprise industrielle en espace et puissance électrique",
+        "✓ Excellent alignement avec l'électronique de puissance et la modélisation",
+        "⚠️ Poste exige potentiellement de l'expérience en architecture spatiale"
       ],
-      "summary_fr": "Conception de l'architecture globale du système électrique de puissance (EPS) pour satellites.",
+      "summary_fr": "Conception et pilotage de l'architecture électrique de puissance (EPS) pour satellites.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1997,45 +2144,6 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-27T14:22:32.270857+00:00"
-    },
-    {
-      "uid": "vie:249218",
-      "track": "vie",
-      "track_label": "🌍 V.I.E",
-      "source": "Business France",
-      "title": "Ingénieur Process H/F (H/F)",
-      "company": "NEXIRA",
-      "company_tag": "PME / Scale-up (201p)",
-      "location": "CASABLANCA, MAROC",
-      "zone": "🌍 Afrique, Moyen-Orient & Autres",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "modeling"
-      ],
-      "hashtags": [
-        "#VIE",
-        "#AfriqueMO"
-      ],
-      "url": "https://mon-vie-via.businessfrance.fr/offres/249218",
-      "score": 46,
-      "chance_pct": 70,
-      "fit_reasons": [
-        "✓ V.I.E attractif en PME/scale-up industrielle",
-        "✓ Goût pour le terrain et la mise en service",
-        "⚠️ Domaine agroalimentaire éloigné du cœur électrotechnique"
-      ],
-      "summary_fr": "Analyse des procédés et participation à la mise en service de nouveaux équipements sur un site industriel au Maroc.",
-      "ai_verified": true,
-      "compensation": "1 963 €/mois",
-      "remote": false,
-      "duration_or_contract": "V.I.E 12 mois",
-      "matched_keywords": [
-        "mise en service",
-        "performance industrielle"
-      ],
-      "warnings": [],
-      "desc_chars": 2663,
-      "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
       "uid": "startups:adzuna:fr:5994274490",
@@ -2057,12 +2165,13 @@
       ],
       "url": "https://www.adzuna.fr/details/5994274490?utm_medium=api&utm_source=db9e6c86",
       "score": 46,
-      "chance_pct": 80,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ Adéquation forte avec l'électrotechnique et l'énergie",
-        "✓ Poste localisé en Occitanie dans une structure dynamique"
+        "✓ CV : compétences en stockage d'énergie et systèmes électriques",
+        "✓ Localisation : poste idéalement situé en Occitanie",
+        "⚠️ Rôle orienté gestion de projet plutôt que pure R&D technique"
       ],
-      "summary_fr": "Gestion de projets techniques et financiers pour des systèmes de stockage d'énergie et EnR.",
+      "summary_fr": "Gestion technique et financière de projets de stockage d'énergie et d'énergies renouvelables en Occitanie.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -2095,13 +2204,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/247506",
       "score": 42,
-      "chance_pct": 78,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : programmation C et Python, systèmes embarqués",
-        "✓ Grand groupe semiconducteurs en V.I.E",
-        "⚠️ Demande explicitement 3 ans d'expérience incluant stages"
+        "✓ CV : compétences en C et Python pour l'embarqué",
+        "✓ Poste R&D en Asie dans un grand groupe semi-conducteurs"
       ],
-      "summary_fr": "Développement de solutions et support applicatif pour des contrôleurs tactiles en Corée du Sud.",
+      "summary_fr": "Développement et support d'applications pour contrôleurs tactiles et systèmes embarqués.",
       "ai_verified": true,
       "compensation": "2 500 €/mois",
       "remote": false,
@@ -2115,6 +2223,41 @@
       "warnings": [],
       "desc_chars": 1614,
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:wttj:9df7c1cf-0afa-403d-b9db-bf508bfbc7e3",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Welcome to the Jungle",
+      "title": "Ingénieur système embarqué (H/F)",
+      "company": "Primal",
+      "company_tag": "Startup / PME (200p)",
+      "location": "Clapiers (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#France"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/primal/jobs/ingenieur-systeme-embarque-h-f_clapiers_PRIMA_NRVKb5W",
+      "score": 40,
+      "chance_pct": 80,
+      "fit_reasons": [
+        "✓ Startup dynamique dans le Sud de la France (Clapiers / Montpellier)",
+        "✓ Adéquation avec le profil matériel / embarqué junior",
+        "✓ Bonnes perspectives d'intégration technique"
+      ],
+      "summary_fr": "Conception de solutions et systèmes embarqués intelligents dans le Sud de la France.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [],
+      "warnings": [],
+      "desc_chars": 382,
+      "first_seen": "2026-12-27T14:29:12.704009+00:00"
     },
     {
       "uid": "startups:adzuna:fr:5930921093",
@@ -2135,12 +2278,12 @@
       ],
       "url": "https://www.adzuna.fr/details/5930921093?utm_medium=api&utm_source=db9e6c86",
       "score": 40,
-      "chance_pct": 75,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ Domaine visé : RF, hyperfréquences et guerre électronique",
-        "✓ Solides bases en électronique et systèmes embarqués"
+        "✓ Domaine visé : RF et hyperfréquences",
+        "✓ Startup technologique dynamique à forte croissance"
       ],
-      "summary_fr": "Conception de systèmes électroniques RF pour des applications de défense et de guerre électronique.",
+      "summary_fr": "Conception de systèmes électroniques RF et guerre électronique au sein d'une startup de défense.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -2165,7 +2308,8 @@
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
-        "embedded"
+        "embedded",
+        "power"
       ],
       "hashtags": [
         "#Embarque",
@@ -2173,12 +2317,13 @@
       ],
       "url": "https://www.adzuna.fr/details/5765900813?utm_medium=api&utm_source=db9e6c86",
       "score": 38,
-      "chance_pct": 70,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ Compétences en électronique et systèmes embarqués",
-        "⚠️ Demande de la conception PCB sous Altium/Eagle non centrale sur le CV"
+        "✓ CV : formation solide en électronique et systèmes de puissance",
+        "✓ Localisation : poste basé en Haute-Garonne",
+        "⚠️ Demande de la conception PCB et industrialisation hardware"
       ],
-      "summary_fr": "Référent technique électronique pour l'industrialisation et les tests de systèmes pour drones.",
+      "summary_fr": "Référent technique électronique pour l'industrialisation et la production de systèmes embarqués pour UAV.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -2189,6 +2334,43 @@
       "warnings": [],
       "desc_chars": 500,
       "first_seen": "2026-12-27T14:22:32.270857+00:00"
+    },
+    {
+      "uid": "startups:adzuna:fr:6001372646",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Adzuna (FR)",
+      "title": "Ingénieur Conception Électronique & Logiciels Embarqués – IoT (H/F) (CDI)",
+      "company": "Co-Efficience",
+      "company_tag": "PME / Entreprise FR",
+      "location": "Hérault, Occitanie (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#France"
+      ],
+      "url": "https://www.adzuna.fr/details/6001372646?utm_medium=api&utm_source=db9e6c86",
+      "score": 37,
+      "chance_pct": 78,
+      "fit_reasons": [
+        "✓ CV : compétences en électronique et C/C++",
+        "✓ Localisation : Occitanie",
+        "✓ Poste au sein d'une structure à taille humaine"
+      ],
+      "summary_fr": "Conception d'objets connectés IoT, associant électronique hardware et développement de logiciels embarqués.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "permanent",
+      "matched_keywords": [
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-27T14:29:12.704009+00:00"
     },
     {
       "uid": "startups:wttj:6b906787-14e0-45df-9ef6-ca37921de593",
@@ -2210,13 +2392,12 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/metiga/jobs/ingenieur-expert-gtb-automatisme_paris_METIG_8mp7XRQ",
       "score": 36,
-      "chance_pct": 60,
+      "chance_pct": 62,
       "fit_reasons": [
-        "✓ CV : bagage solide en électrotechnique et automates",
-        "⚠️ Demande au moins 2 ans d'expérience spécifique en GTB et bâtiment",
-        "⚠️ Moins orienté R&D pure que souhaité"
+        "✓ Poste axé sur l'automatisme et les systèmes électriques",
+        "⚠️ Exige au moins 2 ans d'expérience spécifique en GTB/bâtiment"
       ],
-      "summary_fr": "Réalisation d'audits, de conceptions CFO/CFA et de systèmes de gestion technique du bâtiment (GTB/Automatisme).",
+      "summary_fr": "Réalisation d'audits, de conceptions et de déploiement de systèmes GTB, électricité et automatisme.",
       "ai_verified": true,
       "compensation": "",
       "remote": true,
@@ -2248,13 +2429,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249106",
       "score": 35,
-      "chance_pct": 72,
+      "chance_pct": 68,
       "fit_reasons": [
-        "✓ Diplôme en génie électrique / électronique",
-        "✓ V.I.E idéal en grand groupe technologique international",
-        "⚠️ Demande des notions en Java/C++"
+        "✓ CV : formation en génie électrique et électronique",
+        "✓ Mission internationale stimulante en Asie"
       ],
-      "summary_fr": "Support technique, industrialisation et tests de nouveaux dispositifs semi-conducteurs à Singapour.",
+      "summary_fr": "Support aux tests opérationnels et industrialisation de nouveaux dispositifs semi-conducteurs.",
       "ai_verified": true,
       "compensation": "4 064 €/mois",
       "remote": false,
@@ -2287,13 +2467,13 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/247498",
       "score": 34,
-      "chance_pct": 75,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : bagage en électronique et microélectronique",
-        "✓ Contexte international motivant en R&D avancée",
-        "⚠️ Environnement orienté packaging microélectronique plutôt que commande ou puissance pure"
+        "✓ CV : solide formation en génie électrique et électronique",
+        "✓ V.I.E stimulant au sein d'un grand acteur des semiconducteurs à Malte",
+        "✓ Environnement international anglophone"
       ],
-      "summary_fr": "Support technique R&D pour le développement et l'industrialisation de boîtiers micro-électroniques.",
+      "summary_fr": "Support technique et développement de boîtiers microélectroniques avancés pour des applications variées.",
       "ai_verified": true,
       "compensation": "2 225 €/mois",
       "remote": false,
@@ -2326,13 +2506,13 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/edf/jobs/expert-systeme-numerique-de-controle-commande-f-h_paris",
       "score": 32,
-      "chance_pct": 82,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : contrôle-commande et essais usine/site",
-        "✓ Localisation idéale (DOM-TOM / Guyane)",
-        "✓ Poste technique et opérationnel de terrain"
+        "✓ Compétences en contrôle-commande et automates industriels",
+        "✓ Postes en outre-mer / ZNI recherchés par le candidat",
+        "⚠️ Expérience de maintenance industrielle demandée"
       ],
-      "summary_fr": "Piloter, maintenir et faire évoluer les systèmes de contrôle-commande (SNCC) sur une centrale thermique en Guyane.",
+      "summary_fr": "Expertise et maintenance des systèmes numériques de contrôle-commande sur des centrales énergétiques en Guyane.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
