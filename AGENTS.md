@@ -10,6 +10,7 @@
 - **Test command**: Always run tests via `python3 -m pytest -q` (never bare `pytest -q`, which fails with `ModuleNotFoundError: No module named 'sources'` under pipx/CI runners).
 - **Full descriptions required**: Every job connector must fetch or preserve the full job description (`JobOffer.description`), never title/location alone.
 - **No CV rewriting**: This project only collects, filters, and honestly scores job compatibility; do not add CV-rewriting features unless requested.
+- **Living criteria document ([OBJECTIFS_ET_CRITERES.md](OBJECTIFS_ET_CRITERES.md))**: Always read `OBJECTIFS_ET_CRITERES.md` before changing sources, filters, or scoring, and update it (including its changelog) whenever the user refines their job-search criteria or objectives — keeping it strictly zero PII.
 
 ## 3. External API Pitfalls (Verified Solutions)
 - **Google Gemini (`sources/llm_analyzer.py`)**:
