@@ -320,9 +320,13 @@ def _fetch_france_travail_islands(min_score: int, scorer: ProfileScorer) -> list
 
 
 def fetch_island_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[JobOffer]:
+    from .models import compile_kw
+
     isl_cfg = config.get("islands", {})
     min_score = int(isl_cfg.get("min_score", 22))
     france_only = bool(isl_cfg.get("france_only", True))
+    exclude_esn = bool(isl_cfg.get("exclude_esn", True))
+    esn_patterns = [compile_kw(n) for n in config.get("vie", {}).get("esn_names", []) if str(n or "").strip()]
     results: list[JobOffer] = []
 
     # 1. Welcome to the Jungle (DOM-TOM & Corse)
@@ -354,6 +358,8 @@ def fetch_island_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[J
             org = h.get("organization") or {}
             company = clean_ws(org.get("name") or "")
             if "ministere" in strip_accents(company):
+                continue
+            if exclude_esn and any(p.search(strip_accents(company)) for p in esn_patterns):
                 continue
             if scorer.is_excluded_title(title):
                 continue

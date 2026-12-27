@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .models import JobOffer, clean_ws, http_get, http_post_json, strip_accents
+from .models import JobOffer, clean_ws, compile_kw, http_get, http_post_json, strip_accents
 from .scorer import ProfileScorer
 
 SEARCH_PAGE_URL = "https://mon-vie-via.businessfrance.fr/offres/recherche"
@@ -75,8 +75,8 @@ def fetch_vie_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[JobO
 
     eu_countries = {strip_accents(c) for c in vie_cfg.get("european_countries", [])}
     island_countries = {strip_accents(c) for c in vie_cfg.get("island_countries", [])}
-    esn_names = [strip_accents(n) for n in vie_cfg.get("esn_names", [])]
-    large_corps = [strip_accents(n) for n in vie_cfg.get("large_corps", [])]
+    esn_patterns = [compile_kw(n) for n in vie_cfg.get("esn_names", []) if str(n or "").strip()]
+    large_corp_patterns = [compile_kw(n) for n in vie_cfg.get("large_corps", []) if str(n or "").strip()]
 
     results: list[JobOffer] = []
     seen_ids: set[int] = set()
@@ -96,7 +96,7 @@ def fetch_vie_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[JobO
         company = clean_ws(o.get("organizationName") or "")
         company_norm = strip_accents(company)
 
-        is_esn = any(n in company_norm for n in esn_names)
+        is_esn = any(p.search(company_norm) for p in esn_patterns)
         if vie_cfg.get("exclude_esn", True) and is_esn:
             continue
 
@@ -123,7 +123,7 @@ def fetch_vie_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[JobO
 
         # Company size / type score
         headcount = _parse_headcount(o)
-        is_large = any(n in company_norm for n in large_corps)
+        is_large = any(p.search(company_norm) for p in large_corp_patterns)
         if is_esn:
             company_tag, comp_score = "ESN / Conseil", -18
         elif is_large:

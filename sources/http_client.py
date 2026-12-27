@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import re
 import time
@@ -64,7 +65,13 @@ def http_request(
         req = urllib.request.Request(url, data=data, headers=req_headers, method=method)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read()
+                raw = resp.read()
+                if raw[:2] == b"\x1f\x8b":
+                    try:
+                        return gzip.decompress(raw)
+                    except OSError:
+                        return raw
+                return raw
         except urllib.error.HTTPError as exc:
             if exc.code in TRANSIENT_HTTP_CODES and attempt < max_retries:
                 wait_s = _parse_retry_after(exc, backoff_base * (2 ** (attempt - 1)))

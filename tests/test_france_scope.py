@@ -150,7 +150,73 @@ def test_config_is_scoped_to_france_domtom_and_vie_abroad():
 
     st = cfg["startups"]
     assert st["france_only"] is True
+    assert st["exclude_esn"] is True
+    assert st["exclude_large_corps"] is True
+    assert st["max_employees"] <= 600
     assert st["adzuna_countries"] == ["fr"]
     assert st["enable_arbeitnow"] is False
     assert st["enable_france_travail"] is True
     assert st["personio_boards"] == []
+    assert any(b["slug"] == "delair" for b in st["teamtailor_boards"])
+    assert any(b["slug"] == "maiaspace" for b in st["recruitee_boards"])
+    assert any(b["name"] == "Ascendance" for b in st["taleez_career_pages"])
+
+
+def test_esn_exclusion_blocks_capgemini_cs_exalt_without_blocking_startups(scorer):
+    from sources.startups_tech import compile_company_patterns, format_salary_range, toulouse_geo_bonus
+
+    cfg = json.loads((ROOT_DIR / "config.json").read_text(encoding="utf-8"))
+    esn_pats = compile_company_patterns(cfg["vie"]["esn_names"])
+
+    for esn in ("Capgemini", "ALTEN", "Groupe SII", "CS", "eXalt", "Link Consulting", "Groupe INGELIANCE", "Step Up", "ELSYS Design"):
+        res = _evaluate_candidate(
+            uid=f"startups:test:{esn}",
+            source="Test",
+            title="Ingénieur Commande Moteur Simulink",
+            company=esn,
+            location="Toulouse, France",
+            url="https://example.com/esn",
+            tag="Test",
+            full_desc="Simulink motor control power electronics.",
+            remote=False,
+            contract="CDI",
+            min_score=30,
+            exclude_us=True,
+            scorer=scorer,
+            france_only=True,
+            exclude_esn=True,
+            esn_patterns=esn_pats,
+        )
+        assert res is None, f"ESN {esn} should be excluded"
+
+    # Legitimate startups whose names contain 'cs' (e.g. Robotics/Dynamics) must NOT be blocked
+    for startup in ("Stanley Robotics", "EasyMile", "Ascendance", "Delair", "Loft Orbital", "Harmattan AI"):
+        res = _evaluate_candidate(
+            uid=f"startups:test:{startup}",
+            source="Test",
+            title="eDrive Power Electronics Engineer",
+            company=startup,
+            location="Labège, Toulouse, France",
+            url="https://example.com/ok",
+            tag="Startup",
+            full_desc="Power electronics, Simulink, inverter, motor control.",
+            remote=False,
+            contract="CDI",
+            min_score=30,
+            exclude_us=True,
+            scorer=scorer,
+            france_only=True,
+            compensation=format_salary_range(45000, 52000),
+            toulouse_bonus=16,
+            occitanie_bonus=8,
+            exclude_esn=True,
+            esn_patterns=esn_pats,
+        )
+        assert res is not None, f"Startup {startup} must not be excluded"
+        assert res.compensation == "45–52 k€/an"
+
+    assert toulouse_geo_bonus("Labège, France") == 16
+    assert toulouse_geo_bonus("Cugnaux, Occitanie, France") == 16
+    assert toulouse_geo_bonus("Montpellier, Occitanie") == 8
+    assert toulouse_geo_bonus("Paris, France") == 0
+

@@ -15,6 +15,7 @@ from .http_client import http_request
 from .models import (
     JobOffer,
     clean_ws,
+    compile_kw,
     extract_jobposting_jsonld,
     http_get,
     http_post_json,
@@ -34,10 +35,10 @@ WTTJ_HEADERS = {
 STARTUP_TITLE_RE = re.compile(
     r"\b(control|controls|controle|commande|automatique|automatisme|automaticien|"
     r"plc|scada|power electronics|electronique de puissance|electrotechnique|puissance|"
-    r"inverter|onduleur|converter|convertisseur|motor|moteur|embedded|embarque|firmware|"
-    r"fpga|vhdl|verilog|rf|radar|hyperfrequence\w*|guerre electronique|electronic warfare|"
+    r"inverter|onduleur|converter|convertisseur|motor|moteur|edrive|e-drive|embedded|embarque|firmware|"
+    r"fpga|vhdl|verilog|rf|radar|radio|hyperfrequence\w*|guerre electronique|electronic warfare|"
     r"robotics|robotique|mechatronics|mecatronique|gnc|aocs|flight control|avionique|avionics|"
-    r"simulation|modelisation|simulink|matlab|bms|battery|batterie|bess|microgrid|"
+    r"simulation|modelisation|modeling|modelling|simulink|matlab|bms|battery|batterie|bess|microgrid|"
     r"energy|energie|solaire|photovoltaique|hydrogene|stockage|powertrain|"
     r"hardware|hil|sil|essais|systems engineer|ingenieur systeme\w*|guidance|navigation|"
     r"autonomy|autonomous|drone\w*|actuator|drive|dynam\w*|electrical|electrique|"
@@ -168,6 +169,98 @@ def _should_reject_plc_body(title: str, body: str, matched: list[str], scorer: P
     return not any(k in matched for k in strong_rd)
 
 
+_TOULOUSE_METRO_TOKENS = (
+    "toulouse", "labege", "ramonville", "castanet", "auzeville", "escalquens",
+    "muret", "portet", "cugnaux", "francazal", "montaudran", "balma",
+    "blagnac", "colomiers", "tournefeuille", "saint-orens", "basso cambo",
+    "haute-garonne", "(31)",
+)
+
+_OCCITANIE_TOKENS = (
+    "occitanie", "montpellier", "tarbes", "albi", "castres", "montauban",
+    "perpignan", "nimes", "beziers", "clapiers", "saint-clement-de-riviere",
+)
+
+_ESN_BODY_RE = re.compile(
+    r"\b(societe de conseil en ingenierie|cabinet de conseil en ingenierie|"
+    r"esn\b|entreprise de services du numerique|societe de prestation|"
+    r"cabinet de recrutement|agence d'interim|travail temporaire)\b",
+    re.I,
+)
+
+_SALARY_K_RE = re.compile(r"\b([3-9]\d)\s*(?:k|000)\s*(?:€|eur)?", re.I)
+
+
+def compile_company_patterns(names: tuple[str, ...] | list[str]) -> tuple[re.Pattern[str], ...]:
+    return tuple(compile_kw(n) for n in names if str(n or "").strip())
+
+
+def matches_company_patterns(company: str, patterns: tuple[re.Pattern[str], ...]) -> bool:
+    norm = strip_accents(company)
+    if not norm or not patterns:
+        return False
+    return any(p.search(norm) for p in patterns)
+
+
+def is_esn_body(desc: str) -> bool:
+    norm = strip_accents(desc[:1500])
+    return bool(_ESN_BODY_RE.search(norm))
+
+
+def toulouse_geo_bonus(location: str, toulouse_bonus: int = 16, occitanie_bonus: int = 8) -> int:
+    norm = strip_accents(location)
+    if not norm:
+        return 0
+    if any(tok in norm for tok in _TOULOUSE_METRO_TOKENS):
+        return toulouse_bonus
+    if any(tok in norm for tok in _OCCITANIE_TOKENS):
+        return occitanie_bonus
+    return 0
+
+
+def format_salary_range(sal_min: Any, sal_max: Any, currency: str = "EUR", period: str = "yearly") -> str:
+    try:
+        lo = float(sal_min) if sal_min else 0.0
+    except (TypeError, ValueError):
+        lo = 0.0
+    try:
+        hi = float(sal_max) if sal_max else 0.0
+    except (TypeError, ValueError):
+        hi = 0.0
+    if lo <= 0 and hi <= 0:
+        return ""
+    if lo > 0 and lo < 200:
+        lo *= 1000
+    if hi > 0 and hi < 200:
+        hi *= 1000
+    sym = "€" if str(currency or "EUR").upper() in ("EUR", "€", "") else str(currency).upper()
+    if period and "month" in str(period).lower():
+        if lo and hi and hi > lo:
+            return f"{round(lo):,}–{round(hi):,} {sym}/mois".replace(",", " ")
+        val = round(hi or lo)
+        return f"{val:,} {sym}/mois".replace(",", " ")
+    lo_k = round(lo / 1000) if lo else 0
+    hi_k = round(hi / 1000) if hi else 0
+    if lo_k and hi_k and hi_k > lo_k:
+        return f"{lo_k}–{hi_k} k{sym}/an"
+    val_k = hi_k or lo_k
+    return f"{val_k} k{sym}/an" if val_k else ""
+
+
+def salary_bonus_from_text(compensation: str) -> int:
+    if not compensation:
+        return 0
+    vals = [int(m.group(1)) for m in _SALARY_K_RE.finditer(compensation)]
+    if not vals:
+        return 0
+    top_k = max(vals)
+    if top_k >= 48:
+        return 8
+    if top_k >= 42:
+        return 5
+    return 0
+
+
 def _evaluate_candidate(
     *,
     uid: str,
@@ -184,12 +277,27 @@ def _evaluate_candidate(
     exclude_us: bool,
     scorer: ProfileScorer,
     france_only: bool = False,
+    compensation: str = "",
+    extra_bonus: int = 0,
+    toulouse_bonus: int = 0,
+    occitanie_bonus: int = 0,
+    exclude_esn: bool = False,
+    esn_patterns: tuple[re.Pattern[str], ...] = (),
+    exclude_large_corps: bool = False,
+    large_corp_patterns: tuple[re.Pattern[str], ...] = (),
 ) -> JobOffer | None:
     if not title or not url:
         return None
     if france_only and not is_france_location(location):
         return None
     if exclude_us and is_us_location(location):
+        return None
+    if exclude_esn:
+        if not company.strip():
+            return None
+        if matches_company_patterns(company, esn_patterns) or is_esn_body(full_desc):
+            return None
+    if exclude_large_corps and matches_company_patterns(company, large_corp_patterns):
         return None
     if scorer.is_excluded_title(title) or SENIOR_ONLY_RE.search(title):
         return None
@@ -203,7 +311,9 @@ def _evaluate_candidate(
     if scorer.requires_senior_experience(full_desc):
         return None
 
-    total = tech_score + 12 + (6 if remote else 0)
+    geo_b = toulouse_geo_bonus(location, toulouse_bonus, occitanie_bonus) if (toulouse_bonus or occitanie_bonus) else 0
+    sal_b = salary_bonus_from_text(compensation)
+    total = tech_score + 12 + (6 if remote else 0) + extra_bonus + geo_b + sal_b
     if total < min_score:
         return None
 
@@ -222,6 +332,7 @@ def _evaluate_candidate(
         url=url,
         score=total,
         company_tag=tag,
+        compensation=compensation,
         remote=remote,
         duration_or_contract=contract,
         matched_keywords=matched[:6],
@@ -517,6 +628,225 @@ def _fetch_workable_board(
     return results
 
 
+def _fetch_jsonld_page(url: str) -> tuple[str, str, str, str]:
+    """Fetch (title, location, full_description, compensation) from a JobPosting JSON-LD page."""
+    try:
+        page = http_get(url, timeout=12)
+        jp = extract_jobposting_jsonld(page)
+        if not jp:
+            return "", "", "", ""
+        title = clean_ws(str(jp.get("title") or ""))
+        loc = ""
+        jloc = jp.get("jobLocation")
+        if isinstance(jloc, list) and jloc:
+            jloc = jloc[0]
+        if isinstance(jloc, dict):
+            addr = jloc.get("address") or {}
+            if isinstance(addr, dict):
+                loc = clean_ws(", ".join(
+                    str(addr.get(k) or "")
+                    for k in ("addressLocality", "addressRegion", "addressCountry")
+                    if addr.get(k)
+                ))
+        parts = [
+            strip_html(str(jp.get("description") or "")),
+            strip_html(str(jp.get("qualifications") or "")),
+            strip_html(str(jp.get("experienceRequirements") or "")),
+        ]
+        desc = "\n".join(p for p in parts if p)
+        comp = ""
+        base_sal = jp.get("baseSalary")
+        if isinstance(base_sal, dict):
+            val = base_sal.get("value") or {}
+            if isinstance(val, dict):
+                comp = format_salary_range(
+                    val.get("minValue") or val.get("value"),
+                    val.get("maxValue"),
+                    str(base_sal.get("currency") or "EUR"),
+                    str(val.get("unitText") or "YEAR"),
+                )
+        return title, loc, desc, comp
+    except (urllib.error.URLError, RuntimeError):
+        return "", "", "", ""
+
+
+def _fetch_teamtailor_board(
+    company_name: str,
+    slug: str,
+    tag: str,
+    min_score: int,
+    exclude_us: bool,
+    scorer: ProfileScorer,
+    france_only: bool = True,
+    toulouse_bonus: int = 0,
+    occitanie_bonus: int = 0,
+) -> list[JobOffer]:
+    """Fetch full job postings from a Teamtailor career site via JobPosting JSON-LD."""
+    results: list[JobOffer] = []
+    base = f"https://{slug}.teamtailor.com"
+    try:
+        html = http_get(f"{base}/jobs", timeout=15)
+    except (urllib.error.URLError, RuntimeError):
+        return results
+
+    rel_links = re.findall(r'href=["\']((?:https://[^"\']+)?/jobs/\d+-[a-z0-9-]+)["\']', html, re.I)
+    urls: list[str] = []
+    seen_u: set[str] = set()
+    for link in rel_links:
+        full_u = link if link.startswith("http") else f"{base}{link}"
+        if full_u in seen_u:
+            continue
+        seen_u.add(full_u)
+        slug_part = full_u.rsplit("/", 1)[-1].lower()
+        if any(w in slug_part for w in ("stage", "stagiaire", "alternance", "intern", "comptable", "rh-", "commercial", "marketing", "juriste")):
+            continue
+        urls.append(full_u)
+
+    if not urls:
+        return results
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        details = dict(zip(urls, pool.map(_fetch_jsonld_page, urls)))
+
+    for u in urls:
+        title, loc, full_desc, comp = details.get(u, ("", "", "", ""))
+        if not title:
+            continue
+        jid = u.rsplit("/", 1)[-1].split("-", 1)[0]
+        offer = _evaluate_candidate(
+            uid=f"startups:tt:{slug}:{jid}",
+            source=f"Teamtailor ({company_name})",
+            title=title,
+            company=company_name,
+            location=loc or "France",
+            url=u,
+            tag=tag,
+            full_desc=full_desc,
+            remote="hybride" in strip_accents(f"{loc} {full_desc[:400]}") or "remote" in strip_accents(loc),
+            contract="CDI",
+            min_score=min_score,
+            exclude_us=exclude_us,
+            scorer=scorer,
+            france_only=france_only,
+            compensation=comp,
+            extra_bonus=10,
+            toulouse_bonus=toulouse_bonus,
+            occitanie_bonus=occitanie_bonus,
+        )
+        if offer:
+            results.append(offer)
+    return results
+
+
+def _fetch_recruitee_board(
+    company_name: str,
+    slug: str,
+    tag: str,
+    min_score: int,
+    exclude_us: bool,
+    scorer: ProfileScorer,
+    france_only: bool = True,
+    toulouse_bonus: int = 0,
+    occitanie_bonus: int = 0,
+) -> list[JobOffer]:
+    """Fetch full job postings from a Recruitee JSON API board."""
+    results: list[JobOffer] = []
+    try:
+        data = json.loads(http_get(f"https://{slug}.recruitee.com/api/offers/", timeout=15))
+    except (urllib.error.URLError, RuntimeError, json.JSONDecodeError):
+        return results
+
+    for item in data.get("offers") or []:
+        oid = str(item.get("id") or "")
+        title = clean_ws(item.get("title") or "")
+        loc = clean_ws(item.get("location") or f"{item.get('city') or ''}, {item.get('country') or ''}".strip(", "))
+        parts = [
+            strip_html(str(item.get("description") or "")),
+            strip_html(str(item.get("requirements") or "")),
+        ]
+        full_desc = "\n".join(p for p in parts if p)
+        url = str(item.get("careers_url") or "")
+        offer = _evaluate_candidate(
+            uid=f"startups:recruitee:{slug}:{oid}",
+            source=f"Recruitee ({company_name})",
+            title=title,
+            company=company_name,
+            location=loc or "France",
+            url=url,
+            tag=tag,
+            full_desc=full_desc,
+            remote=bool(item.get("remote")) or bool(item.get("hybrid")),
+            contract=clean_ws(str(item.get("employment_type_code") or "CDI")),
+            min_score=min_score,
+            exclude_us=exclude_us,
+            scorer=scorer,
+            france_only=france_only,
+            extra_bonus=10,
+            toulouse_bonus=toulouse_bonus,
+            occitanie_bonus=occitanie_bonus,
+        )
+        if offer:
+            results.append(offer)
+    return results
+
+
+def _fetch_taleez_career_page(
+    company_name: str,
+    career_url: str,
+    tag: str,
+    min_score: int,
+    exclude_us: bool,
+    scorer: ProfileScorer,
+    france_only: bool = True,
+    toulouse_bonus: int = 0,
+    occitanie_bonus: int = 0,
+) -> list[JobOffer]:
+    """Discover Taleez offer links from a startup career page and parse their JobPosting JSON-LD."""
+    results: list[JobOffer] = []
+    try:
+        html = http_get(career_url, timeout=15)
+    except (urllib.error.URLError, RuntimeError):
+        return results
+
+    urls = sorted(set(re.findall(r"https://taleez\.com/apply/[a-z0-9-]+", html, re.I)))
+    urls = [u for u in urls if not any(w in u.lower() for w in ("stage-", "alternance-", "intern-"))]
+    if not urls:
+        return results
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        details = dict(zip(urls, pool.map(_fetch_jsonld_page, urls)))
+
+    comp_slug = re.sub(r"[^a-z0-9]+", "-", strip_accents(company_name)).strip("-")
+    for u in urls:
+        title, loc, full_desc, comp = details.get(u, ("", "", "", ""))
+        if not title:
+            continue
+        jid = u.rsplit("/", 1)[-1]
+        offer = _evaluate_candidate(
+            uid=f"startups:taleez:{comp_slug}:{jid}",
+            source=f"Taleez ({company_name})",
+            title=title,
+            company=company_name,
+            location=loc or "Toulouse, France",
+            url=u,
+            tag=tag,
+            full_desc=full_desc,
+            remote="hybride" in strip_accents(full_desc[:500]) or "remote" in strip_accents(full_desc[:500]),
+            contract="CDI",
+            min_score=min_score,
+            exclude_us=exclude_us,
+            scorer=scorer,
+            france_only=france_only,
+            compensation=comp,
+            extra_bonus=12,
+            toulouse_bonus=toulouse_bonus,
+            occitanie_bonus=occitanie_bonus,
+        )
+        if offer:
+            results.append(offer)
+    return results
+
+
 def _fetch_wttj_full_description(url: str) -> str:
     try:
         page = http_get(url, timeout=12)
@@ -533,22 +863,29 @@ def _fetch_wttj_full_description(url: str) -> str:
         return ""
 
 
-def _company_tag_from_size(company: str, nb_emp: Any, esn_names: tuple[str, ...]) -> tuple[str, bool]:
-    comp_norm = strip_accents(company)
-    is_esn = any(n in comp_norm for n in esn_names)
+def _company_tag_from_size(
+    company: str,
+    nb_emp: Any,
+    esn_patterns: tuple[re.Pattern[str], ...],
+) -> tuple[str, bool, int]:
+    is_esn = matches_company_patterns(company, esn_patterns)
     if is_esn:
-        return "ESN / Conseil", True
+        return "ESN / Conseil", True, -20
     try:
         n = int(nb_emp) if nb_emp else 0
     except (TypeError, ValueError):
         n = 0
-    if 0 < n <= 250:
-        return f"Startup / PME ({n}p)", False
-    if 250 < n <= 1000:
-        return f"ETI ({n}p)", False
+    if 0 < n <= 80:
+        return f"Startup ({n}p)", False, 14
+    if 80 < n <= 250:
+        return f"Startup / PME ({n}p)", False, 12
+    if 250 < n <= 600:
+        return f"Scale-up / PME ({n}p)", False, 8
+    if 600 < n <= 1000:
+        return f"ETI ({n}p)", False, 0
     if n > 1000:
-        return f"Grand Groupe ({n}p)", False
-    return "Entreprise FR", False
+        return f"Grand Groupe ({n}p)", False, -10
+    return "PME / Startup FR", False, 6
 
 
 def _fetch_wttj_europe_startups(
@@ -556,14 +893,20 @@ def _fetch_wttj_europe_startups(
     exclude_us: bool,
     scorer: ProfileScorer,
     france_only: bool = True,
-    exclude_esn: bool = False,
-    esn_names: tuple[str, ...] = (),
+    exclude_esn: bool = True,
+    esn_patterns: tuple[re.Pattern[str], ...] = (),
+    exclude_large_corps: bool = True,
+    large_corp_patterns: tuple[re.Pattern[str], ...] = (),
+    max_employees: int = 600,
+    toulouse_bonus: int = 16,
+    occitanie_bonus: int = 8,
 ) -> list[JobOffer]:
-    """Query Welcome to the Jungle (France when france_only=True, else Europe) and fetch full descriptions."""
+    """Query Welcome to the Jungle (France + dedicated Toulouse/Occitanie pass) for dynamic startups & PMEs."""
     candidates: list[tuple[dict[str, Any], str]] = []
     seen: set[str] = set()
+    search_batches: list[tuple[list[str], str]] = []
     if france_only:
-        queries = [
+        fr_queries = [
             "simulink",
             "electronique de puissance",
             "power electronics",
@@ -581,15 +924,39 @@ def _fetch_wttj_europe_startups(
             "hardware in the loop",
             "modelisation simulation",
         ]
-        facet = 'facetFilters=[["offices.country_code:FR"],["contract_type:full_time","contract_type:temporary"]]'
+        fr_facet = 'facetFilters=[["offices.country_code:FR"],["contract_type:full_time","contract_type:temporary"]]'
+        search_batches.append((fr_queries, fr_facet))
+
+        # Dedicated Toulouse / Sud de Toulouse / Occitanie pass so local startups aren't crowded out by Paris
+        tls_queries = [
+            "electronique",
+            "embarque",
+            "puissance",
+            "robotique",
+            "automatique",
+            "simulink",
+            "drone",
+            "spatial",
+            "energie",
+            "fpga",
+            "rf",
+        ]
+        tls_facet = (
+            'facetFilters=[["offices.country_code:FR"],'
+            '["offices.state:Occitanie","offices.city:Toulouse","offices.city:Labège",'
+            '"offices.city:Ramonville-Saint-Agne","offices.city:Blagnac","offices.city:Balma",'
+            '"offices.city:Colomiers","offices.city:Escalquens","offices.city:Cugnaux","offices.city:Muret"],'
+            '["contract_type:full_time","contract_type:temporary"]]'
+        )
+        search_batches.append((tls_queries, tls_facet))
     else:
-        queries = [
+        eu_queries = [
             "simulink", "power electronics", "electronique de puissance",
             "motor control", "commande moteur", "control engineer",
             "automatique", "robotics embedded", "bess microgrid",
             "fuel cell", "pile a combustible", "hardware in the loop",
         ]
-        facet = (
+        eu_facet = (
             'facetFilters=[['
             '"offices.country_code:DE","offices.country_code:CH","offices.country_code:ES",'
             '"offices.country_code:NL","offices.country_code:BE","offices.country_code:GB",'
@@ -599,47 +966,55 @@ def _fetch_wttj_europe_startups(
             '"offices.country_code:CA","offices.country_code:SG","offices.country_code:AU","offices.country_code:NZ"'
             ']]'
         )
+        search_batches.append((eu_queries, eu_facet))
 
-    for q in queries:
-        try:
-            data = http_post_json(
-                WTTJ_ALGOLIA_URL,
-                {
-                    "requests": [{
-                        "indexName": "wttj_jobs_production_fr",
-                        "params": f"query={urllib.parse.quote(q)}&hitsPerPage=25&{facet}",
-                    }]
-                },
-                headers=WTTJ_HEADERS,
-            )
-            hits = data["results"][0].get("hits") or []
-        except (urllib.error.URLError, RuntimeError, KeyError, IndexError):
-            continue
-
-        for h in hits:
-            oid = str(h.get("objectID") or "")
-            if not oid or oid in seen:
-                continue
-            seen.add(oid)
-
-            title = clean_ws(h.get("name") or "")
-            if scorer.is_excluded_title(title) or SENIOR_ONLY_RE.search(title):
-                continue
-            if not STARTUP_TITLE_RE.search(strip_accents(title)):
+    for queries, facet in search_batches:
+        for q in queries:
+            try:
+                data = http_post_json(
+                    WTTJ_ALGOLIA_URL,
+                    {
+                        "requests": [{
+                            "indexName": "wttj_jobs_production_fr",
+                            "params": f"query={urllib.parse.quote(q)}&hitsPerPage=25&{facet}",
+                        }]
+                    },
+                    headers=WTTJ_HEADERS,
+                )
+                hits = data["results"][0].get("hits") or []
+            except (urllib.error.URLError, RuntimeError, KeyError, IndexError):
                 continue
 
-            org = h.get("organization") or {}
-            company = clean_ws(org.get("name") or "")
-            if "ministere" in strip_accents(company):
-                continue
-            nb_emp = org.get("nb_employees")
-            if not france_only and nb_emp and int(nb_emp) > 600:
-                continue
-            if exclude_esn and any(n in strip_accents(company) for n in esn_names):
-                continue
+            for h in hits:
+                oid = str(h.get("objectID") or "")
+                if not oid or oid in seen:
+                    continue
+                seen.add(oid)
 
-            url = f"https://www.welcometothejungle.com/fr/companies/{org.get('slug')}/jobs/{h.get('slug')}"
-            candidates.append((h, url))
+                title = clean_ws(h.get("name") or "")
+                if scorer.is_excluded_title(title) or SENIOR_ONLY_RE.search(title):
+                    continue
+                if not STARTUP_TITLE_RE.search(strip_accents(title)):
+                    continue
+
+                org = h.get("organization") or {}
+                company = clean_ws(org.get("name") or "")
+                if not company or "ministere" in strip_accents(company):
+                    continue
+                if exclude_esn and matches_company_patterns(company, esn_patterns):
+                    continue
+                if exclude_large_corps and matches_company_patterns(company, large_corp_patterns):
+                    continue
+                nb_emp = org.get("nb_employees")
+                try:
+                    n_emp = int(nb_emp) if nb_emp else 0
+                except (TypeError, ValueError):
+                    n_emp = 0
+                if max_employees > 0 and n_emp > max_employees:
+                    continue
+
+                url = f"https://www.welcometothejungle.com/fr/companies/{org.get('slug')}/jobs/{h.get('slug')}"
+                candidates.append((h, url))
 
     urls = [u for _, u in candidates]
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -658,7 +1033,13 @@ def _fetch_wttj_europe_startups(
         loc = ", ".join(
             f"{o.get('city') or ''} ({o.get('country_code') or ''})" for o in chosen_offices
         )
-        tag, _ = _company_tag_from_size(company, nb_emp, esn_names)
+        tag, _, size_bonus = _company_tag_from_size(company, nb_emp, esn_patterns)
+        comp_txt = format_salary_range(
+            h.get("salary_min"),
+            h.get("salary_max"),
+            str(h.get("salary_currency") or "EUR"),
+            str(h.get("salary_period") or "yearly"),
+        )
 
         algolia_txt = "\n".join(str(h.get(k) or "") for k in ("summary", "profile") if h.get(k))
         page_txt = full_descs.get(url, "")
@@ -679,6 +1060,14 @@ def _fetch_wttj_europe_startups(
             exclude_us=exclude_us,
             scorer=scorer,
             france_only=france_only,
+            compensation=comp_txt,
+            extra_bonus=size_bonus,
+            toulouse_bonus=toulouse_bonus,
+            occitanie_bonus=occitanie_bonus,
+            exclude_esn=exclude_esn,
+            esn_patterns=esn_patterns,
+            exclude_large_corps=exclude_large_corps,
+            large_corp_patterns=large_corp_patterns,
         )
         if offer:
             results.append(offer)
@@ -729,8 +1118,12 @@ def _fetch_adzuna_eu(
     scorer: ProfileScorer,
     countries: tuple[str, ...] = ("fr",),
     france_only: bool = True,
-    exclude_esn: bool = False,
-    esn_names: tuple[str, ...] = (),
+    exclude_esn: bool = True,
+    esn_patterns: tuple[re.Pattern[str], ...] = (),
+    exclude_large_corps: bool = True,
+    large_corp_patterns: tuple[re.Pattern[str], ...] = (),
+    toulouse_bonus: int = 16,
+    occitanie_bonus: int = 8,
 ) -> list[JobOffer]:
     """Optional free-tier Adzuna job board aggregator (activates when ADZUNA_APP_ID/KEY are set)."""
     app_id = os.environ.get("ADZUNA_APP_ID", "").strip()
@@ -740,28 +1133,35 @@ def _fetch_adzuna_eu(
 
     results: list[JobOffer] = []
     seen: set[str] = set()
-    fr_queries = (
-        "simulink",
-        "electronique de puissance",
-        "power electronics",
-        "commande moteur",
-        "ingenieur automatique",
-        "controle commande",
-        "fpga vhdl",
-        "rf radar",
-        "stockage energie",
-        "robotique embarque",
-    )
-    intl_queries = ("simulink control", "power electronics", "motor control")
+    fr_queries = [
+        ("simulink", ""),
+        ("electronique de puissance", ""),
+        ("power electronics", ""),
+        ("commande moteur", ""),
+        ("ingenieur automatique", ""),
+        ("controle commande", ""),
+        ("fpga vhdl", ""),
+        ("rf radar", ""),
+        ("stockage energie", ""),
+        ("robotique embarque", ""),
+        # Dedicated Toulouse / Sud de Toulouse pass
+        ("electronique", "Toulouse"),
+        ("embarque", "Toulouse"),
+        ("automatique simulink", "Toulouse"),
+        ("robotique drone", "Toulouse"),
+        ("energie puissance", "Toulouse"),
+    ]
+    intl_queries = [("simulink control", ""), ("power electronics", ""), ("motor control", "")]
 
     for cc in countries:
         cc_low = cc.lower().strip()
         queries = fr_queries if cc_low == "fr" else intl_queries
-        for q in queries:
+        for q, where in queries:
+            where_param = f"&where={urllib.parse.quote(where)}&distance=35" if where else ""
             url = (
                 f"https://api.adzuna.com/v1/api/jobs/{cc_low}/search/1?"
                 f"app_id={urllib.parse.quote(app_id)}&app_key={urllib.parse.quote(app_key)}"
-                f"&results_per_page=15&what={urllib.parse.quote(q)}&content-type=application/json"
+                f"&results_per_page=15&what={urllib.parse.quote(q)}{where_param}&content-type=application/json"
             )
             try:
                 data = json.loads(http_get(url, timeout=12))
@@ -774,12 +1174,15 @@ def _fetch_adzuna_eu(
                 seen.add(jid)
                 title = clean_ws(item.get("title") or "")
                 company = clean_ws((item.get("company") or {}).get("display_name") or "")
-                if exclude_esn and any(n in strip_accents(company) for n in esn_names):
+                if exclude_esn and (not company or matches_company_patterns(company, esn_patterns)):
                     continue
-                is_esn = any(n in strip_accents(company) for n in esn_names)
+                if exclude_large_corps and matches_company_patterns(company, large_corp_patterns):
+                    continue
+                is_esn = matches_company_patterns(company, esn_patterns)
                 loc = clean_ws((item.get("location") or {}).get("display_name") or cc_low.upper())
                 desc = strip_html(item.get("description") or "")
-                tag = "ESN / Conseil" if is_esn else ("Job Board France" if cc_low == "fr" else "Job Board Agrégateur EU")
+                comp_txt = format_salary_range(item.get("salary_min"), item.get("salary_max"), "EUR", "yearly")
+                tag = "ESN / Conseil" if is_esn else ("PME / Entreprise FR" if cc_low == "fr" else "Job Board Agrégateur EU")
                 offer = _evaluate_candidate(
                     uid=f"startups:adzuna:{cc_low}:{jid}",
                     source=f"Adzuna ({cc_low.upper()})",
@@ -795,6 +1198,13 @@ def _fetch_adzuna_eu(
                     exclude_us=exclude_us,
                     scorer=scorer,
                     france_only=france_only,
+                    compensation=comp_txt,
+                    toulouse_bonus=toulouse_bonus,
+                    occitanie_bonus=occitanie_bonus,
+                    exclude_esn=exclude_esn,
+                    esn_patterns=esn_patterns,
+                    exclude_large_corps=exclude_large_corps,
+                    large_corp_patterns=large_corp_patterns,
                 )
                 if offer:
                     results.append(offer)
@@ -804,8 +1214,12 @@ def _fetch_adzuna_eu(
 def _fetch_france_travail_france(
     min_score: int,
     scorer: ProfileScorer,
-    exclude_esn: bool = False,
-    esn_names: tuple[str, ...] = (),
+    exclude_esn: bool = True,
+    esn_patterns: tuple[re.Pattern[str], ...] = (),
+    exclude_large_corps: bool = True,
+    large_corp_patterns: tuple[re.Pattern[str], ...] = (),
+    toulouse_bonus: int = 16,
+    occitanie_bonus: int = 8,
 ) -> list[JobOffer]:
     """Official free France Travail API v2 across metropolitan France (activates when credentials are set)."""
     from .islands_zni import get_france_travail_token
@@ -815,24 +1229,29 @@ def _fetch_france_travail_france(
         return []
 
     headers = {"Authorization": f"Bearer {access_token}", "Accept": "application/json"}
-    keywords = (
-        "simulink",
-        "electronique de puissance",
-        "commande moteur",
-        "ingenieur automatique",
-        "ingenieur controle commande",
-        "fpga vhdl",
-        "ingenieur rf radar",
-        "stockage energie bess",
-        "ingenieur systemes embarques",
+    queries = (
+        ("simulink", ""),
+        ("electronique de puissance", ""),
+        ("commande moteur", ""),
+        ("ingenieur automatique", ""),
+        ("ingenieur controle commande", ""),
+        ("fpga vhdl", ""),
+        ("ingenieur rf radar", ""),
+        ("stockage energie bess", ""),
+        ("ingenieur systemes embarques", ""),
+        # Dedicated Haute-Garonne (31) pass for Toulouse & Sud de Toulouse
+        ("ingenieur electronique", "31"),
+        ("ingenieur embarque", "31"),
+        ("ingenieur automatique", "31"),
     )
     results: list[JobOffer] = []
     seen: set[str] = set()
 
-    for kw in keywords:
+    for kw, dept in queries:
+        dept_param = f"&departement={dept}" if dept else ""
         url = (
             "https://api.francetravail.io/partenaire/offresdemploi/v2/offres/search?"
-            f"motsCles={urllib.parse.quote(kw)}&typeContrat=CDI,CDD&range=0-24"
+            f"motsCles={urllib.parse.quote(kw)}{dept_param}&typeContrat=CDI,CDD&range=0-24"
         )
         try:
             raw = http_get(url, headers=headers, timeout=15)
@@ -846,19 +1265,23 @@ def _fetch_france_travail_france(
                 continue
             seen.add(oid)
             title = clean_ws(item.get("intitule") or "")
-            company = clean_ws((item.get("entreprise") or {}).get("nom") or "Entreprise France")
-            if exclude_esn and any(n in strip_accents(company) for n in esn_names):
+            company = clean_ws((item.get("entreprise") or {}).get("nom") or "")
+            if exclude_esn and (not company or matches_company_patterns(company, esn_patterns)):
                 continue
-            is_esn = any(n in strip_accents(company) for n in esn_names)
+            if exclude_large_corps and matches_company_patterns(company, large_corp_patterns):
+                continue
+            is_esn = matches_company_patterns(company, esn_patterns)
             loc = clean_ws((item.get("lieuTravail") or {}).get("libelle") or "France")
             full_desc = clean_ws(item.get("description") or "")
+            sal_obj = item.get("salaire") or {}
+            comp_txt = clean_ws(str(sal_obj.get("libelle") or sal_obj.get("commentaire") or ""))[:60]
             url_off = (item.get("origineOffre") or {}).get("urlOrigine") or f"https://candidat.francetravail.fr/offres/recherche/detail/{oid}"
             is_island = is_domtom_location(loc)
             offer = _evaluate_candidate(
                 uid=f"islands:ft:{oid}" if is_island else f"startups:ft:{oid}",
                 source="France Travail (DOM-TOM)" if is_island else "France Travail",
                 title=title,
-                company=company,
+                company=company or "Entreprise France",
                 location=f"{loc} (FR)" if "(fr)" not in loc.lower() and not is_island else loc,
                 url=url_off,
                 tag="ESN / Conseil" if is_esn else "Offre France Travail",
@@ -869,6 +1292,13 @@ def _fetch_france_travail_france(
                 exclude_us=True,
                 scorer=scorer,
                 france_only=True,
+                compensation=comp_txt,
+                toulouse_bonus=toulouse_bonus,
+                occitanie_bonus=occitanie_bonus,
+                exclude_esn=exclude_esn,
+                esn_patterns=esn_patterns,
+                exclude_large_corps=exclude_large_corps,
+                large_corp_patterns=large_corp_patterns,
             )
             if offer:
                 results.append(offer)
@@ -880,14 +1310,21 @@ def fetch_startup_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[
     min_score = int(st_cfg.get("min_score", 36))
     exclude_us = bool(st_cfg.get("exclude_us", True))
     france_only = bool(st_cfg.get("france_only", True))
-    exclude_esn = bool(st_cfg.get("exclude_esn", False))
-    esn_names = tuple(strip_accents(n) for n in config.get("vie", {}).get("esn_names", []))
+    exclude_esn = bool(st_cfg.get("exclude_esn", True))
+    exclude_large_corps = bool(st_cfg.get("exclude_large_corps", True))
+    max_employees = int(st_cfg.get("max_employees", 600))
+    toulouse_bonus = int(st_cfg.get("toulouse_bonus", 16))
+    occitanie_bonus = int(st_cfg.get("occitanie_bonus", 8))
+
+    esn_patterns = compile_company_patterns(config.get("vie", {}).get("esn_names", []))
+    large_corp_patterns = compile_company_patterns(config.get("vie", {}).get("large_corps", []))
+
     adzuna_countries = tuple(st_cfg.get("adzuna_countries", ("fr",) if france_only else ("de", "ch", "nl", "gb", "es", "at", "be", "nz", "ca")))
     enable_arbeitnow = bool(st_cfg.get("enable_arbeitnow", not france_only))
     enable_france_travail = bool(st_cfg.get("enable_france_travail", france_only))
 
     tasks: list[tuple[Any, tuple[Any, ...]]] = []
-    default_tag = "Tech France" if france_only else "Startup EU"
+    default_tag = "Startup / PME FR" if france_only else "Startup EU"
     for b in st_cfg.get("greenhouse_boards", []):
         tasks.append((_fetch_greenhouse_board, (b["name"], b["slug"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only)))
     for b in st_cfg.get("ashby_boards", []):
@@ -898,14 +1335,29 @@ def fetch_startup_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[
         tasks.append((_fetch_personio_board, (b["name"], b["slug"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only)))
     for b in st_cfg.get("workable_boards", []):
         tasks.append((_fetch_workable_board, (b["name"], b["slug"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only)))
+    for b in st_cfg.get("teamtailor_boards", []):
+        tasks.append((_fetch_teamtailor_board, (b["name"], b["slug"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only, toulouse_bonus, occitanie_bonus)))
+    for b in st_cfg.get("recruitee_boards", []):
+        tasks.append((_fetch_recruitee_board, (b["name"], b["slug"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only, toulouse_bonus, occitanie_bonus)))
+    for b in st_cfg.get("taleez_career_pages", []):
+        tasks.append((_fetch_taleez_career_page, (b["name"], b["url"], b.get("tag", default_tag), min_score, exclude_us, scorer, france_only, toulouse_bonus, occitanie_bonus)))
 
-    tasks.append((_fetch_wttj_europe_startups, (min_score, exclude_us, scorer, france_only, exclude_esn, esn_names)))
+    tasks.append((
+        _fetch_wttj_europe_startups,
+        (min_score, exclude_us, scorer, france_only, exclude_esn, esn_patterns, exclude_large_corps, large_corp_patterns, max_employees, toulouse_bonus, occitanie_bonus),
+    ))
     if enable_arbeitnow:
         tasks.append((_fetch_arbeitnow_eu, (min_score, exclude_us, scorer, france_only)))
     if adzuna_countries:
-        tasks.append((_fetch_adzuna_eu, (min_score, exclude_us, scorer, adzuna_countries, france_only, exclude_esn, esn_names)))
+        tasks.append((
+            _fetch_adzuna_eu,
+            (min_score, exclude_us, scorer, adzuna_countries, france_only, exclude_esn, esn_patterns, exclude_large_corps, large_corp_patterns, toulouse_bonus, occitanie_bonus),
+        ))
     if enable_france_travail:
-        tasks.append((_fetch_france_travail_france, (min_score, scorer, exclude_esn, esn_names)))
+        tasks.append((
+            _fetch_france_travail_france,
+            (min_score, scorer, exclude_esn, esn_patterns, exclude_large_corps, large_corp_patterns, toulouse_bonus, occitanie_bonus),
+        ))
 
     offers: list[JobOffer] = []
     with ThreadPoolExecutor(max_workers=10) as pool:
@@ -915,4 +1367,9 @@ def fetch_startup_offers(config: dict[str, Any], scorer: ProfileScorer) -> list[
                 offers.extend(fut.result())
             except Exception:
                 continue
+
+    # Apply Toulouse/Occitanie bonus to legacy ATS board offers that don't take geo bonus params directly
+    for o in offers:
+        if any(o.uid.startswith(p) for p in ("startups:gh:", "startups:ashby:", "startups:lever:", "startups:personio:", "startups:workable:")):
+            o.score += toulouse_geo_bonus(o.location, toulouse_bonus, occitanie_bonus)
     return offers

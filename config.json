@@ -283,6 +283,9 @@
       "quality",
       "sav",
       "after-sales",
+      "apres-vente",
+      "conseiller clientele",
+      "conseillere clientele",
       "local it",
       "referent it",
       "pmo",
@@ -417,7 +420,10 @@
       "faurecia", "air liquide", "pernod ricard", "lvmh", "danone", "dassault",
       "naval group", "mbda", "framatome", "edf", "electricite de france", "suez",
       "orange", "arkema", "bostik", "solvay", "syensqo", "stmicroelectronics",
-      "eiffage", "colas", "spie", "equans", "nexans", "schlumberger", "slb", "baxter"
+      "eiffage", "colas", "spie", "equans", "nexans", "schlumberger", "slb", "baxter",
+      "amazon", "aws", "bosch", "siemens", "continental", "john cockerill",
+      "ge vernova", "general electric", "hitachi", "abb", "honeywell", "liebherr",
+      "rolls-royce", "cea"
     ],
     "esn_names": [
       "scalian", "alten", "akkodis", "segula", "assystem", "expleo", "capgemini",
@@ -427,15 +433,30 @@
       "efe international", "moongy", "astek", "asf act digital", "catamania",
       "hedon technologies", "ayes", "t&s technology", "jems",
       "mission conseil assistance", "product development employeneurship",
-      "tmc", "devoteam", "wavestone", "sogeti", "atos", "fratech",
-      "innovateam", "ngen", "ekkiden", "sfeir", "davidson", "cs group",
+      "tmc", "devoteam", "wavestone", "sogeti", "atos", "eviden", "fratech",
+      "innovateam", "ngen", "ekkiden", "sfeir", "davidson", "cs group", "cs",
       "infotel", "prodigyus", "acaly", "headmind partners", "ascent integration",
-      "twyce", "agiledss", "solution bi"
+      "twyce", "agiledss", "solution bi",
+      "exalt", "link consulting", "ingeliance", "step up", "step-up",
+      "lr technologies", "neo2", "b-hive", "activus", "signe +", "signe+",
+      "khea concept", "lh&tech", "xs groupe",
+      "cgi", "accenture", "apside", "niji", "aubay", "smile", "witekio",
+      "sogeclair", "mi-gso", "pcubed", "ikos", "ekium", "lgm", "advans",
+      "avisto", "mecagine", "solutec", "synchrone", "onepoint", "klee",
+      "bearingpoint", "deloitte", "kpmg", "pwc", "ey", "octo", "clever age",
+      "inetum", "gfi", "talan", "alan allman", "proservia", "neosoft", "meritis",
+      "conserto", "zenika", "ippon",
+      "adecco", "dlsi", "randstad", "manpower", "expectra", "synergie",
+      "proman", "crit", "kelly services", "externatic", "silkhom",
+      "fed group", "fed ingenierie", "harry hope", "volta executive",
+      "bluecoders", "page personnel", "michael page", "hays", "robert walters",
+      "lynx rh", "winsearch", "s&you", "spring", "bureaudestalents"
     ]
   },
   "islands": {
     "min_score": 18,
     "france_only": true,
+    "exclude_esn": true,
     "smartrecruiters_boards": [
       {"name": "Akuo Energy", "slug": "Akuo", "tag": "PME/ETI Énergie & Stockage FR/ZNI"}
     ]
@@ -448,7 +469,11 @@
     "min_score": 36,
     "exclude_us": true,
     "france_only": true,
-    "exclude_esn": false,
+    "exclude_esn": true,
+    "exclude_large_corps": true,
+    "max_employees": 600,
+    "toulouse_bonus": 16,
+    "occitanie_bonus": 8,
     "adzuna_countries": ["fr"],
     "enable_arbeitnow": false,
     "enable_france_travail": true,
@@ -469,6 +494,18 @@
     "workable_boards": [
       {"name": "Exotec", "slug": "exotec", "tag": "Scale-up Robotique (Lille/France)"},
       {"name": "Quandela", "slug": "quandela", "tag": "Startup Quantique / Hardware (Massy)"}
+    ],
+    "teamtailor_boards": [
+      {"name": "Delair", "slug": "delair", "tag": "PME Drones & R&D (Labège / Toulouse Sud)"},
+      {"name": "Exotrail", "slug": "exotrail", "tag": "Scale-up Spatial & Propulsion (Toulouse/Massy)"},
+      {"name": "Wandercraft", "slug": "wandercraft", "tag": "Scale-up Robotique (Paris)"},
+      {"name": "Pasqal", "slug": "pasqal", "tag": "Scale-up Quantique & Contrôle (Massy)"}
+    ],
+    "recruitee_boards": [
+      {"name": "MaiaSpace", "slug": "maiaspace", "tag": "Scale-up Spatial / GNC (France)"}
+    ],
+    "taleez_career_pages": [
+      {"name": "Ascendance", "url": "https://www.ascendance-ft.com/fr-fr/career", "tag": "Startup Aviation Hybride-Électrique (Toulouse / Muret)"}
     ]
   }
 }
