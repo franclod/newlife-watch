@@ -4875,5 +4875,16 @@
       "⚠️ Société de prestation / consulting en ingénierie",
       "✓ Solides bases en automatisme et contrôle-commande"
     ]
+  },
+  "startups:adzuna:fr:6017342743": {
+    "fp": "8fc308c5f4cd67c7",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Conception hardware multi-métiers pour des équipements de traitement d'eau.",
+    "fit_reasons": [
+      "✓ Électronique de puissance et embarqué",
+      "⚠️ Mentionne l'hydraulique et la mécanique pure"
+    ]
   }
 }
