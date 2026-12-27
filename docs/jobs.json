@@ -1,118 +1,205 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T10:50:28.616515+00:00",
-  "count": 114,
+  "generated_at": "2026-12-27T14:22:32.270893+00:00",
+  "count": 54,
   "stats": {
     "by_track": {
       "islands": 1,
-      "startups": 102,
-      "vie": 11
+      "startups": 41,
+      "vie": 12
     },
     "by_zone": {
       "🇪🇺 Europe & Institutions": 2,
-      "🇫🇷 France (Métropole)": 102,
-      "🌍 Afrique, Moyen-Orient & Autres": 2,
+      "🇫🇷 France (Métropole)": 41,
+      "🌍 Afrique, Moyen-Orient & Autres": 3,
       "🌎 Amérique du Nord": 2,
       "🌏 Asie & Océanie": 4,
       "🏝️ Îles françaises & ZNI": 2
     },
-    "top_match_70_plus": 79,
-    "ai_verified": 97
+    "top_match_70_plus": 44,
+    "ai_verified": 54
   },
   "jobs": [
     {
-      "uid": "startups:wttj:4bc9faf8-c8db-4566-8080-e5f6fe6e3134",
+      "uid": "startups:tt:delair:8328006",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur contrôle commande automaticien (Jeumont Electric) F/H",
-      "company": "Framatome",
-      "company_tag": "Grand Groupe (22000p)",
-      "location": "Jeumont (FR)",
+      "source": "Teamtailor (Delair)",
+      "title": "Ingénieur développement de systèmes autonomes – Drones H/F",
+      "company": "Delair",
+      "company_tag": "PME Drones & R&D (Labège / Toulouse Sud)",
+      "location": "Labège, Occitanie , FR",
       "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
-        "auto_simulink",
-        "modeling",
-        "plc_islands"
+        "auto_simulink"
       ],
       "hashtags": [
-        "#AutomatismePLC",
         "#AutomatiqueSimulink",
-        "#ModelisationRD",
         "#France"
       ],
-      "url": "https://www.welcometothejungle.com/fr/companies/framatome-1/jobs/ingenieur-controle-commande-automaticien-jeumont-electric-f-h_jeumont_FRAMA_RwZKdaz",
-      "score": 148,
-      "chance_pct": 75,
+      "url": "https://delair.teamtailor.com/jobs/8328006-ingenieur-developpement-de-systemes-autonomes-drones-h-f",
+      "score": 158,
+      "chance_pct": 88,
       "fit_reasons": [
-        "✓ CV : contrôle-commande et automates",
-        "✓ CV : machines tournantes et électrotechnique",
-        "⚠️ Demande d'expérience sur poste (junior)"
+        "✓ CV : automatique, filtrage et traitement du signal",
+        "✓ PME innovante sur Toulouse Sud / Labège",
+        "✓ Implémentation en C/C++ embarqué"
       ],
-      "summary_fr": "Conception de systèmes de contrôle-commande, programmation d'automates et essais pour machines tournantes.",
+      "summary_fr": "Développement d'algorithmes d'estimation d'état, fusion de capteurs et filtres de Kalman pour drones.",
+      "ai_verified": true,
+      "compensation": "45 k€/an",
+      "remote": false,
+      "duration_or_contract": "CDI",
+      "matched_keywords": [
+        "matlab",
+        "gnc",
+        "kalman",
+        "hil",
+        "sil",
+        "r&d"
+      ],
+      "warnings": [],
+      "desc_chars": 3908,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
+    },
+    {
+      "uid": "startups:taleez:ascendance:edrive-ingineer-toulouse-ascendance-cdi",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Taleez (Ascendance)",
+      "title": "eDrive Engineer (all gender)",
+      "company": "Ascendance",
+      "company_tag": "Startup Aviation Hybride-Électrique (Toulouse / Muret)",
+      "location": "Toulouse, FR",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "power",
+        "robotics"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#ElectroniqueDePuissance",
+        "#Robotique",
+        "#France"
+      ],
+      "url": "https://taleez.com/apply/edrive-ingineer-toulouse-ascendance-cdi",
+      "score": 155,
+      "chance_pct": 92,
+      "fit_reasons": [
+        "✓ CV : parfait accord avec l'électronique de puissance et l'aéronautique",
+        "✓ Localisation idéale (Toulouse) dans une startup innovante",
+        "✓ Rôle technique central sur la motorisation électrique"
+      ],
+      "summary_fr": "Spécification, intégration et test des chaînes de traction électriques et onduleurs pour l'aviation hybride.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "full_time",
+      "duration_or_contract": "CDI",
+      "matched_keywords": [
+        "power electronics",
+        "inverter",
+        "powertrain",
+        "hil",
+        "hardware-in-the-loop",
+        "mechatronics"
+      ],
+      "warnings": [],
+      "desc_chars": 4735,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
+    },
+    {
+      "uid": "startups:tt:exotrail:8836768",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Teamtailor (Exotrail)",
+      "title": "Propulsion System Engineer (F/H)",
+      "company": "Exotrail",
+      "company_tag": "Scale-up Spatial & Propulsion (Toulouse/Massy)",
+      "location": "Toulouse, Occitanie, FR",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "embedded",
+        "modeling",
+        "power"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Embarque",
+        "#ModelisationRD",
+        "#France"
+      ],
+      "url": "https://careers.exotrail.com/jobs/8836768-propulsion-system-engineer-f-h",
+      "score": 142,
+      "chance_pct": 78,
+      "fit_reasons": [
+        "✓ Scale-up spatiale dynamique basée à Toulouse",
+        "✓ CV : électrotechnique et dimensionnement de systèmes",
+        "⚠️ Forte composante mécanique/fluide purement spatiale"
+      ],
+      "summary_fr": "Spécification et design des sous-systèmes de propulsion pour missions spatiales et transfert orbital.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "CDI",
       "matched_keywords": [
         "simulink",
         "matlab",
-        "psim",
-        "ltspice",
-        "sil",
+        "gnc",
+        "modelling",
+        "cfd",
+        "embedded"
+      ],
+      "warnings": [],
+      "desc_chars": 7633,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
+    },
+    {
+      "uid": "startups:recruitee:maiaspace:2859450",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Recruitee (MaiaSpace)",
+      "title": "Control - Guidance & System Engineer",
+      "company": "MaiaSpace",
+      "company_tag": "Scale-up Spatial / GNC (France)",
+      "location": "Paris - La Défense, Île-de-France, France",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#France"
+      ],
+      "url": "https://careers.maia-space.com/o/control-guidance-system-engineer",
+      "score": 135,
+      "chance_pct": 85,
+      "fit_reasons": [
+        "✓ CV : automatique, théorie de la commande et validation HIL/MIL",
+        "✓ Scale-up spatiale européenne innovante",
+        "✓ Maîtrise des outils de modélisation et simulation"
+      ],
+      "summary_fr": "Synthèse des lois de commande, guidage et validation HIL pour mini-lanceur spatial réutilisable.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "fulltime_permanent",
+      "matched_keywords": [
+        "simulink",
+        "matlab",
+        "control law",
+        "gnc",
+        "hil",
         "simulation"
       ],
       "warnings": [],
-      "desc_chars": 2258,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:3cec7160-a7cb-4e26-a71a-fdd2b236a829",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur Automatique – Systèmes PAT (H/F)",
-      "company": "eXalt",
-      "company_tag": "Grand Groupe (1500p)",
-      "location": "Paris (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
-      "domain_keys": [
-        "auto_simulink",
-        "modeling",
-        "plc_islands"
-      ],
-      "hashtags": [
-        "#AutomatismePLC",
-        "#AutomatiqueSimulink",
-        "#ModelisationRD",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/exalt/jobs/ingenieur-automaticien-systemes-pat-h-f_paris",
-      "score": 139,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ CV : théorie de la commande et boucles fermées",
-        "✓ CV : MATLAB/Simulink et C embarqué",
-        "✓ CV : analyse de robustesse et feed-forward"
-      ],
-      "summary_fr": "Conception, mise en œuvre et validation de lois de commande pour des systèmes dynamiques complexes.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "lois de commande",
-        "kalman",
-        "r&d",
-        "modelisation"
-      ],
-      "warnings": [],
-      "desc_chars": 4323,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+      "desc_chars": 4808,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
       "uid": "startups:ashby:harmattan-ai:60cb11db-860c-4de5-b068-301ef71a9fa7",
@@ -138,11 +225,10 @@
       "score": 127,
       "chance_pct": 80,
       "fit_reasons": [
-        "✓ CV : excellent profil en automatique, régulateurs PID/IP, robustesse et dynamique",
-        "✓ Adéquation parfaite avec le Model-Based Design et la commande moteur/système",
-        "⚠️ Poste exigeant une bonne maîtrise de l'identification système"
+        "✓ CV : régulateurs PID/IP, modélisation multi-physique et MATLAB/Simulink",
+        "✓ Parfait alignement avec l'automatique et la commande moteur / vol"
       ],
-      "summary_fr": "Conception et réglage de lois de commande de vol et d'identification de systèmes pour drones.",
+      "summary_fr": "Conception et réglage de lois de commande de vol et d'identification système pour des plateformes autonomes.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -160,144 +246,139 @@
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
-      "uid": "startups:ashby:harmattan-ai:236ab0ed-811a-4801-a7f4-853fa585afa0",
+      "uid": "startups:recruitee:maiaspace:2621258",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Ashby (Harmattan AI)",
-      "title": "GNC Engineer",
-      "company": "Harmattan AI",
-      "company_tag": "Scale-up Drones & Embarqué (France)",
-      "location": "Paris",
+      "source": "Recruitee (MaiaSpace)",
+      "title": "Control Command Hardware Engineer – EGSE & Industrial Automation",
+      "company": "MaiaSpace",
+      "company_tag": "Scale-up Spatial / GNC (France)",
+      "location": "Paris - La Défense, Île-de-France, France",
       "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
       "domain_keys": [
         "auto_simulink",
-        "embedded",
-        "robotics"
+        "plc_islands"
       ],
       "hashtags": [
+        "#AutomatismePLC",
         "#AutomatiqueSimulink",
-        "#Embarque",
         "#France"
       ],
-      "url": "https://jobs.ashbyhq.com/harmattan-ai/236ab0ed-811a-4801-a7f4-853fa585afa0",
-      "score": 124,
-      "chance_pct": 70,
+      "url": "https://careers.maia-space.com/o/control-command-hardware-engineer-egse-industrial-automation",
+      "score": 121,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : commande et théorie du contrôle",
-        "✓ Compétences en simulation et Python/C++",
-        "⚠️ Demande 3+ ans d'expérience"
+        "✓ CV : expérience concrète en armoires électriques et essais",
+        "✓ Contexte stimulant dans une scale-up spatiale",
+        "⚠️ Demande une forte exposition à la câblerie et aux schémas électriques"
       ],
-      "summary_fr": "Conception et implémentation d'algorithmes GNC, d'estimation et de lois de commande pour des drones autonomes.",
+      "summary_fr": "Conception, câblage et mise en service des architectures matérielles et armoires électriques pour les bancs de test spatiaux.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "FullTime",
+      "duration_or_contract": "fulltime_permanent",
       "matched_keywords": [
-        "control theory",
         "gnc",
-        "flight control",
-        "simulation",
-        "embedded",
-        "c++"
+        "sil",
+        "space",
+        "hardware",
+        "plc",
+        "tia portal"
       ],
       "warnings": [],
-      "desc_chars": 2101,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+      "desc_chars": 4338,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
-      "uid": "startups:lever:verkor:10a57e22-18e4-4567-aea5-7bed017a43b9",
+      "uid": "startups:recruitee:maiaspace:2621264",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Lever (Verkor)",
-      "title": "Spécialiste Conception et Prototypage Électronique - Systèmes Batterie H/F",
-      "company": "Verkor",
-      "company_tag": "Scale-up Batteries (Grenoble/Dunkerque)",
-      "location": "Grenoble, Auvergne-Rhône-Alpes",
+      "source": "Recruitee (MaiaSpace)",
+      "title": "Control Command Software Engineer – SCADA & PLC EGSE",
+      "company": "MaiaSpace",
+      "company_tag": "Scale-up Spatial / GNC (France)",
+      "location": "Paris - La Défense, Île-de-France, France",
       "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
       "domain_keys": [
-        "embedded",
-        "power"
+        "auto_simulink",
+        "plc_islands"
       ],
       "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Embarque",
+        "#AutomatismePLC",
+        "#AutomatiqueSimulink",
         "#France"
       ],
-      "url": "https://jobs.lever.co/verkor/10a57e22-18e4-4567-aea5-7bed017a43b9",
-      "score": 112,
-      "chance_pct": 65,
+      "url": "https://careers.maia-space.com/o/control-command-software-engineer-scada-plc-egse",
+      "score": 108,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ Compétences en électronique de puissance et convertisseurs",
-        "✓ Maîtrise de C/C++ et Python pour les bancs de test",
-        "⚠️ Exige 5 ans d'expérience minimum en conception électronique"
+        "✓ CV : fort alignement avec les automates industriels et le contrôle-commande",
+        "✓ Scale-up spatiale dynamique en France",
+        "⚠️ Exige une maîtrise approfondie de TIA Portal et WinCC OA"
       ],
-      "summary_fr": "Conception, prototypage et test des cartes électroniques et convertisseurs pour systèmes de batteries.",
+      "summary_fr": "Développement et validation de logiciels SCADA et automates (PLC) Siemens pour les bancs de test et de lancement.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "",
+      "duration_or_contract": "fulltime_permanent",
       "matched_keywords": [
-        "electronique de puissance",
-        "dc/dc",
-        "bms",
-        "logiciel embarque",
-        "c++",
-        "c/c++"
+        "gnc",
+        "sil",
+        "space",
+        "plc",
+        "plcs",
+        "tia portal"
       ],
       "warnings": [],
-      "desc_chars": 2387,
-      "first_seen": "2026-12-19T15:38:28.877889+00:00"
+      "desc_chars": 4285,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
-      "uid": "startups:wttj:dcaeb9ca-98a4-42f5-84c6-4cee11afeb88",
+      "uid": "startups:recruitee:maiaspace:2250920",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieure/Ingénieur Systèmes Electriques",
-      "company": "Capgemini",
-      "company_tag": "ESN / Conseil",
-      "location": "Toulouse (FR)",
+      "source": "Recruitee (MaiaSpace)",
+      "title": "Software/Embedded Software Developer - Electrical Ground Support Equipment (EGSE)",
+      "company": "MaiaSpace",
+      "company_tag": "Scale-up Spatial / GNC (France)",
+      "location": "Paris - La Défense, Île-de-France, France",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "energy",
-        "modeling",
-        "power"
+        "embedded"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#ModelisationRD",
-        "#EnergieBESS",
+        "#Embarque",
         "#France"
       ],
-      "url": "https://www.welcometothejungle.com/fr/companies/capgemini/jobs/ingenieure-ingenieur-systemes-electriques_toulouse_CAPGE_PQV4dlP",
-      "score": 111,
-      "chance_pct": 80,
+      "url": "https://careers.maia-space.com/o/softwareembedded-software-developer-electrical-ground-support-equipment-egse",
+      "score": 108,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : génie électrique et électronique de puissance",
-        "✓ CV : MATLAB/Simulink",
-        "✓ CV : stockage et gestion de l'énergie"
+        "✓ CV : compétences en programmation C, Linux et Git",
+        "✓ Poste technique au sein d'une scale-up innovante",
+        "⚠️ Demande rigueur sur les standards logiciels type MISRA"
       ],
-      "summary_fr": "Conception, dimensionnement d'architectures électriques et modélisation de convertisseurs embarqués.",
+      "summary_fr": "Développement de logiciels embarqués en C sur Linux pour les équipements de support sol et bancs de test de lanceurs.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "full_time",
+      "duration_or_contract": "fulltime_permanent",
       "matched_keywords": [
-        "simulink",
-        "matlab",
-        "electronique de puissance",
-        "pile a combustible",
-        "modelisation",
-        "simulation"
+        "gnc",
+        "embedded",
+        "embedded software",
+        "rtos",
+        "space",
+        "satellite"
       ],
       "warnings": [],
-      "desc_chars": 1278,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+      "desc_chars": 4468,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
       "uid": "vie:244770",
@@ -324,11 +405,11 @@
       "score": 106,
       "chance_pct": 82,
       "fit_reasons": [
-        "✓ Fortes compétences en automatisme, I/O testing et mise en service",
-        "✓ Expérience directe avec des robots, automates et variateurs",
-        "⚠️ Exige une présence aux États-Unis pour la durée du V.I.E"
+        "✓ CV : automates, entraînements et mise en service",
+        "✓ PME française innovante (robotique adaptive)",
+        "✓ V.I.E technique de haut niveau aux États-Unis"
       ],
-      "summary_fr": "Commissioning et mise en service de lignes robotisées et de systèmes automatisés complexes aux États-Unis.",
+      "summary_fr": "Mise en service d'équipements robotisés et de lignes de tri automatisées (robots, automates, entraînements).",
       "ai_verified": true,
       "compensation": "3 069 €/mois",
       "remote": false,
@@ -344,185 +425,6 @@
       "warnings": [],
       "desc_chars": 4988,
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:wttj:561d8a07-96ae-4c7a-8555-cdcf6af4e3f2",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieure/Ingénieur Modélisation Et Simulation",
-      "company": "Capgemini",
-      "company_tag": "ESN / Conseil",
-      "location": "Toulouse (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ModelisationRD",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/capgemini/jobs/ingenieure-ingenieur-modelisation-et-simulation_toulouse_CAPGE_PlWJk77",
-      "score": 106,
-      "chance_pct": 82,
-      "fit_reasons": [
-        "✓ CV : modélisation multi-physique et MATLAB/Simulink",
-        "✓ CV : génération de code SCADE certifiable",
-        "✓ Anglais C1+"
-      ],
-      "summary_fr": "Développement, intégration et validation de modèles de systèmes complexes sous Simulink.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "scade",
-        "modelisation",
-        "simulation"
-      ],
-      "warnings": [],
-      "desc_chars": 1665,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "vie:249574",
-      "track": "vie",
-      "track_label": "🌍 V.I.E",
-      "source": "Business France",
-      "title": "Field Service Engineer Automation (H/F)",
-      "company": "PACK'R",
-      "company_tag": "PME / Scale-up (174p)",
-      "location": "SINGAPOUR, SINGAPOUR",
-      "zone": "🌏 Asie & Océanie",
-      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
-      "domain_keys": [
-        "plc_islands",
-        "robotics"
-      ],
-      "hashtags": [
-        "#AutomatismePLC",
-        "#Robotique",
-        "#VIE",
-        "#AsieOceanie",
-        "#Teletravail"
-      ],
-      "url": "https://mon-vie-via.businessfrance.fr/offres/249574",
-      "score": 99,
-      "chance_pct": 80,
-      "fit_reasons": [
-        "✓ CV : compétences en automates et contrôle-commande industriel",
-        "✓ Mission V.I.E internationale attractive pour le profil"
-      ],
-      "summary_fr": "Mise en service, tests et programmation d'automates sur lignes de conditionnement à l'international.",
-      "ai_verified": true,
-      "compensation": "4 064 €/mois",
-      "remote": true,
-      "duration_or_contract": "V.I.E 12 mois",
-      "matched_keywords": [
-        "mechatronics",
-        "plc",
-        "rockwell",
-        "allen-bradley",
-        "field service",
-        "commissioning"
-      ],
-      "warnings": [],
-      "desc_chars": 2943,
-      "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5991851892",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Électronique de Puissance",
-      "company": "Fed Group",
-      "company_tag": "Job Board France",
-      "location": "Tournefeuille, Toulouse (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5991851892?utm_medium=api&utm_source=db9e6c86",
-      "score": 98,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ Compétences clés en commande moteur et conversion d'énergie",
-        "✓ Maîtrise de la simulation et du dimensionnement des chaînes de puissance"
-      ],
-      "summary_fr": "Architecture, dimensionnement de convertisseurs et conception d'électronique de commande moteur.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "commande moteur",
-        "lois de commande",
-        "electronique de puissance",
-        "simulation"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:14c5210a-703c-4848-894e-68a5969969c7",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur Modélisation & Simulation (H/F) – Secteur Aéronautique",
-      "company": "Groupe SII",
-      "company_tag": "ESN / Conseil",
-      "location": "Paris (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#ModelisationRD",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/sii/jobs/ingenieur-modelisation-simulation-h-f-secteur-aeronautique_paris",
-      "score": 94,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ Maîtrise parfaite de MATLAB/Simulink et Python",
-        "✓ Compétence forte en modélisation multi-physique",
-        "⚠️ Habilitation défense requise"
-      ],
-      "summary_fr": "Modélisation, simulation et validation de systèmes embarqués pour l'aéronautique.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "modelisation",
-        "simulation",
-        "systemes embarques",
-        "python"
-      ],
-      "warnings": [],
-      "desc_chars": 670,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
       "uid": "startups:wttj:eb4da551-b854-4d89-8108-e986fdd6c79e",
@@ -545,14 +447,14 @@
         "#France"
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/sysnav/jobs/ingenieur-electronique-et-firmware-f-h_vernon",
-      "score": 94,
-      "chance_pct": 75,
+      "score": 106,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : électronique de puissance / convertisseurs",
-        "✓ CV : MATLAB/Simulink et C/C++",
-        "⚠️ Exige une maîtrise approfondie d'Altium et de la CAO"
+        "✓ CV : solides bases en C/C++, MATLAB/Simulink et électronique",
+        "✓ Startup technologique dynamique",
+        "⚠️ Exige une maîtrise de la conception de circuits imprimés (Altium)"
       ],
-      "summary_fr": "Conception de systèmes électroniques embarqués et développement de firmware associé.",
+      "summary_fr": "Conception de cartes électroniques, systèmes embarqués et firmware C/C++ pour des dispositifs médicaux et de localisation.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -567,341 +469,6 @@
       ],
       "warnings": [],
       "desc_chars": 1862,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:6006454677",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Model Based Design (MBD) – MATLAB / Simulink F/H",
-      "company": "Groupe LR Technologies",
-      "company_tag": "Job Board France",
-      "location": "Toulouse, Haute-Garonne (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6006454677?utm_medium=api&utm_source=db9e6c86",
-      "score": 87,
-      "chance_pct": 90,
-      "fit_reasons": [
-        "✓ Solides compétences en modélisation et lois de commande",
-        "✓ Expérience junior parfaitement alignée avec le poste"
-      ],
-      "summary_fr": "Développement, test et validation de modèles et de lois de régulation sous MATLAB/Simulink.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "mbd",
-        "lois de commande"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:6017703672",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Matlab Simulink Automobile (MBD) - F/H",
-      "company": "ELSYS Design",
-      "company_tag": "ESN / Conseil",
-      "location": "Villeurbanne, Lyon (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6017703672?utm_medium=api&utm_source=db9e6c86",
-      "score": 87,
-      "chance_pct": 90,
-      "fit_reasons": [
-        "✓ Maîtrise parfaite de MATLAB/Simulink et du Model-Based Design",
-        "✓ Adéquation idéale avec le profil junior (0-2 ans)"
-      ],
-      "summary_fr": "Conception et modélisation de lois de commande et de systèmes sous MATLAB/Simulink pour l'automobile.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "mbd"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5990732194",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Électronique de Puissance - Commande Moteur",
-      "company": "LH&TECH",
-      "company_tag": "Job Board France",
-      "location": "Haute-Garonne, Occitanie (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5990732194?utm_medium=api&utm_source=db9e6c86",
-      "score": 84,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ CV : excellente adéquation en commande moteur et électronique de puissance",
-        "✓ Poste basé en France et ouvert aux profils juniors"
-      ],
-      "summary_fr": "Conception et développement de solutions de conversion d'énergie et de pilotage de moteurs électriques pour l'aéronautique.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "commande moteur",
-        "electronique de puissance",
-        "r&d"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5993406231",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Électronique de Puissance - Commande Moteur F/H",
-      "company": "LH&TECH",
-      "company_tag": "Job Board France",
-      "location": "Toulouse, Haute-Garonne (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5993406231?utm_medium=api&utm_source=db9e6c86",
-      "score": 84,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ CV : maîtrise parfaite des lois de commande et de l'électronique de puissance",
-        "✓ Poste junior idéal en R&D en France"
-      ],
-      "summary_fr": "Développement d'équipements électroniques embarqués et de pilotage de moteurs pour le secteur aéronautique.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "commande moteur",
-        "electronique de puissance",
-        "r&d"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:lever:loftorbital:25cfe3e3-319b-4f8f-ae0f-11e9e5df4dbc",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Lever (Loft Orbital)",
-      "title": "RF Systems Engineer",
-      "company": "Loft Orbital",
-      "company_tag": "Scale-up Spatial (Toulouse)",
-      "location": "Toulouse, Occitanie",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#ModelisationRD",
-        "#France"
-      ],
-      "url": "https://jobs.lever.co/loftorbital/25cfe3e3-319b-4f8f-ae0f-11e9e5df4dbc",
-      "score": 82,
-      "chance_pct": 70,
-      "fit_reasons": [
-        "✓ Domaine visé : RF / hyperfréquences / traitement du signal",
-        "✓ Localisation : Toulouse",
-        "⚠️ Demande 2+ ans d'expérience en ingénierie RF"
-      ],
-      "summary_fr": "Conception, intégration et analyse de performance des systèmes RF et des algorithmes de traitement du signal pour satellites.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Full time",
-      "matched_keywords": [
-        "matlab",
-        "modeling",
-        "simulation",
-        "embedded",
-        "embedded software",
-        "fpga"
-      ],
-      "warnings": [],
-      "desc_chars": 5797,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:6018390688",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur simulation systèmes sous matlab/simulink/Simscape F/H",
-      "company": "KHEA CONCEPT",
-      "company_tag": "Job Board France",
-      "location": "Limoges, Haute-Vienne (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6018390688?utm_medium=api&utm_source=db9e6c86",
-      "score": 81,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ Excellentes bases en modélisation multi-physique et simulation",
-        "✓ Expérience pertinente avec l'écosystème MATLAB"
-      ],
-      "summary_fr": "Simulation multi-physique de systèmes complexes et validation comportementale sous MATLAB/Simulink.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "contract",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "simulation"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:0f14829a-9737-40ee-90b5-cf29e5eb0347",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur contrôle commande H/F",
-      "company": "The Adecco Group",
-      "company_tag": "Grand Groupe (14750p)",
-      "location": "Tarbes (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "plc_islands"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/the-adecco-group/jobs/ingenieur-controle-commande-h-f_tarbes",
-      "score": 78,
-      "chance_pct": 78,
-      "fit_reasons": [
-        "✓ CV : automatisme industriel, PLC et mise en service",
-        "✓ CV : MATLAB/Simulink",
-        "✓ Anglais C1+"
-      ],
-      "summary_fr": "Conception et programmation de systèmes de contrôle-commande et d'automates.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulink",
-        "matlab",
-        "ladder",
-        "mise en service"
-      ],
-      "warnings": [],
-      "desc_chars": 1241,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:a852b7bc-c696-4c6b-8b6c-f208a18ca1db",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "RF Research Engineer F/M",
-      "company": "Greenerwave",
-      "company_tag": "Startup / PME (124p)",
-      "location": "Paris (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#France",
-        "#Teletravail"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/greenerwave/jobs/rf-research-engineer-f-m_paris_GREEN_RDKroA8",
-      "score": 76,
-      "chance_pct": 55,
-      "fit_reasons": [
-        "✓ Domaine visé : RF et hyperfréquences",
-        "✓ Compétences MATLAB et Python maîtrisées",
-        "⚠️ Exige au moins 3 ans d'expérience industrielle en RF"
-      ],
-      "summary_fr": "Conception, simulation et caractérisation de composants et systèmes RF et hyperfréquences en environnement R&D.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "matlab",
-        "r&d",
-        "python",
-        "rf",
-        "radar",
-        "microwave"
-      ],
-      "warnings": [],
-      "desc_chars": 1720,
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
@@ -928,14 +495,14 @@
         "#Teletravail"
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/easymile/jobs/embedded-software-engineer-cdi-toulouse-f-m_toulouse",
-      "score": 76,
-      "chance_pct": 82,
+      "score": 104,
+      "chance_pct": 85,
       "fit_reasons": [
-        "✓ Compétences en C et Python maîtrisées",
-        "✓ Expérience en tests et validation HIL/SIL",
-        "⚠️ Exige une maîtrise approfondie des environnements temps réel et critiques"
+        "✓ Poste idéal à Toulouse dans une scale-up de pointe",
+        "✓ Maîtrise du C, de Python et de l'environnement Linux",
+        "✓ Excellente adéquation profil junior / R&D"
       ],
-      "summary_fr": "Développement de logiciels embarqués critiques en C et Python pour la mobilité autonome.",
+      "summary_fr": "Développement logiciel embarqué pour calculateurs critiques dans la mobilité autonome.",
       "ai_verified": true,
       "compensation": "",
       "remote": true,
@@ -951,6 +518,192 @@
       "warnings": [],
       "desc_chars": 2265,
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
+    },
+    {
+      "uid": "vie:249574",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Field Service Engineer Automation (H/F)",
+      "company": "PACK'R",
+      "company_tag": "PME / Scale-up (174p)",
+      "location": "SINGAPOUR, SINGAPOUR",
+      "zone": "🌏 Asie & Océanie",
+      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
+      "domain_keys": [
+        "plc_islands",
+        "robotics"
+      ],
+      "hashtags": [
+        "#AutomatismePLC",
+        "#Robotique",
+        "#VIE",
+        "#AsieOceanie",
+        "#Teletravail"
+      ],
+      "url": "https://mon-vie-via.businessfrance.fr/offres/249574",
+      "score": 99,
+      "chance_pct": 70,
+      "fit_reasons": [
+        "✓ CV : expériences en automates et mise en service industrielle",
+        "✓ Mission internationale attractive en V.I.E avec dimension technique",
+        "⚠️ Exige 3 ans d'expérience minimum en automatisme"
+      ],
+      "summary_fr": "Mise en service, programmation d'automates et support technique sur des machines spéciales.",
+      "ai_verified": true,
+      "compensation": "4 064 €/mois",
+      "remote": true,
+      "duration_or_contract": "V.I.E 12 mois",
+      "matched_keywords": [
+        "mechatronics",
+        "plc",
+        "rockwell",
+        "allen-bradley",
+        "field service",
+        "commissioning"
+      ],
+      "warnings": [],
+      "desc_chars": 2943,
+      "first_seen": "2026-12-18T07:01:05.427551+00:00"
+    },
+    {
+      "uid": "startups:lever:loftorbital:25cfe3e3-319b-4f8f-ae0f-11e9e5df4dbc",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Lever (Loft Orbital)",
+      "title": "RF Systems Engineer",
+      "company": "Loft Orbital",
+      "company_tag": "Scale-up Spatial (Toulouse)",
+      "location": "Toulouse, Occitanie",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "embedded",
+        "modeling"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#Embarque",
+        "#ModelisationRD",
+        "#France"
+      ],
+      "url": "https://jobs.lever.co/loftorbital/25cfe3e3-319b-4f8f-ae0f-11e9e5df4dbc",
+      "score": 98,
+      "chance_pct": 75,
+      "fit_reasons": [
+        "✓ Domaine visé : RF et traitement du signal",
+        "✓ Utilisation de MATLAB et outils de simulation pour les algorithmes",
+        "⚠️ Exige 2+ ans d'expérience en ingénierie RF"
+      ],
+      "summary_fr": "Conception, intégration et analyse de performance des systèmes RF et de traitement du signal pour charges utiles.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "Full time",
+      "matched_keywords": [
+        "matlab",
+        "modeling",
+        "simulation",
+        "embedded",
+        "embedded software",
+        "fpga"
+      ],
+      "warnings": [],
+      "desc_chars": 5797,
+      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+    },
+    {
+      "uid": "startups:wttj:a852b7bc-c696-4c6b-8b6c-f208a18ca1db",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Welcome to the Jungle",
+      "title": "RF Research Engineer F/M",
+      "company": "Greenerwave",
+      "company_tag": "Startup / PME (124p)",
+      "location": "Paris (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "eu"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#France",
+        "#Teletravail"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/greenerwave/jobs/rf-research-engineer-f-m_paris_GREEN_RDKroA8",
+      "score": 88,
+      "chance_pct": 70,
+      "fit_reasons": [
+        "✓ Domaine visé : RF et hyperfréquences",
+        "✓ Utilisation de MATLAB et Python",
+        "⚠️ Demande 3 ans d'expérience en milieu industriel"
+      ],
+      "summary_fr": "Conception et simulation de composants RF et métasurfaces reconfigurables.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": true,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "matlab",
+        "r&d",
+        "python",
+        "rf",
+        "radar",
+        "microwave"
+      ],
+      "warnings": [],
+      "desc_chars": 1720,
+      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+    },
+    {
+      "uid": "startups:tt:delair:8539956",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Teamtailor (Delair)",
+      "title": "Ingénieur / Docteur UI & Robotique — Essaims de Drones H/F",
+      "company": "Delair",
+      "company_tag": "PME Drones & R&D (Labège / Toulouse Sud)",
+      "location": "Grenoble, Auvergne Rhones Alpes, FR",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "domain_keys": [
+        "auto_simulink",
+        "embedded",
+        "modeling",
+        "robotics"
+      ],
+      "hashtags": [
+        "#AutomatiqueSimulink",
+        "#ModelisationRD",
+        "#Robotique",
+        "#France"
+      ],
+      "url": "https://delair.teamtailor.com/jobs/8539956-ingenieur-docteur-ui-robotique-essaims-de-drones-h-f",
+      "score": 87,
+      "chance_pct": 75,
+      "fit_reasons": [
+        "✓ CV : automatique et systèmes autonomes",
+        "✓ PME innovante en robotique et drones"
+      ],
+      "summary_fr": "Conception d'interfaces utilisateurs et contribution aux briques de navigation pour essaims de drones.",
+      "ai_verified": true,
+      "compensation": "45 k€/an",
+      "remote": false,
+      "duration_or_contract": "CDI",
+      "matched_keywords": [
+        "mpc",
+        "r&d",
+        "modelisation",
+        "simulation",
+        "robotique",
+        "c++"
+      ],
+      "warnings": [],
+      "desc_chars": 4359,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
       "uid": "startups:lever:verkor:4b5f4e70-c912-4b1b-bc00-2985080e6d11",
@@ -974,13 +727,13 @@
       ],
       "url": "https://jobs.lever.co/verkor/4b5f4e70-c912-4b1b-bc00-2985080e6d11",
       "score": 74,
-      "chance_pct": 75,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ Expérience directe en automatisme industriel et PLC/SCADA",
-        "✓ Attrait pour les essais et la mise en service terrain",
-        "⚠️ Intitulé mentionne confirmé mais profil junior très pertinent pour le site"
+        "✓ Correspond parfaitement à l'expérience en contrôle-commande industriel et automates",
+        "✓ Scale-up industrielle de premier plan dans la transition énergétique",
+        "⚠️ Poste orienté terrain et maintenance industrielle"
       ],
-      "summary_fr": "Pilotage, maintenance et amélioration des systèmes d'automatisme et SCADA sur ligne de production de batteries.",
+      "summary_fr": "Pilotage, support et maintenance des architectures d'automatismes et de la ligne pilote de batteries.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1021,11 +774,11 @@
       "score": 74,
       "chance_pct": 55,
       "fit_reasons": [
-        "✓ Domaine visé : RF et hyperfréquences",
         "✓ CV : électronique de puissance et conversion d'énergie",
-        "⚠️ Poste exigeant une forte culture matérielle et de la conception RF avancée"
+        "✓ Domaine visé : RF et hyperfréquences",
+        "⚠️ Expérience junior un peu juste pour un poste de conception hautement spécialisé"
       ],
-      "summary_fr": "Conception de front-ends RF et d'alimentations haute tension pour des systèmes de guerre électronique.",
+      "summary_fr": "Conception de front-ends RF et d'alimentations haute puissance pour des systèmes de guerre électronique.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1055,7 +808,8 @@
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "embedded"
+        "embedded",
+        "power"
       ],
       "hashtags": [
         "#AutomatiqueSimulink",
@@ -1064,13 +818,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/b0c93f99-5802-47d2-8155-279b67554a42",
       "score": 74,
-      "chance_pct": 65,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ Domaine visé : RF et électronique de puissance embarquée",
-        "⚠️ Poste exige une forte expérience RF et haute tension",
-        "✓ Solide culture en électronique et systèmes embarqués"
+        "✓ Domaine visé : RF et électronique de puissance",
+        "✓ Solides bases en électronique de puissance et convertisseurs",
+        "⚠️ Poste très exigeant en conception RF avancée"
       ],
-      "summary_fr": "Conception de front-ends RF et électronique de puissance pour systèmes de guerre électronique et défense.",
+      "summary_fr": "Conception de front-ends RF et d'alimentations haute puissance pour des systèmes de défense embarqués.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1114,13 +868,13 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/247728",
       "score": 72,
-      "chance_pct": 85,
+      "chance_pct": 90,
       "fit_reasons": [
-        "✓ CV : électronique de puissance, convertisseurs et systèmes électriques",
-        "✓ Cadre V.I.E attractif en Espagne avec maîtrise de l'anglais et notions d'espagnol",
-        "✓ Connaissances en architectures basse tension et contrôleurs moteurs"
+        "✓ CV : compétences directes en électronique de puissance, contrôleurs moteurs et architectures basse tension",
+        "✓ Scale-up dynamique en Europe (Barcelone) offrant un cadre stimulant pour un jeune ingénieur",
+        "✓ Maîtrise de l'anglais et notions d'espagnol parfaitement adaptées au contexte"
       ],
-      "summary_fr": "Ingénieur mobilité électrique pour le développement, les tests et l'amélioration des véhicules à Barcelone.",
+      "summary_fr": "Développement, prototypage et amélioration continue des sous-systèmes électriques et électroniques de véhicules partagés.",
       "ai_verified": true,
       "compensation": "2 689 €/mois",
       "remote": false,
@@ -1137,53 +891,6 @@
       "first_seen": "2026-12-18T16:19:33.411827+00:00"
     },
     {
-      "uid": "startups:wttj:fcd13329-2469-4eb6-a49a-d38c7a1f249c",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur essais et simulation HWIL/HIL F/H",
-      "company": "MBDA France",
-      "company_tag": "Grand Groupe (8000p)",
-      "location": "Bourges (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#ModelisationRD",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/mbda-france-fr/jobs/ingenieur-essais-et-simulation-hwil-hil-f-h_bourges",
-      "score": 72,
-      "chance_pct": 80,
-      "fit_reasons": [
-        "✓ Solides bases en C/C++ et simulation HIL",
-        "✓ Appétence pour le domaine aéro et les essais",
-        "✓ Ouvert aux jeunes diplômés avec projets ou stages pertinents"
-      ],
-      "summary_fr": "Réalisation de campagnes d'essais et développement de simulations HIL / HWIL pour des systèmes complexes.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "hil",
-        "simulation",
-        "vhdl",
-        "traitement du signal",
-        "c++",
-        "c/c++"
-      ],
-      "warnings": [],
-      "desc_chars": 1654,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
       "uid": "startups:ashby:harmattan-ai:21374bc3-1c49-4cce-8805-e85a46b7ff81",
       "track": "startups",
       "track_label": "🇫🇷 France",
@@ -1196,7 +903,7 @@
       "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
       "domain_keys": [
         "auto_simulink",
-        "embedded",
+        "eu",
         "modeling",
         "robotics"
       ],
@@ -1208,13 +915,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/21374bc3-1c49-4cce-8805-e85a46b7ff81",
       "score": 72,
-      "chance_pct": 70,
+      "chance_pct": 65,
       "fit_reasons": [
-        "✓ Domaine visé : RF, hyperfréquences et traitement du signal",
-        "✓ Solides bases en mathématiques appliquées et filtrage de Kalman",
-        "⚠️ Demande une expérience confirmée en traitement radar"
+        "✓ Domaine visé : RF / Hyperfréquences / Radars",
+        "✓ Belle scale-up technologique en défense",
+        "⚠️ Demande une forte spécialisation en traitement du signal et filtrage de Kalman"
       ],
-      "summary_fr": "Développement et intégration d'algorithmes de détection et filtrage pour systèmes radar autonomes.",
+      "summary_fr": "Développer et optimiser des algorithmes de détection, de suivi radar et de fusion de données pour des systèmes anti-drones.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1255,13 +962,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/f70f750a-8b70-4d19-8ace-9b8f26ade516",
       "score": 72,
-      "chance_pct": 70,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : solide bagage en automatique, filtrage et modélisation",
-        "✓ Domaine visé : RF / EW et navigation robuste",
-        "⚠️ Profil junior face à des exigences de robustesse système avancées"
+        "✓ CV : modélisation, MATLAB/Simulink et théorie de la commande",
+        "✓ Scale-up en forte croissance",
+        "✓ Domaine visé : RF / hyperfréquences / guerre électronique"
       ],
-      "summary_fr": "Conception de solutions de navigation de précision et de filtrage multi-capteurs (IMU/GNSS).",
+      "summary_fr": "Développement d'algorithmes de navigation de précision et de fusion capteurs pour des systèmes autonomes.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1279,44 +986,91 @@
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
-      "uid": "startups:adzuna:fr:5326222130",
+      "uid": "startups:wttj:a793abb2-eef2-4c1a-b579-f99adf44f750",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur en électronique de puissance / contrôle-commande (spécialiste PFC et commande moteur) H/F",
-      "company": "",
-      "company_tag": "Job Board France",
-      "location": "Toulouse, Haute-Garonne (FR)",
+      "source": "Welcome to the Jungle",
+      "title": "Ingénieur(e) Logiciel Embarqué Robotique (F/H) – 2 postes",
+      "company": "Stanley Robotics",
+      "company_tag": "Startup (50p)",
+      "location": "Paris (FR)",
       "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
-        "auto_simulink",
-        "power"
+        "embedded",
+        "robotics"
       ],
       "hashtags": [
-        "#AutomatiqueSimulink",
-        "#ElectroniqueDePuissance",
+        "#Embarque",
+        "#Robotique",
+        "#France",
+        "#Teletravail"
+      ],
+      "url": "https://www.welcometothejungle.com/fr/companies/stanley-robotics/jobs/ingenieur-logiciel-embarque-robotique-f-h-2-postes_paris",
+      "score": 72,
+      "chance_pct": 65,
+      "fit_reasons": [
+        "✓ Startup robotique innovante et dynamique",
+        "✓ Bonnes compétences en C++ et Python",
+        "⚠️ Exige au moins 3 ans d'expérience"
+      ],
+      "summary_fr": "Développement et validation des fonctions logicielles embarquées pour des robots autonomes de transport.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": true,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "simulation",
+        "logiciel embarque",
+        "robotics",
+        "robotique",
+        "c++",
+        "hardware"
+      ],
+      "warnings": [],
+      "desc_chars": 3144,
+      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+    },
+    {
+      "uid": "startups:wttj:fda44cf9-7f69-441d-9a60-fc07f93b6b08",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Welcome to the Jungle",
+      "title": "RF Systems Engineer",
+      "company": "Loft Orbital",
+      "company_tag": "Scale-up / PME (303p)",
+      "location": "Toulouse (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "embedded",
+        "modeling"
+      ],
+      "hashtags": [
+        "#ModelisationRD",
         "#France"
       ],
-      "url": "https://www.adzuna.fr/details/5326222130?utm_medium=api&utm_source=db9e6c86",
-      "score": 72,
-      "chance_pct": 80,
+      "url": "https://www.welcometothejungle.com/fr/companies/loft-orbital/jobs/rf-systems-engineer_toulouse_LO_gaWeaGz",
+      "score": 71,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : compétences directes en commande moteur et régulation",
-        "✓ Contexte technique stimulant en R&D temps réel"
+        "✓ Localisation idéale à Toulouse et contexte scale-up spatiale dynamique",
+        "✓ Domaine visé : RF, hyperfréquences et traitement du signal",
+        "✓ Solides bases en modélisation et mathématiques appliquées"
       ],
-      "summary_fr": "Développement de régulations PFC et de lois de commande moteur pour l'aéronautique et le spatial.",
+      "summary_fr": "Conception et développement de systèmes de communication et traitement du signal RF pour satellites.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
       "matched_keywords": [
-        "commande moteur",
-        "electronique de puissance"
+        "signal processing",
+        "rf",
+        "space"
       ],
       "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+      "desc_chars": 483,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
       "uid": "vie:244629",
@@ -1341,10 +1095,10 @@
       "score": 71,
       "chance_pct": 85,
       "fit_reasons": [
-        "✓ CV : maîtrise du contrôle-commande et des automates industriels",
-        "✓ Adéquation parfaite avec le volet technique et tests FAT/SAT"
+        "✓ CV : compétences solides en automatisme et schémas électrotechniques",
+        "✓ Parfait alignement avec le profil et les missions en contrôle-commande"
       ],
-      "summary_fr": "Conception, programmation d'automates et gestion de projets d'intégration industrielle.",
+      "summary_fr": "Conception d'architectures de contrôle-commande, programmation d'automates et gestion de projets.",
       "ai_verified": true,
       "compensation": "1 743 €/mois",
       "remote": false,
@@ -1373,7 +1127,8 @@
       "zone": "🌍 Afrique, Moyen-Orient & Autres",
       "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
       "domain_keys": [
-        "energy"
+        "energy",
+        "power"
       ],
       "hashtags": [
         "#EnergieBESS",
@@ -1382,13 +1137,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/248658",
       "score": 70,
-      "chance_pct": 65,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : électrotechnique et réseaux électriques",
-        "⚠️ Poste orienté gestion d'affaires et chiffrage plutôt que conception technique pure",
-        "✓ Cadre V.I.E international hors États-Unis"
+        "✓ CV : bagage solide en génie électrique et systèmes de stockage/puissance",
+        "✓ Structure à taille humaine (TPE/Startup) offrant des responsabilités directes"
       ],
-      "summary_fr": "Chargé d'affaires électricité CFO/CFA pour des projets d'infrastructures énergétiques et industrielles au Maroc.",
+      "summary_fr": "Gestion d'affaires en électricité CFO/CFA et infrastructures énergétiques/photovoltaïques à Casablanca.",
       "ai_verified": true,
       "compensation": "1 963 €/mois",
       "remote": false,
@@ -1424,13 +1178,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/e5cb09fb-a003-4084-8939-e2c0581584e3",
       "score": 70,
-      "chance_pct": 75,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : compétences en C/C++ et électronique de puissance / embarqué",
-        "✓ Localisation en France et scale-up dynamique",
-        "⚠️ Attendu sur des drivers bas niveau et RTOS"
+        "✓ CV : électronique de puissance, C/C++ et systèmes embarqués",
+        "✓ Scale-up dynamique et technophile",
+        "⚠️ Poste très orienté firmware bas niveau / matériel"
       ],
-      "summary_fr": "Développement de logiciels embarqués et de microcontrôleurs pour des systèmes de lancement et de contrôle.",
+      "summary_fr": "Conception de firmware et d'architecture temps réel sur microcontrôleurs pour des systèmes embarqués de pointe.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1445,100 +1199,6 @@
       ],
       "warnings": [],
       "desc_chars": 4061,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:ashby:harmattan-ai:34738901-8da0-46c1-b152-062b82d2f795",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Ashby (Harmattan AI)",
-      "title": "Signal Processing Engineer (Radar)",
-      "company": "Harmattan AI",
-      "company_tag": "Scale-up Drones & Embarqué (France)",
-      "location": "Paris",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "embedded",
-        "modeling"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#Embarque",
-        "#ModelisationRD",
-        "#France"
-      ],
-      "url": "https://jobs.ashbyhq.com/harmattan-ai/34738901-8da0-46c1-b152-062b82d2f795",
-      "score": 70,
-      "chance_pct": 50,
-      "fit_reasons": [
-        "✓ Domaine visé : Radars et traitement du signal",
-        "⚠️ Exige 2 à 5 ans d'expérience en traitement du signal radar",
-        "✓ Solides bases mathématiques et algorithmiques"
-      ],
-      "summary_fr": "Développement d'algorithmes de traitement du signal et de suivi de cibles pour radars aéroportés.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "FullTime",
-      "matched_keywords": [
-        "hardware-in-the-loop",
-        "embedded",
-        "signal processing",
-        "rf",
-        "radar",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 3004,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:6414abfe-5e87-4b69-a1b8-edb8258f72b4",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Electrical Engineer, Space and Defence FSO Systems",
-      "company": "eXalt",
-      "company_tag": "Grand Groupe (1500p)",
-      "location": "Paris (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "embedded",
-        "modeling",
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#ModelisationRD",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/exalt/jobs/electrical-engineer-space-and-defence-fso-systems_paris",
-      "score": 70,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ CV : électronique, actionneurs et compétences labo",
-        "⚠️ Demande de la conception PCB Altium poussée",
-        "⚠️ Expérience spatiale/défense hautement valorisée"
-      ],
-      "summary_fr": "Développement de cartes électroniques et de sous-systèmes pour communications optiques spatiales et défense.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "dc/dc",
-        "modelling",
-        "simulation",
-        "embedded",
-        "firmware",
-        "space"
-      ],
-      "warnings": [],
-      "desc_chars": 3589,
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
@@ -1564,12 +1224,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/inbolt.com/3b0b6b21-5d07-428d-ae00-251d8bae5036",
       "score": 70,
-      "chance_pct": 75,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ CV : robotique, automatismes et mise en service terrain",
-        "✓ Basé à Paris avec déplacements en Europe"
+        "✓ Superbe startup robotique dynamique à Paris",
+        "✓ Proche des compétences en automatisme et mise en service",
+        "⚠️ Demande des déplacements fréquents sur sites industriels"
       ],
-      "summary_fr": "Déploiement et intégration de solutions de guidage robotique 3D sur lignes de production industrielles.",
+      "summary_fr": "Déployer des solutions de guidage robotique 3D en usine, calibrer les cellules et programmer les automates et robots.",
       "ai_verified": true,
       "compensation": "",
       "remote": true,
@@ -1587,46 +1248,92 @@
       "first_seen": "2026-12-19T15:38:28.877889+00:00"
     },
     {
-      "uid": "startups:wttj:7ce317c1-e0db-4cf6-8a5a-8116c561ffba",
+      "uid": "startups:lever:loftorbital:a1a4fb23-bf7d-4eda-9a27-82130e8ead99",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur contrôle commande - Electronique de puissance (Jeumont Electric) F/H",
-      "company": "Framatome",
-      "company_tag": "Grand Groupe (22000p)",
-      "location": "Jeumont (FR)",
+      "source": "Lever (Loft Orbital)",
+      "title": "Flight Dynamics Software Engineer",
+      "company": "Loft Orbital",
+      "company_tag": "Scale-up Spatial (Toulouse)",
+      "location": "Toulouse, Occitanie",
       "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
+      "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
-        "plc_islands",
-        "power"
+        "embedded",
+        "modeling"
       ],
       "hashtags": [
-        "#AutomatismePLC",
-        "#ElectroniqueDePuissance",
+        "#ModelisationRD",
         "#France"
       ],
-      "url": "https://www.welcometothejungle.com/fr/companies/framatome-1/jobs/ingenieur-controle-commande-electronique-de-puissance-jeumont-electric-f-h_jeumont_FRAMA_0M2Pldz",
-      "score": 66,
-      "chance_pct": 80,
+      "url": "https://jobs.lever.co/loftorbital/a1a4fb23-bf7d-4eda-9a27-82130e8ead99",
+      "score": 68,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : contrôle-commande, machines électriques et essais/armoires",
-        "✓ Diplôme Bac+5 électrotechnique parfaitement aligné",
-        "✓ Poste technique mêlant bureau d'études et essais"
+        "✓ CV : bases solides en programmation Python et méthodes numériques",
+        "✓ Localisation à Toulouse dans une scale-up spatiale dynamique",
+        "⚠️ Exige 2+ ans d'expérience spécifique en dynamique du vol"
       ],
-      "summary_fr": "Spécifications, intégration en armoires électriques et support aux essais de contrôle-commande de machines tournantes.",
+      "summary_fr": "Développement de logiciels de dynamique du vol et d'astrodynamique pour une flotte de satellites en orbite.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "full_time",
+      "duration_or_contract": "Full time",
       "matched_keywords": [
-        "electronique de puissance",
-        "armoires electriques",
-        "mise en service"
+        "modeling",
+        "simulation",
+        "python",
+        "space",
+        "satellite"
       ],
       "warnings": [],
-      "desc_chars": 1089,
+      "desc_chars": 4896,
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
+    },
+    {
+      "uid": "startups:tt:delair:8540143",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Teamtailor (Delair)",
+      "title": "Ingénieur / Docteur en Robotique & Automatique – Essaims de Drones (H/F)",
+      "company": "Delair",
+      "company_tag": "PME Drones & R&D (Labège / Toulouse Sud)",
+      "location": "Grenoble, Auvergne Rhones Alpes, FR",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "auto_simulink",
+        "modeling",
+        "robotics"
+      ],
+      "hashtags": [
+        "#ModelisationRD",
+        "#Robotique",
+        "#France"
+      ],
+      "url": "https://delair.teamtailor.com/jobs/8540143-ingenieur-docteur-en-robotique-automatique-essaims-de-drones-h-f",
+      "score": 67,
+      "chance_pct": 82,
+      "fit_reasons": [
+        "✓ CV : automatique, modélisation dynamique et lois de commande",
+        "✓ PME innovante en robotique aérienne",
+        "⚠️ Contexte Linux embarqué / C++ natif"
+      ],
+      "summary_fr": "Conception et simulation d'algorithmes de guidage et contrôle pour essaims de drones en C/C++.",
+      "ai_verified": true,
+      "compensation": "45 k€/an",
+      "remote": false,
+      "duration_or_contract": "CDI",
+      "matched_keywords": [
+        "r&d",
+        "modelisation",
+        "simulation",
+        "robotique",
+        "c++"
+      ],
+      "warnings": [],
+      "desc_chars": 3252,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
       "uid": "startups:ashby:harmattan-ai:df92927e-3006-44ee-b95a-e8af3fc95751",
@@ -1652,11 +1359,10 @@
       "score": 66,
       "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : maîtrise de la théorie de la commande et modélisation",
-        "✓ Environnement technique très stimulant en France",
-        "⚠️ Requiert une forte expertise en planification de trajectoire"
+        "✓ CV : automatique, théorie de la commande et modélisation",
+        "✓ Scale-up de premier plan avec forte autonomie technique"
       ],
-      "summary_fr": "Conception de lois de guidage, planification de trajectoire et contrôle pour le vol autonome à haute vitesse.",
+      "summary_fr": "Conception de la planification de trajectoire et des lois de guidage pour des vecteurs aériens autonomes.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -1672,252 +1378,120 @@
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
-      "uid": "startups:wttj:e47f2198-96cf-422b-b4fb-87960856dcd2",
+      "uid": "startups:lever:loftorbital:c2e9d2f6-6488-4b07-b42f-27325af1bcf9",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur Tests & Validation Contrôle-Commande",
-      "company": "Step Up",
-      "company_tag": "Startup / PME (250p)",
-      "location": "Nice (FR)",
+      "source": "Lever (Loft Orbital)",
+      "title": "Software Engineer - Dynamics",
+      "company": "Loft Orbital",
+      "company_tag": "Scale-up Spatial (Toulouse)",
+      "location": "Toulouse, Occitanie",
       "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
+      "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
         "embedded",
-        "plc_islands"
+        "modeling"
       ],
       "hashtags": [
-        "#AutomatismePLC",
-        "#Embarque",
-        "#France",
-        "#Teletravail"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/step-up/jobs/ingenieur-tests-validation-controle-commande_nice_dkud5wqy",
-      "score": 64,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ CV : automatisme, génie électrique et scripting Python",
-        "✓ Parfait alignement avec le profil junior"
-      ],
-      "summary_fr": "Définition de scénarios de test et validation de systèmes de contrôle-commande basse tension.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "systemes embarques",
-        "python",
-        "plc",
-        "mise en service"
-      ],
-      "warnings": [],
-      "desc_chars": 1831,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:87e1f418-b516-48a8-9d8d-68e612fa617e",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur hardware électronique de puissance (H/F)",
-      "company": "Groupe SII",
-      "company_tag": "ESN / Conseil",
-      "location": "Brest (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France",
-        "#Teletravail"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/sii/jobs/ingenieur-hardware-electronique-de-puissance-h-f_brest",
-      "score": 61,
-      "chance_pct": 78,
-      "fit_reasons": [
-        "✓ CV : compétences solides en électronique de puissance",
-        "✓ Profil junior compatible avec cette offre en ESN",
-        "⚠️ Télétravail partiel ou ponctuel à valider selon l'agence"
-      ],
-      "summary_fr": "Conception et développement de cartes électroniques de puissance intégrées dans des équipements industriels.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 715,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5965383168",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Front End Power Electronics Engineer",
-      "company": "Amazon",
-      "company_tag": "Job Board France",
-      "location": "Lille, Nord (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5965383168?utm_medium=api&utm_source=db9e6c86",
-      "score": 58,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ CV : compétences en électronique de puissance et conversion",
-        "⚠️ Localisation à Lille (lieu non prioritaire)",
-        "✓ Environnement technique stimulant"
-      ],
-      "summary_fr": "Conception d'étages de conversion AC/DC moyenne tension et dispositifs SiC pour data centers.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "power electronics",
-        "ac/dc"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5966103003",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Front End Power Electronics Engineer",
-      "company": "Amazon Web Services",
-      "company_tag": "Job Board France",
-      "location": "Lille, Nord (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5966103003?utm_medium=api&utm_source=db9e6c86",
-      "score": 58,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ CV : compétences en électronique de puissance",
-        "⚠️ Localisation à Lille (lieu non prioritaire)",
-        "✓ Maîtrise des convertisseurs et de l'énergie"
-      ],
-      "summary_fr": "Design et optimisation d'étages de puissance pour l'infrastructure cloud globale.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "power electronics",
-        "ac/dc"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5964202528",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Front End Power Electronics Engineer",
-      "company": "Amazon Data Services France SAS",
-      "company_tag": "Job Board France",
-      "location": "Lille, Nord (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5964202528?utm_medium=api&utm_source=db9e6c86",
-      "score": 58,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ CV : bases solides en électronique de puissance",
-        "⚠️ Localisation à Lille (lieu non prioritaire)",
-        "✓ Bon alignement avec les compétences convertisseurs"
-      ],
-      "summary_fr": "Développement de convertisseurs moyenne tension et redressement actif pour data centers.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "power electronics",
-        "ac/dc"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:a62f63b7-db7d-4f5c-8d43-5fffbf21d674",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "AI Engineer (RF / Signal - Défense) - H/F",
-      "company": "Bluecoders",
-      "company_tag": "Startup / PME (10p)",
-      "location": "Saint-Cloud (FR), Palaiseau (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "modeling",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
         "#ModelisationRD",
-        "#Robotique",
-        "#France",
-        "#Teletravail"
+        "#France"
       ],
-      "url": "https://www.welcometothejungle.com/fr/companies/bluecoders/jobs/ai-engineer-rf-signal-defense-h-f",
-      "score": 58,
-      "chance_pct": 70,
+      "url": "https://jobs.lever.co/loftorbital/c2e9d2f6-6488-4b07-b42f-27325af1bcf9",
+      "score": 63,
+      "chance_pct": 68,
       "fit_reasons": [
-        "✓ Domaine visé : RF, hyperfréquences, radars et traitement du signal",
-        "✓ CV : Excellentes bases scientifiques pour un profil junior",
-        "⚠️ Demande du Deep Learning / PyTorch (écart partiel comblé par le domaine visé)"
+        "✓ Solides compétences en algorithmique, Python et bases de données",
+        "✓ Environnement scale-up stimulant basé à Toulouse",
+        "⚠️ Profil orienté pur backend/optimisation logicielle"
       ],
-      "summary_fr": "Transformation de briques technologiques en modèles d'IA appliqués aux signaux RF, radar et systèmes embarqués.",
+      "summary_fr": "Optimisation des services backend et des algorithmes d'allocation de contacts pour la flotte de satellites.",
       "ai_verified": true,
       "compensation": "",
-      "remote": true,
-      "duration_or_contract": "full_time",
+      "remote": false,
+      "duration_or_contract": "Full time",
       "matched_keywords": [
-        "simulation",
-        "systemes embarques",
-        "robotique",
-        "traitement du signal",
+        "modeling",
         "python",
-        "rf"
+        "space",
+        "satellite"
       ],
       "warnings": [],
-      "desc_chars": 1247,
+      "desc_chars": 4963,
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
+    },
+    {
+      "uid": "startups:tt:delair:8779413",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Teamtailor (Delair)",
+      "title": "Ingénieur d'essais en vol DT-46 H/F",
+      "company": "Delair",
+      "company_tag": "PME Drones & R&D (Labège / Toulouse Sud)",
+      "location": "Labège, Occitanie , FR",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "modeling"
+      ],
+      "hashtags": [
+        "#France"
+      ],
+      "url": "https://delair.teamtailor.com/jobs/8779413-ingenieur-d-essais-en-vol-dt-46-h-f",
+      "score": 58,
+      "chance_pct": 65,
+      "fit_reasons": [
+        "✓ PME innovante en région toulousaine (Labège)",
+        "✓ Goût pour les essais et la validation multi-physique",
+        "⚠️ Demande une expérience confirmée en essais en vol"
+      ],
+      "summary_fr": "Pilotage des campagnes d'essais en vol du projet de drone DT-46 et analyse des données associées.",
+      "ai_verified": true,
+      "compensation": "50–60 k€/an",
+      "remote": false,
+      "duration_or_contract": "CDI",
+      "matched_keywords": [
+        "r&d"
+      ],
+      "warnings": [],
+      "desc_chars": 2819,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
+    },
+    {
+      "uid": "startups:tt:delair:8779141",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Teamtailor (Delair)",
+      "title": "Ingénieur d'essais en vol DT-61 H/F",
+      "company": "Delair",
+      "company_tag": "PME Drones & R&D (Labège / Toulouse Sud)",
+      "location": "Labège, Occitanie , FR",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "📐 Modélisation & R&D Physique",
+      "domain_keys": [
+        "modeling"
+      ],
+      "hashtags": [
+        "#France"
+      ],
+      "url": "https://delair.teamtailor.com/jobs/8779141-ingenieur-d-essais-en-vol-dt-61-h-f",
+      "score": 58,
+      "chance_pct": 65,
+      "fit_reasons": [
+        "✓ Proche de Toulouse (Labège) dans le secteur des drones",
+        "✓ Culture technique forte en instrumentation et essais",
+        "⚠️ Expérience spécifique en essais en vol requise"
+      ],
+      "summary_fr": "Gestion et conduite des campagnes d'essais en vol pour la gamme de drones DT-61.",
+      "ai_verified": true,
+      "compensation": "50–60 k€/an",
+      "remote": false,
+      "duration_or_contract": "CDI",
+      "matched_keywords": [
+        "r&d"
+      ],
+      "warnings": [],
+      "desc_chars": 2819,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
       "uid": "vie:247439",
@@ -1932,7 +1506,8 @@
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
         "energy",
-        "modeling"
+        "modeling",
+        "plc_islands"
       ],
       "hashtags": [
         "#ModelisationRD",
@@ -1942,13 +1517,13 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/247439",
       "score": 58,
-      "chance_pct": 72,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ Attrait pour les grands projets industriels et énergétiques internationaux",
-        "✓ Accompagnement par des ingénieurs expérimentés adapté à un junior",
-        "⚠️ Contexte technique orienté construction/génie civil plutôt qu'électrotechnique pure"
+        "✓ PME / scale-up industrielle de premier plan",
+        "✓ V.I.E technique avec forte exposition internationale",
+        "⚠️ Secteur maritime / GNL très spécifique"
       ],
-      "summary_fr": "Assistance technique et supervision de la construction de cuves de stockage de GNL en Chine.",
+      "summary_fr": "Assistance technique, inspection et support à la mise en service de cuves de GNL sur les chantiers en Chine.",
       "ai_verified": true,
       "compensation": "3 004 €/mois",
       "remote": false,
@@ -1961,90 +1536,6 @@
       "warnings": [],
       "desc_chars": 6005,
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
-    },
-    {
-      "uid": "startups:wttj:1c551acf-999f-448e-98cf-826845e0bb2d",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur C++/Qt embarqué/robotique (H/F)",
-      "company": "Link Consulting",
-      "company_tag": "Startup / PME (80p)",
-      "location": "Toulouse (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#France",
-        "#Teletravail"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/link-consulting/jobs/ingenieur-c-qt-embarque-robotique-h-f_toulouse",
-      "score": 58,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ CV : maîtrise de C/C++ et Git",
-        "⚠️ Expérience de 2 ans demandée (accessible fin de cursus)"
-      ],
-      "summary_fr": "Développement C/C++ et Qt pour des projets embarqués et robotiques sous Linux.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": true,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "systemes embarques",
-        "robotique",
-        "c++",
-        "c/c++"
-      ],
-      "warnings": [],
-      "desc_chars": 1918,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:d8f29b90-4ee0-4ba1-bedb-58236fcfac22",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur électronique de puissance H/F",
-      "company": "ALTEN",
-      "company_tag": "ESN / Conseil",
-      "location": "Guyancourt (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "embedded",
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/alten-1/jobs/ingenieur-electronique-de-puissance-h-f_guyancourt_btw6sogx",
-      "score": 57,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ CV : électronique de puissance et mobilité électrique",
-        "✓ Localisation en France et profil junior parfaitement adapté",
-        "⚠️ ESN / Conseil (généralement missions client)"
-      ],
-      "summary_fr": "Conception et validation de systèmes électroniques de puissance pour véhicules électriques et hybrides.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance",
-        "systemes embarques"
-      ],
-      "warnings": [],
-      "desc_chars": 385,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
       "uid": "vie:249363",
@@ -2068,11 +1559,11 @@
       "score": 54,
       "chance_pct": 75,
       "fit_reasons": [
-        "✓ Expérience en essais usine FAT / SAT et mise en service",
-        "✓ V.I.E international idéal pour ce type de profil junior",
-        "⚠️ Localisation aux États-Unis"
+        "✓ CV : essais usine FAT et contrôle-commande",
+        "✓ V.I.E international éligible pour le profil",
+        "⚠️ Poste basé aux États-Unis (visa V.I.E spécifique)"
       ],
-      "summary_fr": "Mise en service et maintenance d'un nouveau site de production aux États-Unis avec des phases de formation en France.",
+      "summary_fr": "Participation à l'installation, aux FAT/SAT et à la mise en service d'un nouveau site industriel aux États-Unis.",
       "ai_verified": true,
       "compensation": "4 269 €/mois",
       "remote": false,
@@ -2084,45 +1575,6 @@
       "warnings": [],
       "desc_chars": 4597,
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
-    },
-    {
-      "uid": "startups:wttj:c4820f51-e1d1-4bd4-aa4c-e3a77b94fb70",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur d'études Automatisme et Informatique Industrielle F/H",
-      "company": "VINCI Energies en France",
-      "company_tag": "Grand Groupe (39000p)",
-      "location": "Grenoble (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "plc_islands"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/vinci-energies/jobs/ingenieur-d-etudes-automatisme-et-informatique-indus-f-h-f-h_grenoble",
-      "score": 54,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ CV : compétences directes en automatisme et MATLAB/Simulink",
-        "✓ Poste idéal pour l'expérience en automatisme et essais industriels"
-      ],
-      "summary_fr": "Conception d'architectures de contrôle-commande, études d'automatisme et mises en service pour le secteur nucléaire.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulink",
-        "matlab"
-      ],
-      "warnings": [],
-      "desc_chars": 1933,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
       "uid": "vie:249367",
@@ -2145,12 +1597,12 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249367",
       "score": 54,
-      "chance_pct": 82,
+      "chance_pct": 80,
       "fit_reasons": [
-        "✓ CV : compétences en programmation d'automates et systèmes industriels",
-        "✓ Poste technique complet combinant analyse, développement et mise en service"
+        "✓ CV : compétences en automates programmables et systèmes de supervision",
+        "✓ Structure à taille humaine idéale pour un jeune ingénieur"
       ],
-      "summary_fr": "Intégration de solutions en automatismes, supervision et informatique industrielle.",
+      "summary_fr": "Intégration de solutions en automation, informatique industrielle et efficacité énergétique.",
       "ai_verified": true,
       "compensation": "2 979 €/mois",
       "remote": false,
@@ -2165,423 +1617,50 @@
       "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
-      "uid": "startups:adzuna:fr:6011814444",
+      "uid": "startups:ashby:harmattan-ai:2f9773a7-3e19-4c85-bb9c-b3a74752b33b",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Leader Technique Vhdl - Fpga H/F",
-      "company": "DLSI France",
-      "company_tag": "Job Board France",
-      "location": "Blagnac, Toulouse (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6011814444?utm_medium=api&utm_source=db9e6c86",
-      "score": 52,
-      "chance_pct": 63,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ France (0 visa)",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulation",
-        "fpga",
-        "vhdl"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:072ab94b-60d5-4a14-8baa-199d41b55340",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Spécialiste - Ingénieur système électronique FPGA",
-      "company": "ALTEN",
-      "company_tag": "ESN / Conseil",
-      "location": "Boulogne-Billancourt (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/alten-1/jobs/specialiste-ingenieur-systeme-electronique-fpga_boulogne-billancourt_ap46jdar",
-      "score": 52,
-      "chance_pct": 70,
-      "fit_reasons": [
-        "✓ CV : Maîtrise de Python et des bases logicielles",
-        "✓ Domaine visé : FPGA et systèmes embarqués",
-        "⚠️ Demande au moins un an d'expérience en FPGA"
-      ],
-      "summary_fr": "Conception et validation de FPGA pour des systèmes embarqués critiques aéronautiques et spatiaux.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "systemes embarques",
-        "fpga",
-        "vhdl",
-        "verilog",
-        "python",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 524,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:08398cca-2028-4592-ba36-c7bc8b8a0879",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur FPGA – Secteur Aéronautique / Spatial & Défense (H/F)",
-      "company": "ALTEN",
-      "company_tag": "ESN / Conseil",
-      "location": "Boulogne-Billancourt (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/alten-1/jobs/ingenieur-fpga-secteur-aeronautique-spatial-defense-h-f_boulogne-billancourt_5q57i5cv",
-      "score": 52,
-      "chance_pct": 70,
-      "fit_reasons": [
-        "✓ CV : Solide formation d'ingénieur électrotechnique/électronique",
-        "✓ Domaine visé : FPGA / VHDL / Verilog",
-        "⚠️ Expérience en conception/validation FPGA attendue"
-      ],
-      "summary_fr": "Conception et validation de systèmes embarqués FPGA pour la défense, l'aéronautique et le spatial.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "systemes embarques",
-        "fpga",
-        "vhdl",
-        "verilog",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 439,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:a831632a-06f1-4f41-9321-c101453a1595",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Concepteur FPGA F/H",
-      "company": "MBDA France",
-      "company_tag": "Grand Groupe (8000p)",
-      "location": "Bourges (FR)",
+      "source": "Ashby (Harmattan AI)",
+      "title": "Embedded Software Engineer - Cybersecurity",
+      "company": "Harmattan AI",
+      "company_tag": "Scale-up Drones & Embarqué (France)",
+      "location": "Paris",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
         "embedded",
-        "modeling"
+        "modeling",
+        "robotics"
       ],
       "hashtags": [
         "#Embarque",
         "#ModelisationRD",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/mbda-france-fr/jobs/concepteur-fpga-f-h_bourges_MF_GKbKL80",
-      "score": 52,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ CV : Profil ingénieur électronique / systèmes embarqués",
-        "✓ Domaine visé : FPGA / VHDL / Verilog",
-        "⚠️ Demande une première expérience spécifique en microélectronique/FPGA"
-      ],
-      "summary_fr": "Conception de circuits FPGA complexes et intégration sur cartes cibles.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "modelisation",
-        "simulation",
-        "systemes embarques",
-        "fpga",
-        "vhdl",
-        "verilog"
-      ],
-      "warnings": [],
-      "desc_chars": 1375,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:7a9026ff-a3e3-42f5-9876-acfc961f4fbd",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur Système RF (F/H)",
-      "company": "Thales",
-      "company_tag": "Grand Groupe (80000p)",
-      "location": "Élancourt (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/thales/jobs/ingenieur-systeme-rf-f-h_elancourt_THALE_lL30J0W",
-      "score": 52,
-      "chance_pct": 55,
-      "fit_reasons": [
-        "✓ Domaine visé : RF / Hyperfréquences / Radars / Guerre électronique",
-        "✓ Solide formation d'ingénieur en électronique"
-      ],
-      "summary_fr": "Analyse et ingénierie système pour des simulateurs de guerre électronique et radars.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "systemes embarques",
-        "rf",
-        "radar",
-        "guerre electronique"
-      ],
-      "warnings": [],
-      "desc_chars": 531,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:583b9241-0dcc-4f33-baa0-b179c2fb9ad5",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur FPGA - H/F",
-      "company": "The Adecco Group",
-      "company_tag": "Grand Groupe (14750p)",
-      "location": "Guilherand-Granges (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/the-adecco-group/jobs/ingenieur-fpga-h-f_granges",
-      "score": 52,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ CV : Solide bagage en électronique et systèmes embarqués",
-        "✓ Domaine visé : FPGA / VHDL",
-        "⚠️ Expérience en conception FPGA industrielle requise"
-      ],
-      "summary_fr": "Conception, développement et validation de solutions FPGA dans l'industrie aéronautique.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "systemes embarques",
-        "fpga",
-        "vhdl",
-        "hardware"
-      ],
-      "warnings": [],
-      "desc_chars": 1171,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:027fc705-07e8-4950-b680-5fd63d563e13",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "CDI - Ingénieur système embarqué M/F",
-      "company": "John Cockerill",
-      "company_tag": "Grand Groupe (8200p)",
-      "location": "Guyancourt (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
         "#Robotique",
         "#France"
       ],
-      "url": "https://www.welcometothejungle.com/fr/companies/johncockerill/jobs/cdi-t1-safety-rtos-bsp-low-level-platform-integration-architect-m-f_guyancourt",
+      "url": "https://jobs.ashbyhq.com/harmattan-ai/2f9773a7-3e19-4c85-bb9c-b3a74752b33b",
       "score": 52,
-      "chance_pct": 82,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : C/C++, temps réel et programmation bas niveau",
-        "✓ CV : Solide bagage en automatique et commande de systèmes",
-        "⚠️ Exige une enquête administrative (habilitation de défense)"
+        "✓ CV : compétences en C/C++ et systèmes embarqués",
+        "✓ Scale-up dynamique du secteur de la défense autonome",
+        "⚠️ Rôle spécialisé en cybersécurité demandant des prérequis pointus"
       ],
-      "summary_fr": "Développement de la couche de commande déterministe, RTOS et logiciels embarqués temps réel pour véhicules robotiques.",
+      "summary_fr": "Concevoir, implémenter et vérifier la sécurité des systèmes embarqués critiques et des firmwares sécurisés.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "full_time",
+      "duration_or_contract": "FullTime",
       "matched_keywords": [
-        "logiciel embarque",
-        "rtos",
-        "c++",
-        "c/c++"
-      ],
-      "warnings": [],
-      "desc_chars": 489,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:workable:quandela:1C64297968",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Workable (Quandela)",
-      "title": "Software & Hardware Integration QA Engineer",
-      "company": "Quandela",
-      "company_tag": "Startup Quantique / Hardware (Massy)",
-      "location": "Massy, France",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
+        "modeling",
         "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#France"
-      ],
-      "url": "https://apply.workable.com/quandela/j/1C64297968/",
-      "score": 52,
-      "chance_pct": 82,
-      "fit_reasons": [
-        "✓ CV : compétences en Python, tests et intégration matériel/logiciel",
-        "✓ Localisation : Île-de-France (Massy)"
-      ],
-      "summary_fr": "Validation, tests et automatisation de l'intégration entre les logiciels et les équipements physiques quantiques.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full",
-      "matched_keywords": [
-        "embedded",
+        "embedded software",
         "firmware",
         "robotics",
-        "algorithm",
-        "python",
-        "aerospace"
+        "c++"
       ],
       "warnings": [],
-      "desc_chars": 5770,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:dddfc1f8-5590-4515-9501-8799e1175a51",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur FPGA",
-      "company": "Step Up",
-      "company_tag": "Startup / PME (250p)",
-      "location": "Nice (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/step-up/jobs/ingenieur-fpga_nice_ro3osdjf",
-      "score": 52,
-      "chance_pct": 60,
-      "fit_reasons": [
-        "✓ CV : Formation d'ingénieur en électronique",
-        "✓ Domaine visé : FPGA / VHDL / SystemVerilog",
-        "⚠️ Expérience confirmée en FPGA demandée"
-      ],
-      "summary_fr": "Développement d'architectures numériques et de FPGA de la spécification aux essais labo.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulation",
-        "systemes embarques",
-        "fpga",
-        "vhdl"
-      ],
-      "warnings": [],
-      "desc_chars": 1343,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:f2a6d07e-8236-4481-9e42-91a18f3e6e09",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "CDI - Ingénieur intégration logiciel embarqué - SIREHNA - F/H",
-      "company": "Naval Group [FR]",
-      "company_tag": "Grand Groupe (17000p)",
-      "location": "Ollioules (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/naval-group-fr/jobs/cdi-ingenieur-integration-logiciel-embarque-sirehna-f-h_ollioules",
-      "score": 52,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : profil junior compatible (1 à 3 ans)",
-        "✓ CV : compétences en Linux, Python, Git et réseaux"
-      ],
-      "summary_fr": "Spécification, intégration et vérification de logiciels embarqués pour des systèmes navaux et robotiques.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "logiciel embarque",
-        "robotique",
-        "python"
-      ],
-      "warnings": [],
-      "desc_chars": 3288,
+      "desc_chars": 3153,
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
@@ -2606,13 +1685,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/15d363b2-4020-42b8-a9b6-a88a5b82d2a3",
       "score": 52,
-      "chance_pct": 75,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : essais et mise en service / validation",
-        "✓ Culture générale en avionique et systèmes embarqués",
-        "⚠️ Demande 2-5 ans d'expérience"
+        "✓ CV : solide culture en modélisation, contrôle et systèmes embarqués",
+        "✓ Scale-up de pointe en robotique et défense",
+        "⚠️ Demande d'expérience en validation un peu large (2-5 ans)"
       ],
-      "summary_fr": "Planification et exécution des campagnes d'essais et de validation pour des systèmes de défense autonomes.",
+      "summary_fr": "Planifier et exécuter les campagnes de tests et de validation de systèmes de drones en conditions réelles.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -2651,13 +1730,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/967d7426-9e9a-44f2-8ee5-567f0984e68c",
       "score": 52,
-      "chance_pct": 75,
+      "chance_pct": 78,
       "fit_reasons": [
-        "✓ Maîtrise du C/C++ et de Git",
-        "✓ Compétences en instrumentation et debugging",
-        "⚠️ Demande une expérience plus large en Linux embarqué"
+        "✓ CV : maîtrise du C/C++ et des environnements embarqués / Linux",
+        "✓ Scale-up innovante avec une forte exposition technique",
+        "⚠️ Contexte exigeant nécessitant une grande autonomie"
       ],
-      "summary_fr": "Développement logiciel embarqué bas niveau, configuration d'OS et intégration de capteurs pour des drones.",
+      "summary_fr": "Développer les logiciels embarqués, intégrer les capteurs et configurer les OS pour des systèmes autonomes.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -2698,11 +1777,11 @@
       "score": 52,
       "chance_pct": 75,
       "fit_reasons": [
-        "✓ Solides bases en C/C++ et protocoles de communication",
-        "✓ Appétence pour les systèmes embarqués et l'électronique",
-        "⚠️ Postule sur des profils expérimentés"
+        "✓ CV : compétences en électronique, microcontrôleurs et firmware C/C++",
+        "✓ Scale-up en forte croissance sur des produits innovants",
+        "⚠️ Poste ciblant la couche IHM et radio de stations de contrôle"
       ],
-      "summary_fr": "Développement de firmware temps réel et de logiciels bas niveau pour des stations de contrôle au sol.",
+      "summary_fr": "Développer le firmware et les logiciels temps réel pour des stations de contrôle au sol portables.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -2731,20 +1810,20 @@
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
-        "embedded"
+        "eu"
       ],
       "hashtags": [
         "#France"
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/83791ae6-a8ea-4da3-a979-49c9c57d54fb",
       "score": 52,
-      "chance_pct": 55,
+      "chance_pct": 68,
       "fit_reasons": [
         "✓ Domaine visé : RF et hyperfréquences",
-        "⚠️ Exige 3+ ans d'expérience en conception d'antennes",
-        "⚠️ Expérience en simulation CST/HFSS non détaillée sur le CV"
+        "✓ Scale-up dynamique et innovante",
+        "⚠️ Demande une expérience confirmée en conception d'antennes"
       ],
-      "summary_fr": "Conception d'antennes RF et de composants hyperfréquences pour des systèmes de défense autonomes.",
+      "summary_fr": "Concevoir et valider des antennes large bande et des composants RF pour des systèmes autonomes.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -2781,13 +1860,13 @@
       ],
       "url": "https://jobs.ashbyhq.com/harmattan-ai/61d05640-c0af-4dfd-8f57-2f45c919d74e",
       "score": 52,
-      "chance_pct": 60,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ Maîtrise de C/C++ et Python pour le logiciel embarqué",
-        "⚠️ Demande une expérience étendue en systèmes robotiques déployés",
-        "✓ Bonnes bases en architectures logicielles et Linux embarqué"
+        "✓ Maîtrise de C/C++ et Python pour l'embarqué",
+        "✓ Scale-up dynamique dans le secteur de la défense autonome",
+        "⚠️ Expérience approfondie en middleware robotique demandée"
       ],
-      "summary_fr": "Développement du middleware et architecture logicielle pour systèmes robotiques et autonomes.",
+      "summary_fr": "Développement du middleware robotique et intégration d'algorithmes embarqués sur Linux.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -2805,810 +1884,41 @@
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
-      "uid": "startups:wttj:f2da5063-f113-4b31-ac68-f1599cb99cde",
+      "uid": "startups:tt:delair:8787636",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur Développement Logiciel Embarqué C++/Linux",
-      "company": "Step Up",
-      "company_tag": "Startup / PME (250p)",
-      "location": "Paris (FR)",
+      "source": "Teamtailor (Delair)",
+      "title": "Télépilote d'essais H/F",
+      "company": "Delair",
+      "company_tag": "PME Drones & R&D (Labège / Toulouse Sud)",
+      "location": "Grenoble, Auvergne Rhones Alpes, FR",
       "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/step-up/jobs/ingenieur-developpement-logiciel-embarque-c-linux_paris_nhivzd4z",
-      "score": 52,
-      "chance_pct": 78,
-      "fit_reasons": [
-        "✓ CV : Maîtrise de C/C++, Python et scripts bas niveau",
-        "✓ CV : Pratique des bus industriels et simulation",
-        "⚠️ Demande une habilitation de défense"
-      ],
-      "summary_fr": "Développement du cœur logiciel d'un robot terrestre, interfaces matérielles, bus CAN et outils de simulation.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulation",
-        "systemes embarques",
-        "logiciel embarque",
-        "robotique",
-        "ros2",
-        "c++"
-      ],
-      "warnings": [],
-      "desc_chars": 1816,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:0308f58c-4ee4-4965-91ec-5e8051951467",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur FPGA (H/F) – Développement et Validation",
-      "company": "Groupe SII",
-      "company_tag": "ESN / Conseil",
-      "location": "Paris (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/sii/jobs/ingenieur-fpga-h-f-developpement-et-validation_paris_GS_YWW2my2",
-      "score": 52,
-      "chance_pct": 70,
-      "fit_reasons": [
-        "✓ Domaine visé : FPGA / VHDL / Verilog / Vivado",
-        "✓ Profil junior compatible avec le recrutement en ESN",
-        "⚠️ Absence d'expérience professionnelle préalable en VHDL/FPGA"
-      ],
-      "summary_fr": "Conception, simulation et validation de logiques FPGA pour des systèmes embarqués critiques.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "systemes embarques",
-        "fpga",
-        "vhdl",
-        "python"
-      ],
-      "warnings": [],
-      "desc_chars": 712,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:280c442e-ce2f-4f0e-913c-c59a4f94b7a1",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur FPGA traitement de l'Image/ Design",
-      "company": "eXalt",
-      "company_tag": "Grand Groupe (1500p)",
-      "location": "Paris (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
         "modeling"
       ],
       "hashtags": [
-        "#Embarque",
-        "#ModelisationRD",
         "#France"
       ],
-      "url": "https://www.welcometothejungle.com/fr/companies/exalt/jobs/ingenieuingenieurr-fpga-traitement-de-l-image-design_paris",
-      "score": 52,
-      "chance_pct": 58,
-      "fit_reasons": [
-        "✓ Domaine visé : FPGA / VHDL / Verilog",
-        "✓ Compétences en programmation embarquée C/C++"
-      ],
-      "summary_fr": "Conception FPGA et traitement d'image pour des solutions optroniques et caméras.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulation",
-        "systemes embarques",
-        "fpga",
-        "vhdl",
-        "verilog",
-        "traitement du signal"
-      ],
-      "warnings": [],
-      "desc_chars": 2098,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:6a6b85ea-1e69-4a38-abfb-657cbdd219cb",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur FPGA / ASIC Numérique - Industrie - Toulouse",
-      "company": "CS",
-      "company_tag": "Grand Groupe (2700p)",
-      "location": "Toulouse (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/cs-group/jobs/ingenieur-fpga-asic-numerique-industrie-toulouse_toulouse_CS_g602py8",
-      "score": 52,
+      "url": "https://delair.teamtailor.com/jobs/8787636-telepilote-d-essais-h-f",
+      "score": 51,
       "chance_pct": 60,
       "fit_reasons": [
-        "✓ Domaine visé : FPGA / VHDL / Verilog",
-        "✓ Solides bases en électronique et systèmes embarqués"
+        "✓ Appétence pour le terrain et l'aéronautique",
+        "⚠️ Posté à Grenoble et demande une forte expérience en pilotage FPV"
       ],
-      "summary_fr": "Développement de systèmes numériques et codage RTL sur FPGA/ASIC.",
+      "summary_fr": "Préparation et réalisation des essais en vol pour valider les évolutions matérielles et logicielles des drones.",
       "ai_verified": true,
-      "compensation": "",
+      "compensation": "42–50 k€/an",
       "remote": false,
-      "duration_or_contract": "full_time",
+      "duration_or_contract": "CDI",
       "matched_keywords": [
-        "systemes embarques",
-        "fpga",
-        "vhdl",
-        "verilog"
+        "r&d",
+        "hardware"
       ],
       "warnings": [],
-      "desc_chars": 1618,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5993401025",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur C++/Qt embarqué/robotique F/H",
-      "company": "Link Consulting",
-      "company_tag": "Job Board France",
-      "location": "Toulouse, Haute-Garonne (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5993401025?utm_medium=api&utm_source=db9e6c86",
-      "score": 52,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "✓ France (0 visa)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "logiciel embarque",
-        "robotique",
-        "c++"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:lever:loftorbital:a1a4fb23-bf7d-4eda-9a27-82130e8ead99",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Lever (Loft Orbital)",
-      "title": "Flight Dynamics Software Engineer",
-      "company": "Loft Orbital",
-      "company_tag": "Scale-up Spatial (Toulouse)",
-      "location": "Toulouse, Occitanie",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "embedded",
-        "modeling"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#France"
-      ],
-      "url": "https://jobs.lever.co/loftorbital/a1a4fb23-bf7d-4eda-9a27-82130e8ead99",
-      "score": 52,
-      "chance_pct": 72,
-      "fit_reasons": [
-        "✓ CV : solide formation en automatique et simulation numérique",
-        "✓ Localisation : Toulouse",
-        "⚠️ Demande 2+ ans d'expérience spécifique en dynamique du vol"
-      ],
-      "summary_fr": "Développement et amélioration des algorithmes de dynamique du vol et des logiciels sol de la flotte de satellites.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "Full time",
-      "matched_keywords": [
-        "modeling",
-        "simulation",
-        "python",
-        "space",
-        "satellite"
-      ],
-      "warnings": [],
-      "desc_chars": 4896,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:a8fb7b38-4d3a-4051-8f16-d981f7759963",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur /Ingénieure Contrôle Commande Ferroviaire",
-      "company": "Capgemini",
-      "company_tag": "ESN / Conseil",
-      "location": "Tarbes (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "embedded",
-        "plc_islands",
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/capgemini/jobs/ingenieur-ingenieure-controle-commande-ferroviaire_tarbes_CAPGE_o806zQ",
-      "score": 51,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : automatisme, électrotechnique et systèmes temps réel",
-        "✓ Anglais B2 validé"
-      ],
-      "summary_fr": "Développement et intégration de fonctions de contrôle-commande pour le secteur ferroviaire.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance",
-        "systemes embarques"
-      ],
-      "warnings": [],
-      "desc_chars": 3000,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:6017018583",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Robotique & Logiciel Embarqué F/H",
-      "company": "Externatic",
-      "company_tag": "Job Board France",
-      "location": "Lanester, Lorient (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6017018583?utm_medium=api&utm_source=db9e6c86",
-      "score": 50,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "✓ France (0 visa)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "logiciel embarque",
-        "robotique"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5746743102",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Robotique & Logiciel Embarqué H/F",
-      "company": "Externatic",
-      "company_tag": "Job Board France",
-      "location": "Lanester, Lorient (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5746743102?utm_medium=api&utm_source=db9e6c86",
-      "score": 50,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "✓ France (0 visa)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "logiciel embarque",
-        "robotique"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:bf3b697b-4144-41aa-848a-580dbfa42b83",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur(e) d'étude Senseurs RF Air-Sol F/H",
-      "company": "MBDA France",
-      "company_tag": "Grand Groupe (8000p)",
-      "location": "Le Plessis-Robinson (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "embedded",
-        "modeling"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/mbda-france-fr/jobs/ingenieur-d-etude-senseurs-rf-air-sol-f-h_le-plessis-robinson_MF_mwAzV6J",
-      "score": 50,
-      "chance_pct": 70,
-      "fit_reasons": [
-        "✓ Domaine visé : RF et radars",
-        "✓ Profil junior compatible avec les activités de pré-développement",
-        "✓ Bon niveau d'anglais et formation d'ingénieur générale"
-      ],
-      "summary_fr": "Activités de pré-développement et d'études sur des senseurs RF aéroportés de pointe.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "traitement du signal",
-        "rf",
-        "radar"
-      ],
-      "warnings": [],
-      "desc_chars": 873,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:6015899788",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Robotique & Logiciel Embarqué F/H",
-      "company": "Externatic",
-      "company_tag": "Job Board France",
-      "location": "Lorient, Morbihan (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6015899788?utm_medium=api&utm_source=db9e6c86",
-      "score": 50,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "✓ France (0 visa)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "logiciel embarque",
-        "robotique"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:6016370715",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Robotique & Logiciel Embarqué F/H",
-      "company": "Externatic",
-      "company_tag": "Job Board France",
-      "location": "Ploemeur, Lorient (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6016370715?utm_medium=api&utm_source=db9e6c86",
-      "score": 50,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++ + Robotique / Mécatronique",
-        "✓ France (0 visa)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "logiciel embarque",
-        "robotique"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:6004930647",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Électronique – Conception Cartes & VHDL / FPGA - SoC F/H",
-      "company": "Groupe INGELIANCE",
-      "company_tag": "Job Board France",
-      "location": "Betton, Rennes (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6004930647?utm_medium=api&utm_source=db9e6c86",
-      "score": 49,
-      "chance_pct": 62,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ France (0 visa)",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "fpga",
-        "vhdl"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:6005452457",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "ingénieur informatique Développeur FPGA (VHDL) – Défense (IT)",
-      "company": "Signe +",
-      "company_tag": "Job Board France",
-      "location": "Élancourt, Versailles (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6005452457?utm_medium=api&utm_source=db9e6c86",
-      "score": 49,
-      "chance_pct": 70,
-      "fit_reasons": [
-        "✓ Domaine visé : FPGA / VHDL / Vivado",
-        "✓ Poste ouvert aux ingénieurs juniors désireux de s'orienter vers le numérique embarqué"
-      ],
-      "summary_fr": "Développement, simulation et validation de fonctions FPGA en VHDL pour des systèmes complexes de défense.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "fpga",
-        "vhdl"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5987466784",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Développement FPGA - Spatial (VHDL / SoC AMD)",
-      "company": "LH&TECH",
-      "company_tag": "Job Board France",
-      "location": "Haute-Garonne, Occitanie (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5987466784?utm_medium=api&utm_source=db9e6c86",
-      "score": 49,
-      "chance_pct": 70,
-      "fit_reasons": [
-        "✓ Domaine visé : FPGA / VHDL / SoC",
-        "✓ Contexte spatial attractif en R&D pour un profil junior"
-      ],
-      "summary_fr": "Développement de fonctions numériques programmables et d'IP sur FPGA/SoC AMD pour des applications spatiales.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "fpga",
-        "vhdl"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:6004928939",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Électronique – Conception Cartes & VHDL / FPGA - SoC F/H",
-      "company": "Groupe INGELIANCE",
-      "company_tag": "Job Board France",
-      "location": "Ille-et-Vilaine, Bretagne (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6004928939?utm_medium=api&utm_source=db9e6c86",
-      "score": 49,
-      "chance_pct": 62,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ France (0 visa)",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "fpga",
-        "vhdl"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:6005012822",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Électronique – Conception Cartes & VHDL / FPGA - SoC F/H",
-      "company": "Groupe INGELIANCE",
-      "company_tag": "Job Board France",
-      "location": "Ille-et-Vilaine, Bretagne (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6005012822?utm_medium=api&utm_source=db9e6c86",
-      "score": 49,
-      "chance_pct": 62,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ France (0 visa)",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "fpga",
-        "vhdl"
-      ],
-      "warnings": [],
-      "desc_chars": 179,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5987432652",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Électronique – Conception Cartes & VHDL / FPGA - SoC (H/F)",
-      "company": "Groupe INGELIANCE",
-      "company_tag": "Job Board France",
-      "location": "Rennes, Ille-et-Vilaine (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5987432652?utm_medium=api&utm_source=db9e6c86",
-      "score": 49,
-      "chance_pct": 62,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ France (0 visa)",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "fpga",
-        "vhdl"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5986301028",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Développement FPGA - Spatial (VHDL / SoC AMD) F/H",
-      "company": "LH&TECH",
-      "company_tag": "Job Board France",
-      "location": "Toulouse, Haute-Garonne (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5986301028?utm_medium=api&utm_source=db9e6c86",
-      "score": 49,
-      "chance_pct": 62,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ France (0 visa)",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "fpga",
-        "vhdl"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:d5301136-1e94-4bc2-b837-cfaff726dfe3",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur Système Contrôle-Commande",
-      "company": "Step Up",
-      "company_tag": "Startup / PME (250p)",
-      "location": "Montpellier (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
-      "domain_keys": [
-        "plc_islands"
-      ],
-      "hashtags": [
-        "#AutomatismePLC",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/step-up/jobs/ingenieur-systeme-controle-commande_montpellier_clxqofxw",
-      "score": 48,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ CV : compétences en automates, réseaux et essais FAT",
-        "✓ Poste en France, idéal pour un profil junior"
-      ],
-      "summary_fr": "Conception et déploiement de systèmes automates et SCADA pour les réseaux électriques HTA/HTB avec essais FAT/SAT.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "ladder",
-        "grafcet",
-        "scada"
-      ],
-      "warnings": [],
-      "desc_chars": 1477,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+      "desc_chars": 3326,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
       "uid": "startups:ashby:harmattan-ai:96d3169b-40a2-4832-87a9-2b44ed53f911",
@@ -3632,11 +1942,11 @@
       "score": 48,
       "chance_pct": 65,
       "fit_reasons": [
-        "✓ Domaine visé : RF et systèmes sans fil",
-        "✓ CV : compétences en électronique et développement matériel",
+        "✓ CV : formation d'ingénieur en électronique et systèmes embarqués",
+        "✓ Domaine visé : RF / hyperfréquences",
         "⚠️ Demande une expérience de 2 à 5 ans en développement de cartes"
       ],
-      "summary_fr": "Développement de modules de liaison radio et intégration de circuits imprimés pour communications de drones.",
+      "summary_fr": "Conception de cartes électroniques et intégration de liens radio sans fil pour drones.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
@@ -3651,725 +1961,118 @@
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
-      "uid": "startups:lever:loftorbital:c2e9d2f6-6488-4b07-b42f-27325af1bcf9",
+      "uid": "startups:adzuna:fr:6002287843",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Lever (Loft Orbital)",
-      "title": "Software Engineer - Dynamics",
-      "company": "Loft Orbital",
-      "company_tag": "Scale-up Spatial (Toulouse)",
-      "location": "Toulouse, Occitanie",
+      "source": "Adzuna (FR)",
+      "title": "Architecte électrique satellite (F/H)",
+      "company": "HEMERIA",
+      "company_tag": "PME / Entreprise FR",
+      "location": "Rangueuil, Toulouse (FR)",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
-        "embedded",
-        "modeling"
+        "power"
       ],
       "hashtags": [
-        "#ModelisationRD",
         "#France"
       ],
-      "url": "https://jobs.lever.co/loftorbital/c2e9d2f6-6488-4b07-b42f-27325af1bcf9",
+      "url": "https://www.adzuna.fr/details/6002287843?utm_medium=api&utm_source=db9e6c86",
       "score": 47,
-      "chance_pct": 75,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : bases solides en algorithmique, Python et optimisation",
-        "✓ Localisation : Toulouse",
-        "⚠️ Demande 2+ ans d'expérience en développement backend"
+        "✓ CV : fort bagage en électronique de puissance et systèmes électriques",
+        "✓ Localisation à Toulouse dans une structure industrielle dynamique",
+        "⚠️ Intitulé architecte mais accessible aux profils passionnés motivés"
       ],
-      "summary_fr": "Conception d'algorithmes d'optimisation et d'allocation de planification pour la flotte de satellites en orbite.",
+      "summary_fr": "Conception de l'architecture globale du système électrique de puissance (EPS) pour satellites.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "Full time",
+      "duration_or_contract": "full_time",
       "matched_keywords": [
-        "modeling",
-        "python",
         "space",
         "satellite"
       ],
       "warnings": [],
-      "desc_chars": 4963,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+      "desc_chars": 500,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
-      "uid": "startups:wttj:512c70a8-8079-4c81-9ae3-13529dc21dd1",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur Hyperfréquences F/H",
-      "company": "Thales",
-      "company_tag": "Grand Groupe (80000p)",
-      "location": "La Ferté-Saint-Aubin (FR)",
-      "zone": "🇫🇷 France (Métropole)",
+      "uid": "vie:249218",
+      "track": "vie",
+      "track_label": "🌍 V.I.E",
+      "source": "Business France",
+      "title": "Ingénieur Process H/F (H/F)",
+      "company": "NEXIRA",
+      "company_tag": "PME / Scale-up (201p)",
+      "location": "CASABLANCA, MAROC",
+      "zone": "🌍 Afrique, Moyen-Orient & Autres",
       "primary_domain": "📐 Modélisation & R&D Physique",
       "domain_keys": [
-        "embedded"
+        "modeling"
       ],
       "hashtags": [
-        "#France"
+        "#VIE",
+        "#AfriqueMO"
       ],
-      "url": "https://www.welcometothejungle.com/fr/companies/thales/jobs/ingenieur-hyperfrequences-f-h_la-ferte-saint-aubin",
+      "url": "https://mon-vie-via.businessfrance.fr/offres/249218",
       "score": 46,
-      "chance_pct": 65,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ Domaine visé : hyperfréquences et radars",
-        "✓ Grand groupe proposant un cadre propice à l'apprentissage",
-        "⚠️ Expérience spécifique en RF attendue"
+        "✓ V.I.E attractif en PME/scale-up industrielle",
+        "✓ Goût pour le terrain et la mise en service",
+        "⚠️ Domaine agroalimentaire éloigné du cœur électrotechnique"
       ],
-      "summary_fr": "Conception, développement et validation de solutions hyperfréquences et antennes pour systèmes radar.",
+      "summary_fr": "Analyse des procédés et participation à la mise en service de nouveaux équipements sur un site industriel au Maroc.",
       "ai_verified": true,
-      "compensation": "",
+      "compensation": "1 963 €/mois",
       "remote": false,
-      "duration_or_contract": "full_time",
+      "duration_or_contract": "V.I.E 12 mois",
       "matched_keywords": [
-        "rf",
-        "radar",
-        "hyperfrequences"
+        "mise en service",
+        "performance industrielle"
       ],
       "warnings": [],
-      "desc_chars": 385,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+      "desc_chars": 2663,
+      "first_seen": "2026-12-22T15:15:02.049223+00:00"
     },
     {
-      "uid": "startups:wttj:90a578f7-71fa-41d4-a123-26841b57ffb9",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur concepteur Antenne & Hyperfréquence F/H",
-      "company": "Thales",
-      "company_tag": "Grand Groupe (80000p)",
-      "location": "Limours (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "eu"
-      ],
-      "hashtags": [
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/thales/jobs/ingenieur-concepteur-antenne-hyperfrequence-f-h_limours",
-      "score": 46,
-      "chance_pct": 55,
-      "fit_reasons": [
-        "✓ Domaine visé : Hyperfréquences et antennes",
-        "⚠️ Poste orienté RF/Antennes sans expérience directe",
-        "✓ Profil jeune diplômé ingénieur compatible"
-      ],
-      "summary_fr": "Développement et amélioration des antennes et systèmes radar de surface.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "rf",
-        "radar",
-        "hyperfrequence"
-      ],
-      "warnings": [],
-      "desc_chars": 477,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5768542485",
+      "uid": "startups:adzuna:fr:5994274490",
       "track": "startups",
       "track_label": "🇫🇷 France",
       "source": "Adzuna (FR)",
-      "title": "Ingénieur en Conception Electronique - VHDL",
-      "company": "Silkhom Sas",
-      "company_tag": "Job Board France",
+      "title": "Chef de projets stockage d'énergie - H/F",
+      "company": "Entech",
+      "company_tag": "PME / Entreprise FR",
       "location": "Haute-Garonne, Occitanie (FR)",
       "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
       "domain_keys": [
-        "embedded"
+        "energy"
       ],
       "hashtags": [
-        "#Embarque",
+        "#EnergieBESS",
         "#France"
       ],
-      "url": "https://www.adzuna.fr/details/5768542485?utm_medium=api&utm_source=db9e6c86",
-      "score": 45,
-      "chance_pct": 62,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ France (0 visa)",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "contract",
-      "matched_keywords": [
-        "fpga",
-        "vhdl"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:6007574882",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Concepteur Fpga - Asic H/F",
-      "company": "MBDA",
-      "company_tag": "Job Board France",
-      "location": "Le Plessis-Robinson, Antony (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6007574882?utm_medium=api&utm_source=db9e6c86",
-      "score": 45,
-      "chance_pct": 62,
-      "fit_reasons": [
-        "✓ CV : Embarqué / C++",
-        "✓ France (0 visa)",
-        "✓ Domaine visé : FPGA / VHDL (à découvrir)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "fpga",
-        "vhdl"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:703fafd1-2001-476a-ad40-377809fae8bd",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur Algorithme Simulation et Performance - F/H",
-      "company": "Thales",
-      "company_tag": "Grand Groupe (80000p)",
-      "location": "Rungis (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/thales/jobs/ingenieur-algorithme-simulation-et-performance-f-h_rungis",
-      "score": 44,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ Domaine visé : systèmes complexes et algorithmique",
-        "✓ CV : théorie de la commande et modélisation"
-      ],
-      "summary_fr": "Conception de solutions algorithmiques pour les systèmes de simulation et de défense.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "simulation",
-        "algorithme"
-      ],
-      "warnings": [],
-      "desc_chars": 369,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:b9ec71c5-48e7-4913-8cac-dc1cb369f029",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur en électronique de puissance (F/H)",
-      "company": "ALTEN",
-      "company_tag": "ESN / Conseil",
-      "location": "Brest (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/alten-1/jobs/ingenieur-en-electronique-de-puissance-f-h_brest_nuad4aju",
-      "score": 42,
-      "chance_pct": 82,
-      "fit_reasons": [
-        "✓ CV : machines électriques et conversion d'énergie",
-        "✓ Ouvert aux jeunes diplômés (stages et alternances inclus)",
-        "⚠️ Habilitation ou contraintes de sécurité liées au secteur défense"
-      ],
-      "summary_fr": "Conception et qualification de machines électriques, stockeurs d'énergie et convertisseurs pour le pôle défense.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance"
-      ],
-      "warnings": [],
-      "desc_chars": 468,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:64146871-422b-42da-9a5a-8118d93481a4",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur Méthodes tests électronique de puissance (H/F)",
-      "company": "Thales",
-      "company_tag": "Grand Groupe (80000p)",
-      "location": "Brest (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/thales/jobs/ingenieur-methodes-tests-electronique-de-puissance-h-f_brest",
-      "score": 42,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : essais et validation / systèmes électriques",
-        "✓ Poste accessible junior dans un grand groupe",
-        "⚠️ Tourné vers les méthodes de test plutôt que la conception pure"
-      ],
-      "summary_fr": "Définition de la stratégie de test et des plans de contrôle pour des équipements de puissance.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance"
-      ],
-      "warnings": [],
-      "desc_chars": 470,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5968761187",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur électronique de puissance",
-      "company": "XS GROUPE",
-      "company_tag": "Job Board France",
-      "location": "Erstein, Sélestat-Erstein (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5968761187?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
+      "url": "https://www.adzuna.fr/details/5994274490?utm_medium=api&utm_source=db9e6c86",
+      "score": 46,
       "chance_pct": 80,
       "fit_reasons": [
-        "✓ CV : électronique de puissance et modélisation multi-physique",
-        "✓ Localisation en France compatible avec le profil"
+        "✓ Adéquation forte avec l'électrotechnique et l'énergie",
+        "✓ Poste localisé en Occitanie dans une structure dynamique"
       ],
-      "summary_fr": "Conception, dimensionnement et simulation de convertisseurs de forte puissance.",
+      "summary_fr": "Gestion de projets techniques et financiers pour des systèmes de stockage d'énergie et EnR.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
       "matched_keywords": [
-        "electronique de puissance"
+        "stockage d'energie"
       ],
       "warnings": [],
       "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5987467147",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Electronique de Puissance",
-      "company": "XS GROUPE",
-      "company_tag": "Job Board France",
-      "location": "Erstein, Sélestat-Erstein (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5987467147?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
-      "chance_pct": 80,
-      "fit_reasons": [
-        "✓ CV : compétences solides en conversion d'énergie",
-        "✓ Poste junior compatible avec l'expérience"
-      ],
-      "summary_fr": "Développement et conception de convertisseurs et systèmes d'alimentation haute puissance.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:106c2f34-3623-4a87-b273-3e10d281fa9b",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur électronique de puissance (H/F)",
-      "company": "ALTEN",
-      "company_tag": "ESN / Conseil",
-      "location": "Étaples (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/alten-1/jobs/ingenieur-electronique-de-puissance-h-f_etaples_cm44zt2o",
-      "score": 42,
-      "chance_pct": 72,
-      "fit_reasons": [
-        "✓ CV : électrotechnique et conversion d'énergie",
-        "⚠️ Demande une première expérience confirmée en validation",
-        "✓ Anglais technique validé"
-      ],
-      "summary_fr": "Analyse d'architectures, validation et suivi en vie série de systèmes électroniques de puissance.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance"
-      ],
-      "warnings": [],
-      "desc_chars": 484,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:e0064975-eb27-400c-adbc-8317568572fe",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur Electronique de puissance (F/H)",
-      "company": "Thales",
-      "company_tag": "Grand Groupe (80000p)",
-      "location": "Étrelles (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/thales/jobs/ingenieur-electronique-de-puissance-f-h_etrelles",
-      "score": 42,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ CV : électronique de puissance, convertisseurs et logiciels embarqués",
-        "✓ Localisation en France et fit technique direct"
-      ],
-      "summary_fr": "Conception, programmation et validation de convertisseurs de puissance.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance"
-      ],
-      "warnings": [],
-      "desc_chars": 375,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5797422914",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur électronique de puissance - H/F (CDI)",
-      "company": "NEO2 Consultant",
-      "company_tag": "Job Board France",
-      "location": "Finistère, Bretagne (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5797422914?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : bagage technique adapté au conseil en ingénierie",
-        "✓ Poste en France métropolitaine"
-      ],
-      "summary_fr": "Intervention en tant qu'ingénieur conseil sur des projets industriels en électronique de puissance.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "electronique de puissance"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5990441713",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Électronique de Puissance",
-      "company": "Fed Group",
-      "company_tag": "Job Board France",
-      "location": "France (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5990441713?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
-      "chance_pct": 80,
-      "fit_reasons": [
-        "✓ Solide formation en électrotechnique et électronique de puissance",
-        "✓ Attrait fort pour le secteur aéronautique et les systèmes embarqués"
-      ],
-      "summary_fr": "Conception d'équipements en électronique de puissance au sein d'un bureau d'études aéronautique.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5890844467",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Experts en électronique de puissance",
-      "company": "CEA",
-      "company_tag": "Job Board France",
-      "location": "France (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5890844467?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : profil R&D en génie électrique et modélisation",
-        "✓ Environnement de recherche stimulant pour un jeune diplômé"
-      ],
-      "summary_fr": "Recherche et développement technologique en électronique de puissance au sein d'un grand laboratoire.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5754847060",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur électronique de puissance - ODM",
-      "company": "Silkhom Sas",
-      "company_tag": "Job Board France",
-      "location": "Haute-Savoie, Auvergne-Rhône-Alpes (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5754847060?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
-      "chance_pct": 80,
-      "fit_reasons": [
-        "✓ CV : compétences en électronique de puissance",
-        "✓ Poste technique ouvert à l'expérimentation junior"
-      ],
-      "summary_fr": "Conception de produits électroniques de puissance en marque blanche pour divers secteurs industriels.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5995054667",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Concepteur Electronique de Puissance F/H (CDI)",
-      "company": "MBDA",
-      "company_tag": "Job Board France",
-      "location": "Hauts-de-Seine, Ile-de-France (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5995054667?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
-      "chance_pct": 80,
-      "fit_reasons": [
-        "✓ CV : solide formation en électronique de puissance",
-        "✓ Nationalité UE : compatible secteur défense",
-        "✓ Poste adapté à un profil junior"
-      ],
-      "summary_fr": "Conception de systèmes électroniques de puissance pour des applications de défense et missiles complexes.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "electronique de puissance"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5990508886",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Electronique de Puissance",
-      "company": "ELSYS Design",
-      "company_tag": "ESN / Conseil",
-      "location": "Le Bar-sur-Loup, Grasse (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5990508886?utm_medium=api&utm_source=db9e6c86",
-      "score": 42,
-      "chance_pct": 85,
-      "fit_reasons": [
-        "✓ Formation d'ingénieur spécialisée en électrotechnique et puissance",
-        "✓ Profil junior directement opérationnel en bureau d'études"
-      ],
-      "summary_fr": "Développement de systèmes électroniques de puissance complexes pour des projets industriels.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:wttj:082ac945-fd2a-413b-9a2f-876809ccd06c",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur(e) électronique de puissance F/H",
-      "company": "B-HIVE",
-      "company_tag": "ETI (750p)",
-      "location": "Strasbourg (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
-      "domain_keys": [
-        "power"
-      ],
-      "hashtags": [
-        "#ElectroniqueDePuissance",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/b-hive-engineering/jobs/ingenieur-electronique-de-puissance-f-h_strasbourg",
-      "score": 42,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : modélisation et dimensionnement de convertisseurs",
-        "✓ Formation d'ingénieur en génie électrique en adéquation",
-        "⚠️ Pas de télétravail mentionné"
-      ],
-      "summary_fr": "Dimensionnement, simulation et essais de validation d'équipements de puissance.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "electronique de puissance"
-      ],
-      "warnings": [],
-      "desc_chars": 753,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
       "uid": "vie:247506",
@@ -4394,11 +2097,11 @@
       "score": 42,
       "chance_pct": 78,
       "fit_reasons": [
-        "✓ Compétences en programmation C et Python",
-        "✓ R&D internationale au sein d'un grand groupe semi-conducteurs",
-        "⚠️ Demande d'expérience en débogage matériel analogique/numérique"
+        "✓ CV : programmation C et Python, systèmes embarqués",
+        "✓ Grand groupe semiconducteurs en V.I.E",
+        "⚠️ Demande explicitement 3 ans d'expérience incluant stages"
       ],
-      "summary_fr": "Développement de solutions et support applicatif pour les contrôleurs tactiles en Corée du Sud.",
+      "summary_fr": "Développement de solutions et support applicatif pour des contrôleurs tactiles en Corée du Sud.",
       "ai_verified": true,
       "compensation": "2 500 €/mois",
       "remote": false,
@@ -4414,70 +2117,31 @@
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
-      "uid": "startups:wttj:d7748e85-9191-4fb9-afcb-f2b7d470e369",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Welcome to the Jungle",
-      "title": "Ingénieur systèmes - Défense",
-      "company": "Step Up",
-      "company_tag": "Startup / PME (250p)",
-      "location": "Valbonne (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "robotics"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#Robotique",
-        "#France"
-      ],
-      "url": "https://www.welcometothejungle.com/fr/companies/step-up/jobs/ingenieur-systemes-defense_valbonne_zucfxm64",
-      "score": 41,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : bagage solide en automatique et systèmes embarqués",
-        "✓ Nationalité européenne et français natif compatibles défense",
-        "⚠️ Poste orienté ingénierie système globale plutôt que R&D pure"
-      ],
-      "summary_fr": "Conception, architecture et intégration de systèmes complexes et embarqués pour le secteur de la défense.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "systemes embarques",
-        "robotique"
-      ],
-      "warnings": [],
-      "desc_chars": 1470,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
       "uid": "startups:adzuna:fr:5930921093",
       "track": "startups",
       "track_label": "🇫🇷 France",
       "source": "Adzuna (FR)",
       "title": "RF Electronics Engineer (Electronic Warfare)",
       "company": "Harmattan AI",
-      "company_tag": "Job Board France",
+      "company_tag": "PME / Entreprise FR",
       "location": "Paris, Ile-de-France (FR)",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "embedded"
+      ],
       "hashtags": [
         "#France"
       ],
       "url": "https://www.adzuna.fr/details/5930921093?utm_medium=api&utm_source=db9e6c86",
       "score": 40,
-      "chance_pct": 46,
+      "chance_pct": 75,
       "fit_reasons": [
-        "✓ France (0 visa)",
-        "✓ Domaine visé : RF / radar / guerre électronique (à découvrir)"
+        "✓ Domaine visé : RF, hyperfréquences et guerre électronique",
+        "✓ Solides bases en électronique et systèmes embarqués"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Conception de systèmes électroniques RF pour des applications de défense et de guerre électronique.",
+      "ai_verified": true,
       "compensation": "",
       "remote": false,
       "duration_or_contract": "full_time",
@@ -4490,150 +2154,79 @@
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
-      "uid": "startups:adzuna:fr:5964476295",
+      "uid": "startups:adzuna:fr:5765900813",
       "track": "startups",
       "track_label": "🇫🇷 France",
       "source": "Adzuna (FR)",
-      "title": "Ingénieur Application Stockage d'Énergie (H/F)",
-      "company": "Volta Executive",
-      "company_tag": "Job Board France",
-      "location": "8ème Arrondissement, Paris (FR)",
+      "title": "Ingénieur Electronique - Industrialisation",
+      "company": "Tekever",
+      "company_tag": "PME / Entreprise FR",
+      "location": "Haute-Garonne, Occitanie (FR)",
       "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
-        "energy"
+        "embedded"
       ],
       "hashtags": [
-        "#EnergieBESS",
+        "#Embarque",
         "#France"
       ],
-      "url": "https://www.adzuna.fr/details/5964476295?utm_medium=api&utm_source=db9e6c86",
+      "url": "https://www.adzuna.fr/details/5765900813?utm_medium=api&utm_source=db9e6c86",
       "score": 38,
-      "chance_pct": 60,
+      "chance_pct": 70,
       "fit_reasons": [
-        "✓ CV : Énergie / PEMFC / BESS",
-        "✓ France (0 visa)"
+        "✓ Compétences en électronique et systèmes embarqués",
+        "⚠️ Demande de la conception PCB sous Altium/Eagle non centrale sur le CV"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "stockage d'energie",
-        "solaire"
-      ],
-      "warnings": [],
-      "desc_chars": 352,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:5989637520",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Essais Électrotechniques – Contrôle Moteur F/H",
-      "company": "fortil",
-      "company_tag": "ESN / Conseil",
-      "location": "Cany-Barville, Dieppe (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🎛️ Automatique / Commande Moteur / Simulink",
-      "domain_keys": [
-        "auto_simulink",
-        "power"
-      ],
-      "hashtags": [
-        "#AutomatiqueSimulink",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5989637520?utm_medium=api&utm_source=db9e6c86",
-      "score": 36,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ CV : solide bagage en électrotechnique et contrôle moteur",
-        "⚠️ Poste axé essais/validation plutôt que pure conception R&D"
-      ],
-      "summary_fr": "Préparation, réalisation et analyse d'essais sur des systèmes électrotechniques et de commande moteur.",
+      "summary_fr": "Référent technique électronique pour l'industrialisation et les tests de systèmes pour drones.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "permanent",
+      "duration_or_contract": "",
       "matched_keywords": [
-        "commande moteur"
+        "pcb"
       ],
       "warnings": [],
       "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
-      "uid": "startups:adzuna:fr:6009748808",
+      "uid": "startups:wttj:6b906787-14e0-45df-9ef6-ca37921de593",
       "track": "startups",
       "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur RF F/H",
-      "company": "HARRY HOPE",
-      "company_tag": "Job Board France",
-      "location": "Cany-Barville, Dieppe (FR)",
+      "source": "Welcome to the Jungle",
+      "title": "Ingénieur expert GTB/Automatisme",
+      "company": "Metiga",
+      "company_tag": "PME / Startup FR",
+      "location": "Paris (FR)",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
+      "domain_keys": [
+        "plc_islands"
+      ],
       "hashtags": [
-        "#France"
+        "#France",
+        "#Teletravail"
       ],
-      "url": "https://www.adzuna.fr/details/6009748808?utm_medium=api&utm_source=db9e6c86",
+      "url": "https://www.welcometothejungle.com/fr/companies/metiga/jobs/ingenieur-expert-gtb-automatisme_paris_METIG_8mp7XRQ",
       "score": 36,
-      "chance_pct": 46,
+      "chance_pct": 60,
       "fit_reasons": [
-        "✓ France (0 visa)",
-        "✓ Domaine visé : RF / radar / guerre électronique (à découvrir)"
+        "✓ CV : bagage solide en électrotechnique et automates",
+        "⚠️ Demande au moins 2 ans d'expérience spécifique en GTB et bâtiment",
+        "⚠️ Moins orienté R&D pure que souhaité"
       ],
-      "summary_fr": "",
-      "ai_verified": false,
+      "summary_fr": "Réalisation d'audits, de conceptions CFO/CFA et de systèmes de gestion technique du bâtiment (GTB/Automatisme).",
+      "ai_verified": true,
       "compensation": "",
-      "remote": false,
-      "duration_or_contract": "permanent",
-      "matched_keywords": [
-        "rf",
-        "hyperfrequences"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
-    },
-    {
-      "uid": "startups:adzuna:fr:6009726578",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur RF (H/F)",
-      "company": "HARRY HOPE",
-      "company_tag": "Job Board France",
-      "location": "Seine-Maritime, Normandie (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [],
-      "hashtags": [
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6009726578?utm_medium=api&utm_source=db9e6c86",
-      "score": 36,
-      "chance_pct": 46,
-      "fit_reasons": [
-        "✓ France (0 visa)",
-        "✓ Domaine visé : RF / radar / guerre électronique (à découvrir)"
-      ],
-      "summary_fr": "",
-      "ai_verified": false,
-      "compensation": "",
-      "remote": false,
+      "remote": true,
       "duration_or_contract": "full_time",
       "matched_keywords": [
-        "rf",
-        "hyperfrequences"
+        "cfo/cfa"
       ],
       "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T10:50:28.616479+00:00"
+      "desc_chars": 772,
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
       "uid": "vie:249106",
@@ -4655,13 +2248,13 @@
       ],
       "url": "https://mon-vie-via.businessfrance.fr/offres/249106",
       "score": 35,
-      "chance_pct": 80,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ Solide formation en génie électrique et électronique",
-        "✓ Analyse de données et résolution de problèmes techniques",
-        "✓ V.I.E stimulant en Asie dans un grand groupe"
+        "✓ Diplôme en génie électrique / électronique",
+        "✓ V.I.E idéal en grand groupe technologique international",
+        "⚠️ Demande des notions en Java/C++"
       ],
-      "summary_fr": "Support produit, industrialisation et tests opérationnels de nouveaux dispositifs semi-conducteurs à Singapour.",
+      "summary_fr": "Support technique, industrialisation et tests de nouveaux dispositifs semi-conducteurs à Singapour.",
       "ai_verified": true,
       "compensation": "4 064 €/mois",
       "remote": false,
@@ -4696,10 +2289,11 @@
       "score": 34,
       "chance_pct": 75,
       "fit_reasons": [
-        "✓ CV : bagage solide en électronique et génie électrique",
-        "✓ V.I.E technique stimulant en environnement international"
+        "✓ CV : bagage en électronique et microélectronique",
+        "✓ Contexte international motivant en R&D avancée",
+        "⚠️ Environnement orienté packaging microélectronique plutôt que commande ou puissance pure"
       ],
-      "summary_fr": "Support technique R&D pour le développement et l'industrialisation de boîtiers microélectroniques.",
+      "summary_fr": "Support technique R&D pour le développement et l'industrialisation de boîtiers micro-électroniques.",
       "ai_verified": true,
       "compensation": "2 225 €/mois",
       "remote": false,
@@ -4732,13 +2326,13 @@
       ],
       "url": "https://www.welcometothejungle.com/fr/companies/edf/jobs/expert-systeme-numerique-de-controle-commande-f-h_paris",
       "score": 32,
-      "chance_pct": 85,
+      "chance_pct": 82,
       "fit_reasons": [
-        "✓ CV : contrôle-commande et automates industriels",
-        "✓ Localisation : poste en outre-mer",
-        "✓ Profil junior compatible avec une première expérience significative"
+        "✓ CV : contrôle-commande et essais usine/site",
+        "✓ Localisation idéale (DOM-TOM / Guyane)",
+        "✓ Poste technique et opérationnel de terrain"
       ],
-      "summary_fr": "Pilotage et maintenance de systèmes de contrôle-commande et automatismes sur centrale thermique en Guyane.",
+      "summary_fr": "Piloter, maintenir et faire évoluer les systèmes de contrôle-commande (SNCC) sur une centrale thermique en Guyane.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
