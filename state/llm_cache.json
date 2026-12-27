@@ -1,14 +1,14 @@
 {
   "vie:247728": {
-    "fp": "0b160cd7b45fce41",
+    "fp": "6858c80100683f31",
     "keep": true,
     "chance_pct": 85,
     "domain_key": "power",
-    "summary_fr": "Développement, prototypage et amélioration continue des sous-systèmes électriques de véhicules partagés à Barcelone.",
+    "summary_fr": "Ingénieur mobilité électrique pour le développement, les tests et l'amélioration des véhicules à Barcelone.",
     "fit_reasons": [
-      "✓ CV : électronique de puissance et mobilité électrique en parfaite adéquation",
-      "✓ Localisation idéale (Europe, Espagne) pour un VIE",
-      "✓ Maîtrise des bus CAN, contrôleurs moteurs et architectures électriques"
+      "✓ CV : électronique de puissance, convertisseurs et systèmes électriques",
+      "✓ Cadre V.I.E attractif en Espagne avec maîtrise de l'anglais et notions d'espagnol",
+      "✓ Connaissances en architectures basse tension et contrôleurs moteurs"
     ]
   },
   "eu:cern:744000162453369": {
@@ -213,15 +213,14 @@
     ]
   },
   "startups:gh:helsing:4981556101": {
-    "fp": "45b1842e1eae6410",
-    "keep": true,
-    "chance_pct": 70,
-    "domain_key": "modeling",
-    "summary_fr": "Modélisation de dynamiques de vol, de capteurs et de boucles de régulation au sein d'une plateforme de simulation.",
+    "fp": "ec804a5f643e48c8",
+    "keep": false,
+    "chance_pct": 40,
+    "domain_key": "embedded",
+    "summary_fr": "Conception et modélisation de plateformes de simulation en temps réel pour l'IA et les systèmes autonomes.",
     "fit_reasons": [
-      "✓ CV : modélisation multi-physique, dynamique et boucles de régulation",
-      "✓ Maîtrise de C++ et des environnements de simulation",
-      "⚠️ Contexte orienté moteurs de jeu et simulation logicielle à grande échelle"
+      "⚠️ Exige une forte expertise en architecture logicielle C++ et moteurs de jeux/simulation",
+      "⚠️ Poste orienté plateforme logicielle et non commande/systèmes"
     ]
   },
   "startups:gh:helsing:4972262101": {
@@ -331,15 +330,15 @@
     ]
   },
   "vie:247506": {
-    "fp": "fda9f986878ff739",
+    "fp": "93481e4fea8f77ff",
     "keep": true,
-    "chance_pct": 70,
+    "chance_pct": 78,
     "domain_key": "embedded",
-    "summary_fr": "Développement et validation de solutions logicielles et applicatives pour contrôleurs tactiles en Corée du Sud.",
+    "summary_fr": "Développement de solutions et support applicatif pour les contrôleurs tactiles en Corée du Sud.",
     "fit_reasons": [
-      "✓ CV : compétences en C, Python et systèmes embarqués",
-      "⚠️ Demande 3 ans d'expérience (stages et alternance inclus)",
-      "✓ Mission de R&D internationale attractive pour un jeune diplômé"
+      "✓ Compétences en programmation C et Python",
+      "✓ R&D internationale au sein d'un grand groupe semi-conducteurs",
+      "⚠️ Demande d'expérience en débogage matériel analogique/numérique"
     ]
   },
   "startups:arbeitnow:junior-embedded-software-engineer-platform-karlsruhe-baden-wurttemberg-munchen-bavaria-338074": {
@@ -366,15 +365,14 @@
     ]
   },
   "startups:ashby:inbolt.com:3b0b6b21-5d07-428d-ae00-251d8bae5036": {
-    "fp": "993e186e10cb8e6c",
+    "fp": "c4910d5dc5497d33",
     "keep": true,
-    "chance_pct": 85,
+    "chance_pct": 75,
     "domain_key": "robotics",
-    "summary_fr": "Déploiement sur site, configuration et mise en service de systèmes de vision 3D pour robots industriels en Europe.",
+    "summary_fr": "Déploiement et intégration de solutions de guidage robotique 3D sur lignes de production industrielles.",
     "fit_reasons": [
-      "✓ CV : essais et mise en service sur site (FAT/SAT)",
-      "✓ Expérience en programmation d'automates et robots",
-      "✓ Localisation à Paris avec déplacements européens"
+      "✓ CV : robotique, automatismes et mise en service terrain",
+      "✓ Basé à Paris avec déplacements en Europe"
     ]
   },
   "startups:gh:agilerobotsse:4964871101": {
@@ -508,15 +506,15 @@
     ]
   },
   "islands:wttj:a9c9ed1f-366f-4a1d-b999-3acff8c0cc58": {
-    "fp": "64fede019bc0cc4f",
+    "fp": "7c4141981f70a714",
     "keep": true,
-    "chance_pct": 82,
+    "chance_pct": 85,
     "domain_key": "plc_islands",
-    "summary_fr": "Pilotage des évolutions du contrôle-commande et appui technique pour des centrales thermiques/bioénergie en Outre-Mer.",
+    "summary_fr": "Pilotage et maintenance de systèmes de contrôle-commande et automatismes sur centrale thermique en Guyane.",
     "fit_reasons": [
-      "✓ CV : Expérience pertinente en contrôle-commande et automates",
-      "✓ Localisation : Poste idéal basé en Guyane française",
-      "⚠️ Contexte : Environnement thermique nécessitant de la rigueur sur site"
+      "✓ CV : contrôle-commande et automates industriels",
+      "✓ Localisation : poste en outre-mer",
+      "✓ Profil junior compatible avec une première expérience significative"
     ]
   },
   "startups:arbeitnow:electrical-engineer-zurich-175035": {
@@ -661,15 +659,15 @@
     ]
   },
   "startups:lever:verkor:10a57e22-18e4-4567-aea5-7bed017a43b9": {
-    "fp": "b1fbea4ded3471be",
-    "keep": false,
-    "chance_pct": 35,
+    "fp": "3eb40f2077d4c2dd",
+    "keep": true,
+    "chance_pct": 65,
     "domain_key": "power",
-    "summary_fr": "Conception, prototypage et essais en laboratoire de cartes électroniques pour systèmes de batteries.",
+    "summary_fr": "Conception, prototypage et test des cartes électroniques et convertisseurs pour systèmes de batteries.",
     "fit_reasons": [
-      "✓ CV : compétences en électronique de puissance, C/C++ et Python.",
-      "⚠️ Écart : exige explicitement 5 ans minimum d'expérience en électronique.",
-      "⚠️ Écart : poste orienté conception matérielle / PCB et prototypage physique."
+      "✓ Compétences en électronique de puissance et convertisseurs",
+      "✓ Maîtrise de C/C++ et Python pour les bancs de test",
+      "⚠️ Exige 5 ans d'expérience minimum en conception électronique"
     ]
   },
   "startups:personio:kreiosspace.jobs.personio.com:2706119": {
@@ -2191,188 +2189,184 @@
     ]
   },
   "vie:250028": {
-    "fp": "a643345dddae309c",
+    "fp": "1de2a8f5261b4a3e",
     "keep": false,
     "chance_pct": 20,
-    "domain_key": "plc_islands",
-    "summary_fr": "Coordination des opérations de connectivité et suivi de parcs d'éclairage connectés aux États-Unis.",
+    "domain_key": "embedded",
+    "summary_fr": "Coordination des opérations de connectivité et amélioration continue pour des parcs d'éclairage connectés aux USA.",
     "fit_reasons": [
-      "⚠️ Poste situé aux États-Unis (visa H-1B / ITAR bloquant)",
-      "⚠️ Rôle davantage orienté coordination de projet et support que R&D technique pure"
+      "⚠️ Poste basé aux États-Unis (hors cible prioritaire UE/international hors US)",
+      "⚠️ Rôle orienté gestion de projet et support terrain sans lien direct avec la R&D technique"
     ]
   },
   "vie:250019": {
-    "fp": "c69671dc6c004115",
+    "fp": "f89e87ffe7010196",
     "keep": false,
-    "chance_pct": 25,
+    "chance_pct": 30,
     "domain_key": "embedded",
-    "summary_fr": "Conseil en data science, machine learning et optimisation opérationnelle à Amsterdam.",
+    "summary_fr": "Consultant Data Science et IA pour le développement de modèles prédictifs et d'optimisation à Amsterdam.",
     "fit_reasons": [
-      "⚠️ Compétence absente : Machine Learning / Data Science pure",
-      "⚠️ Rôle de consultant en IA sans lien direct avec l'électrotechnique ou l'automatique"
+      "⚠️ Compétences en Machine Learning et Data Science absentes du profil",
+      "✓ Bon niveau d'anglais et cadre V.I.E en Europe"
     ]
   },
   "vie:249999": {
-    "fp": "d705d162874d5cb0",
+    "fp": "4c8f26f15f94f36c",
     "keep": false,
-    "chance_pct": 25,
+    "chance_pct": 30,
     "domain_key": "embedded",
-    "summary_fr": "Consultant en intelligence artificielle et science des données à Bruxelles.",
+    "summary_fr": "Consultant Data Science et IA pour le développement de modèles prédictifs et d'optimisation à Bruxelles.",
     "fit_reasons": [
-      "⚠️ Compétence absente : Machine Learning / Data Science",
-      "⚠️ Profil orienté algorithmie de données et économétrie plutôt que systèmes embarqués"
+      "⚠️ Compétences en Machine Learning et Data Science absentes du profil",
+      "✓ Bon niveau d'anglais et cadre V.I.E en Europe"
     ]
   },
   "vie:248658": {
-    "fp": "98652a02d6ceab78",
+    "fp": "e27f1581509907f4",
     "keep": true,
-    "chance_pct": 70,
-    "domain_key": "plc_islands",
-    "summary_fr": "Gestion d'affaires en électricité CFO/CFA, infrastructures énergétiques et stockage batteries (BESS) à Casablanca.",
+    "chance_pct": 65,
+    "domain_key": "energy",
+    "summary_fr": "Chargé d'affaires électricité CFO/CFA pour des projets d'infrastructures énergétiques et industrielles au Maroc.",
     "fit_reasons": [
-      "✓ CV : bagage en électrotechnique et systèmes de stockage d'énergie",
-      "✓ Opportunité internationale attractive en VIE",
-      "⚠️ Davantage orienté gestion de chantier, chiffrage et relation client que conception R&D"
+      "✓ CV : électrotechnique et réseaux électriques",
+      "⚠️ Poste orienté gestion d'affaires et chiffrage plutôt que conception technique pure",
+      "✓ Cadre V.I.E international hors États-Unis"
     ]
   },
   "vie:249626": {
-    "fp": "104931237cb4dea3",
+    "fp": "8f814bd6081fe888",
     "keep": false,
-    "chance_pct": 30,
-    "domain_key": "plc_islands",
-    "summary_fr": "Déploiement et support des solutions de maintenance digitale pour le matériel roulant ferroviaire à Denver.",
+    "chance_pct": 35,
+    "domain_key": "embedded",
+    "summary_fr": "Field Engineer pour le déploiement et la maintenance de solutions digitales de transport à Denver (USA).",
     "fit_reasons": [
-      "⚠️ Poste situé aux États-Unis (exclusions géographiques du profil)",
-      "✓ Intérêt pour les outils digitaux et le support technique"
+      "⚠️ Poste basé aux États-Unis (exclusion des offres US pour un junior européen)",
+      "✓ Intérêt pour les systèmes embarqués et le matériel"
     ]
   },
   "vie:249797": {
-    "fp": "a8cf13737708b017",
+    "fp": "5c884e918f08cb5f",
     "keep": false,
-    "chance_pct": 20,
-    "domain_key": "plc_islands",
-    "summary_fr": "Mission V.I.E en amélioration continue et performance industrielle dans l'agroalimentaire au Canada.",
+    "chance_pct": 30,
+    "domain_key": "modeling",
+    "summary_fr": "Pilotage de projets d'amélioration continue et d'industrialisation en agroalimentaire.",
     "fit_reasons": [
-      "⚠️ Poste purement agroalimentaire et gestion de production sans lien avec la R&D technique",
-      "⚠️ Localisation au Canada non visée par les critères géographiques du profil"
+      "⚠️ Poste axé sur la gestion de production et l'agroalimentaire",
+      "⚠️ Écart net avec les compétences en R&D électrotechnique et commande moteur"
     ]
   },
   "vie:247526": {
-    "fp": "959a1d30134f99b5",
+    "fp": "d5cdbc9f34a0d54c",
     "keep": false,
     "chance_pct": 30,
-    "domain_key": "plc_islands",
-    "summary_fr": "Pilotage de projets d'investissement et d'amélioration continue sur un site industriel au Canada.",
+    "domain_key": "modeling",
+    "summary_fr": "Gestion de projets industriels et excellence opérationnelle en site agroalimentaire.",
     "fit_reasons": [
-      "⚠️ Poste purement gestion de projet / amélioration continue sans la technique visée",
-      "⚠️ Localisation au Canada (hors périmètre Europe/îles/V.I.E international ciblé)"
+      "⚠️ Poste orienté amélioration continue et génie industriel pur",
+      "⚠️ Absence de lien avec la conception électrique ou l'automatique avancée"
     ]
   },
   "vie:249574": {
-    "fp": "948076b8b54c9bb2",
+    "fp": "69adee11271fbb83",
     "keep": true,
-    "chance_pct": 65,
+    "chance_pct": 80,
     "domain_key": "plc_islands",
-    "summary_fr": "Mise en service, programmation d'automates (PLC/HMI) et support technique sur machines industrielles à Singapour.",
+    "summary_fr": "Mise en service, tests et programmation d'automates sur lignes de conditionnement à l'international.",
     "fit_reasons": [
-      "✓ CV : compétences en automates et électricité industrielle",
-      "✓ V.I.E international accessible avec le profil",
-      "⚠️ Demande au moins 3 ans d'expérience en automatisme"
+      "✓ CV : compétences en automates et contrôle-commande industriel",
+      "✓ Mission V.I.E internationale attractive pour le profil"
     ]
   },
   "vie:247498": {
-    "fp": "d1dee053970bdc90",
+    "fp": "e385d28f6c80a73b",
     "keep": true,
-    "chance_pct": 80,
-    "domain_key": "eu",
-    "summary_fr": "Support technique R&D et interface de production pour le développement de boîtiers microélectroniques avancés à Malte.",
+    "chance_pct": 75,
+    "domain_key": "embedded",
+    "summary_fr": "Support technique R&D pour le développement et l'industrialisation de boîtiers microélectroniques.",
     "fit_reasons": [
-      "✓ Éligible au V.I.E et citoyen UE",
-      "✓ Bon niveau d'anglais validé",
-      "✓ Profil junior adapté à un poste en interface R&D et production"
+      "✓ CV : bagage solide en électronique et génie électrique",
+      "✓ V.I.E technique stimulant en environnement international"
     ]
   },
   "vie:244629": {
-    "fp": "55e6039c0dd29083",
+    "fp": "43c799114099306a",
     "keep": true,
     "chance_pct": 85,
     "domain_key": "plc_islands",
-    "summary_fr": "Poste de VIE en automatismes et contrôle-commande industriel incluant programmation d'API, SCADA et essais FAT/SAT.",
+    "summary_fr": "Conception, programmation d'automates et gestion de projets d'intégration industrielle.",
     "fit_reasons": [
-      "✓ CV : compétences directes en automates et essais usine (FAT)",
-      "✓ Éligible au dispositif VIE et profil junior recherché",
-      "✓ Double dimension technique et gestion de projet"
+      "✓ CV : maîtrise du contrôle-commande et des automates industriels",
+      "✓ Adéquation parfaite avec le volet technique et tests FAT/SAT"
     ]
   },
   "vie:249367": {
-    "fp": "b09bd5c20ba549a1",
-    "keep": true,
-    "chance_pct": 75,
-    "domain_key": "plc_islands",
-    "summary_fr": "Conception de projets d'automatisation, programmation d'automates, supervision et mise en service chez les clients.",
-    "fit_reasons": [
-      "✓ Compétences en contrôle-commande et automates industriels",
-      "✓ Citoyen UE pour ce VIE/poste en Belgique",
-      "⚠️ Demande d'expérience sur architectures automates (Siemens/Rockwell)"
-    ]
-  },
-  "vie:249363": {
-    "fp": "95b49a7dcb9f6ae0",
-    "keep": true,
-    "chance_pct": 75,
-    "domain_key": "plc_islands",
-    "summary_fr": "Mise en service et maintenance d'équipements industriels et d'automatismes sur un site de production aux États-Unis.",
-    "fit_reasons": [
-      "✓ CV : solide expérience en essais usine FAT et contrôle-commande",
-      "✓ VIE aux États-Unis ouvert aux profils juniors",
-      "⚠️ Poste axé maintenance pure et gestion GMAO plutôt que R&D"
-    ]
-  },
-  "vie:249218": {
-    "fp": "e683bb9d6afd4bb3",
-    "keep": false,
-    "chance_pct": 35,
-    "domain_key": "modeling",
-    "summary_fr": "Optimisation des procédés industriels et amélioration continue dans un site agroalimentaire au Maroc.",
-    "fit_reasons": [
-      "⚠️ Demande 2 à 3 ans d'expérience exigés en génie des procédés",
-      "⚠️ Écart fort avec le profil : orienté génie des procédés / agroalimentaire et non génie électrique"
-    ]
-  },
-  "vie:244770": {
-    "fp": "c596fff148be3a49",
+    "fp": "b03e31e3ae8ebac0",
     "keep": true,
     "chance_pct": 82,
     "domain_key": "plc_islands",
-    "summary_fr": "Commissioning et mise en service de lignes robotisées et d'automates pour la logistique aéroportuaire aux USA.",
+    "summary_fr": "Intégration de solutions en automatismes, supervision et informatique industrielle.",
     "fit_reasons": [
-      "✓ CV : très fort alignement en automatismes, automates PLC et mise en service",
-      "✓ Mission de VIE technique et de terrain en robotique/automatismes",
-      "⚠️ Localisation aux États-Unis (nécessite l'acceptation du pays)"
+      "✓ CV : compétences en programmation d'automates et systèmes industriels",
+      "✓ Poste technique complet combinant analyse, développement et mise en service"
+    ]
+  },
+  "vie:249363": {
+    "fp": "a8c573b954846d05",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "plc_islands",
+    "summary_fr": "Mise en service et maintenance d'un nouveau site de production aux États-Unis avec des phases de formation en France.",
+    "fit_reasons": [
+      "✓ Expérience en essais usine FAT / SAT et mise en service",
+      "✓ V.I.E international idéal pour ce type de profil junior",
+      "⚠️ Localisation aux États-Unis"
+    ]
+  },
+  "vie:249218": {
+    "fp": "3915495a3b825184",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "modeling",
+    "summary_fr": "Amélioration des procédés industriels et dégoulotage d'un site agro-alimentaire au Maroc.",
+    "fit_reasons": [
+      "✓ V.I.E attractif à l'international",
+      "⚠️ Poste orienté génie des procédés / agroalimentaire pur sans lien fort avec l'électrotechnique"
+    ]
+  },
+  "vie:244770": {
+    "fp": "0525083503580550",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "robotics",
+    "summary_fr": "Commissioning et mise en service de lignes robotisées et de systèmes automatisés complexes aux États-Unis.",
+    "fit_reasons": [
+      "✓ Fortes compétences en automatisme, I/O testing et mise en service",
+      "✓ Expérience directe avec des robots, automates et variateurs",
+      "⚠️ Exige une présence aux États-Unis pour la durée du V.I.E"
     ]
   },
   "vie:249106": {
-    "fp": "deb9b3d5b45ae1ad",
+    "fp": "02e9ef09d8d6ec34",
     "keep": true,
-    "chance_pct": 78,
+    "chance_pct": 80,
     "domain_key": "embedded",
-    "summary_fr": "Support technique, industrialisation et analyse de données pour de nouveaux produits semi-conducteurs à Singapour.",
+    "summary_fr": "Support produit, industrialisation et tests opérationnels de nouveaux dispositifs semi-conducteurs à Singapour.",
     "fit_reasons": [
-      "✓ CV : formation solide en génie électrique et électronique",
-      "✓ Poste junior parfaitement adapté pour un premier pas à l'international (VIE)",
-      "⚠️ Connaissances en C++ / Java demandées (partiellement couvert par le profil)"
+      "✓ Solide formation en génie électrique et électronique",
+      "✓ Analyse de données et résolution de problèmes techniques",
+      "✓ V.I.E stimulant en Asie dans un grand groupe"
     ]
   },
   "vie:247439": {
-    "fp": "c0ba2b46837698f5",
+    "fp": "1a45d18576e38a90",
     "keep": true,
     "chance_pct": 72,
-    "domain_key": "plc_islands",
-    "summary_fr": "Assistance technique et contrôle de construction de cuves de GNL sur les chantiers navaux en Chine.",
+    "domain_key": "energy",
+    "summary_fr": "Assistance technique et supervision de la construction de cuves de stockage de GNL en Chine.",
     "fit_reasons": [
-      "✓ CV : profil ingénieur électricien rigoureux pour du suivi technique sur site",
-      "✓ Belle opportunité de VIE industriel grand format en Asie",
-      "⚠️ Davantage orienté conseil technique et chantier que R&D pure"
+      "✓ Attrait pour les grands projets industriels et énergétiques internationaux",
+      "✓ Accompagnement par des ingénieurs expérimentés adapté à un junior",
+      "⚠️ Contexte technique orienté construction/génie civil plutôt qu'électrotechnique pure"
     ]
   },
   "eu:cern:744000168858759": {
@@ -2505,14 +2499,14 @@
     ]
   },
   "startups:gh:helsing:5047139101": {
-    "fp": "27f259a2b2a12f8d",
+    "fp": "09940b09cef23ad7",
     "keep": false,
-    "chance_pct": 35,
+    "chance_pct": 40,
     "domain_key": "embedded",
-    "summary_fr": "Développement de moteurs de simulation répartis haute performance en Rust et C++.",
+    "summary_fr": "Développement d'infrastructures logicielles et passerelles de simulation distribuée pour systèmes de défense.",
     "fit_reasons": [
-      "⚠️ Exige une forte maîtrise de Rust en production",
-      "⚠️ Poste orienté infrastructure logicielle répartie plutôt que modélisation physique"
+      "⚠️ Exige une maîtrise approfondie du langage Rust",
+      "⚠️ Pas d'expérience démontrée sur les moteurs de simulation distribuée"
     ]
   },
   "startups:gh:helsing:4865559101": {
@@ -2920,6 +2914,1471 @@
     "fit_reasons": [
       "⚠️ Postes seniors visés (salaires élevés jusqu'à 65k£)",
       "⚠️ Contrainte de visa pour le Royaume-Uni"
+    ]
+  },
+  "islands:wttj:59606f48-e949-4457-9931-2b52a237a3e3": {
+    "fp": "73fc0504c2e315b3",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "plc_islands",
+    "summary_fr": "Encadrement d'électriciens et gestion des réseaux électriques provisoires de chantier en Guyane.",
+    "fit_reasons": [
+      "⚠️ Exige 10 ans d'expérience en électricité de chantier",
+      "⚠️ Poste de management de chantier et non un travail d'ingénieur R&D"
+    ]
+  },
+  "startups:ashby:harmattan-ai:21374bc3-1c49-4cce-8805-e85a46b7ff81": {
+    "fp": "cd5594b74cf8c6ef",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "embedded",
+    "summary_fr": "Développement et intégration d'algorithmes de détection et filtrage pour systèmes radar autonomes.",
+    "fit_reasons": [
+      "✓ Domaine visé : RF, hyperfréquences et traitement du signal",
+      "✓ Solides bases en mathématiques appliquées et filtrage de Kalman",
+      "⚠️ Demande une expérience confirmée en traitement radar"
+    ]
+  },
+  "startups:ashby:harmattan-ai:236ab0ed-811a-4801-a7f4-853fa585afa0": {
+    "fp": "0770ab83216288df",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "robotics",
+    "summary_fr": "Conception et implémentation d'algorithmes GNC, d'estimation et de lois de commande pour des drones autonomes.",
+    "fit_reasons": [
+      "✓ CV : commande et théorie du contrôle",
+      "✓ Compétences en simulation et Python/C++",
+      "⚠️ Demande 3+ ans d'expérience"
+    ]
+  },
+  "startups:ashby:harmattan-ai:2f9773a7-3e19-4c85-bb9c-b3a74752b33b": {
+    "fp": "2cbf55ad0d2c6f11",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "embedded",
+    "summary_fr": "Définition, mise en œuvre et vérification des mesures de sécurité et de cybersécurité sur des systèmes embarqués.",
+    "fit_reasons": [
+      "✓ Bases en développement C/C++",
+      "⚠️ Poste très axé cybersécurité pure",
+      "⚠️ Demande une expérience confirmée en domaine hautement sécurisé"
+    ]
+  },
+  "startups:ashby:harmattan-ai:15d363b2-4020-42b8-a9b6-a88a5b82d2a3": {
+    "fp": "4ea2628a8b7606c8",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "embedded",
+    "summary_fr": "Planification et exécution des campagnes d'essais et de validation pour des systèmes de défense autonomes.",
+    "fit_reasons": [
+      "✓ CV : essais et mise en service / validation",
+      "✓ Culture générale en avionique et systèmes embarqués",
+      "⚠️ Demande 2-5 ans d'expérience"
+    ]
+  },
+  "startups:ashby:harmattan-ai:967d7426-9e9a-44f2-8ee5-567f0984e68c": {
+    "fp": "d536ca5c172a15ad",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "embedded",
+    "summary_fr": "Développement logiciel embarqué bas niveau, configuration d'OS et intégration de capteurs pour des drones.",
+    "fit_reasons": [
+      "✓ Maîtrise du C/C++ et de Git",
+      "✓ Compétences en instrumentation et debugging",
+      "⚠️ Demande une expérience plus large en Linux embarqué"
+    ]
+  },
+  "startups:ashby:harmattan-ai:8629cdec-292f-4c79-9ab7-0150d2ae2b8a": {
+    "fp": "2e8e9c385e402091",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "embedded",
+    "summary_fr": "Développement de firmware temps réel et de logiciels bas niveau pour des stations de contrôle au sol.",
+    "fit_reasons": [
+      "✓ Solides bases en C/C++ et protocoles de communication",
+      "✓ Appétence pour les systèmes embarqués et l'électronique",
+      "⚠️ Postule sur des profils expérimentés"
+    ]
+  },
+  "startups:ashby:harmattan-ai:5ebcabf9-6bed-4862-b8a9-01b54ed7df28": {
+    "fp": "1a17dc24bb5b0c80",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "embedded",
+    "summary_fr": "Maintenance et extension des BSP Linux et des pipelines vidéo pour l'intégration de capteurs optiques.",
+    "fit_reasons": [
+      "✓ Compétences en C/C++ et debugging",
+      "⚠️ Exige 5 à 10 ans d'expérience senior",
+      "⚠️ Expertise spécifique très poussée en pipeline vidéo Linux"
+    ]
+  },
+  "startups:ashby:harmattan-ai:83791ae6-a8ea-4da3-a979-49c9c57d54fb": {
+    "fp": "fcf86c081ee6e686",
+    "keep": true,
+    "chance_pct": 55,
+    "domain_key": "embedded",
+    "summary_fr": "Conception d'antennes RF et de composants hyperfréquences pour des systèmes de défense autonomes.",
+    "fit_reasons": [
+      "✓ Domaine visé : RF et hyperfréquences",
+      "⚠️ Exige 3+ ans d'expérience en conception d'antennes",
+      "⚠️ Expérience en simulation CST/HFSS non détaillée sur le CV"
+    ]
+  },
+  "startups:ashby:harmattan-ai:e5cb09fb-a003-4084-8939-e2c0581584e3": {
+    "fp": "88733be48f06d8f0",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "embedded",
+    "summary_fr": "Développement de logiciels embarqués et de microcontrôleurs pour des systèmes de lancement et de contrôle.",
+    "fit_reasons": [
+      "✓ CV : compétences en C/C++ et électronique de puissance / embarqué",
+      "✓ Localisation en France et scale-up dynamique",
+      "⚠️ Attendu sur des drivers bas niveau et RTOS"
+    ]
+  },
+  "startups:ashby:harmattan-ai:f70f750a-8b70-4d19-8ace-9b8f26ade516": {
+    "fp": "cb6216311fadea48",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "modeling",
+    "summary_fr": "Conception de solutions de navigation de précision et de filtrage multi-capteurs (IMU/GNSS).",
+    "fit_reasons": [
+      "✓ CV : solide bagage en automatique, filtrage et modélisation",
+      "✓ Domaine visé : RF / EW et navigation robuste",
+      "⚠️ Profil junior face à des exigences de robustesse système avancées"
+    ]
+  },
+  "startups:ashby:harmattan-ai:df92927e-3006-44ee-b95a-e8af3fc95751": {
+    "fp": "f2c8f9f2f7179409",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Conception de lois de guidage, planification de trajectoire et contrôle pour le vol autonome à haute vitesse.",
+    "fit_reasons": [
+      "✓ CV : maîtrise de la théorie de la commande et modélisation",
+      "✓ Environnement technique très stimulant en France",
+      "⚠️ Requiert une forte expertise en planification de trajectoire"
+    ]
+  },
+  "startups:ashby:harmattan-ai:60cb11db-860c-4de5-b068-301ef71a9fa7": {
+    "fp": "cd0ca2f6bb89d4c5",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Conception et réglage de lois de commande de vol et d'identification de systèmes pour drones.",
+    "fit_reasons": [
+      "✓ CV : excellent profil en automatique, régulateurs PID/IP, robustesse et dynamique",
+      "✓ Adéquation parfaite avec le Model-Based Design et la commande moteur/système",
+      "⚠️ Poste exigeant une bonne maîtrise de l'identification système"
+    ]
+  },
+  "startups:ashby:harmattan-ai:a56857c5-e846-4306-8547-70e716de1a63": {
+    "fp": "2cc05ecd431b71a2",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "embedded",
+    "summary_fr": "Développement et maintenance de BSP Linux embarqués et chaînes de boot sur modules processeurs.",
+    "fit_reasons": [
+      "⚠️ Exige un minimum de 5 ans d'expérience en logiciel embarqué",
+      "⚠️ Forte spécialisation Linux / Yocto / BSP hors champ principal du profil"
+    ]
+  },
+  "startups:ashby:harmattan-ai:c162c96e-f57f-4b94-9d54-9a86a556debc": {
+    "fp": "e009fd5305a54c4c",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "power",
+    "summary_fr": "Conception de cartes électroniques mixtes et RF pour des stations sol de drones militaires.",
+    "fit_reasons": [
+      "✓ CV : électronique de puissance et convertisseurs",
+      "⚠️ Exige un profil senior ayant déjà industrialisé des PCBs complexes",
+      "⚠️ Demande une forte expertise en design PCB RF et Altium avancé"
+    ]
+  },
+  "startups:ashby:harmattan-ai:f706df9f-8dd7-48f7-95f8-1cd323d018a2": {
+    "fp": "2a283987ddebd743",
+    "keep": true,
+    "chance_pct": 55,
+    "domain_key": "power",
+    "summary_fr": "Conception de front-ends RF et d'alimentations haute tension pour des systèmes de guerre électronique.",
+    "fit_reasons": [
+      "✓ Domaine visé : RF et hyperfréquences",
+      "✓ CV : électronique de puissance et conversion d'énergie",
+      "⚠️ Poste exigeant une forte culture matérielle et de la conception RF avancée"
+    ]
+  },
+  "startups:ashby:harmattan-ai:89cd044a-2f66-42b5-a9ef-842731ea67bc": {
+    "fp": "cd1e6c5c31ddc926",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Conception de cartes de puissance (~300W DC/DC) pour des lanceurs de drones déployables.",
+    "fit_reasons": [
+      "✓ CV : électronique de puissance, conversion et thermique",
+      "⚠️ Exige un profil senior avec expérience avérée en production de cartes de forte puissance",
+      "⚠️ Fortes exigences sur la conception matérielle industrielle et robuste"
+    ]
+  },
+  "startups:ashby:harmattan-ai:db816bd6-2a44-4110-87f6-cba9178bea65": {
+    "fp": "7c7533d681d1b9ae",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Conception de cartes de puissance (~300W DC/DC) pour des équipements de test et lanceurs.",
+    "fit_reasons": [
+      "✓ CV : électronique de puissance et conversion d'énergie",
+      "⚠️ Exige un profil senior orienté production et conception de cartes de puissance",
+      "⚠️ Offre similaire ou dupliquée avec un focus senior prononcé"
+    ]
+  },
+  "startups:ashby:harmattan-ai:3a5fa436-a8a4-47be-a055-c530a7b097be": {
+    "fp": "ea3a3d77833953cb",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Conception de cartes processeurs et vidéo haute performance pour charges utiles de caméras de drones.",
+    "fit_reasons": [
+      "✓ CV : systèmes embarqués et interfaces de communication",
+      "⚠️ Exige explicitement un minimum de 5 ans d'expérience",
+      "⚠️ Routage HDI complexe, mémoires rapides et capteurs optiques avancés"
+    ]
+  },
+  "startups:ashby:harmattan-ai:96d3169b-40a2-4832-87a9-2b44ed53f911": {
+    "fp": "2f85ba270eed1ef5",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "embedded",
+    "summary_fr": "Développement de modules de liaison radio et intégration de circuits imprimés pour communications de drones.",
+    "fit_reasons": [
+      "✓ Domaine visé : RF et systèmes sans fil",
+      "✓ CV : compétences en électronique et développement matériel",
+      "⚠️ Demande une expérience de 2 à 5 ans en développement de cartes"
+    ]
+  },
+  "startups:ashby:harmattan-ai:b0c93f99-5802-47d2-8155-279b67554a42": {
+    "fp": "c9207b629615b126",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "embedded",
+    "summary_fr": "Conception de front-ends RF et électronique de puissance pour systèmes de guerre électronique et défense.",
+    "fit_reasons": [
+      "✓ Domaine visé : RF et électronique de puissance embarquée",
+      "⚠️ Poste exige une forte expérience RF et haute tension",
+      "✓ Solide culture en électronique et systèmes embarqués"
+    ]
+  },
+  "startups:ashby:harmattan-ai:34738901-8da0-46c1-b152-062b82d2f795": {
+    "fp": "9e936882f3fa246d",
+    "keep": true,
+    "chance_pct": 50,
+    "domain_key": "embedded",
+    "summary_fr": "Développement d'algorithmes de traitement du signal et de suivi de cibles pour radars aéroportés.",
+    "fit_reasons": [
+      "✓ Domaine visé : Radars et traitement du signal",
+      "⚠️ Exige 2 à 5 ans d'expérience en traitement du signal radar",
+      "✓ Solides bases mathématiques et algorithmiques"
+    ]
+  },
+  "startups:ashby:harmattan-ai:61d05640-c0af-4dfd-8f57-2f45c919d74e": {
+    "fp": "11ad45780ac64b62",
+    "keep": true,
+    "chance_pct": 60,
+    "domain_key": "embedded",
+    "summary_fr": "Développement du middleware et architecture logicielle pour systèmes robotiques et autonomes.",
+    "fit_reasons": [
+      "✓ Maîtrise de C/C++ et Python pour le logiciel embarqué",
+      "⚠️ Demande une expérience étendue en systèmes robotiques déployés",
+      "✓ Bonnes bases en architectures logicielles et Linux embarqué"
+    ]
+  },
+  "startups:ashby:harmattan-ai:a1b0ac83-fa4f-4673-8454-c734819d760f": {
+    "fp": "073b1d4bfac666f3",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "embedded",
+    "summary_fr": "Conception et entraînement de modèles d'IA par renforcement pour le guidage et contrôle de drones.",
+    "fit_reasons": [
+      "⚠️ Exige une spécialisation et expérience en Reinforcement Learning",
+      "⚠️ Profil recherche plutôt un expert RL avéré",
+      "✓ Compétences en automatique et contrôle-commande"
+    ]
+  },
+  "startups:lever:verkor:4b5f4e70-c912-4b1b-bc00-2985080e6d11": {
+    "fp": "901968c55a9ca2d0",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "plc_islands",
+    "summary_fr": "Pilotage, maintenance et amélioration des systèmes d'automatisme et SCADA sur ligne de production de batteries.",
+    "fit_reasons": [
+      "✓ Expérience directe en automatisme industriel et PLC/SCADA",
+      "✓ Attrait pour les essais et la mise en service terrain",
+      "⚠️ Intitulé mentionne confirmé mais profil junior très pertinent pour le site"
+    ]
+  },
+  "startups:lever:loftorbital:a1a4fb23-bf7d-4eda-9a27-82130e8ead99": {
+    "fp": "4462a1b9aa333dd7",
+    "keep": true,
+    "chance_pct": 72,
+    "domain_key": "embedded",
+    "summary_fr": "Développement et amélioration des algorithmes de dynamique du vol et des logiciels sol de la flotte de satellites.",
+    "fit_reasons": [
+      "✓ CV : solide formation en automatique et simulation numérique",
+      "✓ Localisation : Toulouse",
+      "⚠️ Demande 2+ ans d'expérience spécifique en dynamique du vol"
+    ]
+  },
+  "startups:lever:loftorbital:25cfe3e3-319b-4f8f-ae0f-11e9e5df4dbc": {
+    "fp": "dbcc7b8f70561883",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "embedded",
+    "summary_fr": "Conception, intégration et analyse de performance des systèmes RF et des algorithmes de traitement du signal pour satellites.",
+    "fit_reasons": [
+      "✓ Domaine visé : RF / hyperfréquences / traitement du signal",
+      "✓ Localisation : Toulouse",
+      "⚠️ Demande 2+ ans d'expérience en ingénierie RF"
+    ]
+  },
+  "startups:lever:loftorbital:c2e9d2f6-6488-4b07-b42f-27325af1bcf9": {
+    "fp": "7d702d294036cc04",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "embedded",
+    "summary_fr": "Conception d'algorithmes d'optimisation et d'allocation de planification pour la flotte de satellites en orbite.",
+    "fit_reasons": [
+      "✓ CV : bases solides en algorithmique, Python et optimisation",
+      "✓ Localisation : Toulouse",
+      "⚠️ Demande 2+ ans d'expérience en développement backend"
+    ]
+  },
+  "startups:workable:quandela:1C64297968": {
+    "fp": "602ece8721149f81",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "embedded",
+    "summary_fr": "Validation, tests et automatisation de l'intégration entre les logiciels et les équipements physiques quantiques.",
+    "fit_reasons": [
+      "✓ CV : compétences en Python, tests et intégration matériel/logiciel",
+      "✓ Localisation : Île-de-France (Massy)"
+    ]
+  },
+  "startups:wttj:c4820f51-e1d1-4bd4-aa4c-e3a77b94fb70": {
+    "fp": "af34e1c439182851",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "plc_islands",
+    "summary_fr": "Conception d'architectures de contrôle-commande, études d'automatisme et mises en service pour le secteur nucléaire.",
+    "fit_reasons": [
+      "✓ CV : compétences directes en automatisme et MATLAB/Simulink",
+      "✓ Poste idéal pour l'expérience en automatisme et essais industriels"
+    ]
+  },
+  "startups:wttj:4dc718ef-8fae-4922-87dd-3fd40e77728b": {
+    "fp": "12f5c6b249372255",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "modeling",
+    "summary_fr": "Optimisation, mise au point et calibration énergétique de moteurs thermiques sur banc d'essais.",
+    "fit_reasons": [
+      "⚠️ Écart réel : domaine centré sur la mécanique et les moteurs thermiques",
+      "⚠️ Demande 2+ ans d'expérience spécifique en calibration moteur"
+    ]
+  },
+  "startups:wttj:6aacafe2-44cf-4372-8c6f-86233cece06b": {
+    "fp": "e1276808ebc3710a",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Ingénierie système et IVVQ sur des équipements électroniques embarqués et optroniques.",
+    "fit_reasons": [
+      "⚠️ Exige plus de 5 ans d'expérience",
+      "⚠️ Postes senior orientés gestion des exigences DOORS"
+    ]
+  },
+  "startups:wttj:eb4da551-b854-4d89-8108-e986fdd6c79e": {
+    "fp": "4ef4d86cfd6bd033",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "embedded",
+    "summary_fr": "Conception de systèmes électroniques embarqués et développement de firmware associé.",
+    "fit_reasons": [
+      "✓ CV : électronique de puissance / convertisseurs",
+      "✓ CV : MATLAB/Simulink et C/C++",
+      "⚠️ Exige une maîtrise approfondie d'Altium et de la CAO"
+    ]
+  },
+  "startups:wttj:0f14829a-9737-40ee-90b5-cf29e5eb0347": {
+    "fp": "d3352bc4720088a8",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "plc_islands",
+    "summary_fr": "Conception et programmation de systèmes de contrôle-commande et d'automates.",
+    "fit_reasons": [
+      "✓ CV : automatisme industriel, PLC et mise en service",
+      "✓ CV : MATLAB/Simulink",
+      "✓ Anglais C1+"
+    ]
+  },
+  "startups:wttj:301c9838-5a7c-400e-b058-e1b4bcff5084": {
+    "fp": "718fa067357b48db",
+    "keep": false,
+    "chance_pct": 40,
+    "domain_key": "modeling",
+    "summary_fr": "Ingénierie système et cohérence technique de systèmes de communication optique spatiale.",
+    "fit_reasons": [
+      "⚠️ Exige explicitement au moins 2 ans d'expérience en spatial",
+      "⚠️ Spécificités optiques / FSO absentes du profil"
+    ]
+  },
+  "startups:wttj:561d8a07-96ae-4c7a-8555-cdcf6af4e3f2": {
+    "fp": "9c3e865ea8bcc9ae",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "modeling",
+    "summary_fr": "Développement, intégration et validation de modèles de systèmes complexes sous Simulink.",
+    "fit_reasons": [
+      "✓ CV : modélisation multi-physique et MATLAB/Simulink",
+      "✓ CV : génération de code SCADE certifiable",
+      "✓ Anglais C1+"
+    ]
+  },
+  "startups:wttj:bc8d775f-2d9d-4dd1-9ee5-798cd6fbeaab": {
+    "fp": "67f63b31cf83f9b2",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "modeling",
+    "summary_fr": "Analyse de la qualité de vol, contrôle et dynamique du vol aéronautique.",
+    "fit_reasons": [
+      "⚠️ Exige 4 à 7 ans d'expérience en qualité de vol / flight controls",
+      "⚠️ Demande une licence de pilotage privé (PPL)"
+    ]
+  },
+  "startups:wttj:4bc9faf8-c8db-4566-8080-e5f6fe6e3134": {
+    "fp": "6a230321cd5957f0",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "plc_islands",
+    "summary_fr": "Conception de systèmes de contrôle-commande, programmation d'automates et essais pour machines tournantes.",
+    "fit_reasons": [
+      "✓ CV : contrôle-commande et automates",
+      "✓ CV : machines tournantes et électrotechnique",
+      "⚠️ Demande d'expérience sur poste (junior)"
+    ]
+  },
+  "startups:wttj:08519fb7-9553-4842-8a31-c19716887758": {
+    "fp": "1edec42fc3e44738",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "modeling",
+    "summary_fr": "Développement et maintenance de moyens d'essais SIL et HIL dans le secteur automobile.",
+    "fit_reasons": [
+      "✓ CV : MATLAB/Simulink et HIL/SIL",
+      "⚠️ Exige 3 à 5 ans d'expérience minimum",
+      "⚠️ Demande des compétences en ingénierie mécanique / CAO"
+    ]
+  },
+  "startups:wttj:dcaeb9ca-98a4-42f5-84c6-4cee11afeb88": {
+    "fp": "c1c5b8aa952c9a0d",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "power",
+    "summary_fr": "Conception, dimensionnement d'architectures électriques et modélisation de convertisseurs embarqués.",
+    "fit_reasons": [
+      "✓ CV : génie électrique et électronique de puissance",
+      "✓ CV : MATLAB/Simulink",
+      "✓ CV : stockage et gestion de l'énergie"
+    ]
+  },
+  "startups:wttj:dc587cc9-6749-4559-83af-49a83cd1ed46": {
+    "fp": "6f4fc313490d5122",
+    "keep": false,
+    "chance_pct": 40,
+    "domain_key": "embedded",
+    "summary_fr": "Conception et maintenance de bancs d'essais, réalisation de tests et validation industrielle.",
+    "fit_reasons": [
+      "✓ CV : électrotechnique et MATLAB/Simulink",
+      "⚠️ Exige 3 ans d'expérience minimum",
+      "⚠️ Demande des mesures thermiques et mécaniques"
+    ]
+  },
+  "startups:wttj:3cec7160-a7cb-4e26-a71a-fdd2b236a829": {
+    "fp": "70de3beffbbfe330",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Conception, mise en œuvre et validation de lois de commande pour des systèmes dynamiques complexes.",
+    "fit_reasons": [
+      "✓ CV : théorie de la commande et boucles fermées",
+      "✓ CV : MATLAB/Simulink et C embarqué",
+      "✓ CV : analyse de robustesse et feed-forward"
+    ]
+  },
+  "startups:wttj:a2ce50ba-9dd3-475e-8200-386274e3e2b4": {
+    "fp": "bedf592fde0af0ae",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "modeling",
+    "summary_fr": "Conception et développement d'architectures de simulation pour les systèmes de défense et sécurité.",
+    "fit_reasons": [
+      "✓ CV : MATLAB/Simulink",
+      "⚠️ Exige au moins deux années d'expérience en tant qu'Architecte"
+    ]
+  },
+  "startups:wttj:8ad8fb2a-cefe-4e7f-88b3-26983a166854": {
+    "fp": "d8d3d664f9e45a1b",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "power",
+    "summary_fr": "Conception de convertisseurs de puissance de l'analyse du besoin à l'industrialisation.",
+    "fit_reasons": [
+      "✓ CV : électronique de puissance et convertisseurs",
+      "⚠️ Exige au moins 5 années d'expérience professionnelle",
+      "⚠️ Demande une maîtrise avancée de la CAO Altium/KiCad"
+    ]
+  },
+  "startups:wttj:87e1f418-b516-48a8-9d8d-68e612fa617e": {
+    "fp": "0db4b4a0cfdd5cc6",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "power",
+    "summary_fr": "Conception et développement de cartes électroniques de puissance intégrées dans des équipements industriels.",
+    "fit_reasons": [
+      "✓ CV : compétences solides en électronique de puissance",
+      "✓ Profil junior compatible avec cette offre en ESN",
+      "⚠️ Télétravail partiel ou ponctuel à valider selon l'agence"
+    ]
+  },
+  "startups:wttj:b9ec71c5-48e7-4913-8cac-dc1cb369f029": {
+    "fp": "7c5562c3e07c6e40",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "power",
+    "summary_fr": "Conception et qualification de machines électriques, stockeurs d'énergie et convertisseurs pour le pôle défense.",
+    "fit_reasons": [
+      "✓ CV : machines électriques et conversion d'énergie",
+      "✓ Ouvert aux jeunes diplômés (stages et alternances inclus)",
+      "⚠️ Habilitation ou contraintes de sécurité liées au secteur défense"
+    ]
+  },
+  "startups:wttj:106c2f34-3623-4a87-b273-3e10d281fa9b": {
+    "fp": "b491517ab400f5b6",
+    "keep": true,
+    "chance_pct": 72,
+    "domain_key": "power",
+    "summary_fr": "Analyse d'architectures, validation et suivi en vie série de systèmes électroniques de puissance.",
+    "fit_reasons": [
+      "✓ CV : électrotechnique et conversion d'énergie",
+      "⚠️ Demande une première expérience confirmée en validation",
+      "✓ Anglais technique validé"
+    ]
+  },
+  "startups:wttj:082ac945-fd2a-413b-9a2f-876809ccd06c": {
+    "fp": "8820b821abc14d33",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "power",
+    "summary_fr": "Dimensionnement, simulation et essais de validation d'équipements de puissance.",
+    "fit_reasons": [
+      "✓ CV : modélisation et dimensionnement de convertisseurs",
+      "✓ Formation d'ingénieur en génie électrique en adéquation",
+      "⚠️ Pas de télétravail mentionné"
+    ]
+  },
+  "startups:wttj:7ce317c1-e0db-4cf6-8a5a-8116c561ffba": {
+    "fp": "597ee69357ae740c",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "plc_islands",
+    "summary_fr": "Spécifications, intégration en armoires électriques et support aux essais de contrôle-commande de machines tournantes.",
+    "fit_reasons": [
+      "✓ CV : contrôle-commande, machines électriques et essais/armoires",
+      "✓ Diplôme Bac+5 électrotechnique parfaitement aligné",
+      "✓ Poste technique mêlant bureau d'études et essais"
+    ]
+  },
+  "startups:wttj:d8f29b90-4ee0-4ba1-bedb-58236fcfac22": {
+    "fp": "b6f971e13514d603",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "power",
+    "summary_fr": "Conception et validation de systèmes électroniques de puissance pour véhicules électriques et hybrides.",
+    "fit_reasons": [
+      "✓ CV : électronique de puissance et mobilité électrique",
+      "✓ Localisation en France et profil junior parfaitement adapté",
+      "⚠️ ESN / Conseil (généralement missions client)"
+    ]
+  },
+  "startups:wttj:f8a7f53b-01de-4d56-ae8c-9c560063e961": {
+    "fp": "a426887a09fe2e59",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "power",
+    "summary_fr": "Animation d'une équipe technique et pilotage de projets en conception électronique.",
+    "fit_reasons": [
+      "⚠️ Exige 10 ans d'expérience en électronique",
+      "⚠️ Rôle de leadership et management d'équipe (profil junior)"
+    ]
+  },
+  "startups:wttj:64146871-422b-42da-9a5a-8118d93481a4": {
+    "fp": "9e66f4885d25e250",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "power",
+    "summary_fr": "Définition de la stratégie de test et des plans de contrôle pour des équipements de puissance.",
+    "fit_reasons": [
+      "✓ CV : essais et validation / systèmes électriques",
+      "✓ Poste accessible junior dans un grand groupe",
+      "⚠️ Tourné vers les méthodes de test plutôt que la conception pure"
+    ]
+  },
+  "startups:wttj:e0064975-eb27-400c-adbc-8317568572fe": {
+    "fp": "8a0d192219ba8493",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "power",
+    "summary_fr": "Conception, programmation et validation de convertisseurs de puissance.",
+    "fit_reasons": [
+      "✓ CV : électronique de puissance, convertisseurs et logiciels embarqués",
+      "✓ Localisation en France et fit technique direct"
+    ]
+  },
+  "startups:wttj:be437fef-ab7c-406c-b1d8-b771f1e1e00d": {
+    "fp": "36019a597e5e6fb9",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Pilotage et responsabilité technique de produits électroniques de puissance pour systèmes navals.",
+    "fit_reasons": [
+      "⚠️ Demande environ 5 ans d'expérience (trop senior pour un profil 0-2 ans)",
+      "⚠️ Pilotage de projets et responsabilités produit avancées"
+    ]
+  },
+  "startups:wttj:6414abfe-5e87-4b69-a1b8-edb8258f72b4": {
+    "fp": "4d6f2c28f7a9f97b",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "embedded",
+    "summary_fr": "Développement de cartes électroniques et de sous-systèmes pour communications optiques spatiales et défense.",
+    "fit_reasons": [
+      "✓ CV : électronique, actionneurs et compétences labo",
+      "⚠️ Demande de la conception PCB Altium poussée",
+      "⚠️ Expérience spatiale/défense hautement valorisée"
+    ]
+  },
+  "startups:wttj:578eb698-2e9e-4d5d-826e-c5fa95066283": {
+    "fp": "dbf0973b8ea5ff88",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "power",
+    "summary_fr": "Conception d'architectures électriques et de systèmes téléopérés pour le démantèlement nucléaire.",
+    "fit_reasons": [
+      "⚠️ Exige 10 ans minimum d'expérience en conception de machines spéciales",
+      "✓ CV : électrotechnique et contrôle-commande"
+    ]
+  },
+  "startups:wttj:279dcc18-c8ab-494e-9726-9611a97c33b1": {
+    "fp": "5ec7ebfcac4270ff",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "embedded",
+    "summary_fr": "Développement d'algorithmes de navigation par satellite et de simulation sous C++/Python.",
+    "fit_reasons": [
+      "⚠️ Exige 5 à 10 ans d'expérience",
+      "✓ CV : Python et C/C++"
+    ]
+  },
+  "startups:wttj:373978a6-d3c1-4789-855c-1f2931f66e7f": {
+    "fp": "02164cd3dd98b6a4",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "modeling",
+    "summary_fr": "Application du Machine Learning et du Deep Learning à la simulation numérique et multiphysique.",
+    "fit_reasons": [
+      "⚠️ Demande une forte expertise en mécanique des fluides, CFD ou thermique absente du profil",
+      "✓ CV : modélisation et mathématiques appliquées"
+    ]
+  },
+  "startups:wttj:703fafd1-2001-476a-ad40-377809fae8bd": {
+    "fp": "44f236ebb50243f3",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "embedded",
+    "summary_fr": "Conception de solutions algorithmiques pour les systèmes de simulation et de défense.",
+    "fit_reasons": [
+      "✓ Domaine visé : systèmes complexes et algorithmique",
+      "✓ CV : théorie de la commande et modélisation"
+    ]
+  },
+  "startups:wttj:a8fb7b38-4d3a-4051-8f16-d981f7759963": {
+    "fp": "02b7d3699246a438",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "plc_islands",
+    "summary_fr": "Développement et intégration de fonctions de contrôle-commande pour le secteur ferroviaire.",
+    "fit_reasons": [
+      "✓ CV : automatisme, électrotechnique et systèmes temps réel",
+      "✓ Anglais B2 validé"
+    ]
+  },
+  "startups:wttj:e47f2198-96cf-422b-b4fb-87960856dcd2": {
+    "fp": "ba2f19602bf593d5",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "plc_islands",
+    "summary_fr": "Définition de scénarios de test et validation de systèmes de contrôle-commande basse tension.",
+    "fit_reasons": [
+      "✓ CV : automatisme, génie électrique et scripting Python",
+      "✓ Parfait alignement avec le profil junior"
+    ]
+  },
+  "startups:wttj:d5301136-1e94-4bc2-b837-cfaff726dfe3": {
+    "fp": "3793700fb748b6c2",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "plc_islands",
+    "summary_fr": "Conception et déploiement de systèmes automates et SCADA pour les réseaux électriques HTA/HTB avec essais FAT/SAT.",
+    "fit_reasons": [
+      "✓ CV : compétences en automates, réseaux et essais FAT",
+      "✓ Poste en France, idéal pour un profil junior"
+    ]
+  },
+  "startups:wttj:4fe825d7-070a-4e50-b649-d996d19d67f3": {
+    "fp": "b441972ad943aac2",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "plc_islands",
+    "summary_fr": "Programmation de systèmes automatisés et SCADA pour le secteur médical avec TIA Portal.",
+    "fit_reasons": [
+      "⚠️ Exige au moins 3 ans d'expérience",
+      "✓ CV : maîtrise des automates et SCADA industriels"
+    ]
+  },
+  "startups:wttj:ef8affa4-5560-4509-880e-7832a2270da3": {
+    "fp": "982d6d68061c93b9",
+    "keep": false,
+    "chance_pct": 40,
+    "domain_key": "plc_islands",
+    "summary_fr": "Support technique, formation et gestion des demandes sur des systèmes PLC/SCADA et Siemens S7.",
+    "fit_reasons": [
+      "⚠️ Demande une expérience confirmée en automatisme",
+      "✓ CV : bases solides en automates et réseaux industriels"
+    ]
+  },
+  "startups:wttj:a793abb2-eef2-4c1a-b579-f99adf44f750": {
+    "fp": "67fd0545e1475b22",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "embedded",
+    "summary_fr": "Développement des fonctions embarquées, intégration de capteurs et migration ROS 2 pour des robots autonomes.",
+    "fit_reasons": [
+      "⚠️ Exige au moins 3 ans d'expérience en robotique ou embarqué",
+      "✓ CV : compétences en C/C++ et logiciels scientifiques"
+    ]
+  },
+  "startups:wttj:1c551acf-999f-448e-98cf-826845e0bb2d": {
+    "fp": "978db2fb36fb9d49",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "embedded",
+    "summary_fr": "Développement C/C++ et Qt pour des projets embarqués et robotiques sous Linux.",
+    "fit_reasons": [
+      "✓ CV : maîtrise de C/C++ et Git",
+      "⚠️ Expérience de 2 ans demandée (accessible fin de cursus)"
+    ]
+  },
+  "startups:wttj:f2a6d07e-8236-4481-9e42-91a18f3e6e09": {
+    "fp": "a44abbdda4bdfee3",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "embedded",
+    "summary_fr": "Spécification, intégration et vérification de logiciels embarqués pour des systèmes navaux et robotiques.",
+    "fit_reasons": [
+      "✓ CV : profil junior compatible (1 à 3 ans)",
+      "✓ CV : compétences en Linux, Python, Git et réseaux"
+    ]
+  },
+  "startups:wttj:027fc705-07e8-4950-b680-5fd63d563e13": {
+    "fp": "8ced548eaac3aa88",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "embedded",
+    "summary_fr": "Développement de la couche de commande déterministe, RTOS et logiciels embarqués temps réel pour véhicules robotiques.",
+    "fit_reasons": [
+      "✓ CV : C/C++, temps réel et programmation bas niveau",
+      "✓ CV : Solide bagage en automatique et commande de systèmes",
+      "⚠️ Exige une enquête administrative (habilitation de défense)"
+    ]
+  },
+  "startups:wttj:1e71b9ff-ca21-4af1-abf1-d583b2a32a39": {
+    "fp": "51529895349ee650",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "embedded",
+    "summary_fr": "Conception de middleware robotique et intégration de systèmes distribués sous Linux.",
+    "fit_reasons": [
+      "⚠️ Exige explicitement 5 ans d'expérience minimum (profil senior)",
+      "⚠️ Demande des compétences en JavaScript côté services absentes du profil"
+    ]
+  },
+  "startups:wttj:f2da5063-f113-4b31-ac68-f1599cb99cde": {
+    "fp": "e08c5ad703485a31",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "embedded",
+    "summary_fr": "Développement du cœur logiciel d'un robot terrestre, interfaces matérielles, bus CAN et outils de simulation.",
+    "fit_reasons": [
+      "✓ CV : Maîtrise de C/C++, Python et scripts bas niveau",
+      "✓ CV : Pratique des bus industriels et simulation",
+      "⚠️ Demande une habilitation de défense"
+    ]
+  },
+  "startups:wttj:c33193fe-a5e1-4f5c-bb92-b69897a54b4d": {
+    "fp": "a860d5b3b404f81b",
+    "keep": false,
+    "chance_pct": 40,
+    "domain_key": "embedded",
+    "summary_fr": "Chef de projet robotique pour la conception, le déploiement et l'intégration de solutions autonomes.",
+    "fit_reasons": [
+      "⚠️ Exige 3 à 5 ans d'expérience en gestion de projet / intégration",
+      "⚠️ Poste orienté gestion de projet et API/web plutôt que R&D technique pure"
+    ]
+  },
+  "startups:wttj:7c091fd7-b384-4eb2-9570-4c11c69eae8f": {
+    "fp": "140e0412a439ab66",
+    "keep": false,
+    "chance_pct": 45,
+    "domain_key": "embedded",
+    "summary_fr": "Support technique après-vente, diagnostic, maintenance et formation sur des solutions robotiques et drones.",
+    "fit_reasons": [
+      "⚠️ Poste niveau Bac+2/Bac+3 orienté support et SAV, sous-dimensionné pour un ingénieur",
+      "✓ CV : Bonnes bases en électronique et lecture de schémas"
+    ]
+  },
+  "startups:wttj:a62f63b7-db7d-4f5c-8d43-5fffbf21d674": {
+    "fp": "c17fb57b038f9432",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "embedded",
+    "summary_fr": "Transformation de briques technologiques en modèles d'IA appliqués aux signaux RF, radar et systèmes embarqués.",
+    "fit_reasons": [
+      "✓ Domaine visé : RF, hyperfréquences, radars et traitement du signal",
+      "✓ CV : Excellentes bases scientifiques pour un profil junior",
+      "⚠️ Demande du Deep Learning / PyTorch (écart partiel comblé par le domaine visé)"
+    ]
+  },
+  "startups:wttj:d7748e85-9191-4fb9-afcb-f2b7d470e369": {
+    "fp": "0eb10e712bc2a70b",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "embedded",
+    "summary_fr": "Conception, architecture et intégration de systèmes complexes et embarqués pour le secteur de la défense.",
+    "fit_reasons": [
+      "✓ CV : bagage solide en automatique et systèmes embarqués",
+      "✓ Nationalité européenne et français natif compatibles défense",
+      "⚠️ Poste orienté ingénierie système globale plutôt que R&D pure"
+    ]
+  },
+  "startups:wttj:7ff2ce58-f32c-40a3-9708-b79100bb6165": {
+    "fp": "d4e9df2590b29454",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "energy",
+    "summary_fr": "Développement et structuration de projets de stockage d'électricité par batteries en France.",
+    "fit_reasons": [
+      "✓ Appétence pour le stockage d'énergie et la mobilité électrique",
+      "⚠️ Rôle orienté gestion de projets / business development et non technique R&D"
+    ]
+  },
+  "startups:wttj:0308f58c-4ee4-4965-91ec-5e8051951467": {
+    "fp": "5d70edf791e2a23a",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "embedded",
+    "summary_fr": "Conception, simulation et validation de logiques FPGA pour des systèmes embarqués critiques.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / Verilog / Vivado",
+      "✓ Profil junior compatible avec le recrutement en ESN",
+      "⚠️ Absence d'expérience professionnelle préalable en VHDL/FPGA"
+    ]
+  },
+  "startups:wttj:c2e50e62-3d89-42ca-9e63-dd65ae3773fc": {
+    "fp": "76339a6d47973fc8",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "embedded",
+    "summary_fr": "Développement et optimisation de solutions FPGA en VHDL et Python pour des projets industriels.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / Verilog",
+      "⚠️ Exige explicitement au moins 5 ans d'expérience en FPGA"
+    ]
+  },
+  "startups:wttj:9177c61d-1405-4d9f-aea9-b4e86ff077af": {
+    "fp": "604000a084d37ed3",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "embedded",
+    "summary_fr": "Conception et validation de designs FPGA/SOC pour des systèmes embarqués critiques de défense.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / Verilog",
+      "⚠️ Exige au moins 6 ans d'expérience en FPGA et/ou défense"
+    ]
+  },
+  "startups:wttj:05b4a402-66db-4810-b3cc-c4438faf118d": {
+    "fp": "e4611765e84c0dcb",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "embedded",
+    "summary_fr": "Conception et validation de designs FPGA/SOC pour des systèmes embarqués critiques de défense.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / Verilog",
+      "⚠️ Exige au moins 6 ans d'expérience en FPGA et/ou défense"
+    ]
+  },
+  "startups:wttj:5b4c13d2-1284-4492-b955-95631b0c81da": {
+    "fp": "aba7f35e7f9cda42",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Conception et validation de FPGA pour l'aéronautique (systèmes critiques).",
+    "fit_reasons": [
+      "⚠️ Exige 6 à 15 ans d'expérience en FPGA",
+      "✓ Domaine visé : FPGA / VHDL"
+    ]
+  },
+  "startups:wttj:a831632a-06f1-4f41-9321-c101453a1595": {
+    "fp": "91c2ff1b0c2b8d47",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "embedded",
+    "summary_fr": "Conception de circuits FPGA complexes et intégration sur cartes cibles.",
+    "fit_reasons": [
+      "✓ CV : Profil ingénieur électronique / systèmes embarqués",
+      "✓ Domaine visé : FPGA / VHDL / Verilog",
+      "⚠️ Demande une première expérience spécifique en microélectronique/FPGA"
+    ]
+  },
+  "startups:wttj:dddfc1f8-5590-4515-9501-8799e1175a51": {
+    "fp": "0437396496b075e9",
+    "keep": true,
+    "chance_pct": 60,
+    "domain_key": "embedded",
+    "summary_fr": "Développement d'architectures numériques et de FPGA de la spécification aux essais labo.",
+    "fit_reasons": [
+      "✓ CV : Formation d'ingénieur en électronique",
+      "✓ Domaine visé : FPGA / VHDL / SystemVerilog",
+      "⚠️ Expérience confirmée en FPGA demandée"
+    ]
+  },
+  "startups:wttj:072ab94b-60d5-4a14-8baa-199d41b55340": {
+    "fp": "4419f9f78f123184",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "embedded",
+    "summary_fr": "Conception et validation de FPGA pour des systèmes embarqués critiques aéronautiques et spatiaux.",
+    "fit_reasons": [
+      "✓ CV : Maîtrise de Python et des bases logicielles",
+      "✓ Domaine visé : FPGA et systèmes embarqués",
+      "⚠️ Demande au moins un an d'expérience en FPGA"
+    ]
+  },
+  "startups:wttj:08398cca-2028-4592-ba36-c7bc8b8a0879": {
+    "fp": "bff533afc1c1bc17",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "embedded",
+    "summary_fr": "Conception et validation de systèmes embarqués FPGA pour la défense, l'aéronautique et le spatial.",
+    "fit_reasons": [
+      "✓ CV : Solide formation d'ingénieur électrotechnique/électronique",
+      "✓ Domaine visé : FPGA / VHDL / Verilog",
+      "⚠️ Expérience en conception/validation FPGA attendue"
+    ]
+  },
+  "startups:wttj:583b9241-0dcc-4f33-baa0-b179c2fb9ad5": {
+    "fp": "ed2b9dfa72d1f1ce",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "embedded",
+    "summary_fr": "Conception, développement et validation de solutions FPGA dans l'industrie aéronautique.",
+    "fit_reasons": [
+      "✓ CV : Solide bagage en électronique et systèmes embarqués",
+      "✓ Domaine visé : FPGA / VHDL",
+      "⚠️ Expérience en conception FPGA industrielle requise"
+    ]
+  },
+  "startups:wttj:220223b3-2373-4f93-8608-a1898dc4d52c": {
+    "fp": "95dd01c018d8ed7d",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "embedded",
+    "summary_fr": "Conception de circuits FPGA complexes pour des systèmes avioniques et de tir.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / Verilog",
+      "⚠️ Exige 6 ans d'expérience minimum en FPGA"
+    ]
+  },
+  "startups:wttj:7f010f9f-a668-4355-acf6-37bdbfd603d2": {
+    "fp": "8c94762cf5469edd",
+    "keep": false,
+    "chance_pct": 40,
+    "domain_key": "embedded",
+    "summary_fr": "Conception, simulation et intégration de circuits FPGA pour des systèmes embarqués.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / Verilog",
+      "⚠️ Expérience confirmée exigée en microélectronique"
+    ]
+  },
+  "startups:wttj:6a6b85ea-1e69-4a38-abfb-657cbdd219cb": {
+    "fp": "28d3aca23bb36af4",
+    "keep": true,
+    "chance_pct": 60,
+    "domain_key": "embedded",
+    "summary_fr": "Développement de systèmes numériques et codage RTL sur FPGA/ASIC.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / Verilog",
+      "✓ Solides bases en électronique et systèmes embarqués"
+    ]
+  },
+  "startups:wttj:280c442e-ce2f-4f0e-913c-c59a4f94b7a1": {
+    "fp": "8a4480ec28db4885",
+    "keep": true,
+    "chance_pct": 58,
+    "domain_key": "embedded",
+    "summary_fr": "Conception FPGA et traitement d'image pour des solutions optroniques et caméras.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / Verilog",
+      "✓ Compétences en programmation embarquée C/C++"
+    ]
+  },
+  "startups:wttj:7a9026ff-a3e3-42f5-9876-acfc961f4fbd": {
+    "fp": "54fa4fc406fa9161",
+    "keep": true,
+    "chance_pct": 55,
+    "domain_key": "embedded",
+    "summary_fr": "Analyse et ingénierie système pour des simulateurs de guerre électronique et radars.",
+    "fit_reasons": [
+      "✓ Domaine visé : RF / Hyperfréquences / Radars / Guerre électronique",
+      "✓ Solide formation d'ingénieur en électronique"
+    ]
+  },
+  "startups:wttj:9a8435f2-5543-463b-b109-f45d70958339": {
+    "fp": "49acaff0de3bef47",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Encadrement et pilotage technique d'activités Radar Air-Air et RF.",
+    "fit_reasons": [
+      "✓ Domaine visé : RF / Radars",
+      "⚠️ Exige 10 ans d'expérience en conception d'équipements complexes"
+    ]
+  },
+  "startups:wttj:a852b7bc-c696-4c6b-8b6c-f208a18ca1db": {
+    "fp": "4f621c2135924b8b",
+    "keep": true,
+    "chance_pct": 55,
+    "domain_key": "embedded",
+    "summary_fr": "Conception, simulation et caractérisation de composants et systèmes RF et hyperfréquences en environnement R&D.",
+    "fit_reasons": [
+      "✓ Domaine visé : RF et hyperfréquences",
+      "✓ Compétences MATLAB et Python maîtrisées",
+      "⚠️ Exige au moins 3 ans d'expérience industrielle en RF"
+    ]
+  },
+  "startups:wttj:905ab4de-53fc-4f13-a39f-895140fe8d23": {
+    "fp": "81ce9d1a8bbb5a06",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Management et coordination d'une équipe d'ingénieurs en guerre électronique et senseurs RF passifs.",
+    "fit_reasons": [
+      "✓ Domaine visé : guerre électronique et RF",
+      "⚠️ Exige plus de 10 ans d'expérience",
+      "⚠️ Poste de management senior inadapté pour un profil junior"
+    ]
+  },
+  "startups:wttj:bf3b697b-4144-41aa-848a-580dbfa42b83": {
+    "fp": "2e94dbbede81e8e2",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "embedded",
+    "summary_fr": "Activités de pré-développement et d'études sur des senseurs RF aéroportés de pointe.",
+    "fit_reasons": [
+      "✓ Domaine visé : RF et radars",
+      "✓ Profil junior compatible avec les activités de pré-développement",
+      "✓ Bon niveau d'anglais et formation d'ingénieur générale"
+    ]
+  },
+  "startups:wttj:fcd13329-2469-4eb6-a49a-d38c7a1f249c": {
+    "fp": "84e86678e8c5da39",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "embedded",
+    "summary_fr": "Réalisation de campagnes d'essais et développement de simulations HIL / HWIL pour des systèmes complexes.",
+    "fit_reasons": [
+      "✓ Solides bases en C/C++ et simulation HIL",
+      "✓ Appétence pour le domaine aéro et les essais",
+      "✓ Ouvert aux jeunes diplômés avec projets ou stages pertinents"
+    ]
+  },
+  "startups:wttj:512c70a8-8079-4c81-9ae3-13529dc21dd1": {
+    "fp": "c4ef3b89e381d38b",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "embedded",
+    "summary_fr": "Conception, développement et validation de solutions hyperfréquences et antennes pour systèmes radar.",
+    "fit_reasons": [
+      "✓ Domaine visé : hyperfréquences et radars",
+      "✓ Grand groupe proposant un cadre propice à l'apprentissage",
+      "⚠️ Expérience spécifique en RF attendue"
+    ]
+  },
+  "startups:wttj:6dadb1c6-567a-4f16-b5b4-a275cd7fba26": {
+    "fp": "8e8715723679e5d3",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "embedded",
+    "summary_fr": "Développement et conception de cartes analogiques RF et essais pour des applications de défense et radars.",
+    "fit_reasons": [
+      "✓ Domaine visé : RF et radars",
+      "⚠️ Exige au moins cinq ans d'expérience en conception analogique RF",
+      "⚠️ Niveau d'expérience requis trop élevé pour le profil junior"
+    ]
+  },
+  "startups:wttj:90a578f7-71fa-41d4-a123-26841b57ffb9": {
+    "fp": "eb9635288b4bf5bd",
+    "keep": true,
+    "chance_pct": 55,
+    "domain_key": "eu",
+    "summary_fr": "Développement et amélioration des antennes et systèmes radar de surface.",
+    "fit_reasons": [
+      "✓ Domaine visé : Hyperfréquences et antennes",
+      "⚠️ Poste orienté RF/Antennes sans expérience directe",
+      "✓ Profil jeune diplômé ingénieur compatible"
+    ]
+  },
+  "startups:wttj:42b85d8b-cf61-47fb-a281-440cfce8dca1": {
+    "fp": "fd9b120f3278fe54",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "embedded",
+    "summary_fr": "Développement de logiciels embarqués critiques en C et Python pour la mobilité autonome.",
+    "fit_reasons": [
+      "✓ Compétences en C et Python maîtrisées",
+      "✓ Expérience en tests et validation HIL/SIL",
+      "⚠️ Exige une maîtrise approfondie des environnements temps réel et critiques"
+    ]
+  },
+  "startups:wttj:14c5210a-703c-4848-894e-68a5969969c7": {
+    "fp": "f297ab7aaab84a63",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "modeling",
+    "summary_fr": "Modélisation, simulation et validation de systèmes embarqués pour l'aéronautique.",
+    "fit_reasons": [
+      "✓ Maîtrise parfaite de MATLAB/Simulink et Python",
+      "✓ Compétence forte en modélisation multi-physique",
+      "⚠️ Habilitation défense requise"
+    ]
+  },
+  "startups:wttj:9b2e7d50-2c4d-4fa9-821e-fb3d717a2e80": {
+    "fp": "8d259c89b8681761",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "modeling",
+    "summary_fr": "Ingénierie système et validation de grands programmes aéronautiques.",
+    "fit_reasons": [
+      "⚠️ Exige 5 ans d'expérience minimum",
+      "⚠️ Maîtrise des processus et de la documentation constructeur exigée"
+    ]
+  },
+  "startups:wttj:75b02e81-adce-47dd-a413-96a10877d89d": {
+    "fp": "34826c1ed187835f",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "modeling",
+    "summary_fr": "Simulation numérique et multiphysique des procédés de fabrication composites.",
+    "fit_reasons": [
+      "⚠️ Domaine axé sur la mécanique des matériaux et composites (écart profil)",
+      "✓ Utilisation de Python et simulation numérique"
+    ]
+  },
+  "startups:wttj:96b552c5-ae21-4a44-989f-9f2373b7267a": {
+    "fp": "33138fafa5f7ae82",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "eu",
+    "summary_fr": "Modélisation de chaînes de réception RF et développement de simulateurs spatiaux.",
+    "fit_reasons": [
+      "⚠️ Exige au moins 5 ans d'expérience en modélisation RF",
+      "✓ Domaine visé des hyperfréquences"
+    ]
+  },
+  "startups:adzuna:fr:6017703672": {
+    "fp": "66ee4bf1b9a96dd7",
+    "keep": true,
+    "chance_pct": 90,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Conception et modélisation de lois de commande et de systèmes sous MATLAB/Simulink pour l'automobile.",
+    "fit_reasons": [
+      "✓ Maîtrise parfaite de MATLAB/Simulink et du Model-Based Design",
+      "✓ Adéquation idéale avec le profil junior (0-2 ans)"
+    ]
+  },
+  "startups:adzuna:fr:6006454677": {
+    "fp": "73a1a9cd5d25c188",
+    "keep": true,
+    "chance_pct": 90,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement, test et validation de modèles et de lois de régulation sous MATLAB/Simulink.",
+    "fit_reasons": [
+      "✓ Solides compétences en modélisation et lois de commande",
+      "✓ Expérience junior parfaitement alignée avec le poste"
+    ]
+  },
+  "startups:adzuna:fr:6018390688": {
+    "fp": "f3ddfc3f4c3900e3",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "modeling",
+    "summary_fr": "Simulation multi-physique de systèmes complexes et validation comportementale sous MATLAB/Simulink.",
+    "fit_reasons": [
+      "✓ Excellentes bases en modélisation multi-physique et simulation",
+      "✓ Expérience pertinente avec l'écosystème MATLAB"
+    ]
+  },
+  "startups:adzuna:fr:5990441713": {
+    "fp": "3b50456f4187e39c",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "power",
+    "summary_fr": "Conception d'équipements en électronique de puissance au sein d'un bureau d'études aéronautique.",
+    "fit_reasons": [
+      "✓ Solide formation en électrotechnique et électronique de puissance",
+      "✓ Attrait fort pour le secteur aéronautique et les systèmes embarqués"
+    ]
+  },
+  "startups:adzuna:fr:5991851892": {
+    "fp": "64e7c9ce66bcc1b4",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "power",
+    "summary_fr": "Architecture, dimensionnement de convertisseurs et conception d'électronique de commande moteur.",
+    "fit_reasons": [
+      "✓ Compétences clés en commande moteur et conversion d'énergie",
+      "✓ Maîtrise de la simulation et du dimensionnement des chaînes de puissance"
+    ]
+  },
+  "startups:adzuna:fr:5990508886": {
+    "fp": "f3c7b637a4c2d900",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "power",
+    "summary_fr": "Développement de systèmes électroniques de puissance complexes pour des projets industriels.",
+    "fit_reasons": [
+      "✓ Formation d'ingénieur spécialisée en électrotechnique et puissance",
+      "✓ Profil junior directement opérationnel en bureau d'études"
+    ]
+  },
+  "startups:adzuna:fr:5968761187": {
+    "fp": "7afbf818adb9fe69",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "power",
+    "summary_fr": "Conception, dimensionnement et simulation de convertisseurs de forte puissance.",
+    "fit_reasons": [
+      "✓ CV : électronique de puissance et modélisation multi-physique",
+      "✓ Localisation en France compatible avec le profil"
+    ]
+  },
+  "startups:adzuna:fr:5987467147": {
+    "fp": "14fc1e22e290c0ec",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "power",
+    "summary_fr": "Développement et conception de convertisseurs et systèmes d'alimentation haute puissance.",
+    "fit_reasons": [
+      "✓ CV : compétences solides en conversion d'énergie",
+      "✓ Poste junior compatible avec l'expérience"
+    ]
+  },
+  "startups:adzuna:fr:5890844467": {
+    "fp": "f9e4f9a644cbc60e",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "power",
+    "summary_fr": "Recherche et développement technologique en électronique de puissance au sein d'un grand laboratoire.",
+    "fit_reasons": [
+      "✓ CV : profil R&D en génie électrique et modélisation",
+      "✓ Environnement de recherche stimulant pour un jeune diplômé"
+    ]
+  },
+  "startups:adzuna:fr:6007913155": {
+    "fp": "16f1dfd8805013a7",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "power",
+    "summary_fr": "Poste senior en électronique de puissance proposé en freelance ou portage salarial.",
+    "fit_reasons": [
+      "⚠️ Exige un profil senior en quête de sous-traitance",
+      "⚠️ Contrat freelance inadapté pour un jeune diplômé"
+    ]
+  },
+  "startups:adzuna:fr:5754847060": {
+    "fp": "e8f81eb94d8ff9c8",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "power",
+    "summary_fr": "Conception de produits électroniques de puissance en marque blanche pour divers secteurs industriels.",
+    "fit_reasons": [
+      "✓ CV : compétences en électronique de puissance",
+      "✓ Poste technique ouvert à l'expérimentation junior"
+    ]
+  },
+  "startups:adzuna:fr:5797422914": {
+    "fp": "29ef40a1be4850b9",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "power",
+    "summary_fr": "Intervention en tant qu'ingénieur conseil sur des projets industriels en électronique de puissance.",
+    "fit_reasons": [
+      "✓ CV : bagage technique adapté au conseil en ingénierie",
+      "✓ Poste en France métropolitaine"
+    ]
+  },
+  "startups:adzuna:fr:5995054667": {
+    "fp": "5a55c23dcb2c8632",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "power",
+    "summary_fr": "Conception de systèmes électroniques de puissance pour des applications de défense et missiles complexes.",
+    "fit_reasons": [
+      "✓ CV : solide formation en électronique de puissance",
+      "✓ Nationalité UE : compatible secteur défense",
+      "✓ Poste adapté à un profil junior"
+    ]
+  },
+  "startups:adzuna:fr:5718712245": {
+    "fp": "9ef2412e830b71b7",
+    "keep": false,
+    "chance_pct": 35,
+    "domain_key": "power",
+    "summary_fr": "Développement de systèmes électroniques complexes en R&D industrielle.",
+    "fit_reasons": [
+      "✓ CV : compétences en électronique de puissance et R&D",
+      "⚠️ Exige explicitement un profil confirmé",
+      "⚠️ Écart d'expérience pour un poste senior/confirmé"
+    ]
+  },
+  "startups:adzuna:fr:6022417577": {
+    "fp": "335f25e69ec735e3",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "power",
+    "summary_fr": "Conception et validation de solutions électroniques de puissance avancées.",
+    "fit_reasons": [
+      "✓ CV : compétences en électronique de puissance",
+      "⚠️ Poste ciblant un profil Senior",
+      "⚠️ Années d'expérience requises supérieures au profil"
+    ]
+  },
+  "startups:adzuna:fr:5965383168": {
+    "fp": "6dc09a950dfcfe24",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "power",
+    "summary_fr": "Conception d'étages de conversion AC/DC moyenne tension et dispositifs SiC pour data centers.",
+    "fit_reasons": [
+      "✓ CV : compétences en électronique de puissance et conversion",
+      "⚠️ Localisation à Lille (lieu non prioritaire)",
+      "✓ Environnement technique stimulant"
+    ]
+  },
+  "startups:adzuna:fr:5966103003": {
+    "fp": "118aaa8e7ad4857b",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "power",
+    "summary_fr": "Design et optimisation d'étages de puissance pour l'infrastructure cloud globale.",
+    "fit_reasons": [
+      "✓ CV : compétences en électronique de puissance",
+      "⚠️ Localisation à Lille (lieu non prioritaire)",
+      "✓ Maîtrise des convertisseurs et de l'énergie"
+    ]
+  },
+  "startups:adzuna:fr:5964202528": {
+    "fp": "4371cf64e6fee4ea",
+    "keep": true,
+    "chance_pct": 65,
+    "domain_key": "power",
+    "summary_fr": "Développement de convertisseurs moyenne tension et redressement actif pour data centers.",
+    "fit_reasons": [
+      "✓ CV : bases solides en électronique de puissance",
+      "⚠️ Localisation à Lille (lieu non prioritaire)",
+      "✓ Bon alignement avec les compétences convertisseurs"
+    ]
+  },
+  "startups:adzuna:fr:5990732194": {
+    "fp": "50866c5a06cc4622",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Conception et développement de solutions de conversion d'énergie et de pilotage de moteurs électriques pour l'aéronautique.",
+    "fit_reasons": [
+      "✓ CV : excellente adéquation en commande moteur et électronique de puissance",
+      "✓ Poste basé en France et ouvert aux profils juniors"
+    ]
+  },
+  "startups:adzuna:fr:5993406231": {
+    "fp": "0aad113cffa37bc3",
+    "keep": true,
+    "chance_pct": 85,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement d'équipements électroniques embarqués et de pilotage de moteurs pour le secteur aéronautique.",
+    "fit_reasons": [
+      "✓ CV : maîtrise parfaite des lois de commande et de l'électronique de puissance",
+      "✓ Poste junior idéal en R&D en France"
+    ]
+  },
+  "startups:adzuna:fr:5326222130": {
+    "fp": "d8f1861f9dbc644e",
+    "keep": true,
+    "chance_pct": 80,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de régulations PFC et de lois de commande moteur pour l'aéronautique et le spatial.",
+    "fit_reasons": [
+      "✓ CV : compétences directes en commande moteur et régulation",
+      "✓ Contexte technique stimulant en R&D temps réel"
+    ]
+  },
+  "startups:adzuna:fr:5989637520": {
+    "fp": "87216cbf539a865f",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "power",
+    "summary_fr": "Préparation, réalisation et analyse d'essais sur des systèmes électrotechniques et de commande moteur.",
+    "fit_reasons": [
+      "✓ CV : solide bagage en électrotechnique et contrôle moteur",
+      "⚠️ Poste axé essais/validation plutôt que pure conception R&D"
+    ]
+  },
+  "startups:adzuna:fr:6005452457": {
+    "fp": "2be657ede8aafffe",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "embedded",
+    "summary_fr": "Développement, simulation et validation de fonctions FPGA en VHDL pour des systèmes complexes de défense.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / Vivado",
+      "✓ Poste ouvert aux ingénieurs juniors désireux de s'orienter vers le numérique embarqué"
+    ]
+  },
+  "startups:adzuna:fr:5987466784": {
+    "fp": "eaf8e6002dce58c3",
+    "keep": true,
+    "chance_pct": 70,
+    "domain_key": "embedded",
+    "summary_fr": "Développement de fonctions numériques programmables et d'IP sur FPGA/SoC AMD pour des applications spatiales.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / SoC",
+      "✓ Contexte spatial attractif en R&D pour un profil junior"
     ]
   }
 }
