@@ -4886,5 +4886,51 @@
       "✓ Électronique de puissance et embarqué",
       "⚠️ Mentionne l'hydraulique et la mécanique pure"
     ]
+  },
+  "startups:adzuna:fr:6019873716": {
+    "fp": "ef4813ae9e52f324",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Poste en ESN / société de prestation (Médiane Système), hors critères d'exclusion.",
+    "fit_reasons": [
+      "⚠️ Société de conseil / ESN (exclu par les critères)",
+      "✓ Compétences en logiciel embarqué"
+    ]
+  },
+  "startups:adzuna:fr:6017772607": {
+    "fp": "faea19155580df16",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "embedded",
+    "summary_fr": "Poste d'architecte système embarqué en société d'ingénierie (Serma Ingénierie).",
+    "fit_reasons": [
+      "⚠️ Société de conseil en ingénierie / ESN (exclu)",
+      "⚠️ Niveau architecte exigé (trop senior)"
+    ]
+  },
+  "startups:adzuna:fr:5977161900": {
+    "fp": "21faaa4be9c10045",
+    "keep": true,
+    "chance_pct": 72,
+    "domain_key": "embedded",
+    "summary_fr": "Développement de logiciel embarqué pour des applications spatiales au sein d'une équipe technique à Toulouse.",
+    "fit_reasons": [
+      "✓ Localisation attractive à Toulouse (Sud de la France)",
+      "✓ Profil junior compatible avec le poste",
+      "✓ Solides bases en C/C++ et systèmes embarqués"
+    ]
+  },
+  "startups:adzuna:fr:5957214978": {
+    "fp": "cd0c601e609ade0d",
+    "keep": true,
+    "chance_pct": 55,
+    "domain_key": "embedded",
+    "summary_fr": "Enseignement et recherche en électronique et systèmes embarqués en école d'ingénieurs près de Bordeaux.",
+    "fit_reasons": [
+      "✓ Localisation idéale près de Bordeaux",
+      "✓ Solides compétences techniques en électronique et embarqué",
+      "⚠️ Profil académique / enseignement (demande un goût prononcé pour la pédagogie)"
+    ]
   }
 }

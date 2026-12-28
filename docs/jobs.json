@@ -1,23 +1,23 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T14:44:43.844574+00:00",
-  "count": 59,
+  "generated_at": "2026-12-28T18:03:59.354032+00:00",
+  "count": 60,
   "stats": {
     "by_track": {
       "islands": 1,
-      "startups": 47,
+      "startups": 48,
       "vie": 11
     },
     "by_zone": {
       "🇪🇺 Europe & Institutions": 2,
-      "🇫🇷 France (Métropole)": 47,
+      "🇫🇷 France (Métropole)": 48,
       "🌍 Afrique, Moyen-Orient & Autres": 2,
       "🌎 Amérique du Nord": 2,
       "🌏 Asie & Océanie": 4,
       "🏝️ Îles françaises & ZNI": 2
     },
     "top_match_70_plus": 44,
-    "ai_verified": 59
+    "ai_verified": 60
   },
   "jobs": [
     {
@@ -1456,45 +1456,6 @@
       "first_seen": "2026-12-27T14:29:12.704009+00:00"
     },
     {
-      "uid": "startups:adzuna:fr:6008337507",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Automaticien GTB (H/F)",
-      "company": "METIGA",
-      "company_tag": "PME / Entreprise FR",
-      "location": "Gironde, Nouvelle-Aquitaine (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
-      "domain_keys": [
-        "plc_islands"
-      ],
-      "hashtags": [
-        "#AutomatismePLC",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6008337507?utm_medium=api&utm_source=db9e6c86",
-      "score": 60,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ Expérience appréciée en automates PLC et mise en service",
-        "✓ Localisation dans le Sud de la France (Gironde)",
-        "⚠️ Poste axé sur la GTB tertiaire/industrielle"
-      ],
-      "summary_fr": "Programmation d'automates, architectures GTB et mise en service sur site.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "mise en service",
-        "automaticien"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T14:29:12.704009+00:00"
-    },
-    {
       "uid": "startups:adzuna:fr:5988021086",
       "track": "startups",
       "track_label": "🇫🇷 France",
@@ -1992,6 +1953,44 @@
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
+      "uid": "startups:adzuna:fr:5957214978",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Adzuna (FR)",
+      "title": "Enseignant-Chercheur en Électronique & Systèmes Embarqués F/H",
+      "company": "ESME",
+      "company_tag": "PME / Entreprise FR",
+      "location": "Talence, Bordeaux (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#France"
+      ],
+      "url": "https://www.adzuna.fr/details/5957214978?utm_medium=api&utm_source=db9e6c86",
+      "score": 52,
+      "chance_pct": 55,
+      "fit_reasons": [
+        "✓ Localisation idéale près de Bordeaux",
+        "✓ Solides compétences techniques en électronique et embarqué",
+        "⚠️ Profil académique / enseignement (demande un goût prononcé pour la pédagogie)"
+      ],
+      "summary_fr": "Enseignement et recherche en électronique et systèmes embarqués en école d'ingénieurs près de Bordeaux.",
+      "ai_verified": true,
+      "compensation": "42–45 k€/an",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "systemes embarques"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-28T18:03:59.353995+00:00"
+    },
+    {
       "uid": "startups:tt:delair:8787636",
       "track": "startups",
       "track_label": "🇫🇷 France",
@@ -2028,6 +2027,44 @@
       "warnings": [],
       "desc_chars": 3326,
       "first_seen": "2026-12-27T14:22:32.270857+00:00"
+    },
+    {
+      "uid": "startups:adzuna:fr:5977161900",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Adzuna (FR)",
+      "title": "Ingénieur logiciel embarqué F/H",
+      "company": "SPACEBEL SAS",
+      "company_tag": "PME / Entreprise FR",
+      "location": "Labège;, Castanet-Tolosan (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#France"
+      ],
+      "url": "https://www.adzuna.fr/details/5977161900?utm_medium=api&utm_source=db9e6c86",
+      "score": 48,
+      "chance_pct": 72,
+      "fit_reasons": [
+        "✓ Localisation attractive à Toulouse (Sud de la France)",
+        "✓ Profil junior compatible avec le poste",
+        "✓ Solides bases en C/C++ et systèmes embarqués"
+      ],
+      "summary_fr": "Développement de logiciel embarqué pour des applications spatiales au sein d'une équipe technique à Toulouse.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "permanent",
+      "matched_keywords": [
+        "logiciel embarque"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-28T18:03:59.353995+00:00"
     },
     {
       "uid": "startups:adzuna:fr:6005739629",
