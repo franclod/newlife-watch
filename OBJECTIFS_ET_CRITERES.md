@@ -76,7 +76,25 @@ LinkedIn n'est pas utilisé (pas d'API ouverte, blocages anti-bot sur CI, risque
 
 ---
 
-## 6. Journal des mises à jour
+## 6. Processus de candidature déléguée (`newlife-apply`)
+
+La veille (`newlife-watch`) reste **100 % lucide et honnête** pour évaluer la compatibilité réelle des offres. En revanche, la phase de candidature est séparée et gérée via un **skill personnel privé (`newlife-apply`)** avec stockage privé dans les fichiers du projet Antigravity (**zéro PII / zéro CV dans ce dépôt public**).
+
+- **Curseur d'adaptation (« 80 % honnête / 20 % offensif »)** :
+  - **Invariants stricts** : identité, diplômes/écoles, employeurs réels et grandes périodes inchangés.
+  - **Adaptation ciblée (~20 %)** : ajustement du titre, du résumé, de l'ordre des compétences et des *bullet points* avec les mots-clés ATS de la fiche de poste (en valorisant les technos et projets adjacents défendables en entretien), accompagné d'un **mémo privé des points poussés à réviser** avant l'entretien technique.
+  - **Expérience très récente en période d'essai** : masquée par défaut sur les candidatures startups/deeptech/R&D/V.I.E (évite un signal d'instabilité) et activable en option uniquement sur les offres Énergie / Réseaux / ZNI où elle apporte un avantage concret.
+- **Livrables générés par offre** :
+  - **CV PDF 1 page A4 strictement ATS-friendly** (généré en FR ou EN selon la langue de l'offre ; photo incluse en français, retirée automatiquement en anglais / V.I.E / international).
+  - **Lettre de motivation courte** (250–350 mots, 3–4 paragraphes, style direct sans clichés IA, exportée en PDF assorti + texte copiable).
+  - **Archivage systématique** : chaque CV/lettre modifié est nommé explicitement par entreprise/poste et enregistré dans les fichiers privés du projet avec un tableau de suivi reliant chaque offre à son CV exact.
+- **Validation en 2 temps & envoi navigateur** :
+  1. L'agent génère d'abord le CV PDF, la lettre et le mémo de révision pour relecture.
+  2. Après validation explicite de l'utilisateur, l'agent remplit et soumet le formulaire dans le navigateur sur les ATS ouverts sans login/CAPTCHA (Ashby, Lever, Greenhouse, Teamtailor, Recruitee, Taleez, Workable, SmartRecruiters) ; sur les portails protégés par compte/login ou CAPTCHA (WTTJ, Business France V.I.E, France Travail), il livre le dossier complet prêt à déposer en 1 minute.
+
+---
+
+## 7. Journal des mises à jour
 
 - **2026-12-27** — Création du document de référence :
   - Recentré strictement sur **France métropolitaine + DOM-TOM/Corse + V.I.E à l'étranger** (désactivation UE hors V.I.E / Arbeitnow / Adzuna étranger / boards étrangers).
@@ -86,3 +104,6 @@ LinkedIn n'est pas utilisé (pas d'API ouverte, blocages anti-bot sur CI, risque
 - **2026-12-27 (Refonte UI & File de candidatures agent)** :
   - Refonte complète de la Web App selon `impeccable-distill` : 5 onglets unifiés (`Offres`, `Candidatures`, `Favoris`, `Stats & IA`, `Veille`), cartes d'offres allégées à une seule action principale, fiche éditoriale aérée, suppression du code/CSS mort.
   - Préparation des **candidatures déléguées à l'agent** : bouton en 1 clic `Postuler (Agent)` sur chaque offre, espace dédié `Sélection à faire postuler par l'agent` avec consigne privée par offre, bouton `Copier le brief pour l'agent` et API authentifiée `GET /api/agent-queue`.
+- **2026-12-28 (Workflow de candidature `newlife-apply`)** :
+  - Formalisation du flux de candidature déléguée (séparé de la veille) : génération CV PDF 1 page ATS (FR avec photo / EN sans photo), lettre courte anti-clichés IA, curseur 80/20 avec mémo de révision privé, validation en 2 temps avant soumission navigateur sur ATS ouverts, et archivage privé dans les fichiers du projet Antigravity (zéro PII sur GitHub).
+
