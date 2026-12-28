@@ -2048,3 +2048,40 @@ textarea:focus-visible {
   flex-wrap: wrap;
 }
 
+.warning-section {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-line);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.warning-icon {
+  color: var(--danger);
+  flex-shrink: 0;
+}
+
+.warning-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.warning-card {
+  background: var(--surface);
+  border: 1px solid var(--danger-line);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.warning-reason {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+

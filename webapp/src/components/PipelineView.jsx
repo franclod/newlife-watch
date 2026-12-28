@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   Check,
   CheckCircle2,
   Clock,
@@ -450,6 +451,11 @@ export default function PipelineView({
     [interactions]
   );
 
+  const manualSubmitItems = useMemo(
+    () => allTracked.filter((it) => it.status === 'manual_submit'),
+    [allTracked]
+  );
+
   const reviewItems = useMemo(
     () => allTracked.filter((it) => it.status === 'review'),
     [allTracked]
@@ -510,6 +516,98 @@ export default function PipelineView({
 
   return (
     <div className="pipeline-stack">
+      {/* Warning banner: failed auto-submits (CAPTCHA, anti-bot, login required) */}
+      {manualSubmitItems.length > 0 && (
+        <section
+          className="warning-section"
+          role="alert"
+          aria-label="Envois automatiques bloqués"
+        >
+          <div className="agent-queue-title-row">
+            <AlertTriangle size={18} className="warning-icon" />
+            <h3 className="agent-queue-title">
+              Envoi automatique bloqué — dépôt manuel requis ({manualSubmitItems.length})
+            </h3>
+          </div>
+          <p className="agent-queue-sub">
+            Un filtre anti-bot / CAPTCHA ou une connexion au portail a empêché l’envoi automatique.
+            Ton CV PDF et ta lettre sont déjà prêts : clique sur le formulaire pour finaliser en
+            30 secondes.
+          </p>
+
+          <div className="warning-list">
+            {manualSubmitItems.map((it) => {
+              const jobProxy = buildJobProxy(it, jobsByUid);
+              const pack = it.applicationPack || {};
+              return (
+                <article key={it.jobUid} className="warning-card">
+                  <div className="queue-row-top">
+                    <div className="queue-row-info">
+                      <button
+                        type="button"
+                        className="offer-title-btn queue-row-title"
+                        onClick={() => onOpenDetail(jobProxy)}
+                      >
+                        {jobProxy.title} — {jobProxy.company}
+                      </button>
+                      <p className="warning-reason">
+                        {pack.portalNote ||
+                          'Envoi automatique bloqué (CAPTCHA, protection anti-bot ou compte requis).'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="review-actions">
+                    {jobProxy.url && jobProxy.url !== '#' && (
+                      <a
+                        className="btn-accent"
+                        href={jobProxy.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink size={14} />
+                        <span>Ouvrir le formulaire</span>
+                      </a>
+                    )}
+                    {pack.cvHtml && (
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        onClick={() => openPrintableHtml(pack.cvHtml)}
+                      >
+                        <Printer size={14} />
+                        <span>CV PDF</span>
+                      </button>
+                    )}
+                    {pack.coverLetter && (
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        onClick={() => {
+                          navigator.clipboard?.writeText(pack.coverLetter);
+                          onNotify?.('Lettre copiée');
+                        }}
+                      >
+                        <Copy size={14} />
+                        <span>Copier la lettre</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={() => onStatusChange(jobProxy, 'applied')}
+                    >
+                      <CheckCircle2 size={14} />
+                      <span>Marquer Postulé</span>
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Section 0: Dossiers prêts à valider (2-step validation) */}
       {reviewItems.length > 0 && (
         <section className="review-section" aria-label="Dossiers à valider">

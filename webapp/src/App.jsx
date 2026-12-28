@@ -714,7 +714,7 @@ export default function App() {
   const agentQueueCount = useMemo(
     () =>
       Object.values(interactions).filter((it) =>
-        ['to_apply', 'review', 'approved'].includes(it.status)
+        ['to_apply', 'review', 'approved', 'manual_submit'].includes(it.status)
       ).length,
     [interactions]
   );
