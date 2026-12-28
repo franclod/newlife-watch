@@ -311,6 +311,7 @@ export default function App() {
       favorite: patch.favorite !== undefined ? Boolean(patch.favorite) : Boolean(existing.favorite),
       hidden: patch.hidden !== undefined ? Boolean(patch.hidden) : Boolean(existing.hidden),
       status: patch.status !== undefined ? patch.status : existing.status || 'none',
+      urgent: patch.urgent !== undefined ? Boolean(patch.urgent) : Boolean(existing.urgent),
       notes: patch.notes !== undefined ? String(patch.notes).slice(0, 4000) : existing.notes || '',
       appliedAt:
         patch.appliedAt !== undefined
@@ -318,6 +319,23 @@ export default function App() {
           : existing.appliedAt || '',
       updatedAt: new Date().toISOString(),
     };
+
+    const nextPack =
+      patch.applicationPack !== undefined ? patch.applicationPack : existing.applicationPack;
+    if (nextPack && typeof nextPack === 'object') {
+      nextDoc.applicationPack = {
+        lang: nextPack.lang === 'en' ? 'en' : 'fr',
+        cvSummary: String(nextPack.cvSummary || '').slice(0, 1500),
+        cvHtml: String(nextPack.cvHtml || '').slice(0, 40000),
+        cvFilename: String(nextPack.cvFilename || '').slice(0, 160),
+        coverLetter: String(nextPack.coverLetter || '').slice(0, 6000),
+        lmFilename: String(nextPack.lmFilename || '').slice(0, 160),
+        revisionMemo: String(nextPack.revisionMemo || '').slice(0, 4000),
+        portalNote: String(nextPack.portalNote || '').slice(0, 600),
+        generatedAt: String(nextPack.generatedAt || '').slice(0, 50),
+        approvedAt: String(nextPack.approvedAt || '').slice(0, 50),
+      };
+    }
 
     try {
       await setDoc(doc(db, 'jobInteractions', interactionId), nextDoc);
@@ -355,15 +373,55 @@ export default function App() {
   }
 
   async function handleToggleAgentQueue(job) {
-    const currentlyQueued = interactions[job.uid]?.status === 'to_apply';
+    const currentStatus = interactions[job.uid]?.status || 'none';
+    const currentlyQueued = currentStatus === 'to_apply';
     const nextStatus = currentlyQueued ? 'none' : 'to_apply';
-    const ok = await upsertInteraction(job, { status: nextStatus });
+    const ok = await upsertInteraction(job, {
+      status: nextStatus,
+      urgent: currentlyQueued ? false : Boolean(interactions[job.uid]?.urgent),
+    });
     if (ok) {
       if (currentlyQueued) {
-        showToast('Retirée de la sélection agent');
+        showToast('Retirée de la file de candidature');
       } else {
-        showToast('Ajoutée à la file de l’agent', 'Voir la file', () => switchTab('pipeline'));
+        showToast(
+          'Ajoutée au lot 18h (ou active Urgent dans Candidatures)',
+          'Voir',
+          () => switchTab('pipeline')
+        );
       }
+    }
+  }
+
+  async function handleToggleUrgent(job) {
+    const nextUrgent = !interactions[job.uid]?.urgent;
+    const ok = await upsertInteraction(job, { urgent: nextUrgent });
+    if (ok) {
+      showToast(
+        nextUrgent
+          ? 'Mode Urgent activé : passage Neon sous 15 min'
+          : 'Urgence désactivée : retour sur le lot de 18h00'
+      );
+    }
+  }
+
+  async function handleApproveApplication(job, { coverLetter, urgent = false }) {
+    const existingPack = interactions[job.uid]?.applicationPack || {};
+    const ok = await upsertInteraction(job, {
+      status: 'approved',
+      urgent: Boolean(urgent),
+      applicationPack: {
+        ...existingPack,
+        coverLetter: String(coverLetter ?? existingPack.coverLetter ?? '').slice(0, 6000),
+        approvedAt: new Date().toISOString(),
+      },
+    });
+    if (ok) {
+      showToast(
+        urgent
+          ? 'Validée en mode Urgent : envoi auto sous 15 min'
+          : 'Validée : envoi auto prévu à 18h00'
+      );
     }
   }
 
@@ -390,7 +448,12 @@ export default function App() {
       nextStatus === 'applied' && !interactions[job.uid]?.appliedAt
         ? new Date().toISOString().slice(0, 10)
         : interactions[job.uid]?.appliedAt || '';
-    const ok = await upsertInteraction(job, { status: nextStatus, appliedAt });
+    const resetUrgent = !['to_apply', 'review', 'approved'].includes(nextStatus);
+    const ok = await upsertInteraction(job, {
+      status: nextStatus,
+      appliedAt,
+      ...(resetUrgent ? { urgent: false } : {}),
+    });
     if (ok) {
       showToast(
         nextStatus === 'none' ? 'Offre retirée du suivi' : 'Statut de candidature mis à jour'
@@ -398,8 +461,13 @@ export default function App() {
     }
   }
 
-  async function handleSavePipelineAndNotes(job, { status, notes, appliedAt }) {
-    const ok = await upsertInteraction(job, { status, notes, appliedAt });
+  async function handleSavePipelineAndNotes(job, { status, notes, appliedAt, urgent }) {
+    const ok = await upsertInteraction(job, {
+      status,
+      notes,
+      appliedAt,
+      ...(urgent !== undefined ? { urgent } : {}),
+    });
     if (ok) {
       showToast('Consigne et suivi enregistrés');
     }
@@ -644,7 +712,10 @@ export default function App() {
   );
 
   const agentQueueCount = useMemo(
-    () => Object.values(interactions).filter((it) => it.status === 'to_apply').length,
+    () =>
+      Object.values(interactions).filter((it) =>
+        ['to_apply', 'review', 'approved'].includes(it.status)
+      ).length,
     [interactions]
   );
 
@@ -1250,6 +1321,8 @@ export default function App() {
                   onSignIn={ensureSignedIn}
                   onStatusChange={handleStatusChange}
                   onSavePipelineAndNotes={handleSavePipelineAndNotes}
+                  onToggleUrgent={handleToggleUrgent}
+                  onApproveApplication={handleApproveApplication}
                   onOpenDetail={openOfferDetail}
                   onSwitchToOffers={() => switchTab('offers')}
                   onNotify={(msg) => showToast(msg)}

@@ -879,17 +879,21 @@ app.post('/api/watch/dispatch', verifyBearerUser, async (req, res) => {
   }
 });
 
-// Authenticated agent application queue (offers marked status === 'to_apply')
+// Authenticated agent application queue (offers in active agent workflow: to_apply, review, approved)
 app.get('/api/agent-queue', verifyBearerUser, async (req, res) => {
   try {
     const snap = await db
       .collection('jobInteractions')
       .where('ownerId', '==', req.user.uid)
-      .where('status', '==', 'to_apply')
+      .where('status', 'in', ['to_apply', 'review', 'approved'])
       .get();
 
     const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-    items.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+    items.sort((a, b) => {
+      const urgDiff = Number(Boolean(b.urgent)) - Number(Boolean(a.urgent));
+      if (urgDiff !== 0) return urgDiff;
+      return String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
+    });
 
     const enriched = await Promise.all(
       items.map(async (it) => {
@@ -905,6 +909,8 @@ app.get('/api/agent-queue', verifyBearerUser, async (req, res) => {
           interactionId: it.id,
           jobUid: it.jobUid,
           jobDocId: docId,
+          status: it.status || 'to_apply',
+          urgent: Boolean(it.urgent),
           title: live?.title || it.jobTitle || '',
           company: live?.company || it.jobCompany || '',
           location: live?.location || it.jobLocation || '',
@@ -918,6 +924,7 @@ app.get('/api/agent-queue', verifyBearerUser, async (req, res) => {
           chancePct: Number(live?.chance_pct ?? it.jobChancePct ?? 0),
           summaryFr: live?.summary_fr || '',
           instructions: String(it.notes || '').trim(),
+          applicationPack: it.applicationPack || null,
           updatedAt: it.updatedAt || '',
         };
       })
@@ -925,6 +932,7 @@ app.get('/api/agent-queue', verifyBearerUser, async (req, res) => {
 
     res.json({
       count: enriched.length,
+      urgentCount: enriched.filter((it) => it.urgent).length,
       generatedAt: new Date().toISOString(),
       queue: enriched,
     });

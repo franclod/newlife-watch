@@ -28,6 +28,7 @@ export const DOWNVOTE_REASONS = [
 ];
 
 export const PIPELINE_STAGES = [
+  { key: 'manual_submit', label: 'À déposer', short: 'À déposer', tone: 'caution' },
   { key: 'applied', label: 'Postulé', short: 'Postulé', tone: 'accent' },
   { key: 'interview', label: 'Entretien', short: 'Entretien', tone: 'caution' },
   { key: 'offer', label: 'Offre reçue', short: 'Offre', tone: 'success' },
@@ -36,7 +37,10 @@ export const PIPELINE_STAGES = [
 
 export const STATUS_LABELS = {
   none: 'Aucun statut',
-  to_apply: 'File agent',
+  to_apply: 'Préparation',
+  review: 'À valider',
+  approved: 'Envoi validé',
+  manual_submit: 'À déposer',
   applied: 'Postulé',
   interview: 'Entretien',
   offer: 'Offre reçue',

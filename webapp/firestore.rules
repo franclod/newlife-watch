@@ -7,7 +7,8 @@ rules_version = '2';
 //   jobTitle (string, <=300), jobCompany (string, <=180), jobLocation (string, <=200), jobUrl (string, <=600),
 //   jobZone (string, <=100), jobTrack (string, <=40), jobChancePct (number, 0..100), vote (''|'up'|'down'),
 //   voteReason (''|'domain'|'location'|'level'|'company'), favorite (bool), hidden (bool),
-//   status ('none'|'to_apply'|'applied'|'interview'|'offer'|'rejected'), notes (string, <=4000),
+//   status ('none'|'to_apply'|'review'|'approved'|'manual_submit'|'applied'|'interview'|'offer'|'rejected'),
+//   urgent (optional bool), applicationPack (optional bounded map), notes (string, <=4000),
 //   appliedAt (string, <=40), updatedAt (string, 10..50).
 // - Collection watchRuns (ID: auto) -> fields: ownerId (string), action, status, jobsCount, message, createdAt (server-written only).
 // - Collection userSettings (ID: userId) -> fields: ownerId (string, immutable, == userId), enabledTracks (list of 1..4 unique track keys),
@@ -53,6 +54,38 @@ service cloud.firestore {
         && (url.matches("^https://.*") || url.matches("^http://.*"));
     }
 
+    function isValidApplicationPack(pack) {
+      return pack is map
+        && hasRequiredFields(pack, [
+          'lang', 'cvSummary', 'cvHtml', 'cvFilename', 'coverLetter',
+          'lmFilename', 'revisionMemo', 'portalNote', 'generatedAt', 'approvedAt'
+        ])
+        && hasOnlyAllowedFields(pack, [
+          'lang', 'cvSummary', 'cvHtml', 'cvFilename', 'coverLetter',
+          'lmFilename', 'revisionMemo', 'portalNote', 'generatedAt', 'approvedAt'
+        ])
+        && pack.lang is string
+        && pack.lang in ['fr', 'en']
+        && pack.cvSummary is string
+        && pack.cvSummary.size() <= 1500
+        && pack.cvHtml is string
+        && pack.cvHtml.size() <= 40000
+        && pack.cvFilename is string
+        && pack.cvFilename.size() <= 160
+        && pack.coverLetter is string
+        && pack.coverLetter.size() <= 6000
+        && pack.lmFilename is string
+        && pack.lmFilename.size() <= 160
+        && pack.revisionMemo is string
+        && pack.revisionMemo.size() <= 4000
+        && pack.portalNote is string
+        && pack.portalNote.size() <= 600
+        && pack.generatedAt is string
+        && pack.generatedAt.size() <= 50
+        && pack.approvedAt is string
+        && pack.approvedAt.size() <= 50;
+    }
+
     function isValidJobInteraction(data) {
       return hasRequiredFields(data, [
           'ownerId', 'jobUid', 'jobTitle', 'jobCompany', 'jobLocation',
@@ -64,7 +97,7 @@ service cloud.firestore {
           'ownerId', 'jobUid', 'jobTitle', 'jobCompany', 'jobLocation',
           'jobUrl', 'jobZone', 'jobTrack', 'jobChancePct', 'vote',
           'voteReason', 'favorite', 'hidden', 'status', 'notes',
-          'appliedAt', 'updatedAt'
+          'appliedAt', 'updatedAt', 'urgent', 'applicationPack'
         ])
         && data.ownerId is string
         && data.ownerId.size() >= 1
@@ -96,7 +129,12 @@ service cloud.firestore {
         && data.favorite is bool
         && data.hidden is bool
         && data.status is string
-        && data.status in ['none', 'to_apply', 'applied', 'interview', 'offer', 'rejected']
+        && data.status in [
+          'none', 'to_apply', 'review', 'approved', 'manual_submit',
+          'applied', 'interview', 'offer', 'rejected'
+        ]
+        && (!('urgent' in data) || data.urgent is bool)
+        && (!('applicationPack' in data) || isValidApplicationPack(data.applicationPack))
         && data.notes is string
         && data.notes.size() <= 4000
         && data.appliedAt is string
