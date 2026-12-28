@@ -9,7 +9,8 @@
 - **Zero-dependency runtime**: Keep `watch.py`, `notifier_telegram.py`, and `sources/` strictly Python 3.12 stdlib-only (no third-party pip packages required to run the daily GitHub Action).
 - **Test command**: Always run tests via `python3 -m pytest -q` (never bare `pytest -q`, which fails with `ModuleNotFoundError: No module named 'sources'` under pipx/CI runners).
 - **Full descriptions required**: Every job connector must fetch or preserve the full job description (`JobOffer.description`), never title/location alone.
-- **No CV rewriting**: This project only collects, filters, and honestly scores job compatibility; do not add CV-rewriting features unless requested.
+- **No CV rewriting in this repo**: `franclod/newlife-watch` only collects, filters, and honestly scores job compatibility (`chance_pct`). CV tailoring, cover letters, and ATS submission are strictly separated into the private Antigravity skill `newlife-apply` and private Antigravity project files (`profil_maitre.md`, `photo_cv.png`, `suivi_candidatures.md`) — **never** committed to this public repo.
+- **100% Web App (Telegram retired)**: The Telegram bot is disabled in daily workflows (`watch.py --no-telegram` in `.github/workflows/job_watch.yml`). All review, voting, application selection, and 2-step CV/cover-letter validation happen directly in the Cloud Run Web App (`webapp/`).
 - **Living criteria document ([OBJECTIFS_ET_CRITERES.md](OBJECTIFS_ET_CRITERES.md))**: Always read `OBJECTIFS_ET_CRITERES.md` before changing sources, filters, or scoring, and update it (including its changelog) whenever the user refines their job-search criteria or objectives — keeping it strictly zero PII.
 
 ## 3. External API Pitfalls (Verified Solutions)
@@ -25,6 +26,11 @@
   - Exclude US-only locations (`exclude_us: true`) and check UK post-Brexit visa **before** EU/Europe rules in `sources/matcher.py`.
   - Keep Helsing on Greenhouse (its Ashby board returns 404).
 
-## 4. Mini App (`docs/index.html` & `docs/jobs.json`)
+## 4. Web App (`webapp/`) & Delegated Applications (`newlife-apply`)
 - Maintain the flat warm-paper light UI (`#f7f7f5` / `#ffffff`, hairline borders, no emojis where SVG icons are used, 1–2 line `summary_fr`).
 - Keep `docs/jobs.json` contract compatible with `tests/test_api_contract_and_privacy.py`.
+- **Application cadence & model**:
+  - Daily batch at **18:00 (`Europe/Paris`)** via Antigravity scheduled trigger (`model_tier: "pro"` / Gemini Neon) reading Firestore (`newlife-watch-db`): prepares 1-page A4 ATS PDF CV (80/20, FR with photo / EN without photo) + cover letter + 20% revision memo for offers awaiting preparation, and submits already-validated offers on open ATS portals.
+  - **Urgent mode**: Web App supports an **Urgent** action to process priority offers immediately instead of waiting for 18:00.
+  - **2-step validation invariant**: Never submit an application on an ATS without explicit user validation of the tailored CV and cover letter first.
+

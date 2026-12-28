@@ -336,6 +336,7 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=base_dir / "config.json")
     parser.add_argument("--state", type=Path, default=base_dir / "state" / "seen_jobs.json")
     parser.add_argument("--dry-run", action="store_true", help="Affiche les messages sans envoyer sur Telegram.")
+    parser.add_argument("--no-telegram", action="store_true", help="Désactive complètement les envois Telegram (mode Web App uniquement).")
     parser.add_argument("--no-save-state", action="store_true", help="Ne met pas à jour state/seen_jobs.json.")
     parser.add_argument("--include-seen", action="store_true", help="Inclure aussi les offres déjà vues.")
     parser.add_argument("--export-md", type=Path, default=None, help="Exporter toutes les offres triées par zone en Markdown.")
@@ -542,24 +543,27 @@ def main() -> int:
                 chance_by_uid[o.uid] = int(ai["chance_pct"])
             else:
                 chance_by_uid[o.uid] = compute_compatibility(o, classify_zone(o), classify_domains(o)[2])[0]
-        sent_msgs = notify_offers(
-            to_send,
-            header=header,
-            dry_run=args.dry_run,
-            group_by=group_by,
-            zone_order=zone_order,
-            domain_order=domain_order,
-            app_url=app_url,
-            vote_index=vote_index,
-            chance_by_uid=chance_by_uid,
-            llm_by_uid=llm_results,
-        )
-        print(f"Messages Telegram préparés/envoyés : {sent_msgs}")
-        if vote_index is not None and not args.dry_run and not args.no_save_state:
-            save_index(vote_index_path, vote_index)
+        if args.no_telegram:
+            print(f"Mode --no-telegram actif : {len(to_send)} offre(s) publiée(s) uniquement sur la Web App.")
+        else:
+            sent_msgs = notify_offers(
+                to_send,
+                header=header,
+                dry_run=args.dry_run,
+                group_by=group_by,
+                zone_order=zone_order,
+                domain_order=domain_order,
+                app_url=app_url,
+                vote_index=vote_index,
+                chance_by_uid=chance_by_uid,
+                llm_by_uid=llm_results,
+            )
+            print(f"Messages Telegram préparés/envoyés : {sent_msgs}")
+            if vote_index is not None and not args.dry_run and not args.no_save_state:
+                save_index(vote_index_path, vote_index)
     else:
         print("Aucune nouvelle offre à notifier.")
-        if (args.always_notify or bot_cfg.get("notify_when_empty", False)) and not args.dry_run:
+        if (args.always_notify or bot_cfg.get("notify_when_empty", False)) and not args.dry_run and not args.no_telegram:
             import os
             token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
             chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
@@ -571,7 +575,7 @@ def main() -> int:
                     app_url=app_url,
                 )
 
-    if prefs_updated and prefs_tg_msg:
+    if prefs_updated and prefs_tg_msg and not args.no_telegram:
         if args.dry_run:
             print("\n--- Aperçu synthèse préférences Telegram ---\n" + prefs_tg_msg)
         else:
@@ -588,7 +592,7 @@ def main() -> int:
         save_seen(args.state, seen)
         print(f"État sauvegardé dans {args.state} ({len(seen)} offres mémorisées).")
 
-    if votes_enabled and not args.dry_run:
+    if votes_enabled and not args.dry_run and not args.no_telegram:
         import os
         token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
         if token:
@@ -605,7 +609,7 @@ def main() -> int:
     if errors:
         report = build_problem_report(errors, today_str)
         print(report)
-        if not args.dry_run:
+        if not args.dry_run and not args.no_telegram:
             import os
             token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
             chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()

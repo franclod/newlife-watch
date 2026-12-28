@@ -9,8 +9,7 @@
 
 Trouver un **poste d'ingénieur junior / jeune diplômé (0–2 ans d'expérience)** réellement compatible, techniquement stimulant et bien rémunéré, via une veille quotidienne automatisée (08h30 heure de Paris) avec :
 - **Analyse honnête sur description complète** (score technique + probabilité réaliste `chance_pct` vérifiée par IA Gemini, sans réécriture de CV).
-- **Web App dédiée** (`https://newlife-watch-1071805340335.us-east1.run.app`) épurée et orientée lecture : navigation unifiée en 5 onglets, tri/recherche/filtre salaire, notation (👍 / 👎 + motifs), et **file de candidatures pour l'agent** (*sélection en 1 clic « Postuler (Agent) », consigne privée par offre, export Markdown du brief et endpoint authentifié `/api/agent-queue`*) pour préparer les candidatures déléguées à l'agent.
-- **Passerelle Telegram** pour recevoir les meilleures nouvelles offres du jour avec lien direct vers la Web App.
+- **Web App dédiée (canal unique — Telegram désactivé)** (`https://newlife-watch-1071805340335.us-east1.run.app`) épurée et orientée lecture : navigation unifiée en 5 onglets, tri/recherche/filtre salaire, notation (👍 / 👎 + motifs), et **file de candidatures déléguées** (*sélection en 1 clic « Candidater », validation CV/lettre directement dans l'app, mode Urgent, et suivi complet*).
 
 ---
 
@@ -88,9 +87,12 @@ La veille (`newlife-watch`) reste **100 % lucide et honnête** pour évaluer la 
   - **CV PDF 1 page A4 strictement ATS-friendly** (généré en FR ou EN selon la langue de l'offre ; photo incluse en français, retirée automatiquement en anglais / V.I.E / international).
   - **Lettre de motivation courte** (250–350 mots, 3–4 paragraphes, style direct sans clichés IA, exportée en PDF assorti + texte copiable).
   - **Archivage systématique** : chaque CV/lettre modifié est nommé explicitement par entreprise/poste et enregistré dans les fichiers privés du projet avec un tableau de suivi reliant chaque offre à son CV exact.
-- **Validation en 2 temps & envoi navigateur** :
-  1. L'agent génère d'abord le CV PDF, la lettre et le mémo de révision pour relecture.
-  2. Après validation explicite de l'utilisateur, l'agent remplit et soumet le formulaire dans le navigateur sur les ATS ouverts sans login/CAPTCHA (Ashby, Lever, Greenhouse, Teamtailor, Recruitee, Taleez, Workable, SmartRecruiters) ; sur les portails protégés par compte/login ou CAPTCHA (WTTJ, Business France V.I.E, France Travail), il livre le dossier complet prêt à déposer en 1 minute.
+- **Validation en 2 temps, cadence 18h00 & mode Urgent** :
+  - **Canal unique** : tout passe par la **Web App** (bot Telegram supprimé/désactivé).
+  - **Modèle haut de gamme (Antigravity `pro` / Gemini Neon)** : une tâche planifiée Antigravity s'exécute **tous les jours à 18h00 (heure de Paris)** en lisant la base privée Firestore (`newlife-watch-db`).
+  - **Étape 1 (Préparation)** : pour chaque offre marquée `Candidater` dans la Web App, Antigravity (Neon) génère le CV PDF 1 page A4, la lettre de motivation et le mémo des 20 % à réviser, puis les affiche dans la Web App au statut `À valider`.
+  - **Étape 2 (Envoi après validation)** : une fois que l'utilisateur valide le CV et la lettre dans la Web App, Antigravity soumet la candidature dans le navigateur sur les ATS ouverts sans login/CAPTCHA (Ashby, Lever, Greenhouse, Teamtailor, Recruitee, Taleez, Workable, SmartRecruiters) ; sur les portails protégés par compte/login ou CAPTCHA (WTTJ, Business France V.I.E, France Travail), il livre le dossier complet prêt à déposer en 1 minute.
+  - **Mode Urgent (bouton `⚡ Urgent`)** : permet de marquer une offre comme prioritaire pour la traiter immédiatement sans attendre le passage quotidien de 18h00.
 
 ---
 
@@ -104,6 +106,9 @@ La veille (`newlife-watch`) reste **100 % lucide et honnête** pour évaluer la 
 - **2026-12-27 (Refonte UI & File de candidatures agent)** :
   - Refonte complète de la Web App selon `impeccable-distill` : 5 onglets unifiés (`Offres`, `Candidatures`, `Favoris`, `Stats & IA`, `Veille`), cartes d'offres allégées à une seule action principale, fiche éditoriale aérée, suppression du code/CSS mort.
   - Préparation des **candidatures déléguées à l'agent** : bouton en 1 clic `Postuler (Agent)` sur chaque offre, espace dédié `Sélection à faire postuler par l'agent` avec consigne privée par offre, bouton `Copier le brief pour l'agent` et API authentifiée `GET /api/agent-queue`.
-- **2026-12-28 (Workflow de candidature `newlife-apply`)** :
+- **2026-12-28 (Workflow de candidature `newlife-apply`, 100 % Web App & cadence 18h00 Neon)** :
   - Formalisation du flux de candidature déléguée (séparé de la veille) : génération CV PDF 1 page ATS (FR avec photo / EN sans photo), lettre courte anti-clichés IA, curseur 80/20 avec mémo de révision privé, validation en 2 temps avant soumission navigateur sur ATS ouverts, et archivage privé dans les fichiers du projet Antigravity (zéro PII sur GitHub).
+  - **Suppression du canal Telegram** (ancien trigger supprimé + `--no-telegram` dans le workflow quotidien GitHub Actions) : la Web App devient l'interface unique.
+  - **Planification quotidienne à 18h00 (`Europe/Paris`)** via Antigravity (`model_tier: "pro"` / Gemini Neon) + **mode Urgent** pour traiter immédiatement les candidatures prioritaires.
+
 

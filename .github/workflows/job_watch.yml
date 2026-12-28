@@ -1,4 +1,4 @@
-name: Veille Emploi Telegram
+name: Veille Emploi NewLife
 
 on:
   schedule:
@@ -30,7 +30,7 @@ on:
           - "plc_islands"
           - "eu"
       include_seen:
-        description: "Ré-envoyer aussi les offres déjà vues (utile pour un récap trié à la demande)"
+        description: "Ré-analyser aussi les offres déjà vues"
         required: false
         default: "false"
         type: choice
@@ -38,15 +38,7 @@ on:
           - "false"
           - "true"
       dry_run:
-        description: "Test sans envoi Telegram (dry-run)"
-        required: false
-        default: "false"
-        type: choice
-        options:
-          - "false"
-          - "true"
-      always_notify:
-        description: "Envoyer un message même si 0 nouvelle offre"
+        description: "Test sans sauvegarder l'état (dry-run)"
         required: false
         default: "false"
         type: choice
@@ -75,10 +67,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run job watch
+      - name: Run job watch (Web App only, no Telegram)
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CANDIDATE_PROFILE: ${{ secrets.CANDIDATE_PROFILE }}
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
@@ -86,15 +76,12 @@ jobs:
           FRANCETRAVAIL_CLIENT_ID: ${{ secrets.FRANCETRAVAIL_CLIENT_ID }}
           FRANCETRAVAIL_CLIENT_SECRET: ${{ secrets.FRANCETRAVAIL_CLIENT_SECRET }}
         run: |
-          ARGS="--group-by ${{ inputs.group_by || 'zone' }} --domain ${{ inputs.domain || 'all' }}"
+          ARGS="--no-telegram --group-by ${{ inputs.group_by || 'zone' }} --domain ${{ inputs.domain || 'all' }}"
           if [ "${{ inputs.include_seen }}" = "true" ]; then
             ARGS="$ARGS --include-seen"
           fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run --no-save-state"
-          fi
-          if [ "${{ inputs.always_notify }}" = "true" ]; then
-            ARGS="$ARGS --always-notify"
           fi
           python3 watch.py $ARGS
 
@@ -124,15 +111,3 @@ jobs:
         run: |
           curl -sf --max-time 25 "https://newlife-watch-1071805340335.us-east1.run.app/api/watch/status" > /dev/null || true
 
-      - name: Alerte Telegram si la veille a planté
-        if: failure()
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
-            curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-              --data-urlencode "text=🚨 La veille emploi du jour a planté : aucune offre envoyée. Journal : ${RUN_URL}"
-          fi
