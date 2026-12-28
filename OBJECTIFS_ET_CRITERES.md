@@ -79,9 +79,9 @@ LinkedIn n'est pas utilisé (pas d'API ouverte, blocages anti-bot sur CI, risque
 
 La veille (`newlife-watch`) reste **100 % lucide et honnête** pour évaluer la compatibilité réelle des offres. En revanche, la phase de candidature est séparée et gérée via un **skill personnel privé (`newlife-apply`)** avec stockage privé dans les fichiers du projet Antigravity (**zéro PII / zéro CV dans ce dépôt public**).
 
-- **Curseur d'adaptation (« 80 % honnête / 20 % offensif »)** :
-  - **Invariants stricts** : identité, diplômes/écoles, employeurs réels et grandes périodes inchangés.
-  - **Adaptation ciblée (~20 %)** : ajustement du titre, du résumé, de l'ordre des compétences et des *bullet points* avec les mots-clés ATS de la fiche de poste (en valorisant les technos et projets adjacents défendables en entretien), accompagné d'un **mémo privé des points poussés à réviser** avant l'entretien technique.
+- **Curseur d'adaptation (« 90 % honnête / 10 % valorisation ATS »)** :
+  - **Invariants stricts** : identité, diplômes/écoles, employeurs réels et dates inchangés ; **zéro norme non pratiquée** (ex. ne pas citer DO-160/DO-254/MIL-STD si non pratiquées) et **zéro outil ou brique hardware non maîtrisée** afin de pouvoir tout justifier sereinement en entretien technique.
+  - **Adaptation ciblée (~10 %)** : ajustement du titre, du résumé, de l'ordre des compétences et mise en relief des vraies réalisations avec le vocabulaire ATS maîtrisé de la fiche de poste, accompagné d'un **mémo privé « 10 % & écarts à préparer »** pour l'entretien.
   - **Expérience très récente en période d'essai** : masquée par défaut sur les candidatures startups/deeptech/R&D/V.I.E (évite un signal d'instabilité) et activable en option uniquement sur les offres Énergie / Réseaux / ZNI où elle apporte un avantage concret.
 - **Livrables générés par offre** :
   - **CV PDF 1 page A4 strictement ATS-friendly** (généré en FR ou EN selon la langue de l'offre ; photo incluse en français, retirée automatiquement en anglais / V.I.E / international).
@@ -90,9 +90,9 @@ La veille (`newlife-watch`) reste **100 % lucide et honnête** pour évaluer la 
 - **Validation en 2 temps, cadence 18h00 & mode Urgent** :
   - **Canal unique** : tout passe par la **Web App** (bot Telegram supprimé/désactivé).
   - **Modèle haut de gamme (Antigravity `pro` / Gemini Neon)** : une tâche planifiée Antigravity s'exécute **tous les jours à 18h00 (heure de Paris)** en lisant la base privée Firestore (`newlife-watch-db`).
-  - **Étape 1 (Préparation)** : pour chaque offre marquée `Candidater` dans la Web App, Antigravity (Neon) génère le CV PDF 1 page A4, la lettre de motivation et le mémo des 20 % à réviser, puis les affiche dans la Web App au statut `À valider`.
+  - **Étape 1 (Préparation)** : pour chaque offre marquée `Candidater` dans la Web App, Antigravity (Neon) génère le CV PDF 1 page A4, la lettre de motivation et le mémo d'entretien, puis les affiche dans la Web App au statut `À valider`.
   - **Étape 2 (Envoi après validation)** : une fois que l'utilisateur valide le CV et la lettre dans la Web App, Antigravity soumet la candidature dans le navigateur sur les ATS ouverts sans login/CAPTCHA (Ashby, Lever, Greenhouse, Teamtailor, Recruitee, Taleez, Workable, SmartRecruiters) ; sur les portails protégés par compte/login ou CAPTCHA (WTTJ, Business France V.I.E, France Travail), il livre le dossier complet prêt à déposer en 1 minute.
-  - **Mode Urgent (bouton `⚡ Urgent`)** : permet de marquer une offre comme prioritaire pour la traiter immédiatement sans attendre le passage quotidien de 18h00.
+  - **Mode Urgent (bouton `Urgent`)** : permet de marquer une offre comme prioritaire (`urgent: true` dans Firestore) pour un traitement Neon sous **15 min** (de 8h à 22h heure de Paris) sans attendre 18h00.
 
 ---
 
@@ -107,8 +107,9 @@ La veille (`newlife-watch`) reste **100 % lucide et honnête** pour évaluer la 
   - Refonte complète de la Web App selon `impeccable-distill` : 5 onglets unifiés (`Offres`, `Candidatures`, `Favoris`, `Stats & IA`, `Veille`), cartes d'offres allégées à une seule action principale, fiche éditoriale aérée, suppression du code/CSS mort.
   - Préparation des **candidatures déléguées à l'agent** : bouton en 1 clic `Postuler (Agent)` sur chaque offre, espace dédié `Sélection à faire postuler par l'agent` avec consigne privée par offre, bouton `Copier le brief pour l'agent` et API authentifiée `GET /api/agent-queue`.
 - **2026-12-28 (Workflow de candidature `newlife-apply`, 100 % Web App & cadence 18h00 Neon)** :
-  - Formalisation du flux de candidature déléguée (séparé de la veille) : génération CV PDF 1 page ATS (FR avec photo / EN sans photo), lettre courte anti-clichés IA, curseur 80/20 avec mémo de révision privé, validation en 2 temps avant soumission navigateur sur ATS ouverts, et archivage privé dans les fichiers du projet Antigravity (zéro PII sur GitHub).
+  - Formalisation du flux de candidature déléguée (séparé de la veille) : génération CV PDF 1 page ATS (FR avec photo / EN sans photo), lettre courte anti-clichés IA, validation en 2 temps dans la Web App avant soumission navigateur sur ATS ouverts, et archivage privé dans les fichiers du projet Antigravity (zéro PII sur GitHub).
   - **Suppression du canal Telegram** (ancien trigger supprimé + `--no-telegram` dans le workflow quotidien GitHub Actions) : la Web App devient l'interface unique.
-  - **Planification quotidienne à 18h00 (`Europe/Paris`)** via Antigravity (`model_tier: "pro"` / Gemini Neon) + **mode Urgent** pour traiter immédiatement les candidatures prioritaires.
+  - **Planification quotidienne à 18h00 (`Europe/Paris`)** + **mode Urgent (≤ 15 min, 8h–22h)** via Antigravity (`model_tier: "pro"` / Gemini Neon).
+  - **Resserrage du curseur à 90 % honnête / 10 % valorisation ATS** : aucune norme non pratiquée ni outil inventé afin que chaque ligne du CV soit 100 % défendable en entretien technique.
 
 

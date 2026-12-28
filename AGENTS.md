@@ -30,7 +30,7 @@
 - Maintain the flat warm-paper light UI (`#f7f7f5` / `#ffffff`, hairline borders, no emojis where SVG icons are used, 1–2 line `summary_fr`).
 - Keep `docs/jobs.json` contract compatible with `tests/test_api_contract_and_privacy.py`.
 - **Application cadence & model**:
-  - Daily batch at **18:00 (`Europe/Paris`)** via Antigravity scheduled trigger (`model_tier: "pro"` / Gemini Neon) reading Firestore (`newlife-watch-db`): prepares 1-page A4 ATS PDF CV (80/20, FR with photo / EN without photo) + cover letter + 20% revision memo for offers awaiting preparation, and submits already-validated offers on open ATS portals.
-  - **Urgent mode**: Web App supports an **Urgent** action to process priority offers immediately instead of waiting for 18:00.
+  - Daily batch at **18:00 (`Europe/Paris`)** via Antigravity scheduled trigger (`model_tier: "pro"` / Gemini Neon) reading Firestore (`newlife-watch-db`): prepares 1-page A4 ATS PDF CV (90% factual / 10% ATS framing — never inventing standards or unpracticed tools, FR with photo / EN without photo) + cover letter + interview prep memo for offers awaiting preparation, and submits already-validated offers on open ATS portals.
+  - **Urgent mode**: Web App supports an **Urgent** action (`*/15 8-22 * * *` Europe/Paris, Neon) to process priority offers within 15 min instead of waiting for 18:00.
   - **2-step validation invariant**: Never submit an application on an ATS without explicit user validation of the tailored CV and cover letter first.
 
