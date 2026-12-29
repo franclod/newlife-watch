@@ -1,0 +1,291 @@
+// WebKit local, entièrement hors ligne. Les données et les appels sont simulés.
+const path = require('node:path');
+// Depuis webapp, installer les dépendances npm puis exécuter
+// npm install --no-save --package-lock=false playwright@1.66.1
+// npx playwright install webkit
+// node tests/navigation.cjs
+const root = path.resolve(__dirname, '..');
+const { build } = require('esbuild');
+const { webkit, devices } = require('playwright');
+const fake = `
+const user = { uid: 'test', displayName: 'Test', getIdToken: async () => 'mock' };
+export const auth = { currentUser: user },
+  db = {};
+export const normalizeLocalhostIfNeeded = () => false,
+  isEmbeddedPreview = () => false;
+export const getStandaloneUrl = () => '',
+  signInWithGoogle = async () => user,
+  POPUP_FALLBACK_CODES = new Set();
+let login;
+export function onAuthStateChanged(_, cb) {
+  login = cb;
+  cb(user);
+  return () => {};
+}
+export function signOutUser() {
+  auth.currentUser = null;
+  login(null);
+}
+export const doc = (_, name, id) => ({ name, id }),
+  collection = doc,
+  query = (x, ...filters) => ({ ...x, filters }),
+  where = (key, op, value) => ({ key, value });
+const jobs = ['Alpha', 'Beta', 'Gamma'].map((title, i) => ({
+  uid: title,
+  title,
+  track: 'startups',
+  location: 'Nice',
+  company: 'Test',
+  chance_pct: [99, 81, 32][i],
+  score: 9,
+  first_seen: new Date(Date.now() - (3 - i) * 3600000).toISOString(),
+}));
+window.records = {};
+for (const [id, jobUid, status] of [
+  ['test_hash', 'Archive', 'applied'],
+  ['test_id0', 'Alpha', 'review'],
+  ['test_id1', 'Beta', 'review'],
+]) {
+  window.records[id] = {
+    ownerId: 'test',
+    jobUid,
+    jobTitle: jobUid,
+    status,
+    jobCompany: 'Test',
+    favorite: jobUid === 'Alpha',
+    notes: 'Note privée',
+    applicationPack: {
+      cvHtml: '<h1>CV témoin</h1>',
+      coverLetter: 'Version initiale',
+      cvFilename: 'exemple.pdf',
+    },
+  };
+}
+const snap = (items) => {
+  const docs = Object.entries(items).map(([id, x]) => ({ id, data: () => ({ ...x }) }));
+  return { docs, forEach: (cb) => docs.forEach(cb) };
+};
+let listener;
+export function onSnapshot(ref, cb) {
+  if (ref.name === 'jobs') cb(snap(Object.fromEntries(jobs.map((j, i) => ['id' + i, j]))));
+  if (ref.name === 'jobInteractions') {
+    listener = cb;
+    cb(snap(window.records));
+  }
+  if (ref.name === 'userSettings')
+    cb({ exists: () => true, data: () => ({ minMatchThreshold: 0, enabledTracks: ['startups'] }) });
+  return () => {};
+}
+export const getDocsFromServer = async (ref) =>
+  snap(
+    Object.fromEntries(
+      Object.entries(records).filter(([, record]) =>
+        ref.filters.every(({ key, value }) => record[key] === value),
+      ),
+    ),
+  );
+window.writes = [];
+export async function setDoc(ref, data, options) {
+  if (window.deny) throw new Error('test');
+  window.writes.push({ ref, data });
+  window.records[ref.id] = { ...(options?.merge ? window.records[ref.id] : {}), ...data };
+  listener(snap(window.records));
+}
+export const updateDoc = (ref, data) => setDoc(ref, data, { merge: true });
+`;
+(async () => {
+  const result = await build({
+    absWorkingDir: root,
+    entryPoints: ['src/main.jsx'],
+    outfile: 'app.js',
+    bundle: true,
+    write: false,
+    define: { 'process.env.NODE_ENV': '"production"' },
+    plugins: [
+      {
+        name: 'offline',
+        setup(b) {
+          b.onResolve({ filter: /^(\.\/firebase\.js|firebase\/(auth|firestore))$/ }, () => ({
+            path: 'offline',
+            namespace: 'mock',
+          }));
+          b.onLoad({ filter: /.*/, namespace: 'mock' }, () => ({ contents: fake }));
+        },
+      },
+    ],
+  });
+  const browser = await webkit.launch();
+  let failures = 0;
+  function check(msg, result) {
+    console.log(result ? 'OK' : 'ECHEC', msg);
+    if (!result) failures++;
+  }
+  try {
+    let dispatch;
+    const page = await browser.newPage({ ...devices['iPhone 13'], locale: 'fr-FR' });
+    page.setDefaultTimeout(4500);
+    page.on('pageerror', (err) => {
+      console.error(err.message);
+      failures++;
+    });
+    await page.route('**/*', async (r) => {
+      const p = new URL(r.request().url()).pathname;
+      if (p === '/')
+        return r.fulfill({
+          contentType: 'text/html; charset=utf-8',
+          body: '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/app.css"><div id="root"></div><script src="/app.js"></script>',
+        });
+      if (['/app.js', '/app.css'].includes(p))
+        return r.fulfill({
+          contentType: p.endsWith('js') ? 'application/javascript' : 'text/css',
+          body: result.outputFiles.find((f) => f.path.endsWith(p.slice(1))).text,
+        });
+      if (p === '/api/watch/dispatch') dispatch = r.request().postDataJSON();
+      if (p.includes('/details')) {
+        const first = p.includes('id0');
+        if (first) await new Promise((r) => setTimeout(r, 850));
+        return r
+          .fulfill({
+            json: {
+              aiBrief: { available: true, pitch_fr: first ? 'Résumé Alpha' : 'Résumé Beta' },
+            },
+          })
+          .catch(() => {});
+      }
+      return r.fulfill({ json: {} });
+    });
+    const go = async () => {
+      await page.goto('http://localhost/');
+      await page.locator('.offer').first().waitFor();
+    };
+    const click = async (text) => page.locator('.mobile-nav-btn').filter({ hasText: text }).click();
+    const width = async (label) =>
+      check(label, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await go();
+    await width('Offres 390 px');
+    check(
+      'Seuil zéro correctement affiché',
+      (await page.getByLabel('Seuil de compatibilité').inputValue()) === '0',
+    );
+    await page.getByRole('button', { name: /Récentes/ }).click();
+    await page.getByLabel('Trier par').selectOption('date');
+    await page.getByLabel('Trier par').selectOption('chance');
+    check(
+      'Tri par chances dans Récentes',
+      (await page.locator('.offer-title-btn').first().innerText()).includes('Alpha'),
+    );
+    await page.getByRole('button', { name: /Top Match/ }).click();
+    await page.locator('.offer-title-btn').first().click();
+    await page.getByLabel('Offre suivante').click();
+    await page.waitForTimeout(1100);
+    check(
+      'Résumé de la bonne offre après navigation rapide',
+      (await page.locator('.brief-pitch').innerText()) === 'Résumé Beta',
+    );
+    await width('Détail 390 px');
+    await click('Agent');
+    await width('Candidatures 390 px');
+    await page.locator('.status-select').selectOption('interview');
+    check(
+      'Statut archivé sans doublon',
+      await page.evaluate(
+        () => records.test_hash.status === 'interview' && Object.keys(records).length === 3,
+      ),
+    );
+    const [popup] = await Promise.all([
+      page.waitForEvent('popup'),
+      page.getByText('Ouvrir PDF').first().click(),
+    ]);
+    await popup.waitForTimeout(350);
+    check(
+      'Aperçu imprimable non vide',
+      popup.frames().length > 1 &&
+        (await popup.frames()[1].locator('h1').textContent()) === 'CV témoin',
+    );
+    await popup.close();
+    await page.getByRole('tab', { name: 'Lettre' }).first().click();
+    await page.locator('.lm-editor').fill('Lettre corrigée');
+    await page.getByText('Tout valider').click();
+    check(
+      'Validation groupée avec lettre modifiée',
+      await page.evaluate(
+        () =>
+          records.test_id0.applicationPack.coverLetter === 'Lettre corrigée' &&
+          records.test_id1.status === 'approved',
+      ),
+    );
+    await go();
+    await page.getByLabel('Masquer cette offre').first().click();
+    await page.getByRole('button', { name: 'Annuler' }).click();
+    check(
+      'Annuler restaure le favori',
+      await page.evaluate(() => records.test_id0.favorite && !records.test_id0.hidden),
+    );
+    await page.locator('.offer-title-btn').first().click();
+    await page.getByText('Voir le suivi').click();
+    check(
+      'Statut conservé au retour dans le suivi',
+      await page.evaluate(() => records.test_id0.status === 'review'),
+    );
+    await click('Offres');
+    await page.evaluate(() => (records.test_id0.notes = 'Autre appareil'));
+    await page.getByLabel('Retirer des favoris').click();
+    check(
+      'Une étoile ne remplace pas une note distante',
+      await page.evaluate(() => records.test_id0.notes === 'Autre appareil'),
+    );
+    await page.locator('.offer').last().getByLabel('Ajouter aux favoris').click();
+    await page.waitForFunction(() => window.records.test_id2?.favorite);
+    check(
+      'Nouveau favori indépendant',
+      await page.evaluate(
+        () => records.test_id2.jobUid === 'Gamma' && records.test_id0.notes === 'Autre appareil',
+      ),
+    );
+    await click('Favoris');
+    await width('Favoris 390 px');
+    await click('Stats');
+    await width('Stats 390 px');
+    await click('Veille');
+    await width('Veille 390 px');
+    const active = page.locator('.pill-btn[aria-pressed=true]').first();
+    if (!(await active.isDisabled())) await active.click();
+    check(
+      'Au moins une piste sélectionnée',
+      (await page.locator('.pill-btn[aria-pressed=true]').count()) === 1,
+    );
+    await page.locator('.panel-disclosure summary').click();
+    await page.locator('#watchGhToken').fill('fictif');
+    await page.getByText('Lancer maintenant').click();
+    await page.waitForFunction(() => document.querySelector('#watchGhToken').value === '');
+    check(
+      'Veille manuelle sans paramètres obsolètes',
+      Object.keys(dispatch.inputs).sort().join(',') === 'domain,dry_run,include_seen',
+    );
+    await page.setViewportSize({ width: 375, height: 812 });
+    await click('Offres');
+    await width('Offres 375 px');
+    await page.setViewportSize({ width: 1366, height: 850 });
+    await width('Offres bureau');
+    await page.getByRole('searchbox').fill('Gamma');
+    check('Recherche', (await page.locator('.offer').count()) === 1);
+    await page.getByRole('searchbox').fill('');
+    await page.evaluate(() => (window.deny = true));
+    await page.getByLabel('Ajouter aux favoris').first().click();
+    await page.waitForTimeout(200);
+    check(
+      'Erreur de sauvegarde signalée',
+      await page
+        .locator('.toast')
+        .innerText()
+        .then((t) => t.includes('Enregistrement impossible')),
+    );
+    console.log('Echecs', failures);
+    process.exitCode = failures ? 1 : 0;
+  } finally {
+    await browser.close();
+  }
+})().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});

@@ -47,19 +47,30 @@ function buildJobProxy(it, jobsByUid) {
 
 function openPrintableHtml(htmlContent) {
   if (!htmlContent) return;
-  const win = window.open('', '_blank', 'noopener,noreferrer');
-  if (!win) return;
-  win.document.open();
-  win.document.write(htmlContent);
-  win.document.close();
-  setTimeout(() => {
-    try {
+  // Keep the printable document isolated, just like the inline preview.
+  // With the noopener feature, window.open returns null even on success.
+  const win = window.open('', '_blank');
+  if (!win) {
+    window.alert('Autorise les fenêtres contextuelles pour ouvrir le CV.');
+    return;
+  }
+  win.opener = null;
+  const page = win.document;
+  page.title = 'CV';
+  const style = page.createElement('style');
+  style.textContent = '@page { size: A4; margin: 0 } body { margin: 0 } iframe { display: block; border: 0; width: 210mm; height: 297mm }';
+  page.head.append(style);
+  const frame = page.createElement('iframe');
+  frame.title = 'CV à imprimer';
+  frame.setAttribute('sandbox', '');
+  frame.addEventListener('load', () => {
+    if (!win.closed) {
       win.focus();
       win.print();
-    } catch {
-      // User can still print manually from the opened window
     }
-  }, 250);
+  }, { once: true });
+  frame.srcdoc = htmlContent;
+  page.body.append(frame);
 }
 
 function formatPrepareOrder(items, jobsByUid) {
@@ -153,15 +164,13 @@ function CvPreviewFrame({ html, company, filename }) {
   );
 }
 
-function ReviewRow({ item, job, onOpenDetail, onApprove, onRequestRevision, onRemove }) {
+function ReviewRow({
+  item, job, onOpenDetail, onApprove, onRequestRevision, onRemove,
+  letterDraft, onEditLetter, approvingAll,
+}) {
   const pack = item.applicationPack || {};
   const [activeSubTab, setActiveSubTab] = useState('cv');
-  const [letterDraft, setLetterDraft] = useState(pack.coverLetter || '');
   const [submitting, setSubmitting] = useState(false);
-
-  useEffect(() => {
-    setLetterDraft(pack.coverLetter || '');
-  }, [pack.coverLetter]);
 
   const loc = formatLocation(job.location);
   const langLabel = pack.lang ? (pack.lang === 'en' ? 'EN · sans photo' : 'FR · avec photo') : '';
@@ -282,7 +291,8 @@ function ReviewRow({ item, job, onOpenDetail, onApprove, onRequestRevision, onRe
             rows={10}
             value={letterDraft}
             maxLength={6000}
-            onChange={(e) => setLetterDraft(e.target.value)}
+            onChange={(e) => onEditLetter(e.target.value)}
+            disabled={submitting || approvingAll}
             placeholder="Lettre de motivation…"
             aria-label="Lettre de motivation"
           />
@@ -305,7 +315,7 @@ function ReviewRow({ item, job, onOpenDetail, onApprove, onRequestRevision, onRe
         <button
           type="button"
           className="btn-accent"
-          disabled={submitting}
+          disabled={submitting || approvingAll}
           onClick={handleApprove}
         >
           <CheckCircle2 size={15} />
@@ -314,7 +324,7 @@ function ReviewRow({ item, job, onOpenDetail, onApprove, onRequestRevision, onRe
         <button
           type="button"
           className="btn-secondary"
-          disabled={submitting}
+          disabled={submitting || approvingAll}
           onClick={() => onRequestRevision(job)}
         >
           <RotateCcw size={14} />
@@ -484,6 +494,13 @@ export default function PipelineView({
   const [queryText, setQueryText] = useState('');
   const [copiedAction, setCopiedAction] = useState(''); // '' | 'prepare' | 'submit'
   const [approvingAll, setApprovingAll] = useState(false);
+  const [drafts, setDrafts] = useState({});
+  function letterFor(item) {
+    const draft = drafts[item.jobUid];
+    return draft && draft.source === item.applicationPack?.coverLetter &&
+      draft.generatedAt === item.applicationPack?.generatedAt
+      ? draft.value : item.applicationPack?.coverLetter || '';
+  }
   const [expandedArchiveUid, setExpandedArchiveUid] = useState('');
 
   const allTracked = useMemo(
@@ -589,7 +606,9 @@ export default function PipelineView({
     setApprovingAll(true);
     try {
       await onApproveAllApplications(
-        reviewItems.map((it) => ({ item: it, job: buildJobProxy(it, jobsByUid) }))
+        reviewItems.map((it) => ({
+          item: it, job: buildJobProxy(it, jobsByUid), coverLetter: letterFor(it),
+        }))
       );
     } finally {
       setApprovingAll(false);
@@ -838,6 +857,15 @@ export default function PipelineView({
                   job={jobProxy}
                   onOpenDetail={onOpenDetail}
                   onApprove={onApproveApplication}
+                  approvingAll={approvingAll}
+                  letterDraft={letterFor(it)}
+                  onEditLetter={(value) => setDrafts((prev) => ({
+                    ...prev,
+                    [it.jobUid]: {
+                      value, source: it.applicationPack?.coverLetter,
+                      generatedAt: it.applicationPack?.generatedAt,
+                    },
+                  }))}
                   onRequestRevision={(j) => onStatusChange(j, 'to_apply')}
                   onRemove={(j) => onStatusChange(j, 'none')}
                 />

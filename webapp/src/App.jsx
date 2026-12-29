@@ -3,9 +3,11 @@ import { onAuthStateChanged } from 'firebase/auth';
 import {
   collection,
   doc,
+  getDocsFromServer,
   onSnapshot,
   query,
   setDoc,
+  updateDoc,
   where,
 } from 'firebase/firestore';
 import {
@@ -22,12 +24,10 @@ import {
   Star,
 } from 'lucide-react';
 import {
-  OperationType,
   POPUP_FALLBACK_CODES,
   auth,
   db,
   getStandaloneUrl,
-  handleFirestoreError,
   isEmbeddedPreview,
   normalizeLocalhostIfNeeded,
   signInWithGoogle,
@@ -146,6 +146,13 @@ export default function App() {
     toastTimerRef.current = setTimeout(() => setToast(null), 4800);
   }
 
+  function reportFirestoreError(error, writing = false) {
+    console.error('Firestore', error?.code || 'unknown');
+    showToast(writing
+      ? 'Enregistrement impossible. Vérifie ta connexion et réessaie.'
+      : 'Chargement incomplet. Vérifie ta connexion et recharge la page.');
+  }
+
   // Public catalog listeners (jobs + watchMeta/latest) + backend status check
   useEffect(() => {
     const unsubJobs = onSnapshot(
@@ -157,7 +164,7 @@ export default function App() {
       },
       (err) => {
         setJobsLoaded(true);
-        handleFirestoreError(err, OperationType.LIST, 'jobs');
+        reportFirestoreError(err);
       }
     );
 
@@ -166,7 +173,7 @@ export default function App() {
       (snap) => {
         if (snap.exists()) setMeta(snap.data());
       },
-      (err) => handleFirestoreError(err, OperationType.GET, 'watchMeta/latest')
+      (err) => reportFirestoreError(err)
     );
 
     fetch('/api/watch/status')
@@ -199,12 +206,15 @@ export default function App() {
       setUser(currentUser);
       setAuthReady(true);
 
-      if (!currentUser) {
-        setInteractions({});
-        setWatchRuns([]);
-        setUserSettings(null);
-        return;
-      }
+      setInteractions({});
+      setWatchRuns([]);
+      setUserSettings(null);
+      setMatchMin(70);
+      setRecentDays(7);
+      setSortBy('chance');
+      if (!currentUser) setSelectedJob(null);
+      setToast(null);
+      if (!currentUser) return;
 
       const qInteractions = query(
         collection(db, 'jobInteractions'),
@@ -217,12 +227,12 @@ export default function App() {
           snap.forEach((docSnap) => {
             const data = docSnap.data();
             if (data?.jobUid) {
-              map[data.jobUid] = { id: docSnap.id, ...data };
+              map[data.jobUid] = { ...data, id: docSnap.id };
             }
           });
           setInteractions(map);
         },
-        (err) => handleFirestoreError(err, OperationType.LIST, 'jobInteractions')
+        (err) => reportFirestoreError(err)
       );
 
       const qRuns = query(
@@ -237,7 +247,7 @@ export default function App() {
             .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
           setWatchRuns(list);
         },
-        (err) => handleFirestoreError(err, OperationType.LIST, 'watchRuns')
+        (err) => reportFirestoreError(err)
       );
 
       unsubSettings = onSnapshot(
@@ -253,7 +263,7 @@ export default function App() {
             setUserSettings(null);
           }
         },
-        (err) => handleFirestoreError(err, OperationType.GET, `userSettings/${currentUser.uid}`)
+        (err) => reportFirestoreError(err)
       );
     });
 
@@ -287,12 +297,35 @@ export default function App() {
 
   async function upsertInteraction(job, patch) {
     const activeUser = await ensureSignedIn();
-    if (!activeUser) return false;
+    if (!activeUser || (user && activeUser.uid !== user.uid)) return false;
 
-    const existing = interactions[job.uid] || {};
-    const docKey = job._docId || String(job.uid).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 60);
-    const interactionId = `${activeUser.uid}_${docKey}`;
-    const docPath = `jobInteractions/${interactionId}`;
+    let existing = interactions[job.uid];
+    if (existing?.ownerId !== activeUser.uid) existing = null;
+
+    // A login popup can resolve before the first private snapshot arrives.
+    // Read by owner and job rather than assuming a missing local row is new.
+    if (!existing) {
+      try {
+        const matches = await getDocsFromServer(query(
+          collection(db, 'jobInteractions'),
+          where('ownerId', '==', activeUser.uid),
+          where('jobUid', '==', String(job.uid).slice(0, 200))
+        ));
+        const match = matches.docs[0];
+        if (match) existing = { ...match.data(), id: match.id };
+      } catch (err) {
+        reportFirestoreError(err, true);
+        return false;
+      }
+    }
+    if (auth.currentUser?.uid !== activeUser.uid) return false;
+    if (!existing && !job._docId) {
+      showToast('Cette candidature est introuvable. Recharge la page.');
+      return false;
+    }
+    const interactionId = existing?.id || `${activeUser.uid}_${job._docId}`;
+    const ref = doc(db, 'jobInteractions', interactionId);
+    existing ||= {};
 
     const nextDoc = {
       ownerId: activeUser.uid,
@@ -320,8 +353,7 @@ export default function App() {
       updatedAt: new Date().toISOString(),
     };
 
-    const nextPack =
-      patch.applicationPack !== undefined ? patch.applicationPack : existing.applicationPack;
+    const nextPack = patch.applicationPack;
     if (nextPack && typeof nextPack === 'object') {
       nextDoc.applicationPack = {
         lang: nextPack.lang === 'en' ? 'en' : 'fr',
@@ -338,10 +370,19 @@ export default function App() {
     }
 
     try {
-      await setDoc(doc(db, 'jobInteractions', interactionId), nextDoc);
+      if (existing.id) {
+        // Never send stale notes, votes or application files from another tab.
+        const changes = { updatedAt: nextDoc.updatedAt };
+        for (const key of Object.keys(patch)) {
+          if (patch[key] !== undefined && key in nextDoc) changes[key] = nextDoc[key];
+        }
+        await updateDoc(ref, changes);
+      } else {
+        await setDoc(ref, nextDoc);
+      }
       return true;
     } catch (err) {
-      handleFirestoreError(err, OperationType.WRITE, docPath);
+      reportFirestoreError(err, true);
       return false;
     }
   }
@@ -374,6 +415,10 @@ export default function App() {
 
   async function handleToggleAgentQueue(job) {
     const currentStatus = interactions[job.uid]?.status || 'none';
+    if (currentStatus !== 'none' && currentStatus !== 'to_apply') {
+      switchTab('pipeline');
+      return;
+    }
     const currentlyQueued = currentStatus === 'to_apply';
     const nextStatus = currentlyQueued ? 'none' : 'to_apply';
     const ok = await upsertInteraction(job, {
@@ -407,28 +452,32 @@ export default function App() {
 
   async function handleApproveAllApplications(entries) {
     let count = 0;
-    for (const { item, job } of entries) {
+    for (const { item, job, coverLetter } of entries) {
       const existingPack = item.applicationPack || {};
       const ok = await upsertInteraction(job, {
         status: 'approved',
         urgent: false,
         applicationPack: {
           ...existingPack,
+          coverLetter: coverLetter ?? existingPack.coverLetter,
           approvedAt: new Date().toISOString(),
         },
       });
       if (ok) count += 1;
     }
-    if (count > 0) {
+    if (count < entries.length) {
+      showToast(`${count} sur ${entries.length} dossiers validés. Vérifie les dossiers restants.`);
+    } else if (count > 0) {
       showToast(`${count} dossier${count > 1 ? 's' : ''} validé${count > 1 ? 's' : ''} — prêts à postuler`);
     }
   }
 
   async function handleHide(job) {
+    const favorite = Boolean(interactions[job.uid]?.favorite);
     const ok = await upsertInteraction(job, { hidden: true, favorite: false });
     if (ok) {
       showToast('Offre masquée', 'Annuler', () => {
-        upsertInteraction(job, { hidden: false });
+        upsertInteraction(job, { hidden: false, favorite });
       });
     }
   }
@@ -437,7 +486,8 @@ export default function App() {
     const hiddenEntries = Object.values(interactions).filter((it) => it.hidden);
     for (const entry of hiddenEntries) {
       const liveJob = jobsByUid.get(entry.jobUid) || { uid: entry.jobUid };
-      await upsertInteraction(liveJob, { hidden: false });
+      const restored = await upsertInteraction(liveJob, { hidden: false });
+      if (!restored) return;
     }
     showToast('Offres masquées réaffichées');
   }
@@ -475,7 +525,6 @@ export default function App() {
   async function handleSaveSettings(newSettings) {
     const activeUser = await ensureSignedIn();
     if (!activeUser) return;
-    const path = `userSettings/${activeUser.uid}`;
     const payload = {
       ownerId: activeUser.uid,
       enabledTracks: newSettings.enabledTracks,
@@ -488,7 +537,7 @@ export default function App() {
       await setDoc(doc(db, 'userSettings', activeUser.uid), payload);
       showToast('Préférences enregistrées');
     } catch (err) {
-      handleFirestoreError(err, OperationType.WRITE, path);
+      reportFirestoreError(err, true);
     }
   }
 
@@ -656,23 +705,21 @@ export default function App() {
       return true;
     });
 
-    const effectiveSort = offersView === 'recent' && sortBy === 'chance' ? 'date' : sortBy;
-
-    if (effectiveSort === 'chance') {
+    if (sortBy === 'chance') {
       list.sort((a, b) => (b.chance_pct || 0) - (a.chance_pct || 0) || b.score - a.score);
-    } else if (effectiveSort === 'date') {
+    } else if (sortBy === 'date') {
       list.sort(
         (a, b) =>
           new Date(b.first_seen || 0) - new Date(a.first_seen || 0) ||
           (b.chance_pct || 0) - (a.chance_pct || 0)
       );
-    } else if (effectiveSort === 'zone') {
+    } else if (sortBy === 'zone') {
       list.sort(
         (a, b) =>
           stripLeadingSymbols(a.zone).localeCompare(stripLeadingSymbols(b.zone)) ||
           (b.chance_pct || 0) - (a.chance_pct || 0)
       );
-    } else if (effectiveSort === 'domain') {
+    } else if (sortBy === 'domain') {
       list.sort(
         (a, b) =>
           stripLeadingSymbols(a.primary_domain).localeCompare(
@@ -734,7 +781,7 @@ export default function App() {
 
   function resetOfferFilters() {
     setSearch('');
-    setSortBy('chance');
+    setSortBy(userSettings?.defaultSort || 'chance');
     setSelectedZones([]);
     setSelectedDomains([]);
     setSelectedTracks([]);
@@ -1009,6 +1056,7 @@ export default function App() {
         <main className="content-wrap">
           {liveSelectedJob ? (
             <OfferDetailView
+              key={`${user?.uid || 'guest'}:${liveSelectedJob.uid}`}
               job={liveSelectedJob}
               interaction={interactions[liveSelectedJob.uid]}
               currentIndex={selectedIndex}
@@ -1147,6 +1195,7 @@ export default function App() {
                         >
                           <option value={70}>≥ 70 %</option>
                           <option value={55}>≥ 55 %</option>
+                          <option value={0}>Toutes (≥ 0 %)</option>
                         </select>
                       )}
                       <span className="meta-note">
@@ -1316,6 +1365,7 @@ export default function App() {
 
               {activeTab === 'pipeline' && (
                 <PipelineView
+                  key={user?.uid || 'guest'}
                   user={user}
                   jobsByUid={jobsByUid}
                   interactions={interactions}
@@ -1344,6 +1394,7 @@ export default function App() {
 
               {activeTab === 'watch' && (
                 <WatchControlView
+                  key={user?.uid || 'guest'}
                   user={user}
                   meta={meta}
                   jobs={jobs}

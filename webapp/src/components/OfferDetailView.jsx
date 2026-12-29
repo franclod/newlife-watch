@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -49,12 +49,19 @@ export default function OfferDetailView({
   const [aiBrief, setAiBrief] = useState(job?.aiBriefFr || null);
   const [aiEnabled, setAiEnabled] = useState(true);
   const [loading, setLoading] = useState(false);
+  const request = useRef(null);
 
   useEffect(() => {
     setStatus(interaction?.status || 'none');
+  }, [interaction?.status]);
+
+  useEffect(() => {
     setNotes(interaction?.notes || '');
+  }, [interaction?.notes]);
+
+  useEffect(() => {
     setAppliedAt(interaction?.appliedAt || '');
-  }, [job?.uid, interaction?.status, interaction?.notes, interaction?.appliedAt]);
+  }, [interaction?.appliedAt]);
 
   async function loadOfferBrief(forceRefresh = false) {
     if (!job?._docId) {
@@ -71,19 +78,25 @@ export default function OfferDetailView({
       return;
     }
 
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
     setLoading(true);
     try {
       const qs = forceRefresh ? '?refresh=1' : '';
-      const resp = await fetch(`/api/jobs/${encodeURIComponent(job._docId)}/details${qs}`);
+      const resp = await fetch(`/api/jobs/${encodeURIComponent(job._docId)}/details${qs}`, {
+        signal: controller.signal,
+      });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const payload = await resp.json();
+      if (controller.signal.aborted) return;
       setAiEnabled(payload.aiEnabled !== false);
       setDetails(payload.details || null);
       setAiBrief(payload.aiBrief || null);
     } catch {
-      setAiBrief({ available: false, reason: 'network_error' });
+      if (!controller.signal.aborted) setAiBrief({ available: false, reason: 'network_error' });
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
   }
 
@@ -91,6 +104,7 @@ export default function OfferDetailView({
     setDetails(job?.structuredDetails || null);
     setAiBrief(job?.aiBriefFr || null);
     loadOfferBrief(false);
+    return () => request.current?.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [job?.uid, job?._docId]);
 
@@ -117,6 +131,7 @@ export default function OfferDetailView({
   const isFav = Boolean(interaction?.favorite);
   const liveStatus = interaction?.status || 'none';
   const isQueuedForAgent = liveStatus === 'to_apply';
+  const tracked = liveStatus !== 'none' && !isQueuedForAgent;
   const chancePct = Math.max(0, Math.min(100, Number(job.chance_pct || 0)));
 
   const trackTxt = TRACK_CLEAN[job.track] || stripLeadingSymbols(job.track_label) || 'France';
@@ -206,7 +221,7 @@ export default function OfferDetailView({
           <button
             type="button"
             className={isQueuedForAgent ? 'btn-accent is-queued-btn' : 'btn-accent'}
-            aria-pressed={isQueuedForAgent}
+            aria-pressed={tracked ? undefined : isQueuedForAgent}
             onClick={() => onToggleAgentQueue(job)}
           >
             {isQueuedForAgent ? (
@@ -217,7 +232,7 @@ export default function OfferDetailView({
             ) : (
               <>
                 <Send size={14} />
-                <span>Postuler</span>
+                <span>{tracked ? 'Voir le suivi' : 'Postuler'}</span>
               </>
             )}
           </button>
