@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from notifier_telegram import classify_domains, classify_zone
+from sources.classifier import classify_domains, classify_zone
 from sources.matcher import compute_compatibility
 
 
@@ -58,7 +58,7 @@ def test_industrial_plc_automation_is_no_longer_penalized(scorer):
 
 
 def test_plc_offer_lands_in_its_own_category(make_offer):
-    from notifier_telegram import classify_domains
+    from sources.classifier import classify_domains
 
     offer = make_offer(title="Automaticien Siemens S7", matched_keywords=["plc", "tia portal"])
     label, hashtags, keys = classify_domains(offer)

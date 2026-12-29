@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from notifier_telegram import classify_domains, classify_zone
+from sources.classifier import classify_domains, classify_zone
 from sources.matcher import compute_compatibility
 from sources.startups_tech import (
     _evaluate_candidate,
@@ -142,7 +142,7 @@ def test_evaluate_candidate_enforces_france_only_and_routes_domtom(scorer):
 
 def test_config_is_scoped_to_france_domtom_and_vie_abroad():
     cfg = json.loads((ROOT_DIR / "config.json").read_text(encoding="utf-8"))
-    tracks = cfg["bot"]["tracks_enabled"]
+    tracks = cfg["watch"]["tracks_enabled"]
     assert tracks["vie"] is True
     assert tracks["islands"] is True
     assert tracks["startups"] is True

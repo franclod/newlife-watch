@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-from notifier_telegram import classify_domains, classify_zone
+from sources.classifier import classify_domains, classify_zone
 from sources.llm_analyzer import analyze_offers_with_llm, content_fingerprint
 from sources.matcher import compute_compatibility
 from sources.startups_tech import is_us_location

@@ -17,7 +17,6 @@ export default function WatchControlView({
   onSaveSettings,
 }) {
   const [domain, setDomain] = useState('all');
-  const [groupBy, setGroupBy] = useState('zone');
   const [includeSeen, setIncludeSeen] = useState(false);
   const [dryRun, setDryRun] = useState(false);
   const [ghToken, setGhToken] = useState('');
@@ -75,11 +74,9 @@ export default function WatchControlView({
     await onDispatchWatch({
       githubToken: ghToken,
       inputs: {
-        group_by: groupBy,
         domain,
         include_seen: includeSeen ? 'true' : 'false',
         dry_run: dryRun ? 'true' : 'false',
-        always_notify: 'false',
       },
     });
   }
@@ -321,41 +318,24 @@ export default function WatchControlView({
             Lance <code>job_watch.yml</code> immédiatement. Ton jeton GitHub n’est jamais stocké.
           </p>
 
-          <div className="form-grid">
-            <div className="field-group">
-              <label className="field-label" htmlFor="watchDomain">
-                Domaine
-              </label>
-              <select
-                id="watchDomain"
-                className="select-input"
-                style={{ width: '100%' }}
-                value={domain}
-                onChange={(e) => setDomain(e.target.value)}
-              >
-                <option value="all">Tous les domaines</option>
-                {DOMAIN_DEFS.map((d) => (
-                  <option key={d.key} value={d.key}>
-                    {d.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="field-group">
-              <label className="field-label" htmlFor="watchGroupBy">
-                Regroupement Telegram
-              </label>
-              <select
-                id="watchGroupBy"
-                className="select-input"
-                style={{ width: '100%' }}
-                value={groupBy}
-                onChange={(e) => setGroupBy(e.target.value)}
-              >
-                <option value="zone">Par zone</option>
-                <option value="domain">Par domaine</option>
-              </select>
-            </div>
+          <div className="field-group">
+            <label className="field-label" htmlFor="watchDomain">
+              Domaine
+            </label>
+            <select
+              id="watchDomain"
+              className="select-input"
+              style={{ width: '100%' }}
+              value={domain}
+              onChange={(e) => setDomain(e.target.value)}
+            >
+              <option value="all">Tous les domaines</option>
+              {DOMAIN_DEFS.map((d) => (
+                <option key={d.key} value={d.key}>
+                  {d.label}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: '0.84rem' }}>
@@ -373,7 +353,7 @@ export default function WatchControlView({
                 checked={dryRun}
                 onChange={(e) => setDryRun(e.target.checked)}
               />
-              Mode test (sans Telegram)
+              Mode test (sans sauvegarder l’état)
             </label>
           </div>
 

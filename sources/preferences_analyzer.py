@@ -10,12 +10,11 @@ Fonctionnement (100 % stdlib, 0 appel API si aucun nouveau vote) :
   * des règles d'affinage directement réinjectées dans le prompt de notation (`scoring_rules`) ;
   * une explication courte offre par offre (`per_offer`) ;
 - génère un fichier Markdown lisible et strictement anonyme (`state/preferences_summary.md`)
-  dans le dépôt et prépare un résumé HTML compact pour Telegram.
+  dans le dépôt et met à jour `state/preferences_profile.json` pour la Web App.
 """
 
 from __future__ import annotations
 
-import html
 import json
 import os
 import urllib.error
@@ -206,50 +205,6 @@ def render_preferences_markdown(profile: dict[str, Any], stats: dict[str, Any] |
     return "\n".join(lines)
 
 
-def format_preferences_telegram_message(profile: dict[str, Any], stats: dict[str, Any] | None = None) -> str:
-    """Construit un récapitulatif HTML concis pour Telegram lors d'une mise à jour des préférences."""
-    counts = profile.get("vote_counts") or {}
-    up_n = int(counts.get("up", (stats or {}).get("up", 0)))
-    down_n = int(counts.get("down", (stats or {}).get("down", 0)))
-
-    lines: list[str] = [
-        f"🎯 <b>Préférences affinées</b> (👍 {up_n} · 👎 {down_n})",
-    ]
-    likes = _clean_str_list(profile.get("likes_patterns"), limit=4)
-    if likes:
-        lines.append("")
-        lines.append("<b>Ce qui te va :</b>")
-        lines.extend(f"• {html.escape(p)}" for p in likes)
-
-    dislikes = _clean_str_list(profile.get("dislikes_patterns"), limit=4)
-    if dislikes:
-        lines.append("")
-        lines.append("<b>Ce qui ne te va pas :</b>")
-        lines.extend(f"• {html.escape(p)}" for p in dislikes)
-
-    per_offer = [x for x in (profile.get("per_offer") or []) if isinstance(x, dict)][:5]
-    if per_offer:
-        lines.append("")
-        lines.append("<b>Dernières offres votées :</b>")
-        for item in per_offer:
-            icon = "👍" if item.get("vote") == VOTE_UP else "👎"
-            title = html.escape(str(item.get("title") or "")[:60])
-            reason_code = str(item.get("reason") or "")
-            reason_badge = f" [{html.escape(DOWNVOTE_REASONS[reason_code])}]" if reason_code in DOWNVOTE_REASONS else ""
-            takeaway = html.escape(str(item.get("takeaway_fr") or "")[:140])
-            entry = f"{icon} <b>{title}</b>{reason_badge}"
-            if takeaway:
-                entry += f" — {takeaway}"
-            lines.append(entry)
-
-    lines.append("")
-    lines.append("<i>Synthèse enregistrée dans <code>state/preferences_summary.md</code> et active pour la veille.</i>")
-    text = "\n".join(lines)
-    if len(text) > 3800:
-        text = text[:3790] + "…"
-    return text
-
-
 def update_preferences_if_needed(
     resolved_votes: dict[str, dict[str, Any]],
     profile_path: Path,
@@ -259,23 +214,23 @@ def update_preferences_if_needed(
     max_offers: int = 40,
     model: str | None = None,
     errors: list[str] | None = None,
-) -> tuple[dict[str, Any], bool, str]:
+) -> tuple[dict[str, Any], bool]:
     """Met à jour la synthèse des préférences si de nouveaux votes sont apparus.
 
-    Retourne `(profile_dict, updated_bool, telegram_html_message)`.
+    Retourne `(profile_dict, updated_bool)`.
     Si aucun vote n'a changé depuis la dernière synthèse (ou si `GEMINI_API_KEY` est absent),
-    n'effectue aucun appel API et renvoie `(existing_profile, False, "")`.
+    n'effectue aucun appel API et renvoie `(existing_profile, False)`.
     """
     existing = load_preferences_profile(profile_path)
     fp = votes_fingerprint(resolved_votes)
     if not fp:
-        return existing, False, ""
+        return existing, False
     if existing.get("votes_fingerprint") == fp:
-        return existing, False, ""
+        return existing, False
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        return existing, False, ""
+        return existing, False
 
     ordered = sorted(
         resolved_votes.values(),
@@ -305,7 +260,7 @@ def update_preferences_if_needed(
         voted_payload.append(item)
 
     if not voted_payload:
-        return existing, False, ""
+        return existing, False
 
     model_name = model or os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
     try:
@@ -315,7 +270,7 @@ def update_preferences_if_needed(
         print(f"[WARN] Synthèse des préférences ignorée : {reason}")
         if errors is not None:
             errors.append(f"Synthèse des préférences IA indisponible ({reason[:140]}).")
-        return existing, False, ""
+        return existing, False
 
     takeaways_by_uid: dict[str, str] = {}
     for entry in raw_result.get("per_offer") or []:
@@ -355,5 +310,4 @@ def update_preferences_if_needed(
         summary_md_path.parent.mkdir(parents=True, exist_ok=True)
         summary_md_path.write_text(render_preferences_markdown(new_profile, stats), encoding="utf-8")
 
-    tg_msg = format_preferences_telegram_message(new_profile, stats)
-    return new_profile, True, tg_msg
+    return new_profile, True

@@ -1,54 +1,47 @@
 #!/usr/bin/env python3
 """
-Job Watch Bot — Veille automatique multi-sources avec alertes Telegram.
+NewLife Watch — Veille emploi automatique multi-sources pour la Web App NewLife.
 
 Pistes suivies :
-  1. 🌍 V.I.E Business France (priorité Hors Europe & Îles, hors ESN)
-  2. 🏝️ Îles françaises & ZNI (La Réunion, Antilles, Corse, Polynésie, NC, Maurice)
-  3. 🇪🇺 Institutions & agences européennes / recherche (CERN, ESA, EASA, EPSO AD5/CAST)
-  4. 🚀 Startups & scale-ups tech (contrôle-commande, électronique de puissance, robotique, énergie)
+  1. 🌍 V.I.E Business France (étranger, hors ESN)
+  2. 🏝️ Îles françaises & ZNI (La Réunion, Antilles, Corse, Polynésie, NC, Guyane, Mayotte)
+  3. 🚀 France métropolitaine (startups & PME dynamiques, priorité Sud de la France)
 
 Zéro dépendance externe (Python 3 standard library uniquement).
-Conçu pour tourner gratuitement sur GitHub Actions sans PC allumé.
+Conçu pour tourner gratuitement sur GitHub Actions.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from concurrent.futures import ThreadPoolExecutor
-
-from notifier_telegram import (
-    DEFAULT_DOMAIN_ORDER,
+from sources.classifier import (
     DEFAULT_ZONE_ORDER,
     classify_domains,
     classify_zone,
-    notify_offers,
-    send_telegram_message,
 )
 from sources.eu_institutions import fetch_eu_institution_offers
-from sources.islands_zni import fetch_island_offers
 from sources.feedback import (
     apply_app_votes,
-    collect_votes,
     export_public_votes,
-    load_index,
     load_votes,
-    make_telegram_call,
     preferences_prompt_section,
     resolve_votes,
-    save_index,
     save_votes,
     vote_stats,
 )
+from sources.http_client import redact_secrets
+from sources.islands_zni import fetch_island_offers
 from sources.llm_analyzer import analyze_offers_with_llm
-from sources.matcher import US_ITAR_OR_DEFENSE_COMPANIES, compute_compatibility
+from sources.matcher import compute_compatibility
 from sources.models import JobOffer, strip_accents
 from sources.preferences_analyzer import (
     load_preferences_profile,
@@ -118,7 +111,7 @@ def export_web_app_json(
     path: Path,
     llm_results: dict[str, dict[str, Any]] | None = None,
 ) -> None:
-    """Write structured JSON feed (schema v2) for the multi-tab NewLife Mini App."""
+    """Write structured JSON feed (schema v2) for the NewLife Web App."""
     now_iso = datetime.now(timezone.utc).isoformat()
     llm_map = llm_results or {}
     payload_jobs = []
@@ -197,41 +190,6 @@ def export_web_app_json(
     )
 
 
-def select_balanced_top(offers: list[JobOffer], max_alerts: int) -> list[JobOffer]:
-    """Select top offers balanced across tracks so one prolific board never drowns others."""
-    if len(offers) <= max_alerts:
-        return sorted(offers, key=lambda o: o.score, reverse=True)
-
-    by_track: dict[str, list[JobOffer]] = defaultdict(list)
-    for o in offers:
-        by_track[o.track].append(o)
-    for lst in by_track.values():
-        lst.sort(key=lambda o: o.score, reverse=True)
-
-    # Also limit max 2 offers per company in a single digest to avoid spam
-    selected: list[JobOffer] = []
-    company_counts: dict[str, int] = defaultdict(int)
-    track_order = ["vie", "islands", "eu", "startups"]
-
-    while len(selected) < max_alerts:
-        progressed = False
-        for tr in track_order:
-            lst = by_track.get(tr) or []
-            while lst and company_counts[lst[0].company.lower()] >= 2:
-                lst.pop(0)
-            if lst:
-                chosen = lst.pop(0)
-                selected.append(chosen)
-                company_counts[chosen.company.lower()] += 1
-                progressed = True
-                if len(selected) >= max_alerts:
-                    break
-        if not progressed:
-            break
-
-    return selected
-
-
 def load_seen(path: Path) -> dict[str, str]:
     if not path.exists():
         return {}
@@ -258,22 +216,18 @@ def previous_track_counts(path: Path) -> dict[str, int]:
 
 
 def build_problem_report(problems: list[str], today_str: str) -> str:
-    """Message Telegram (HTML) listant les problèmes rencontrés pendant la veille."""
-    import html as _html
-
-    from sources.http_client import redact_secrets
-
-    lines = [f"⚠️ <b>Veille du {today_str} : {len(problems)} problème(s) détecté(s)</b>"]
+    """Résumé texte des problèmes rencontrés pendant la veille (secrets masqués)."""
+    lines = [f"[WARN] Veille du {today_str} : {len(problems)} problème(s) détecté(s)"]
     for pb in problems[:8]:
-        lines.append(f"• {_html.escape(redact_secrets(pb)[:300])}")
+        lines.append(f"- {redact_secrets(pb)[:300]}")
     if len(problems) > 8:
-        lines.append(f"• … et {len(problems) - 8} autre(s), voir le journal GitHub Actions.")
-    lines.append("<i>La veille a continué avec les autres sources.</i>")
+        lines.append(f"- ... et {len(problems) - 8} autre(s), voir le journal GitHub Actions.")
+    lines.append("La veille a continué avec les autres sources.")
     return "\n".join(lines)
 
 
 def _load_jobs_index(path: Path) -> dict[str, dict[str, Any]]:
-    """Indexe docs/jobs.json par uid pour enrichir les votes venant de la Mini App."""
+    """Indexe docs/jobs.json par uid pour enrichir les votes venant de la Web App."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         return {
@@ -286,67 +240,41 @@ def _load_jobs_index(path: Path) -> dict[str, dict[str, Any]]:
 
 
 def run_vote_collection(base_dir: Path) -> int:
-    """Mode --collect-votes : relève les clics 👍 / 👎 (Telegram + Mini App) et met à jour les fichiers de votes."""
-    import os
-
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    """Mode --collect-votes : enregistre les votes 👍 / 👎 envoyés depuis la Web App."""
     app_votes_raw = os.environ.get("APP_VOTES_JSON", "").strip()
-
-    if not token and not chat_id and not app_votes_raw:
-        print("[WARN] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID absents : relève des votes ignorée.")
+    if not app_votes_raw:
+        print("[INFO] APP_VOTES_JSON absent : aucun vote Web App à traiter.")
         return 0
 
     votes_path = base_dir / "state" / "votes.json"
     store = load_votes(votes_path)
-    index = load_index(base_dir / "state" / "vote_index.json")
     jobs_by_uid = _load_jobs_index(base_dir / "docs" / "jobs.json")
 
-    changed_tg = 0
-    if token and chat_id:
-        changed_tg, problems = collect_votes(store, index, chat_id, make_telegram_call(token))
-        for pb in problems:
-            print(f"[WARN] {pb}", file=sys.stderr)
-    elif not app_votes_raw:
-        print("[WARN] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID absents : relève Telegram ignorée.")
-        return 0
-
     changed_app = 0
-    if app_votes_raw:
-        try:
-            parsed_app_votes = json.loads(app_votes_raw)
-        except ValueError as exc:
-            print(f"[WARN] APP_VOTES_JSON invalide : {exc}", file=sys.stderr)
-        else:
-            changed_app = apply_app_votes(store, parsed_app_votes, jobs_by_uid=jobs_by_uid)
+    try:
+        parsed_app_votes = json.loads(app_votes_raw)
+    except ValueError as exc:
+        print(f"[WARN] APP_VOTES_JSON invalide : {exc}", file=sys.stderr)
+        return 0
+    else:
+        changed_app = apply_app_votes(store, parsed_app_votes, jobs_by_uid=jobs_by_uid)
 
     save_votes(votes_path, store)
-    resolved = resolve_votes(store, index, jobs_by_uid=jobs_by_uid)
+    resolved = resolve_votes(store, jobs_by_uid=jobs_by_uid)
     export_public_votes(base_dir / "docs" / "votes.json", resolved)
-    print(
-        f"Votes relevés : {changed_tg} Telegram + {changed_app} Mini App. "
-        f"Bilan : {vote_stats(resolved)}"
-    )
+    print(f"Votes Web App enregistrés : {changed_app}. Bilan : {vote_stats(resolved)}")
     return 0
 
 
 def main() -> int:
     base_dir = Path(__file__).resolve().parent
-    parser = argparse.ArgumentParser(description="Veille emploi multi-sources + bot Telegram.")
+    parser = argparse.ArgumentParser(description="Veille emploi multi-sources pour la Web App NewLife.")
     parser.add_argument("--config", type=Path, default=base_dir / "config.json")
     parser.add_argument("--state", type=Path, default=base_dir / "state" / "seen_jobs.json")
-    parser.add_argument("--dry-run", action="store_true", help="Affiche les messages sans envoyer sur Telegram.")
-    parser.add_argument("--no-telegram", action="store_true", help="Désactive complètement les envois Telegram (mode Web App uniquement).")
-    parser.add_argument("--no-save-state", action="store_true", help="Ne met pas à jour state/seen_jobs.json.")
-    parser.add_argument("--include-seen", action="store_true", help="Inclure aussi les offres déjà vues.")
+    parser.add_argument("--dry-run", action="store_true", help="Mode test sans modifier l'état ni docs/jobs.json.")
+    parser.add_argument("--no-save-state", action="store_true", help="Ne met pas à jour state/seen_jobs.json ni docs/jobs.json.")
+    parser.add_argument("--include-seen", action="store_true", help="Inclure aussi les offres déjà vues dans le comptage.")
     parser.add_argument("--export-md", type=Path, default=None, help="Exporter toutes les offres triées par zone en Markdown.")
-    parser.add_argument("--max-alerts", type=int, default=None, help="Nombre max d'offres par envoi.")
-    parser.add_argument(
-        "--group-by",
-        choices=["zone", "domain"],
-        default=None,
-        help="Regrouper les offres Telegram par zone géographique (zone) ou par domaine technique (domain).",
-    )
     parser.add_argument(
         "--domain",
         choices=["all", "auto_simulink", "power", "embedded", "modeling", "robotics", "energy", "plc_islands", "eu"],
@@ -361,14 +289,9 @@ def main() -> int:
         help="Limiter l'exécution à une ou plusieurs pistes.",
     )
     parser.add_argument(
-        "--always-notify",
-        action="store_true",
-        help="Envoie un message même si 0 nouvelle offre est trouvée.",
-    )
-    parser.add_argument(
         "--collect-votes",
         action="store_true",
-        help="Relève seulement les clics 👍 / 👎 sur Telegram (workflow toutes les 15 min).",
+        help="Enregistre les votes 👍 / 👎 transmis par la Web App (via APP_VOTES_JSON).",
     )
     parser.add_argument(
         "--no-llm",
@@ -379,32 +302,25 @@ def main() -> int:
     if args.collect_votes:
         return run_vote_collection(base_dir)
 
+    save_state = not args.no_save_state and not args.dry_run
     config: dict[str, Any] = json.loads(args.config.read_text(encoding="utf-8"))
-    bot_cfg = config.get("bot", {})
-    tracks_enabled = dict(bot_cfg.get("tracks_enabled", {}))
+    watch_cfg = config.get("watch") or config.get("bot") or {}
+    tracks_enabled = dict(watch_cfg.get("tracks_enabled", {}))
     if args.tracks:
         tracks_enabled = {t: (t in args.tracks) for t in ("vie", "islands", "eu", "startups")}
 
-    max_alerts = args.max_alerts or int(bot_cfg.get("max_alerts_per_run", 12))
-    group_by = args.group_by or str(bot_cfg.get("group_by", "zone"))
-    zone_order = bot_cfg.get("zone_order")
-    domain_order = bot_cfg.get("domain_order", DEFAULT_DOMAIN_ORDER)
+    zone_order = watch_cfg.get("zone_order")
     scorer = ProfileScorer(config["scoring"])
 
     seen = load_seen(args.state)
 
     # Avis 👍 / 👎 déjà donnés : transmis à Gemini pour affiner les prochaines notes
-    votes_enabled = bool(bot_cfg.get("votes_enabled", True))
-    vote_index_path = base_dir / "state" / "vote_index.json"
-    vote_index = load_index(vote_index_path) if votes_enabled else None
     resolved_votes = resolve_votes(
         load_votes(base_dir / "state" / "votes.json"),
-        vote_index or {},
         jobs_by_uid=_load_jobs_index(base_dir / "docs" / "jobs.json"),
     )
     if resolved_votes:
         print(f"[Votes] {vote_stats(resolved_votes)}")
-    is_first_run = len(seen) == 0
 
     connectors = [
         ("vie", "V.I.E Business France (Étranger)", fetch_vie_offers),
@@ -422,7 +338,7 @@ def main() -> int:
 
     jobs_json_path = base_dir / "docs" / "jobs.json"
     prev_counts = previous_track_counts(jobs_json_path)
-    min_prev_for_alert = int(bot_cfg.get("silent_source_alert_min_previous", 5))
+    min_prev_for_alert = int(watch_cfg.get("silent_source_alert_min_previous", 5))
 
     with ThreadPoolExecutor(max_workers=max(1, len(active_connectors))) as pool:
         futures = [
@@ -455,14 +371,12 @@ def main() -> int:
     prefs_profile_path = base_dir / "state" / "preferences_profile.json"
     prefs_summary_path = base_dir / "state" / "preferences_summary.md"
     prefs_profile: dict[str, Any] = {}
-    prefs_updated = False
-    prefs_tg_msg = ""
     if not args.no_llm and resolved_votes:
-        prefs_profile, prefs_updated, prefs_tg_msg = update_preferences_if_needed(
+        prefs_profile, prefs_updated = update_preferences_if_needed(
             resolved_votes,
             prefs_profile_path,
             prefs_summary_path,
-            save_files=not args.no_save_state,
+            save_files=save_state,
             errors=errors,
         )
         if prefs_updated:
@@ -501,9 +415,9 @@ def main() -> int:
         if args.include_seen
         else [o for o in filtered_offers if o.uid not in seen]
     )
-    print(f"Total uniques : {len(unique_by_uid)} | Filtrées : {len(filtered_offers)} | À traiter : {len(new_offers)}")
+    print(f"Total uniques : {len(unique_by_uid)} | Filtrées : {len(filtered_offers)} | Nouvelles : {len(new_offers)}")
 
-    if not args.no_save_state:
+    if save_state:
         now_iso_pre = datetime.now(timezone.utc).isoformat()
         for uid in unique_by_uid:
             seen.setdefault(uid, now_iso_pre)
@@ -513,111 +427,13 @@ def main() -> int:
             jobs_json_path,
             llm_results=llm_results,
         )
-        print(f"Flux Web App mis à jour : {base_dir / 'docs' / 'jobs.json'}")
-
-    to_send = select_balanced_top(new_offers, max_alerts=max_alerts)
-    today_str = datetime.now().strftime("%d/%m/%Y")
-    sort_label = "domaine technique" if group_by == "domain" else "zone géographique"
-    app_url = str(bot_cfg.get("app_url") or "").strip() or None
-
-    if to_send:
-        if is_first_run or args.include_seen:
-            dom_note = f" · filtre : #{args.domain}" if args.domain != "all" else ""
-            header = (
-                f"📋 <b>Sélection mise à jour ({today_str} · hors Senior{dom_note})</b>\n"
-                f"Triées par <b>{sort_label}</b> ({len(to_send)} sur {len(new_offers)} offres actives).\n"
-                f"💡 <i>Clique sur un #hashtag ou ouvre le tableau de bord multi-onglets ci-dessous !</i>"
-            )
-        else:
-            extra = (
-                f" (top {len(to_send)} sur {len(new_offers)})"
-                if len(new_offers) > len(to_send)
-                else ""
-            )
-            header = f"🔔 <b>{len(new_offers)} nouvelle(s) offre(s) — {today_str}</b>{extra}"
-
-        chance_by_uid: dict[str, int] = {}
-        for o in to_send:
-            ai = llm_results.get(o.uid) or {}
-            if ai.get("chance_pct") is not None:
-                chance_by_uid[o.uid] = int(ai["chance_pct"])
-            else:
-                chance_by_uid[o.uid] = compute_compatibility(o, classify_zone(o), classify_domains(o)[2])[0]
-        if args.no_telegram:
-            print(f"Mode --no-telegram actif : {len(to_send)} offre(s) publiée(s) uniquement sur la Web App.")
-        else:
-            sent_msgs = notify_offers(
-                to_send,
-                header=header,
-                dry_run=args.dry_run,
-                group_by=group_by,
-                zone_order=zone_order,
-                domain_order=domain_order,
-                app_url=app_url,
-                vote_index=vote_index,
-                chance_by_uid=chance_by_uid,
-                llm_by_uid=llm_results,
-            )
-            print(f"Messages Telegram préparés/envoyés : {sent_msgs}")
-            if vote_index is not None and not args.dry_run and not args.no_save_state:
-                save_index(vote_index_path, vote_index)
-    else:
-        print("Aucune nouvelle offre à notifier.")
-        if (args.always_notify or bot_cfg.get("notify_when_empty", False)) and not args.dry_run and not args.no_telegram:
-            import os
-            token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-            chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-            if token and chat_id:
-                send_telegram_message(
-                    token,
-                    chat_id,
-                    f"✅ <b>Veille du {today_str}</b> : RAS aujourd'hui ({len(unique_by_uid)} offres actives surveillées).",
-                    app_url=app_url,
-                )
-
-    if prefs_updated and prefs_tg_msg and not args.no_telegram:
-        if args.dry_run:
-            print("\n--- Aperçu synthèse préférences Telegram ---\n" + prefs_tg_msg)
-        else:
-            import os
-            token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-            chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-            if token and chat_id:
-                try:
-                    send_telegram_message(token, chat_id, prefs_tg_msg)
-                except RuntimeError as exc:
-                    print(f"[WARN] Synthèse préférences non envoyée sur Telegram : {exc}", file=sys.stderr)
-
-    if not args.no_save_state:
+        print(f"Flux Web App mis à jour : {jobs_json_path}")
         save_seen(args.state, seen)
         print(f"État sauvegardé dans {args.state} ({len(seen)} offres mémorisées).")
 
-    if votes_enabled and not args.dry_run and not args.no_telegram:
-        import os
-        token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-        if token:
-            try:
-                info = make_telegram_call(token)("getWebhookInfo", {}).get("result") or {}
-                if info.get("url"):
-                    errors.append(
-                        "Un webhook Telegram est configuré sur le bot : les votes 👍/👎 ne peuvent pas "
-                        "être relevés (le supprimer avec deleteWebhook)."
-                    )
-            except Exception:
-                pass  # contrôle facultatif
-
     if errors:
-        report = build_problem_report(errors, today_str)
-        print(report)
-        if not args.dry_run and not args.no_telegram:
-            import os
-            token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-            chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-            if token and chat_id:
-                try:
-                    send_telegram_message(token, chat_id, report)
-                except RuntimeError as exc:
-                    print(f"[WARN] Alerte problème non envoyée : {exc}", file=sys.stderr)
+        today_str = datetime.now().strftime("%d/%m/%Y")
+        print(build_problem_report(errors, today_str))
 
     return 0
 

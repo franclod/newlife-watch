@@ -189,7 +189,7 @@ def analyze_offers_with_llm(
     If GEMINI_API_KEY is absent, returns cached entries only without error.
     If the CANDIDATE_PROFILE secret is missing, no new offer is analyzed (an analysis
     without the profile would be wrong and cached) and a problem is added to `errors`.
-    Any Gemini failure is also appended to `errors` so watch.py can alert on Telegram.
+    Any Gemini failure is also appended to `errors` so watch.py can report it in the run log.
     """
     cache = load_llm_cache(cache_path)
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()

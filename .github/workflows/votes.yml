@@ -1,17 +1,15 @@
-name: Votes 👍 / 👎
+name: Votes Web App
 
-# Relève toutes les 15 minutes les clics sur les boutons 👍 / 👎 du récap Telegram.
+# Enregistre les votes 👍 / 👎 transmis depuis la Web App NewLife.
 # Ce workflow n'écrit que state/votes.json et docs/votes.json, que la veille quotidienne
 # ne modifie jamais : les deux ne peuvent pas entrer en conflit.
 on:
-  schedule:
-    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       app_votes:
-        description: "Votes envoyés depuis la Mini App au format JSON ({uid: up|down|clear})"
-        required: false
-        default: ""
+        description: "Votes envoyés depuis la Web App au format JSON ({uid: up|down|clear})"
+        required: true
+        default: "{}"
         type: string
 
 permissions:
@@ -34,14 +32,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Relever les votes
+      - name: Enregistrer les votes Web App
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           APP_VOTES_JSON: ${{ inputs.app_votes }}
         run: python3 watch.py --collect-votes
 
-      - name: Enregistrer les votes
+      - name: Commiter les votes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

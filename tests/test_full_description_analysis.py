@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from notifier_telegram import classify_domains, classify_zone
+from sources.classifier import classify_domains, classify_zone
 from sources.matcher import compute_compatibility
 from sources.models import extract_jobposting_jsonld, strip_html
 

@@ -6,14 +6,6 @@ on:
     - cron: "30 7 * * *"
   workflow_dispatch:
     inputs:
-      group_by:
-        description: "Trier / regrouper par zone géographique ou domaine technique"
-        required: false
-        default: "zone"
-        type: choice
-        options:
-          - "zone"
-          - "domain"
       domain:
         description: "Filtrer sur un type d'offre précis"
         required: false
@@ -67,7 +59,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run job watch (Web App only, no Telegram)
+      - name: Run job watch
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CANDIDATE_PROFILE: ${{ secrets.CANDIDATE_PROFILE }}
@@ -76,7 +68,7 @@ jobs:
           FRANCETRAVAIL_CLIENT_ID: ${{ secrets.FRANCETRAVAIL_CLIENT_ID }}
           FRANCETRAVAIL_CLIENT_SECRET: ${{ secrets.FRANCETRAVAIL_CLIENT_SECRET }}
         run: |
-          ARGS="--no-telegram --group-by ${{ inputs.group_by || 'zone' }} --domain ${{ inputs.domain || 'all' }}"
+          ARGS="--domain ${{ inputs.domain || 'all' }}"
           if [ "${{ inputs.include_seen }}" = "true" ]; then
             ARGS="$ARGS --include-seen"
           fi
@@ -92,7 +84,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add state/seen_jobs.json docs/jobs.json
           [ -f state/llm_cache.json ] && git add state/llm_cache.json || true
-          [ -f state/vote_index.json ] && git add state/vote_index.json || true
           [ -f state/preferences_profile.json ] && git add state/preferences_profile.json || true
           [ -f state/preferences_summary.md ] && git add state/preferences_summary.md || true
           if ! git diff --cached --quiet; then
@@ -110,4 +101,3 @@ jobs:
         if: inputs.dry_run != 'true'
         run: |
           curl -sf --max-time 25 "https://newlife-watch-1071805340335.us-east1.run.app/api/watch/status" > /dev/null || true
-

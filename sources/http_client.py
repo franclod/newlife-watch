@@ -12,34 +12,26 @@ from typing import Any
 
 DEFAULT_USER_AGENT = "NewLifeWatch/2.0 (+https://github.com/franclod/newlife-watch)"
 TRANSIENT_HTTP_CODES = {429, 500, 502, 503, 504}
-_TOKEN_RE = re.compile(r"(bot)([0-9]+:[A-Za-z0-9_-]+)")
 _QUERY_SECRET_RE = re.compile(r"([?&](?:key|api_key|app_key|token|secret)=)([^&\s\"']+)", re.IGNORECASE)
 _GOOGLE_KEY_RE = re.compile(r"\b(?:AIza[A-Za-z0-9_-]{20,}|AQ\.[A-Za-z0-9_-]{20,})\b")
+_BEARER_RE = re.compile(r"(Bearer\s+)[A-Za-z0-9._~+/-]+=*", re.IGNORECASE)
 
 
 def redact_secrets(text: str) -> str:
-    """Strip Telegram bot tokens and API keys from error messages or URLs before logging."""
-    cleaned = _TOKEN_RE.sub(r"\1<REDACTED>", str(text or ""))
+    """Strip API keys, bearer tokens, and query secrets from error messages or URLs before logging."""
+    cleaned = _BEARER_RE.sub(r"\1<REDACTED>", str(text or ""))
     cleaned = _QUERY_SECRET_RE.sub(r"\1<REDACTED>", cleaned)
     return _GOOGLE_KEY_RE.sub("<REDACTED_KEY>", cleaned)
 
 
 def _parse_retry_after(exc: urllib.error.HTTPError, default_wait: float) -> float:
-    """Extract Retry-After header or Telegram JSON retry_after when present."""
+    """Extract Retry-After header when present."""
     header_val = exc.headers.get("Retry-After") if exc.headers else None
     if header_val:
         try:
             return max(0.5, float(header_val))
         except ValueError:
             pass
-    try:
-        raw = exc.read().decode("utf-8", errors="ignore")
-        payload = json.loads(raw)
-        retry_after = payload.get("parameters", {}).get("retry_after")
-        if retry_after is not None:
-            return max(0.5, float(retry_after) + 0.5)
-    except Exception:
-        pass
     return default_wait
 
 

@@ -3,14 +3,14 @@
 ## 1. Public Repository Privacy & Secrets (Strict)
 - **Zero PII**: Never commit personal names, personal email addresses, phone numbers, CV files, or private notes into this public repository (`franclod/newlife-watch`).
 - **Git identity**: Always commit automated or agent changes with `NewLife Bot <bot@users.noreply.github.com>`.
-- **Secrets handling**: Never hardcode, print, or log API keys/tokens (`TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`, `CANDIDATE_PROFILE`, `ADZUNA_APP_KEY`, `FRANCETRAVAIL_CLIENT_SECRET`). Store them in GitHub Secrets via stdin (`printf '%s' ... | gh secret set ...`) and keep `sources/http_client.py:redact_secrets()` masking Telegram bot tokens, URL query secrets, and `AIza...`/`AQ....` keys.
+- **Secrets handling**: Never hardcode, print, or log API keys/tokens (`GEMINI_API_KEY`, `CANDIDATE_PROFILE`, `ADZUNA_APP_KEY`, `FRANCETRAVAIL_CLIENT_SECRET`). Store them in GitHub Secrets via stdin (`printf '%s' ... | gh secret set ...`) and keep `sources/http_client.py:redact_secrets()` masking bearer tokens, URL query secrets, and `AIza...`/`AQ....` keys.
 
 ## 2. Runtime & Testing Invariants
-- **Zero-dependency runtime**: Keep `watch.py`, `notifier_telegram.py`, and `sources/` strictly Python 3.12 stdlib-only (no third-party pip packages required to run the daily GitHub Action).
+- **Zero-dependency runtime**: Keep `watch.py` and `sources/` strictly Python 3.12 stdlib-only (no third-party pip packages required to run the daily GitHub Action).
 - **Test command**: Always run tests via `python3 -m pytest -q` (never bare `pytest -q`, which fails with `ModuleNotFoundError: No module named 'sources'` under pipx/CI runners).
 - **Full descriptions required**: Every job connector must fetch or preserve the full job description (`JobOffer.description`), never title/location alone.
 - **No CV rewriting in this repo**: `franclod/newlife-watch` only collects, filters, and honestly scores job compatibility (`chance_pct`). CV tailoring, cover letters, and ATS submission are strictly separated into the private Antigravity skill `newlife-apply` and private Antigravity project files (`profil_maitre.md`, `photo_cv.png`, `suivi_candidatures.md`) — **never** committed to this public repo.
-- **100% Web App (Telegram retired)**: The Telegram bot is disabled in daily workflows (`watch.py --no-telegram` in `.github/workflows/job_watch.yml`). All review, voting, application selection, and 2-step CV/cover-letter validation happen directly in the Cloud Run Web App (`webapp/`).
+- **100% Web App**: All review, voting, application selection, and 2-step CV/cover-letter validation happen directly in the Cloud Run Web App (`webapp/`).
 - **Living criteria document ([OBJECTIFS_ET_CRITERES.md](OBJECTIFS_ET_CRITERES.md))**: Always read `OBJECTIFS_ET_CRITERES.md` before changing sources, filters, or scoring, and update it (including its changelog) whenever the user refines their job-search criteria or objectives — keeping it strictly zero PII.
 
 ## 3. External API Pitfalls (Verified Solutions)

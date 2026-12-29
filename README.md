@@ -12,4 +12,3 @@ Voir [**OBJECTIFS_ET_CRITERES.md**](OBJECTIFS_ET_CRITERES.md) pour le détail à
   - **Statistiques & IA** : répartition par zone/domaine/piste, bilan des votes 👍/👎 et motifs, synthèse IA des préférences.
   - **Veille & Sources** : santé des connecteurs, synchronisation immédiate du catalogue, lancement de veille à la demande et préférences d'affichage.
 - **Collecte quotidienne (`watch.py`, `sources/`, `.github/workflows/job_watch.yml`)** — Python 3.12 stdlib uniquement, exécution quotidienne à 08h30 (heure de Paris) qui alimente `docs/jobs.json` et synchronise automatiquement la Web App.
-- **Passerelle Telegram (`notifier_telegram.py`)** — Conservée en mode transition douce comme canal d'alerte quotidien avec lien direct vers la Web App (l'ancienne Mini App statique reste aussi disponible dans `docs/`).

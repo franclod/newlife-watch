@@ -40,7 +40,7 @@ def test_export_web_app_json_produces_valid_v2_contract(tmp_path: Path, make_off
 def test_public_docs_contain_no_personal_identifiers():
     # Guard against accidentally committing personal email addresses or CV paths into public docs/
     email_re = re.compile(r"[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-    for rel in ("docs/index.html", "docs/jobs.json", "config.json"):
+    for rel in ("docs/jobs.json", "docs/votes.json", "config.json"):
         text = (ROOT_DIR / rel).read_text(encoding="utf-8")
         assert email_re.search(text) is None, f"Unexpected email found in {rel}"
         assert ".docx" not in text.lower(), f"CV filename reference found in {rel}"

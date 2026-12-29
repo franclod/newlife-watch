@@ -51,10 +51,10 @@ def test_candidate_profile_is_not_in_public_code():
         assert "PROFIL RÉEL DU CANDIDAT" not in text, f"Profil candidat en clair dans {path.name}"
 
 
-def test_problem_report_escapes_and_redacts():
-    msg = build_problem_report(["Source <A> : bot123456:ABCdef_secret-token"], "19/12/2026")
-    assert "&lt;A&gt;" in msg
-    assert "ABCdef_secret-token" not in msg
+def test_problem_report_redacts_secrets():
+    msg = build_problem_report(["Source A : Bearer super_secret_token_12345"], "19/12/2026")
+    assert "super_secret_token_12345" not in msg
+    assert "Bearer <REDACTED>" in msg
     assert "1 problème" in msg
 
 
