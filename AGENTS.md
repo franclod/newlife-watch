@@ -27,7 +27,10 @@
   - Keep Helsing on Greenhouse (its Ashby board returns 404).
 
 ## 4. Web App (`webapp/`) & Delegated Applications (`newlife-apply`)
-- Maintain the flat warm-paper light UI (`#f7f7f5` / `#ffffff`, hairline borders, no emojis where SVG icons are used, 1–2 line `summary_fr`).
+- **Default UI skill (`impeccable-distill`) — ALWAYS ACTIVE**: For every UI, layout, CSS, or frontend change in `webapp/`, always load and apply `impeccable-distill` together with `impeccable` (`reference/craft-floor.md` and `reference/adapt.md`) by default without waiting to be asked:
+  - Maintain the flat warm-paper light UI (`#f7f7f5` canvas, `#ffffff` surface, `#136647` accent, hairline borders, no emojis where SVG icons are used, 1–2 line `summary_fr`).
+  - **Zero nested cards & zero side-bars**: Flatten hierarchy into hairline-divided `.sheet` rows; never nest cards inside cards or draw one-sided accent bars on boxes.
+  - **iPhone-first mobile craft (375–430 px)**: Enforce `font-size: 16px` on mobile form inputs/selects/textareas (prevents iOS Safari auto-zoom), comfortable touch targets (`40–44 px`), zero horizontal overflow, safe-area insets (`env(safe-area-inset-*)`), scaled A4 CV previews, and visual verification on an iPhone viewport before deploying.
 - Keep `docs/jobs.json` contract compatible with `tests/test_api_contract_and_privacy.py`.
 - **Application cadence & model**:
   - Daily batch at **18:00 (`Europe/Paris`)** via Antigravity scheduled trigger (`model_tier: "pro"` / Gemini Neon) reading Firestore (`newlife-watch-db`): prepares 1-page A4 ATS PDF CV (90% factual / 10% ATS framing — never inventing standards or unpracticed tools, FR with photo / EN without photo) + cover letter + interview prep memo for offers awaiting preparation, and submits already-validated offers on open ATS portals.

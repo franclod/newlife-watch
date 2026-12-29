@@ -95,7 +95,7 @@ export default function WatchControlView({
             <div>
               <h3 className="panel-title">Pistes de veille actives</h3>
               <p className="panel-desc" style={{ marginBottom: 0 }}>
-                Auto 08h30 Paris (alertes Telegram) · Collecte {formatDateTime(meta?.generatedAt)}
+                Collecte auto 08h30 Paris · Màj {formatDateTime(meta?.generatedAt)}
               </p>
             </div>
             <button

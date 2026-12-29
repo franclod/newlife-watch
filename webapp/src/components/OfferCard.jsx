@@ -210,17 +210,22 @@ export default function OfferCard({
               type="button"
               className={`agent-select-btn ${isQueuedForAgent ? 'is-selected' : ''}`}
               aria-pressed={isQueuedForAgent}
+              aria-label={
+                isQueuedForAgent
+                  ? 'Retirer de la file agent'
+                  : 'Confier cette offre à l’agent pour postuler'
+              }
               onClick={() => onToggleAgentQueue(job)}
             >
               {isQueuedForAgent ? (
                 <>
                   <Check size={14} />
-                  <span>Sélectionnée</span>
+                  <span>En file</span>
                 </>
               ) : (
                 <>
                   <Send size={13} />
-                  <span>Postuler (Agent)</span>
+                  <span>Postuler</span>
                 </>
               )}
             </button>

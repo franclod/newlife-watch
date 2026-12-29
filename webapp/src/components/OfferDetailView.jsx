@@ -156,7 +156,7 @@ export default function OfferDetailView({
   return (
     <div className="brief-page">
       <div className="brief-topbar">
-        <button type="button" className="btn-secondary" onClick={onBack}>
+        <button type="button" className="btn-secondary brief-back-btn" onClick={onBack}>
           <ArrowLeft size={15} />
           <span>Retour</span>
         </button>
@@ -164,7 +164,7 @@ export default function OfferDetailView({
         <div className="brief-topbar-right">
           {totalCount > 1 && currentIndex >= 0 && (
             <div className="brief-pager">
-              <span className="meta-note">
+              <span className="meta-note hide-xs">
                 {currentIndex + 1} / {totalCount}
               </span>
               <button
@@ -196,8 +196,9 @@ export default function OfferDetailView({
               href={job.url}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Ouvrir l’annonce"
             >
-              <span>Annonce</span>
+              <span className="hide-xs">Annonce</span>
               <ExternalLink size={14} />
             </a>
           )}
@@ -211,12 +212,12 @@ export default function OfferDetailView({
             {isQueuedForAgent ? (
               <>
                 <Check size={15} />
-                <span>Dans la file agent</span>
+                <span>En file</span>
               </>
             ) : (
               <>
                 <Send size={14} />
-                <span>Confier à l’agent</span>
+                <span>Postuler</span>
               </>
             )}
           </button>
@@ -300,9 +301,10 @@ export default function OfferDetailView({
                   style={{ marginLeft: 'auto' }}
                   onClick={() => loadOfferBrief(true)}
                   title="Actualiser le résumé IA en français"
+                  aria-label="Régénérer le résumé IA en français"
                 >
                   <RefreshCw size={14} />
-                  <span>Régénérer</span>
+                  <span className="hide-xs">Régénérer</span>
                 </button>
               )}
             </div>
@@ -557,7 +559,10 @@ export default function OfferDetailView({
                   onChange={(e) => setStatus(e.target.value)}
                 >
                   <option value="none">Aucun statut</option>
-                  <option value="to_apply">File agent (à postuler)</option>
+                  <option value="to_apply">Préparation (file agent)</option>
+                  <option value="review">À valider</option>
+                  <option value="approved">Envoi validé</option>
+                  <option value="manual_submit">À déposer manuellement</option>
                   <option value="applied">Postulé</option>
                   <option value="interview">Entretien</option>
                   <option value="offer">Offre reçue</option>

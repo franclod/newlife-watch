@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Check,
@@ -7,11 +7,11 @@ import {
   Copy,
   ExternalLink,
   FileText,
+  MessageSquare,
   Printer,
   RotateCcw,
   Search,
   Send,
-  ShieldAlert,
   X,
   Zap,
 } from 'lucide-react';
@@ -21,6 +21,9 @@ import {
   formatLocation,
   scoreTone,
 } from '../constants.js';
+
+const A4_WIDTH_PX = 794;
+const A4_HEIGHT_PX = 1123;
 
 function buildJobProxy(it, jobsByUid) {
   const liveJob = jobsByUid.get(it.jobUid);
@@ -81,17 +84,73 @@ function formatAgentBriefMarkdown(items, jobsByUid) {
   return lines.join('\n');
 }
 
-function ReviewCard({ item, job, onOpenDetail, onApprove, onRequestRevision, onRemove }) {
+function CvPreviewFrame({ html, company, filename }) {
+  const shellRef = useRef(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const el = shellRef.current;
+    if (!el) return undefined;
+
+    function updateScale() {
+      const w = el.clientWidth;
+      if (!w) return;
+      setScale(Math.min(1, w / A4_WIDTH_PX));
+    }
+
+    updateScale();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const obs = new ResizeObserver(updateScale);
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const scaledHeight = Math.max(320, Math.round(A4_HEIGHT_PX * scale));
+
+  return (
+    <div className="cv-preview-wrap">
+      <div className="cv-preview-bar">
+        <span className="cv-preview-name" title={filename || 'CV A4'}>
+          {filename || 'CV adapté (A4)'}
+        </span>
+        <button
+          type="button"
+          className="btn-secondary cv-preview-open-btn"
+          onClick={() => openPrintableHtml(html)}
+        >
+          <Printer size={14} />
+          <span>Ouvrir PDF</span>
+        </button>
+      </div>
+      <div ref={shellRef} className="cv-preview-shell" style={{ height: scaledHeight }}>
+        <iframe
+          title={`Aperçu CV ${company}`}
+          className="cv-preview-frame"
+          sandbox=""
+          srcDoc={html}
+          style={{
+            width: A4_WIDTH_PX,
+            height: A4_HEIGHT_PX,
+            transform: `scale(${scale})`,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function ReviewRow({ item, job, onOpenDetail, onApprove, onRequestRevision, onRemove }) {
   const pack = item.applicationPack || {};
   const [activeSubTab, setActiveSubTab] = useState('cv');
   const [letterDraft, setLetterDraft] = useState(pack.coverLetter || '');
   const [submitting, setSubmitting] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     setLetterDraft(pack.coverLetter || '');
   }, [pack.coverLetter]);
 
   const loc = formatLocation(job.location);
+  const langLabel = pack.lang ? (pack.lang === 'en' ? 'EN · sans photo' : 'FR · avec photo') : '';
 
   async function handleApprove(urgentMode) {
     setSubmitting(true);
@@ -103,52 +162,34 @@ function ReviewCard({ item, job, onOpenDetail, onApprove, onRequestRevision, onR
   }
 
   return (
-    <article className="review-card">
-      <div className="queue-row-top">
-        <div className="queue-row-info">
-          <div className="queue-row-head">
-            <button
-              type="button"
-              className="offer-title-btn queue-row-title"
-              onClick={() => onOpenDetail(job)}
-            >
-              {job.title}
-            </button>
-            <span className="token status-pill status-review">À valider</span>
-            {pack.lang && (
-              <span className="token">{pack.lang === 'en' ? 'EN · sans photo' : 'FR · avec photo'}</span>
-            )}
-          </div>
-          <div className="offer-facts" style={{ marginTop: 4 }}>
+    <article className="review-row">
+      <div className="row-head-line">
+        <div className="row-title-block">
+          <button
+            type="button"
+            className="offer-title-btn queue-row-title"
+            onClick={() => onOpenDetail(job)}
+          >
+            {job.title}
+          </button>
+          <div className="offer-facts row-facts">
             <span className="fact-company">{job.company}</span>
             {loc && (
               <>
-                <span className="fact-sep">·</span>
+                <span className="fact-sep" aria-hidden="true">·</span>
                 <span>{loc}</span>
               </>
             )}
-            {pack.cvFilename && (
+            {langLabel && (
               <>
-                <span className="fact-sep">·</span>
-                <span>{pack.cvFilename}</span>
+                <span className="fact-sep" aria-hidden="true">·</span>
+                <span>{langLabel}</span>
               </>
             )}
           </div>
-          {pack.cvSummary && <p className="review-summary">{pack.cvSummary}</p>}
         </div>
 
-        <div className="queue-row-actions">
-          {pack.cvHtml && (
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => openPrintableHtml(pack.cvHtml)}
-              title="Ouvrir le CV pour impression / PDF"
-            >
-              <Printer size={14} />
-              <span>PDF</span>
-            </button>
-          )}
+        <div className="row-top-icons">
           {job.url && job.url !== '#' && (
             <a
               className="icon-act-btn"
@@ -158,7 +199,7 @@ function ReviewCard({ item, job, onOpenDetail, onApprove, onRequestRevision, onR
               title="Ouvrir l’annonce"
               aria-label="Ouvrir l’annonce"
             >
-              <ExternalLink size={15} />
+              <ExternalLink size={16} />
             </a>
           )}
           <button
@@ -168,58 +209,58 @@ function ReviewCard({ item, job, onOpenDetail, onApprove, onRequestRevision, onR
             title="Retirer"
             aria-label="Retirer"
           >
-            <X size={15} />
+            <X size={16} />
           </button>
         </div>
       </div>
 
-      <div className="review-tabs" role="tablist">
+      {pack.cvSummary && <p className="review-summary">{pack.cvSummary}</p>}
+
+      <div className="review-segmented" role="tablist" aria-label="Pièces du dossier">
         <button
           type="button"
           role="tab"
           aria-selected={activeSubTab === 'cv'}
-          className={`pill-btn ${activeSubTab === 'cv' ? 'is-active' : ''}`}
+          className={`seg-tab ${activeSubTab === 'cv' ? 'is-active' : ''}`}
           onClick={() => setActiveSubTab('cv')}
         >
-          <FileText size={13} />
-          <span>CV adapté</span>
+          CV
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={activeSubTab === 'lm'}
-          className={`pill-btn ${activeSubTab === 'lm' ? 'is-active' : ''}`}
+          className={`seg-tab ${activeSubTab === 'lm' ? 'is-active' : ''}`}
           onClick={() => setActiveSubTab('lm')}
         >
-          <span>Lettre de motivation</span>
+          Lettre
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={activeSubTab === 'memo'}
-          className={`pill-btn ${activeSubTab === 'memo' ? 'is-active' : ''}`}
+          className={`seg-tab ${activeSubTab === 'memo' ? 'is-active' : ''}`}
           onClick={() => setActiveSubTab('memo')}
         >
-          <ShieldAlert size={13} />
-          <span>Mémo 20 % à réviser</span>
+          Mémo
         </button>
       </div>
 
       <div className="review-panel">
-        {activeSubTab === 'cv' && (
-          pack.cvHtml ? (
-            <iframe
-              title={`Aperçu CV ${job.company}`}
-              className="cv-preview-frame"
-              sandbox=""
-              srcDoc={pack.cvHtml}
+        {activeSubTab === 'cv' &&
+          (pack.cvHtml ? (
+            <CvPreviewFrame
+              html={pack.cvHtml}
+              company={job.company}
+              filename={pack.cvFilename}
             />
           ) : (
-            <p className="meta-note">
-              Le PDF est archivé dans les fichiers du projet ({pack.cvFilename || 'CV PDF'}).
-            </p>
-          )
-        )}
+            <div className="memo-box">
+              <p className="meta-note" style={{ margin: 0 }}>
+                Archivé dans les fichiers du projet ({pack.cvFilename || 'CV PDF'}).
+              </p>
+            </div>
+          ))}
 
         {activeSubTab === 'lm' && (
           <textarea
@@ -229,6 +270,7 @@ function ReviewCard({ item, job, onOpenDetail, onApprove, onRequestRevision, onR
             maxLength={6000}
             onChange={(e) => setLetterDraft(e.target.value)}
             placeholder="Lettre de motivation générée par Neon…"
+            aria-label="Lettre de motivation"
           />
         )}
 
@@ -237,7 +279,9 @@ function ReviewCard({ item, job, onOpenDetail, onApprove, onRequestRevision, onR
             {pack.revisionMemo ? (
               <pre className="memo-text">{pack.revisionMemo}</pre>
             ) : (
-              <p className="meta-note">Aucun point extrapolé signalé pour cette offre.</p>
+              <p className="meta-note" style={{ margin: 0 }}>
+                Aucun point à réviser signalé pour cette offre.
+              </p>
             )}
           </div>
         )}
@@ -251,7 +295,7 @@ function ReviewCard({ item, job, onOpenDetail, onApprove, onRequestRevision, onR
           onClick={() => handleApprove(false)}
         >
           <CheckCircle2 size={15} />
-          <span>Valider · Envoi 18h</span>
+          <span>Valider · 18h</span>
         </button>
         <button
           type="button"
@@ -261,16 +305,16 @@ function ReviewCard({ item, job, onOpenDetail, onApprove, onRequestRevision, onR
           title="Envoyer par Antigravity Neon sous 15 min sans attendre 18h"
         >
           <Zap size={14} />
-          <span>Valider · Urgent (&le; 15 min)</span>
+          <span>Urgent ≤ 15 min</span>
         </button>
         <button
           type="button"
-          className="btn-secondary"
+          className="btn-secondary review-retouch-btn"
           disabled={submitting}
           onClick={() => onRequestRevision(job)}
         >
           <RotateCcw size={14} />
-          <span>Demander une retouche</span>
+          <span>Retouche</span>
         </button>
       </div>
     </article>
@@ -286,14 +330,19 @@ function AgentQueueRow({
   onMarkApplied,
   onRemove,
 }) {
+  const savedNote = String(item.notes || '').trim();
   const [draftNote, setDraftNote] = useState(item.notes || '');
+  const [noteOpen, setNoteOpen] = useState(Boolean(savedNote));
   const [savingNote, setSavingNote] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     setDraftNote(item.notes || '');
+    if (String(item.notes || '').trim()) {
+      setNoteOpen(true);
+    }
   }, [item.notes]);
 
-  const isDirty = draftNote.trim() !== String(item.notes || '').trim();
+  const isDirty = draftNote.trim() !== savedNote;
   const isApproved = item.status === 'approved';
   const isUrgent = Boolean(item.urgent);
   const loc = formatLocation(job.location);
@@ -315,59 +364,109 @@ function AgentQueueRow({
 
   return (
     <article className={`queue-row ${isUrgent ? 'is-urgent' : ''}`}>
-      <div className="queue-row-top">
-        <div className="queue-row-info">
-          <div className="queue-row-head">
-            <button
-              type="button"
-              className="offer-title-btn queue-row-title"
-              onClick={() => onOpenDetail(job)}
-            >
-              {job.title}
-            </button>
-            <span className={`token status-pill status-${item.status || 'to_apply'}`}>
-              {isApproved ? 'Envoi validé' : 'Préparation CV/LM'}
-            </span>
-            <span className={`token inline-token ${isUrgent ? 'token-urgent' : ''}`}>
-              {isUrgent ? <Zap size={12} /> : <Clock size={12} />}
-              <span>{isUrgent ? 'Urgent ≤ 15 min' : 'Lot 18h00'}</span>
-            </span>
-            {job.chance_pct != null && (
-              <span className={`score-badge ${scoreTone(job.chance_pct)}`}>
-                {job.chance_pct} %
-              </span>
-            )}
-          </div>
-          <div className="offer-facts" style={{ marginTop: 4 }}>
+      <div className="row-head-line">
+        <div className="row-title-block">
+          <button
+            type="button"
+            className="offer-title-btn queue-row-title"
+            onClick={() => onOpenDetail(job)}
+          >
+            {job.title}
+          </button>
+          <div className="offer-facts row-facts">
             <span className="fact-company">{job.company}</span>
             {loc && (
               <>
-                <span className="fact-sep">·</span>
+                <span className="fact-sep" aria-hidden="true">·</span>
                 <span>{loc}</span>
               </>
             )}
             {job.compensation && (
               <>
-                <span className="fact-sep">·</span>
+                <span className="fact-sep" aria-hidden="true">·</span>
                 <span className="fact-pay">{job.compensation}</span>
               </>
             )}
           </div>
         </div>
 
-        <div className="queue-row-actions">
+        {job.chance_pct != null && (
+          <span className={`score-badge ${scoreTone(job.chance_pct)}`}>
+            {job.chance_pct} %
+          </span>
+        )}
+      </div>
+
+      <div className="queue-status-line">
+        <span className={`queue-stage-tag ${isApproved ? 'is-approved' : ''}`}>
+          <span className={`status-dot ${isApproved ? 'success' : 'queued'}`} />
+          <span>{isApproved ? 'Envoi validé' : 'Préparation CV/LM'}</span>
+        </span>
+        <span className="fact-sep" aria-hidden="true">·</span>
+        <span className={`queue-cadence ${isUrgent ? 'is-urgent' : ''}`}>
+          {isUrgent ? <Zap size={12} /> : <Clock size={12} />}
+          <span>{isUrgent ? 'Urgent ≤ 15 min' : 'Lot 18h00'}</span>
+        </span>
+      </div>
+
+      {noteOpen && (
+        <form className="queue-note-form" onSubmit={handleSaveNote}>
+          <input
+            type="text"
+            className="queue-note-input"
+            placeholder="Consigne pour Neon (angle technique, dispo…)"
+            value={draftNote}
+            maxLength={4000}
+            onChange={(e) => setDraftNote(e.target.value)}
+            aria-label="Consigne pour l’agent"
+          />
+          {isDirty && (
+            <button type="submit" className="btn-accent queue-save-btn" disabled={savingNote}>
+              {savingNote ? '…' : 'OK'}
+            </button>
+          )}
+        </form>
+      )}
+
+      <div className="queue-bar">
+        <div className="queue-bar-left">
           <button
             type="button"
             className={`btn-urgent-toggle ${isUrgent ? 'is-active' : ''}`}
+            aria-pressed={isUrgent}
             onClick={() => onToggleUrgent(job)}
             title={
               isUrgent
-                ? 'Désactiver Urgent (repasser sur le lot de 18h00)'
-                : 'Activer Urgent : passage Antigravity Neon sous 15 min'
+                ? 'Revenir au lot de 18h00'
+                : 'Traiter sous 15 min par Antigravity Neon'
             }
           >
             <Zap size={14} />
-            <span>{isUrgent ? 'Urgent actif' : 'Urgent'}</span>
+            <span>Urgent</span>
+          </button>
+
+          <button
+            type="button"
+            className={`btn-secondary queue-compact-btn ${savedNote ? 'is-filter-active' : ''}`}
+            aria-expanded={noteOpen}
+            aria-label={savedNote ? 'Modifier la consigne' : 'Ajouter une consigne'}
+            title={savedNote ? 'Modifier la consigne' : 'Ajouter une consigne'}
+            onClick={() => setNoteOpen((v) => !v)}
+          >
+            <MessageSquare size={14} />
+            <span className="hide-xs">Consigne</span>
+          </button>
+        </div>
+
+        <div className="queue-bar-right">
+          <button
+            type="button"
+            className="btn-secondary queue-compact-btn"
+            onClick={() => onMarkApplied(job)}
+            title="Passer en Postulé"
+          >
+            <CheckCircle2 size={14} />
+            <span>Postulé</span>
           </button>
           {job.url && job.url !== '#' && (
             <a
@@ -378,45 +477,20 @@ function AgentQueueRow({
               title="Ouvrir l’annonce"
               aria-label="Ouvrir l’annonce"
             >
-              <ExternalLink size={15} />
+              <ExternalLink size={16} />
             </a>
           )}
           <button
             type="button"
-            className="btn-secondary queue-applied-btn"
-            onClick={() => onMarkApplied(job)}
-            title="Passer en Postulé"
-          >
-            <CheckCircle2 size={14} />
-            <span>Postulé</span>
-          </button>
-          <button
-            type="button"
             className="icon-act-btn is-hide"
             onClick={() => onRemove(job)}
-            title="Retirer de la sélection"
-            aria-label="Retirer de la sélection"
+            title="Retirer de la file"
+            aria-label="Retirer de la file"
           >
-            <X size={15} />
+            <X size={16} />
           </button>
         </div>
       </div>
-
-      <form className="queue-note-form" onSubmit={handleSaveNote}>
-        <input
-          type="text"
-          className="queue-note-input"
-          placeholder="Consigne optionnelle pour Neon (ex : inclure SCLE, angle élec puissance, dispo)…"
-          value={draftNote}
-          maxLength={4000}
-          onChange={(e) => setDraftNote(e.target.value)}
-        />
-        {isDirty && (
-          <button type="submit" className="btn-accent queue-save-btn" disabled={savingNote}>
-            {savingNote ? '…' : 'Enregistrer'}
-          </button>
-        )}
-      </form>
     </article>
   );
 }
@@ -469,9 +543,18 @@ export default function PipelineView({
   const sentItems = useMemo(
     () =>
       allTracked.filter(
-        (it) => it.status !== 'to_apply' && it.status !== 'review' && it.status !== 'approved'
+        (it) =>
+          it.status !== 'to_apply' &&
+          it.status !== 'review' &&
+          it.status !== 'approved' &&
+          it.status !== 'manual_submit'
       ),
     [allTracked]
+  );
+
+  const sentStages = useMemo(
+    () => PIPELINE_STAGES.filter((s) => s.key !== 'manual_submit'),
+    []
   );
 
   const filteredSent = useMemo(() => {
@@ -491,8 +574,8 @@ export default function PipelineView({
       <div className="state-box">
         <p className="state-title">Connecte-toi pour gérer tes candidatures</p>
         <p className="state-desc">
-          Sélectionne les offres à préparer par Antigravity (Neon à 18h00 ou en mode Urgent sous
-          15 min), valide tes CV et lettres, puis suis tes envois.
+          Préparation quotidienne à 18h00 ou mode Urgent sous 15 min, validation CV/lettre et suivi
+          des envois.
         </p>
         <button type="button" className="btn-accent" onClick={onSignIn}>
           Se connecter avec Google
@@ -507,60 +590,64 @@ export default function PipelineView({
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      onNotify?.('Brief copié dans le presse-papiers');
+      onNotify?.('Brief copié');
       setTimeout(() => setCopied(false), 2600);
     } catch {
-      onNotify?.('Impossible d’accéder au presse-papiers sur ce navigateur');
+      onNotify?.('Presse-papiers indisponible');
     }
   }
 
   return (
     <div className="pipeline-stack">
-      {/* Warning banner: failed auto-submits (CAPTCHA, anti-bot, login required) */}
+      {/* Section 1: Blocked auto-submits (flat hairline sheet, no nested cards) */}
       {manualSubmitItems.length > 0 && (
-        <section
-          className="warning-section"
-          role="alert"
-          aria-label="Envois automatiques bloqués"
-        >
-          <div className="agent-queue-title-row">
-            <AlertTriangle size={18} className="warning-icon" />
-            <h3 className="agent-queue-title">
-              Envoi automatique bloqué — dépôt manuel requis ({manualSubmitItems.length})
-            </h3>
-          </div>
-          <p className="agent-queue-sub">
-            Un filtre anti-bot / CAPTCHA ou une connexion au portail a empêché l’envoi automatique.
-            Ton CV PDF et ta lettre sont déjà prêts : clique sur le formulaire pour finaliser en
-            30 secondes.
-          </p>
+        <section role="alert" aria-label="Dépôt manuel requis">
+          <div className="sheet sheet-danger">
+            <div className="sheet-banner is-danger">
+              <div className="sheet-banner-head">
+                <AlertTriangle size={16} className="warning-icon" />
+                <h3 className="agent-queue-title">
+                  Dépôt manuel requis ({manualSubmitItems.length})
+                </h3>
+              </div>
+              <p className="sheet-banner-sub">
+                Envoi auto bloqué (anti-bot ou compte requis). CV et lettre prêts.
+              </p>
+            </div>
 
-          <div className="warning-list">
             {manualSubmitItems.map((it) => {
               const jobProxy = buildJobProxy(it, jobsByUid);
+              const loc = formatLocation(jobProxy.location);
               const pack = it.applicationPack || {};
               return (
-                <article key={it.jobUid} className="warning-card">
-                  <div className="queue-row-top">
-                    <div className="queue-row-info">
-                      <button
-                        type="button"
-                        className="offer-title-btn queue-row-title"
-                        onClick={() => onOpenDetail(jobProxy)}
-                      >
-                        {jobProxy.title} — {jobProxy.company}
-                      </button>
-                      <p className="warning-reason">
-                        {pack.portalNote ||
-                          'Envoi automatique bloqué (CAPTCHA, protection anti-bot ou compte requis).'}
-                      </p>
+                <article key={it.jobUid} className="manual-row">
+                  <div className="row-title-block">
+                    <button
+                      type="button"
+                      className="offer-title-btn queue-row-title"
+                      onClick={() => onOpenDetail(jobProxy)}
+                    >
+                      {jobProxy.title}
+                    </button>
+                    <div className="offer-facts row-facts">
+                      <span className="fact-company">{jobProxy.company}</span>
+                      {loc && (
+                        <>
+                          <span className="fact-sep" aria-hidden="true">·</span>
+                          <span>{loc}</span>
+                        </>
+                      )}
                     </div>
+                    <p className="warning-reason">
+                      {pack.portalNote ||
+                        'Envoi bloqué (CAPTCHA, protection anti-bot ou connexion portail).'}
+                    </p>
                   </div>
 
-                  <div className="review-actions">
+                  <div className="manual-actions">
                     {jobProxy.url && jobProxy.url !== '#' && (
                       <a
-                        className="btn-accent"
+                        className="btn-accent manual-primary-btn"
                         href={jobProxy.url}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -569,37 +656,39 @@ export default function PipelineView({
                         <span>Ouvrir le formulaire</span>
                       </a>
                     )}
-                    {pack.cvHtml && (
+                    <div className="manual-secondary-row">
+                      {pack.cvHtml && (
+                        <button
+                          type="button"
+                          className="btn-secondary"
+                          onClick={() => openPrintableHtml(pack.cvHtml)}
+                        >
+                          <Printer size={14} />
+                          <span>CV PDF</span>
+                        </button>
+                      )}
+                      {pack.coverLetter && (
+                        <button
+                          type="button"
+                          className="btn-secondary"
+                          onClick={() => {
+                            navigator.clipboard?.writeText(pack.coverLetter);
+                            onNotify?.('Lettre copiée');
+                          }}
+                        >
+                          <Copy size={14} />
+                          <span>Copier LM</span>
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="btn-secondary"
-                        onClick={() => openPrintableHtml(pack.cvHtml)}
+                        onClick={() => onStatusChange(jobProxy, 'applied')}
                       >
-                        <Printer size={14} />
-                        <span>CV PDF</span>
+                        <CheckCircle2 size={14} />
+                        <span>Postulé</span>
                       </button>
-                    )}
-                    {pack.coverLetter && (
-                      <button
-                        type="button"
-                        className="btn-secondary"
-                        onClick={() => {
-                          navigator.clipboard?.writeText(pack.coverLetter);
-                          onNotify?.('Lettre copiée');
-                        }}
-                      >
-                        <Copy size={14} />
-                        <span>Copier la lettre</span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      className="btn-secondary"
-                      onClick={() => onStatusChange(jobProxy, 'applied')}
-                    >
-                      <CheckCircle2 size={14} />
-                      <span>Marquer Postulé</span>
-                    </button>
+                    </div>
                   </div>
                 </article>
               );
@@ -608,28 +697,22 @@ export default function PipelineView({
         </section>
       )}
 
-      {/* Section 0: Dossiers prêts à valider (2-step validation) */}
+      {/* Section 2: 2-step validation (CV & Cover letter) */}
       {reviewItems.length > 0 && (
-        <section className="review-section" aria-label="Dossiers à valider">
+        <section aria-label="Dossiers à valider">
           <div className="agent-queue-head">
-            <div>
-              <div className="agent-queue-title-row">
-                <FileText size={16} className="accent-icon" />
-                <h3 className="agent-queue-title">CV &amp; lettres à valider avant envoi</h3>
-                <span className="nav-count is-accent">{reviewItems.length}</span>
-              </div>
-              <p className="agent-queue-sub">
-                Relis ton CV adapté et ta lettre (modifiable), puis valide pour déclencher l’envoi
-                automatique à 18h00 ou sous 15 min en mode Urgent.
-              </p>
+            <div className="agent-queue-title-row">
+              <FileText size={16} className="accent-icon" />
+              <h3 className="agent-queue-title">À valider avant envoi</h3>
+              <span className="nav-count is-accent">{reviewItems.length}</span>
             </div>
           </div>
 
-          <div className="review-list">
+          <div className="sheet">
             {reviewItems.map((it) => {
               const jobProxy = buildJobProxy(it, jobsByUid);
               return (
-                <ReviewCard
+                <ReviewRow
                   key={it.jobUid}
                   item={it}
                   job={jobProxy}
@@ -644,36 +727,28 @@ export default function PipelineView({
         </section>
       )}
 
-      {/* Section 1: Agent Application Queue */}
-      <section className="agent-queue-section" aria-label="File d’attente Antigravity">
+      {/* Section 3: Agent Queue */}
+      <section aria-label="File agent">
         <div className="agent-queue-head">
-          <div>
-            <div className="agent-queue-title-row">
-              <Send size={16} className="accent-icon" />
-              <h3 className="agent-queue-title">File d’attente Antigravity (Neon)</h3>
-              <span className="nav-count is-accent">{agentQueue.length}</span>
-            </div>
-            <p className="agent-queue-sub">
-              Passage automatique tous les jours à <strong>18h00</strong> — active{' '}
-              <strong>Urgent</strong> sur une offre pour un traitement Neon sous{' '}
-              <strong>15 min</strong>.
-            </p>
+          <div className="agent-queue-title-row">
+            <Send size={15} className="accent-icon" />
+            <h3 className="agent-queue-title">File agent</h3>
+            <span className="nav-count is-accent">{agentQueue.length}</span>
           </div>
 
           {agentQueue.length > 0 && (
-            <button type="button" className="btn-secondary" onClick={handleCopyBrief}>
-              {copied ? <Check size={15} /> : <Copy size={15} />}
-              <span>{copied ? 'Brief copié' : 'Copier le brief'}</span>
+            <button type="button" className="btn-secondary queue-brief-btn" onClick={handleCopyBrief}>
+              {copied ? <Check size={14} /> : <Copy size={14} />}
+              <span>{copied ? 'Copié' : 'Copier le brief'}</span>
             </button>
           )}
         </div>
 
         {agentQueue.length === 0 ? (
           <div className="state-box state-box-compact">
-            <p className="state-title">Aucune offre en file d’attente</p>
+            <p className="state-title">Aucune offre en attente</p>
             <p className="state-desc">
-              Clique sur « Postuler (Agent) » depuis une offre du catalogue pour lancer sa
-              préparation à 18h00 (ou en mode Urgent).
+              Sélectionne « Postuler » sur une offre pour la préparer à 18h00 ou en mode Urgent.
             </p>
             <button type="button" className="btn-secondary" onClick={onSwitchToOffers}>
               Parcourir les offres
@@ -700,22 +775,21 @@ export default function PipelineView({
         )}
       </section>
 
-      {/* Section 2: Sent applications tracking */}
-      <section className="sent-section" aria-label="Suivi des candidatures envoyées">
+      {/* Section 4: Tracked & Sent Applications */}
+      <section aria-label="Suivi des candidatures">
         <div className="sent-head">
-          <h3 className="section-heading">Candidatures suivies</h3>
+          <h3 className="section-heading">Suivi</h3>
           <span className="meta-note">{sentItems.length}</span>
         </div>
 
         {sentItems.length === 0 ? (
           <p className="meta-note" style={{ margin: 0 }}>
-            Les offres passées en « À déposer », « Postulé », « Entretien », « Offre » ou « Refusé »
-            apparaîtront ici avec leur CV et lettre archivés.
+            Tes candidatures envoyées, entretiens et archives CV/lettre apparaîtront ici.
           </p>
         ) : (
           <>
-            <div className="controls-bar">
-              <div className="segmented">
+            <div className="controls-bar sent-controls">
+              <div className="segmented segmented-scroll">
                 <button
                   type="button"
                   className="pill-btn"
@@ -724,7 +798,7 @@ export default function PipelineView({
                 >
                   Toutes <span className="pill-n">{sentItems.length}</span>
                 </button>
-                {PIPELINE_STAGES.map((stage) => {
+                {sentStages.map((stage) => {
                   const count = sentItems.filter((it) => it.status === stage.key).length;
                   if (count === 0 && stageFilter !== stage.key) return null;
                   return (
@@ -742,7 +816,7 @@ export default function PipelineView({
               </div>
 
               {sentItems.length >= 4 && (
-                <div className="search-field" style={{ width: 240 }}>
+                <div className="search-field sent-search">
                   <Search size={15} />
                   <input
                     type="search"
@@ -765,7 +839,7 @@ export default function PipelineView({
                   <article key={it.jobUid} className="sent-row-wrap">
                     <div className="sent-row">
                       <div className="sent-row-main">
-                        <div className="sent-row-title-line">
+                        <div className="sent-row-head">
                           <button
                             type="button"
                             className="offer-title-btn sent-row-title"
@@ -777,24 +851,18 @@ export default function PipelineView({
                             {STATUS_LABELS[it.status] || it.status}
                           </span>
                         </div>
-                        <div className="offer-facts" style={{ marginTop: 3 }}>
+                        <div className="offer-facts row-facts">
                           <span className="fact-company">{jobProxy.company}</span>
                           {loc && (
                             <>
-                              <span className="fact-sep">·</span>
+                              <span className="fact-sep" aria-hidden="true">·</span>
                               <span>{loc}</span>
                             </>
                           )}
                           {it.appliedAt && (
                             <>
-                              <span className="fact-sep">·</span>
+                              <span className="fact-sep" aria-hidden="true">·</span>
                               <span>{it.appliedAt}</span>
-                            </>
-                          )}
-                          {pack?.cvFilename && (
-                            <>
-                              <span className="fact-sep">·</span>
-                              <span>{pack.cvFilename}</span>
                             </>
                           )}
                         </div>
@@ -807,18 +875,6 @@ export default function PipelineView({
                       </div>
 
                       <div className="sent-row-controls">
-                        {pack && (
-                          <button
-                            type="button"
-                            className="btn-secondary"
-                            onClick={() =>
-                              setExpandedArchiveUid(isExpanded ? '' : it.jobUid)
-                            }
-                          >
-                            <FileText size={14} />
-                            <span>{isExpanded ? 'Masquer' : 'CV / LM'}</span>
-                          </button>
-                        )}
                         <select
                           className="status-select"
                           aria-label="Changer de statut"
@@ -835,6 +891,19 @@ export default function PipelineView({
                           <option value="rejected">Refusé / clos</option>
                           <option value="none">Retirer</option>
                         </select>
+                        {pack && (
+                          <button
+                            type="button"
+                            className={`btn-secondary queue-compact-btn ${isExpanded ? 'is-filter-active' : ''}`}
+                            aria-expanded={isExpanded}
+                            onClick={() =>
+                              setExpandedArchiveUid(isExpanded ? '' : it.jobUid)
+                            }
+                          >
+                            <FileText size={14} />
+                            <span>CV / LM</span>
+                          </button>
+                        )}
                         {jobProxy.url && jobProxy.url !== '#' && (
                           <a
                             className="icon-act-btn"
@@ -842,8 +911,9 @@ export default function PipelineView({
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Ouvrir l’annonce"
+                            aria-label="Ouvrir l’annonce"
                           >
-                            <ExternalLink size={15} />
+                            <ExternalLink size={16} />
                           </a>
                         )}
                       </div>
@@ -851,6 +921,9 @@ export default function PipelineView({
 
                     {isExpanded && pack && (
                       <div className="archive-drawer">
+                        {pack.cvFilename && (
+                          <p className="archive-filename">{pack.cvFilename}</p>
+                        )}
                         <div className="archive-drawer-actions">
                           {pack.cvHtml && (
                             <button
@@ -859,7 +932,7 @@ export default function PipelineView({
                               onClick={() => openPrintableHtml(pack.cvHtml)}
                             >
                               <Printer size={14} />
-                              <span>Ouvrir / PDF ({pack.cvFilename || 'CV'})</span>
+                              <span>CV PDF</span>
                             </button>
                           )}
                           {pack.coverLetter && (
@@ -877,8 +950,8 @@ export default function PipelineView({
                           )}
                         </div>
                         {pack.revisionMemo && (
-                          <div className="memo-box" style={{ marginTop: 10 }}>
-                            <strong className="memo-title">Mémo 20 % à réviser</strong>
+                          <div className="memo-box archive-memo">
+                            <strong className="memo-title">Mémo à réviser</strong>
                             <pre className="memo-text">{pack.revisionMemo}</pre>
                           </div>
                         )}

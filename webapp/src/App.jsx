@@ -755,23 +755,23 @@ export default function App() {
   const pageMeta = {
     offers: {
       title: 'Offres',
-      sub: 'Startups & PME France, DOM-TOM et V.I.E — sélectionne celles à confier à l’agent.',
+      sub: 'France, DOM-TOM & V.I.E — sélectionne celles à confier à l’agent.',
     },
     pipeline: {
       title: 'Candidatures',
-      sub: 'Ta file de candidatures pour l’agent et le suivi des envois.',
+      sub: 'Lot quotidien à 18h00 · Urgent sous 15 min.',
     },
     favorites: {
       title: 'Favoris',
-      sub: 'Offres mises de côté sur ton compte.',
+      sub: 'Offres enregistrées sur ton compte.',
     },
     analytics: {
       title: 'Stats & IA',
-      sub: 'Vue du marché suivi et préférences apprises de tes avis.',
+      sub: 'Répartition du catalogue et préférences apprises.',
     },
     watch: {
       title: 'Veille',
-      sub: 'Synchronisation du catalogue, pistes actives et préférences.',
+      sub: 'Synchronisation, pistes actives et préférences.',
     },
   }[activeTab];
 
@@ -1099,7 +1099,7 @@ export default function App() {
                 <>
                   {/* Unified view tabs + contextual sub-filter */}
                   <div className="controls-bar">
-                    <div className="segmented" role="tablist" aria-label="Vue des offres">
+                    <div className="segmented segmented-scroll" role="tablist" aria-label="Vue des offres">
                       <button
                         type="button"
                         className="pill-btn"
@@ -1163,34 +1163,36 @@ export default function App() {
                       <input
                         type="search"
                         className="search-input"
-                        placeholder="Rechercher un poste, une ville, une entreprise, Simulink…"
+                        placeholder="Poste, ville, entreprise, Simulink…"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                       />
                     </div>
-                    <button
-                      type="button"
-                      className={`btn-secondary ${activeFilterCount > 0 ? 'is-filter-active' : ''}`}
-                      aria-expanded={filtersOpen}
-                      onClick={() => setFiltersOpen((v) => !v)}
-                    >
-                      <SlidersHorizontal size={14} />
-                      <span>
-                        {activeFilterCount > 0 ? `Filtres (${activeFilterCount})` : 'Filtres'}
-                      </span>
-                    </button>
-                    <select
-                      className="select-input"
-                      aria-label="Trier par"
-                      value={sortBy}
-                      onChange={(e) => setSortBy(e.target.value)}
-                    >
-                      <option value="chance">Meilleures chances</option>
-                      <option value="date">Plus récentes</option>
-                      <option value="score">Score technique</option>
-                      <option value="zone">Par zone</option>
-                      <option value="domain">Par domaine</option>
-                    </select>
+                    <div className="explore-secondary">
+                      <button
+                        type="button"
+                        className={`btn-secondary ${activeFilterCount > 0 ? 'is-filter-active' : ''}`}
+                        aria-expanded={filtersOpen}
+                        onClick={() => setFiltersOpen((v) => !v)}
+                      >
+                        <SlidersHorizontal size={14} />
+                        <span>
+                          {activeFilterCount > 0 ? `Filtres (${activeFilterCount})` : 'Filtres'}
+                        </span>
+                      </button>
+                      <select
+                        className="select-input"
+                        aria-label="Trier par"
+                        value={sortBy}
+                        onChange={(e) => setSortBy(e.target.value)}
+                      >
+                        <option value="chance">Meilleures chances</option>
+                        <option value="date">Plus récentes</option>
+                        <option value="score">Score technique</option>
+                        <option value="zone">Par zone</option>
+                        <option value="domain">Par domaine</option>
+                      </select>
+                    </div>
                   </div>
 
                   {filtersOpen && (
