@@ -71,8 +71,11 @@ export default function WatchControlView({
 
   async function handleTriggerSubmit(e) {
     e.preventDefault();
+    const githubToken = ghToken.trim();
+    if (!githubToken) return;
+    setGhToken('');
     await onDispatchWatch({
-      githubToken: ghToken,
+      githubToken,
       inputs: {
         domain,
         include_seen: includeSeen ? 'true' : 'false',
@@ -151,6 +154,7 @@ export default function WatchControlView({
                       type="button"
                       className="pill-btn"
                       aria-pressed={active}
+                      disabled={active && enabledTracks.length === 1}
                       onClick={() => toggleTrack(t.key)}
                     >
                       {t.label}
@@ -215,7 +219,7 @@ export default function WatchControlView({
             </div>
 
             <div>
-              <button type="submit" className="btn-primary" disabled={savingSettings}>
+              <button type="submit" className="btn-primary" disabled={savingSettings || !enabledTracks.length}>
                 <Save size={14} />
                 <span>{savingSettings ? 'Enregistrement…' : 'Enregistrer'}</span>
               </button>
@@ -373,7 +377,7 @@ export default function WatchControlView({
           </div>
 
           <div>
-            <button type="submit" className="btn-primary" disabled={dispatchingWatch}>
+            <button type="submit" className="btn-primary" disabled={dispatchingWatch || !ghToken.trim()}>
               <Play size={14} />
               <span>{dispatchingWatch ? 'Lancement…' : 'Lancer maintenant'}</span>
             </button>
