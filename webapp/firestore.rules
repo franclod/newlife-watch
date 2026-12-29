@@ -204,6 +204,16 @@ service cloud.firestore {
       allow create, update, delete: if false;
     }
 
+    // The private preparation agent creates proposals. Clients only answer their own.
+    match /userSettings/{userId}/cvQuestions/{questionId} {
+      allow get, list: if isOwner(userId);
+      allow update: if isOwner(userId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['decision', 'detail'])
+        && request.resource.data.decision in ['accepted', 'rejected', 'pending']
+        && request.resource.data.detail is string
+        && request.resource.data.detail.size() <= 400;
+    }
+
     match /userSettings/{userId} {
       allow get, delete: if isOwner(userId);
       allow list: if false;
