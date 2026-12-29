@@ -34,6 +34,7 @@ const jobs = ['Alpha', 'Beta', 'Gamma'].map((title, i) => ({
   uid: title,
   title,
   track: 'startups',
+  url: i === 0 ? 'https://mon-vie-via.businessfrance.fr/offres/0000' : 'https://example.org/job',
   location: 'Nice',
   company: 'Test',
   chance_pct: [99, 81, 32][i],
@@ -228,7 +229,7 @@ export const updateDoc = (ref, data) => setDoc(ref, data, { merge: true });
     for (const w of [375, 430, 1366, 390]) {
       await page.setViewportSize({width:w, height:844});
       await width('Questions CV ' + w);
-      if (process.env.CV_SCREEN && w === 375) await page.screenshot({path:process.env.CV_SCREEN});
+      if (process.env.CV_SCREEN && w === 375) await page.screenshot({scale:'css', path:process.env.CV_SCREEN});
     }
     await page.getByLabel('Précision facultative').fill('Projet étudiant');
     await page.evaluate(() => window.deny = true);
@@ -245,13 +246,24 @@ export const updateDoc = (ref, data) => setDoc(ref, data, { merge: true });
     check('Refus mémorisé', await page.evaluate(() => fact.decision === 'rejected'));
     await page.evaluate(() => mockQueue('review'));
     await page.getByText('Dossiers', {exact:true}).click();
+    const tracking = page.getByRole('button', {name: /^Suivi \(/});
+    await tracking.click();
+    for (const w of [375, 430, 1366, 390]) {
+      await page.setViewportSize({width:w, height:844});
+      await width('Suivi ' + w);
+    }
+    check('Suivi séparé des CV', await page.locator('.status-select').isVisible() &&
+      await page.getByText('Tout valider').count() === 0);
     await page.locator('.status-select').selectOption('interview');
+    await page.getByText('Dossiers', {exact:true}).click();
     check(
       'Statut archivé sans doublon',
       await page.evaluate(
         () => records.test_hash.status === 'interview' && Object.keys(records).length === 3,
       ),
     );
+    check('CV repliés à l’ouverture', await page.locator('.cv-preview-frame').count() === 0);
+    await page.getByText('Voir le CV et la lettre').first().click();
     const [popup] = await Promise.all([
       page.waitForEvent('popup'),
       page.getByText('Ouvrir PDF').first().click(),
@@ -265,15 +277,39 @@ export const updateDoc = (ref, data) => setDoc(ref, data, { merge: true });
     await popup.close();
     await page.getByRole('tab', { name: 'Lettre' }).first().click();
     await page.locator('.lm-editor').fill('Lettre corrigée');
+    await page.getByText('Replier le dossier').click();
+    await page.getByText('Voir le CV et la lettre').last().click();
+    page.once('dialog', d => d.accept());
     await page.getByText('Tout valider').click();
     check(
       'Validation groupée avec lettre modifiée',
       await page.evaluate(
         () =>
           records.test_id0.applicationPack.coverLetter === 'Lettre corrigée' &&
+          records.test_id0.status === 'manual_submit' && !records.test_id0.appliedAt &&
           records.test_id1.status === 'approved',
       ),
     );
+    for (const w of [375, 390, 430, 1366]) {
+      await page.setViewportSize({width:w, height:844});
+      await width('Dépôt ' + w);
+      if (process.env.NEWLIFE_PREVIEW) await page.screenshot({scale:'css', path: process.env.NEWLIFE_PREVIEW + w + '.png'});
+    }
+    await page.setViewportSize({width:390, height:844});
+    await page.getByText('Copier la consigne d’envoi', {exact:false}).click();
+    check('Business France exclu de la consigne groupée', await page.evaluate(() => copied.includes('Beta') && !copied.includes('Alpha')));
+    await page.getByText('Copier la consigne de dépôt').click();
+    check('Consigne individuelle sans envoi', await page.evaluate(() => copied.includes('Alpha') && !copied.includes('Beta') && records.test_id0.status === 'manual_submit'));
+    const declare = page.locator('.manual-row').getByText('Déclarer le dépôt');
+    page.once('dialog', d => d.dismiss());
+    await declare.click();
+    check('Annulation sans faux dépôt', await page.evaluate(() => records.test_id0.status === 'manual_submit' && !records.test_id0.appliedAt));
+    page.once('dialog', d => d.accept());
+    await declare.click();
+    await tracking.click();
+    await page.waitForFunction(() => records.test_id0.status === 'applied' && records.test_id0.appliedAt);
+    await page.locator('.sent-row').filter({hasText:'Alpha'}).locator('select').selectOption('manual_submit');
+    check('Correction sans perdre le dossier', await page.evaluate(() => !records.test_id0.appliedAt && records.test_id0.applicationPack.coverLetter === 'Lettre corrigée'));
     await go();
     await page.getByLabel('Masquer cette offre').first().click();
     await page.getByRole('button', { name: 'Annuler' }).click();

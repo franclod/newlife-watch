@@ -1217,6 +1217,8 @@ textarea:focus-visible {
   line-height: 1.5;
 }
 
+.review-toggle { align-self: flex-start; min-height: 44px; }
+
 .review-segmented {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1245,7 +1247,8 @@ textarea:focus-visible {
   box-shadow: 0 1px 2px rgba(24, 24, 22, 0.08);
 }
 
-.review-segmented.cv-switch { grid-template-columns: 1fr 1fr; }
+.review-segmented.cv-switch { grid-template-columns: 1fr 1fr 1.35fr; }
+.cv-switch .seg-tab { padding-inline: 3px; }
 .cv-switch button, .cv-question button, .cv-trigger { min-height: 44px; }
 .cv-trigger { margin-top: 10px; }
 .cv-question textarea::placeholder { color: var(--ink-secondary); opacity: 1; }
@@ -2396,6 +2399,8 @@ textarea:focus-visible {
     gap: 8px;
   }
   .manual-secondary-row > button {
+    white-space: normal;
+    min-height: 44px;
     padding: 8px 8px;
     font-size: 0.8rem;
   }

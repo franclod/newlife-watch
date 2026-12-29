@@ -1,7 +1,7 @@
+import { businessFrance, inTracking } from '../applicationFlow';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import CvQuestions, { useCvQuestions } from './CvQuestions.jsx';
 import {
-  AlertTriangle,
   Check,
   CheckCircle2,
   Copy,
@@ -102,6 +102,7 @@ function formatPrepareOrder(items, jobsByUid, questionsOnly = false) {
 function formatSubmitOrder(items, jobsByUid) {
   const n = items.length;
   const lines = [
+    'Vérifie le compte, le statut approved, les documents validés et l’absence de doublon avant chaque envoi. Si connexion ou CAPTCHA requis, passe en manual_submit. Sans confirmation du portail, ne marque jamais applied et ne réessaie pas automatiquement. Consigne le résultat dans applicationPack.portalNote.',
     `Postule maintenant à ${n === 1 ? 'cette offre validée' : `ces ${n} offres validées`} (status: approved) depuis Firestore avec newlife-apply :`,
     '',
   ];
@@ -109,7 +110,7 @@ function formatSubmitOrder(items, jobsByUid) {
     const job = buildJobProxy(it, jobsByUid);
     const loc = formatLocation(job.location);
     const meta = [job.company, loc].filter(Boolean).join(' · ');
-    lines.push(`${idx + 1}. **${job.title}** — ${meta}`);
+    lines.push(`${idx + 1}. **${job.title}** — ${meta} · ${it.jobUid} · ${job.url}`);
   });
   return lines.join('\n');
 }
@@ -174,6 +175,7 @@ function ReviewRow({
   letterDraft, onEditLetter, approvingAll,
 }) {
   const pack = item.applicationPack || {};
+  const [expanded, setExpanded] = useState(false);
   const [activeSubTab, setActiveSubTab] = useState('cv');
   const [submitting, setSubmitting] = useState(false);
 
@@ -242,6 +244,12 @@ function ReviewRow({
         </div>
       </div>
 
+      <button type="button" className="btn-secondary review-toggle"
+        aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        <FileText size={15} />
+        {expanded ? 'Replier le dossier' : 'Voir le CV et la lettre'}
+      </button>
+      {expanded && <>
       {pack.cvSummary && <p className="review-summary">{pack.cvSummary}</p>}
 
       <div className="review-segmented" role="tablist" aria-label="Pièces du dossier">
@@ -324,7 +332,7 @@ function ReviewRow({
           onClick={handleApprove}
         >
           <CheckCircle2 size={15} />
-          <span>Valider pour envoi</span>
+          <span>Valider le dossier</span>
         </button>
         <button
           type="button"
@@ -336,6 +344,7 @@ function ReviewRow({
           <span>Retouche</span>
         </button>
       </div>
+      </>}
     </article>
   );
 }
@@ -458,7 +467,7 @@ function SelectedOfferRow({
             title="Marquer comme déjà postulé"
           >
             <CheckCircle2 size={14} />
-            <span>Postulé</span>
+            <span>Déclarer le dépôt</span>
           </button>
           {job.url && job.url !== '#' && (
             <a
@@ -488,6 +497,7 @@ function SelectedOfferRow({
 }
 
 export default function PipelineView({
+  page, setPage,
   user,
   jobsByUid,
   interactions,
@@ -501,7 +511,6 @@ export default function PipelineView({
   onNotify,
 }) {
   const [stageFilter, setStageFilter] = useState('all');
-  const [showQuestions, setShowQuestions] = useState(false);
   const questions = useCvQuestions(user?.uid);
   const [focusUid, setFocusUid] = useState('');
   const [queryText, setQueryText] = useState('');
@@ -525,8 +534,9 @@ export default function PipelineView({
   );
 
   const manualSubmitItems = useMemo(
-    () => allTracked.filter((it) => it.status === 'manual_submit'),
-    [allTracked]
+    () => allTracked.filter((it) =>
+      it.status === 'manual_submit' || (it.status === 'approved' && businessFrance(buildJobProxy(it, jobsByUid)))),
+    [allTracked, jobsByUid]
   );
 
   const selectedItems = useMemo(
@@ -541,19 +551,14 @@ export default function PipelineView({
   );
 
   const approvedItems = useMemo(
-    () => allTracked.filter((it) => it.status === 'approved'),
-    [allTracked]
+    () => allTracked.filter((it) =>
+      it.status === 'approved' && !businessFrance(buildJobProxy(it, jobsByUid))),
+    [allTracked, jobsByUid]
   );
 
   const sentItems = useMemo(
     () =>
-      allTracked.filter(
-        (it) =>
-          it.status !== 'to_apply' &&
-          it.status !== 'review' &&
-          it.status !== 'approved' &&
-          it.status !== 'manual_submit'
-      ),
+      allTracked.filter((it) => inTracking(it.status)),
     [allTracked]
   );
 
@@ -604,13 +609,33 @@ export default function PipelineView({
     }
   }
 
+  async function copyPortalOrder(it, job) {
+    const order = [
+      `Aide-moi à déposer le dossier Business France validé pour ${job.title} chez ${job.company}.`,
+      `jobUid : ${it.jobUid} · ${job.url}`,
+      'Vérifie mon compte, le statut manual_submit ou approved et la validation du CV et de la lettre (approvedAt).',
+      'Vérifie mon historique sur le portail avant tout envoi. En cas de doublon possible, de connexion requise ou de doute, arrête-toi et préviens-moi.',
+      'Utilise uniquement les documents validés. Enregistre applied et la date réelle uniquement après confirmation visible du portail. Note la confirmation dans applicationPack.portalNote. Sans preuve, laisse le dossier à vérifier sans répéter l’envoi.',
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(order);
+      onNotify?.('Consigne copiée. Colle-la dans ton agent pour continuer.');
+    } catch {
+      onNotify?.('Presse-papiers indisponible sur ce navigateur');
+    }
+  }
+
   async function handleSubmitSession() {
     if (approvedItems.length === 0) return;
+    if (approvedItems.some(it => !it.applicationPack?.approvedAt || !it.applicationPack.cvHtml || !it.applicationPack.coverLetter?.trim())) {
+      onNotify?.('Dossier incomplet ou non validé. Utilise « Revoir » avant de copier la consigne.');
+      return;
+    }
     const text = formatSubmitOrder(approvedItems, jobsByUid);
     try {
       await navigator.clipboard.writeText(text);
       setCopiedAction('submit');
-      onNotify?.('Ordre d’envoi copié — colle-le dans Antigravity');
+      onNotify?.('Consigne copiée. Aucun envoi effectué.');
       setTimeout(() => setCopiedAction((cur) => (cur === 'submit' ? '' : cur)), 8000);
     } catch {
       onNotify?.('Presse-papiers indisponible sur ce navigateur');
@@ -619,6 +644,7 @@ export default function PipelineView({
 
   async function handleApproveAll() {
     if (reviewItems.length === 0 || !onApproveAllApplications) return;
+    if (!window.confirm(`As-tu vérifié le CV et la lettre des ${reviewItems.length} dossiers ? La validation ne les envoie pas.`)) return;
     setApprovingAll(true);
     try {
       await onApproveAllApplications(
@@ -634,30 +660,31 @@ export default function PipelineView({
   return (
     <div className="pipeline-stack">
       <div className="review-segmented cv-switch" role="group" aria-label="Candidatures">
-        <button className={`seg-tab ${!showQuestions ? 'is-active' : ''}`} aria-pressed={!showQuestions}
-          onClick={() => setShowQuestions(false)}>Dossiers</button>
-        <button className={`seg-tab ${showQuestions ? 'is-active' : ''}`} aria-pressed={showQuestions}
-          onClick={() => { setFocusUid(''); setShowQuestions(true); }}>
+        <button className={`seg-tab ${page === 'files' ? 'is-active' : ''}`} aria-pressed={page === 'files'}
+          onClick={() => setPage('files')}>Dossiers</button>
+        <button className={`seg-tab ${page === 'tracking' ? 'is-active' : ''}`} aria-pressed={page === 'tracking'}
+          onClick={() => setPage('tracking')}>Suivi ({sentItems.length})</button>
+        <button className={`seg-tab ${page === 'questions' ? 'is-active' : ''}`} aria-pressed={page === 'questions'}
+          onClick={() => { setFocusUid(''); setPage('questions'); }}>
           Questions CV{questions.pending.length > 0 && ` (${questions.pending.length})`}
         </button>
       </div>
-      {showQuestions ? <CvQuestions {...questions}
+      {page === 'questions' ? <CvQuestions {...questions}
         job={focusItem && buildJobProxy(focusItem, jobsByUid)}
         onAll={() => setFocusUid('')} onAsk={() => handlePrepareSession(true)}
-      /> : <>
-      {/* Blocked auto-submits */}
+      /> : page === 'files' ? <>
       {manualSubmitItems.length > 0 && (
-        <section role="alert" aria-label="Dépôt manuel requis">
-          <div className="sheet sheet-danger">
-            <div className="sheet-banner is-danger">
-              <div className="sheet-banner-head">
-                <AlertTriangle size={16} className="warning-icon" />
+        <section aria-label="À déposer">
+          <div className="sheet">
+            <div className="sheet-banner">
+              <div className="agent-queue-title-row">
+                <ExternalLink size={16} className="accent-icon" />
                 <h3 className="agent-queue-title">
-                  Dépôt manuel requis ({manualSubmitItems.length})
+                  À déposer ({manualSubmitItems.length})
                 </h3>
               </div>
               <p className="sheet-banner-sub">
-                Envoi auto bloqué (anti-bot ou compte requis). CV et lettre prêts.
+                Ouvre le portail et joins tes documents. Déclare le dépôt seulement après confirmation.
               </p>
             </div>
 
@@ -684,9 +711,10 @@ export default function PipelineView({
                         </>
                       )}
                     </div>
-                    <p className="warning-reason">
-                      {pack.portalNote ||
-                        'Envoi bloqué (CAPTCHA, protection anti-bot ou connexion portail).'}
+                    <p className="sheet-banner-sub">
+                      {businessFrance(jobProxy)
+                        ? 'Connecte-toi à Business France et vérifie tes candidatures avant tout dépôt pour éviter un doublon.'
+                        : pack.portalNote || 'Vérifie le dépôt auprès du recruteur.'}
                     </p>
                   </div>
 
@@ -699,8 +727,13 @@ export default function PipelineView({
                         rel="noopener noreferrer"
                       >
                         <ExternalLink size={14} />
-                        <span>Ouvrir le formulaire</span>
+                        <span>{businessFrance(jobProxy) ? 'Ouvrir Business France' : 'Ouvrir le formulaire'}</span>
                       </a>
+                    )}
+                    {businessFrance(jobProxy) && pack.approvedAt && pack.cvHtml && pack.coverLetter && (
+                      <button type="button" className="btn-secondary" onClick={() => copyPortalOrder(it, jobProxy)}>
+                        <Copy size={14} /> Copier la consigne de dépôt
+                      </button>
                     )}
                     <div className="manual-secondary-row">
                       {pack.cvHtml && (
@@ -717,13 +750,17 @@ export default function PipelineView({
                         <button
                           type="button"
                           className="btn-secondary"
-                          onClick={() => {
-                            navigator.clipboard?.writeText(pack.coverLetter);
-                            onNotify?.('Lettre copiée');
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(pack.coverLetter);
+                              onNotify?.('Lettre copiée');
+                            } catch {
+                              onNotify?.('Presse-papiers indisponible sur ce navigateur');
+                            }
                           }}
                         >
                           <Copy size={14} />
-                          <span>Copier LM</span>
+                          <span>Copier la lettre</span>
                         </button>
                       )}
                       <button
@@ -732,7 +769,7 @@ export default function PipelineView({
                         onClick={() => onStatusChange(jobProxy, 'applied')}
                       >
                         <CheckCircle2 size={14} />
-                        <span>Postulé</span>
+                        <span>Déclarer le dépôt</span>
                       </button>
                     </div>
                   </div>
@@ -743,7 +780,7 @@ export default function PipelineView({
         </section>
       )}
 
-      {/* Step 3: Validated & Ready to Apply (shown on top when ready so user taps Postuler immediately) */}
+
       {approvedItems.length > 0 && (
         <section aria-label="Prêts à postuler">
           <div className="agent-queue-head">
@@ -764,17 +801,13 @@ export default function PipelineView({
                 {copiedAction === 'submit' ? <Check size={15} /> : <Send size={15} />}
                 <span>
                   {copiedAction === 'submit'
-                    ? 'Ordre copié — colle-le dans Antigravity'
-                    : approvedItems.length === 1
-                    ? 'Postuler à cette offre'
-                    : `Postuler à ces ${approvedItems.length} offres`}
+                    ? 'Consigne copiée'
+                    : `Copier la consigne d’envoi (${approvedItems.length})`}
                 </span>
               </button>
-              {copiedAction === 'submit' && (
-                <p className="session-hint">
-                  Colle le message dans Antigravity pour lancer l’envoi automatique.
-                </p>
-              )}
+              <p className="session-hint">
+                Colle la consigne dans ton agent pour lancer le dépôt. La copie seule n’envoie rien.
+              </p>
             </div>
 
             {approvedItems.map((it) => {
@@ -833,7 +866,7 @@ export default function PipelineView({
                         onClick={() => onStatusChange(jobProxy, 'applied')}
                       >
                         <CheckCircle2 size={14} />
-                        <span>Postulé</span>
+                        <span>Déclarer le dépôt</span>
                       </button>
                       <button
                         type="button"
@@ -955,7 +988,7 @@ export default function PipelineView({
                   questionCount={questions.pending.filter(row => row.jobUids?.includes(it.jobUid)).length}
                   onQuestions={() => {
                     setFocusUid(it.jobUid);
-                    setShowQuestions(true);
+                    setPage('questions');
                     window.scrollTo(0, 0);
                   }}
                   key={it.jobUid}
@@ -972,16 +1005,19 @@ export default function PipelineView({
         )}
       </section>
 
-      {/* Tracked & Sent Applications */}
+      </> : (
       <section aria-label="Suivi des candidatures">
         <div className="sent-head">
           <h3 className="section-heading">Suivi</h3>
           <span className="meta-note">{sentItems.length}</span>
         </div>
 
+        {sentItems.length > 0 && (
+          <p className="meta-note">« Postulé » indique un dépôt déclaré. Vérifie la réception sur le portail ou par e-mail. En cas d’erreur, choisis « À déposer ».</p>
+        )}
         {sentItems.length === 0 ? (
           <p className="meta-note" style={{ margin: 0 }}>
-            Tes candidatures envoyées, entretiens et archives CV/lettre apparaîtront ici.
+            Aucun dépôt enregistré. Les dossiers à déposer sont dans « Dossiers ».
           </p>
         ) : (
           <>
@@ -1082,7 +1118,7 @@ export default function PipelineView({
                           <option value="review">À vérifier</option>
                           <option value="approved">Prêt à postuler</option>
                           <option value="manual_submit">À déposer</option>
-                          <option value="applied">Postulé</option>
+                          <option value="applied">Postulé (déclaré)</option>
                           <option value="interview">Entretien</option>
                           <option value="offer">Offre reçue</option>
                           <option value="rejected">Refusé / clos</option>
@@ -1161,7 +1197,7 @@ export default function PipelineView({
           </>
         )}
       </section>
-      </>}
+      )}
     </div>
   );
 }

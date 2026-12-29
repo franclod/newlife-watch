@@ -218,7 +218,7 @@ export default function OfferCard({
               aria-label={
                 isQueuedForAgent
                   ? 'Retirer de la file agent'
-                  : 'Confier cette offre à l’agent pour postuler'
+                  : 'Ajouter aux dossiers à préparer'
               }
               onClick={() => onToggleAgentQueue(job)}
             >
@@ -230,7 +230,7 @@ export default function OfferCard({
               ) : (
                 <>
                   <Send size={13} />
-                  <span>Postuler</span>
+                  <span>Sélectionner</span>
                 </>
               )}
             </button>
