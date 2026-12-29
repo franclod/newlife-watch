@@ -85,6 +85,11 @@ export const getDocsFromServer = async (ref) =>
     ),
   );
 window.writes = [];
+window.mockFavorite = body => {
+  const id = body.interactionId || 'test_id2';
+  records[id] = { ...records[id], ...body, ownerId: 'test' };
+  listener(snap(records));
+};
 export async function setDoc(ref, data, options) {
   if (window.deny) throw new Error('test');
   window.writes.push({ ref, data });
@@ -140,6 +145,13 @@ export const updateDoc = (ref, data) => setDoc(ref, data, { merge: true });
           contentType: p.endsWith('js') ? 'application/javascript' : 'text/css',
           body: result.outputFiles.find((f) => f.path.endsWith(p.slice(1))).text,
         });
+      if (p === '/api/favorites') {
+        if (r.request().method() === 'POST') {
+          if (await page.evaluate(() => !!window.deny)) return r.fulfill({status: 409});
+          await page.evaluate(body => window.mockFavorite(body), r.request().postDataJSON());
+        }
+        return r.fulfill({json:{events:[], archived:{}}});
+      }
       if (p === '/api/watch/dispatch') dispatch = r.request().postDataJSON();
       if (p.includes('/details')) {
         const first = p.includes('id0');
@@ -163,6 +175,12 @@ export const updateDoc = (ref, data) => setDoc(ref, data, { merge: true });
       check(label, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await go();
     await width('Offres 390 px');
+    await page.locator('.offer-title-btn').last().scrollIntoViewIfNeeded();
+    const before = await page.evaluate(() => scrollY);
+    await page.locator('.offer-title-btn').last().click();
+    await page.locator('.brief-back-btn').click();
+    await page.locator('.offer').first().waitFor();
+    check('Retour à la position de lecture', await page.evaluate(y=>Math.abs(scrollY-y)<5,before));
     check(
       'Seuil zéro correctement affiché',
       (await page.getByLabel('Seuil de compatibilité').inputValue()) === '0',
@@ -217,6 +235,7 @@ export const updateDoc = (ref, data) => setDoc(ref, data, { merge: true });
     await go();
     await page.getByLabel('Masquer cette offre').first().click();
     await page.getByRole('button', { name: 'Annuler' }).click();
+    await page.waitForFunction(() => records.test_id0.favorite && !records.test_id0.hidden);
     check(
       'Annuler restaure le favori',
       await page.evaluate(() => records.test_id0.favorite && !records.test_id0.hidden),
@@ -230,6 +249,7 @@ export const updateDoc = (ref, data) => setDoc(ref, data, { merge: true });
     await click('Offres');
     await page.evaluate(() => (records.test_id0.notes = 'Autre appareil'));
     await page.getByLabel('Retirer des favoris').click();
+    await page.waitForFunction(() => !records.test_id0.favorite);
     check(
       'Une étoile ne remplace pas une note distante',
       await page.evaluate(() => records.test_id0.notes === 'Autre appareil'),
@@ -243,10 +263,24 @@ export const updateDoc = (ref, data) => setDoc(ref, data, { merge: true });
       ),
     );
     await click('Favoris');
+    await page.locator('.favorite-tabs').waitFor();
     await width('Favoris 390 px');
+    await page.evaluate(() => window.mockFavorite({interactionId:'test_hash',favorite:true, jobUid:'Archive'}));
+    await page.getByText(/Hors catalogue/).first().waitFor();
+    check('Favori hors catalogue conservé',await page.locator('.offer-title-btn').count()===2);
+    await page.getByText('Historique',{exact:true}).click();
+    await page.getByText(/date inconnue/).first().waitFor();
+    check('Pas de date inventée', await page.getByText(/date inconnue/).count()===2);
+    await page.locator('.offer-title-btn').first().click();
+    await page.locator('.brief-page').waitFor();
+    await page.goBack();
+    await page.locator('.favorite-tabs').waitFor();
+    check('Retour navigateur vers le même historique',await page.getByText(/date inconnue/).count()===2);
     await click('Stats');
+    await page.getByText('Stats & IA', {exact:true}).filter({visible:true}).first().waitFor();
     await width('Stats 390 px');
     await click('Veille');
+    await page.locator('#prefMatch').waitFor();
     await width('Veille 390 px');
     const active = page.locator('.pill-btn[aria-pressed=true]').first();
     if (!(await active.isDisabled())) await active.click();

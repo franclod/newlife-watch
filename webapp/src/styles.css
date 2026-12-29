@@ -2494,3 +2494,18 @@ textarea:focus-visible {
 
 
 
+
+.favorite-tabs { margin: 0 0 16px; }
+.favorite-tabs .pill-btn { min-height: 44px; }
+@media (max-width: 760px) {
+  .offer .icon-act-btn, .offer .vote-btn, .brief-pager .icon-square-btn {
+    min-height: 42px;
+    min-width: 40px;
+  }
+  .offer-actions { flex-wrap: wrap; row-gap: 8px; }
+  .actions-left { gap: 3px; }
+  .brief-back-btn, .agent-select-btn, .mobile-topbar button { min-height: 44px; }
+  .segmented .pill-btn { min-height: 42px; }
+  .favorite-tabs { max-width: 100%; }
+  .favorite-tabs .pill-btn { padding-inline: 10px; }
+}
