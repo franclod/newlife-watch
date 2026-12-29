@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import CvQuestions, { useCvQuestions } from './CvQuestions.jsx';
 import {
   AlertTriangle,
   Check,
@@ -73,10 +74,13 @@ function openPrintableHtml(htmlContent) {
   page.body.append(frame);
 }
 
-function formatPrepareOrder(items, jobsByUid) {
+function formatPrepareOrder(items, jobsByUid, questionsOnly = false) {
   const n = items.length;
   const lines = [
-    `Prépare ${n === 1 ? 'ce dossier' : `ces ${n} dossiers`} NewLife (CV PDF 1 page A4 + lettre de motivation + mémo) depuis Firestore avec newlife-apply et renvoie-${n === 1 ? 'le' : 'les'} dans la Web App pour vérification :`,
+    questionsOnly
+      ? 'Avec newlife-apply, compare uniquement cette offre au profil privé et pose tes questions dans NewLife. Ne génère aucun dossier, ne change aucun statut et ne postule pas.'
+      : `Prépare ${n === 1 ? 'ce dossier' : `ces ${n} dossiers`} NewLife (CV PDF 1 page A4 + lettre de motivation + mémo) depuis Firestore avec newlife-apply et renvoie-${n === 1 ? 'le' : 'les'} dans la Web App pour vérification :`,
+    'Lis userSettings/{ownerId}/cvQuestions pour chaque dossier. Respecte les refus (rejected) et les limites des faits confirmés (accepted, detail). Pour chaque ajout incertain, crée seulement si absent un document par fait (claim, source entreprise et poste, jobUids [jobUid], decision pending, detail vide). Ajoute le jobUid aux jobUids des questions communes par arrayUnion. Laisse le dossier en to_apply jusqu’à réponse. Ne repose pas les questions déjà tranchées.',
     '',
   ];
   items.forEach((it, idx) => {
@@ -84,6 +88,7 @@ function formatPrepareOrder(items, jobsByUid) {
     const loc = formatLocation(job.location);
     const meta = [job.company, loc].filter(Boolean).join(' · ');
     lines.push(`${idx + 1}. **${job.title}** — ${meta}`);
+    lines.push(`   - jobUid : ${it.jobUid}`);
     if (job.url && job.url !== '#') {
       lines.push(`   - Lien : ${job.url}`);
     }
@@ -336,6 +341,8 @@ function ReviewRow({
 }
 
 function SelectedOfferRow({
+  onQuestions,
+  questionCount,
   item,
   job,
   onOpenDetail,
@@ -408,6 +415,9 @@ function SelectedOfferRow({
         )}
       </div>
 
+      <button className="btn-secondary cv-trigger" onClick={onQuestions}>
+        <MessageSquare size={16} /> Questions CV{questionCount > 0 && ` (${questionCount})`}
+      </button>
       {noteOpen && (
         <form className="queue-note-form" onSubmit={handleSaveNote}>
           <input
@@ -491,6 +501,9 @@ export default function PipelineView({
   onNotify,
 }) {
   const [stageFilter, setStageFilter] = useState('all');
+  const [showQuestions, setShowQuestions] = useState(false);
+  const questions = useCvQuestions(user?.uid);
+  const [focusUid, setFocusUid] = useState('');
   const [queryText, setQueryText] = useState('');
   const [copiedAction, setCopiedAction] = useState(''); // '' | 'prepare' | 'submit'
   const [approvingAll, setApprovingAll] = useState(false);
@@ -521,6 +534,7 @@ export default function PipelineView({
     [allTracked]
   );
 
+  const focusItem = selectedItems.find(it => it.jobUid === focusUid);
   const reviewItems = useMemo(
     () => allTracked.filter((it) => it.status === 'review'),
     [allTracked]
@@ -575,12 +589,14 @@ export default function PipelineView({
     );
   }
 
-  async function handlePrepareSession() {
+  async function handlePrepareSession(onlyQuestions = false) {
     if (selectedItems.length === 0) return;
-    const text = formatPrepareOrder(selectedItems, jobsByUid);
+    const text = onlyQuestions === true && focusItem
+      ? formatPrepareOrder([focusItem], jobsByUid, true)
+      : formatPrepareOrder(selectedItems, jobsByUid);
     try {
       await navigator.clipboard.writeText(text);
-      setCopiedAction('prepare');
+      if (onlyQuestions !== true) setCopiedAction('prepare');
       onNotify?.('Ordre copié — colle-le dans Antigravity');
       setTimeout(() => setCopiedAction((cur) => (cur === 'prepare' ? '' : cur)), 8000);
     } catch {
@@ -617,6 +633,18 @@ export default function PipelineView({
 
   return (
     <div className="pipeline-stack">
+      <div className="review-segmented cv-switch" role="group" aria-label="Candidatures">
+        <button className={`seg-tab ${!showQuestions ? 'is-active' : ''}`} aria-pressed={!showQuestions}
+          onClick={() => setShowQuestions(false)}>Dossiers</button>
+        <button className={`seg-tab ${showQuestions ? 'is-active' : ''}`} aria-pressed={showQuestions}
+          onClick={() => { setFocusUid(''); setShowQuestions(true); }}>
+          Questions CV{questions.pending.length > 0 && ` (${questions.pending.length})`}
+        </button>
+      </div>
+      {showQuestions ? <CvQuestions {...questions}
+        job={focusItem && buildJobProxy(focusItem, jobsByUid)}
+        onAll={() => setFocusUid('')} onAsk={() => handlePrepareSession(true)}
+      /> : <>
       {/* Blocked auto-submits */}
       {manualSubmitItems.length > 0 && (
         <section role="alert" aria-label="Dépôt manuel requis">
@@ -902,7 +930,7 @@ export default function PipelineView({
               <button
                 type="button"
                 className="btn-accent session-cta-btn"
-                onClick={handlePrepareSession}
+                onClick={() => handlePrepareSession()}
               >
                 {copiedAction === 'prepare' ? <Check size={15} /> : <Sparkles size={15} />}
                 <span>
@@ -924,6 +952,12 @@ export default function PipelineView({
               const jobProxy = buildJobProxy(it, jobsByUid);
               return (
                 <SelectedOfferRow
+                  questionCount={questions.pending.filter(row => row.jobUids?.includes(it.jobUid)).length}
+                  onQuestions={() => {
+                    setFocusUid(it.jobUid);
+                    setShowQuestions(true);
+                    window.scrollTo(0, 0);
+                  }}
                   key={it.jobUid}
                   item={it}
                   job={jobProxy}
@@ -1127,6 +1161,7 @@ export default function PipelineView({
           </>
         )}
       </section>
+      </>}
     </div>
   );
 }

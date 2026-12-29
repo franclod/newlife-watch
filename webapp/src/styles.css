@@ -1245,6 +1245,34 @@ textarea:focus-visible {
   box-shadow: 0 1px 2px rgba(24, 24, 22, 0.08);
 }
 
+.review-segmented.cv-switch { grid-template-columns: 1fr 1fr; }
+.cv-switch button, .cv-question button, .cv-trigger { min-height: 44px; }
+.cv-trigger { margin-top: 10px; }
+.cv-question textarea::placeholder { color: var(--ink-secondary); opacity: 1; }
+.cv-question, .cv-history {
+  padding: 16px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.cv-history { cursor: pointer; font-weight: 600; }
+.cv-question:first-child { border-top: 0; }
+.cv-question { display: grid; gap: 10px; }
+.cv-question small { color: var(--ink-secondary); line-height: 1.5; font-size: .9rem; }
+.cv-question label { font-size: .9rem; }
+.cv-question textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+.cv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv-actions button { flex: 1 0 auto; }
+
 .review-panel {
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);

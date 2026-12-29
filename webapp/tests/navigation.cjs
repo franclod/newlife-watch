@@ -27,7 +27,7 @@ export function signOutUser() {
   login(null);
 }
 export const doc = (_, name, id) => ({ name, id }),
-  collection = doc,
+  collection = (_, ...parts) => ({name:parts.join('/')}),
   query = (x, ...filters) => ({ ...x, filters }),
   where = (key, op, value) => ({ key, value });
 const jobs = ['Alpha', 'Beta', 'Gamma'].map((title, i) => ({
@@ -66,7 +66,18 @@ const snap = (items) => {
   return { docs, forEach: (cb) => docs.forEach(cb) };
 };
 let listener;
-export function onSnapshot(ref, cb) {
+window.fact = {claim:'Utilisation de SimTest en formation', source:'Alpha', jobUids:['Alpha'], decision:'pending', detail:''};
+window.mockQueue = status => {
+  records.test_id0.status = records.test_id1.status = status;
+  listener(snap(records));
+};
+Object.defineProperty(navigator, 'clipboard', {value:{writeText: async text => {window.copied = text;}}});
+let refreshQuestions;
+export function onSnapshot(ref, cb, next) {
+  if (ref.name === 'userSettings/test/cvQuestions') {
+    refreshQuestions = () => next({ metadata:{}, docs:[{ref:{id:'fact'}, data:()=>({...window.fact})}] });
+    refreshQuestions();
+  }
   if (ref.name === 'jobs') cb(snap(Object.fromEntries(jobs.map((j, i) => ['id' + i, j]))));
   if (ref.name === 'jobInteractions') {
     listener = cb;
@@ -92,6 +103,10 @@ window.mockFavorite = body => {
 };
 export async function setDoc(ref, data, options) {
   if (window.deny) throw new Error('test');
+  if (ref.id === 'fact') {
+    Object.assign(window.fact, data);
+    return refreshQuestions();
+  }
   window.writes.push({ ref, data });
   window.records[ref.id] = { ...(options?.merge ? window.records[ref.id] : {}), ...data };
   listener(snap(window.records));
@@ -110,7 +125,7 @@ export const updateDoc = (ref, data) => setDoc(ref, data, { merge: true });
       {
         name: 'offline',
         setup(b) {
-          b.onResolve({ filter: /^(\.\/firebase\.js|firebase\/(auth|firestore))$/ }, () => ({
+          b.onResolve({ filter: /^(\.\.?\/firebase\.js|firebase\/(auth|firestore))$/ }, () => ({
             path: 'offline',
             namespace: 'mock',
           }));
@@ -203,6 +218,33 @@ export const updateDoc = (ref, data) => setDoc(ref, data, { merge: true });
     await width('Détail 390 px');
     await click('Agent');
     await width('Candidatures 390 px');
+    await page.evaluate(() => mockQueue('to_apply'));
+    await page.locator('.queue-row').filter({hasText:'Beta'}).locator('.cv-trigger').click();
+    await page.getByText('Copier la consigne de vérification').click();
+    check('Consigne limitée à Beta', await page.evaluate(() => copied.includes('jobUid : Beta') && !copied.includes('Alpha')));
+    await page.getByText('Dossiers', {exact:true}).click();
+    await page.locator('.queue-row').filter({hasText:'Alpha'}).locator('.cv-trigger').click();
+    await page.getByLabel('Précision facultative').waitFor();
+    for (const w of [375, 430, 1366, 390]) {
+      await page.setViewportSize({width:w, height:844});
+      await width('Questions CV ' + w);
+      if (process.env.CV_SCREEN && w === 375) await page.screenshot({path:process.env.CV_SCREEN});
+    }
+    await page.getByLabel('Précision facultative').fill('Projet étudiant');
+    await page.evaluate(() => window.deny = true);
+    await page.getByText('Autoriser', {exact:true}).click();
+    await page.getByText(/Réponse non enregistrée/).waitFor();
+    await page.evaluate(() => window.deny = false);
+    await page.getByText('Autoriser', {exact:true}).click();
+    await page.getByText('Mes réponses (1)').click();
+    check('Mention autorisée avec contexte', await page.evaluate(() =>
+      fact.decision === 'accepted' && fact.detail === 'Projet étudiant'));
+    await page.getByText('Modifier', {exact:true}).click();
+    await page.getByText('Refuser', {exact:true}).click();
+    await page.getByText('Refusé', {exact:true}).waitFor();
+    check('Refus mémorisé', await page.evaluate(() => fact.decision === 'rejected'));
+    await page.evaluate(() => mockQueue('review'));
+    await page.getByText('Dossiers', {exact:true}).click();
     await page.locator('.status-select').selectOption('interview');
     check(
       'Statut archivé sans doublon',
