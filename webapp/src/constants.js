@@ -37,9 +37,9 @@ export const PIPELINE_STAGES = [
 
 export const STATUS_LABELS = {
   none: 'Aucun statut',
-  to_apply: 'Préparation',
-  review: 'À valider',
-  approved: 'Envoi validé',
+  to_apply: 'Sélectionnée',
+  review: 'À vérifier',
+  approved: 'Prêt à postuler',
   manual_submit: 'À déposer',
   applied: 'Postulé',
   interview: 'Entretien',

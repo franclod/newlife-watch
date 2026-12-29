@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   Check,
   CheckCircle2,
-  Clock,
   Copy,
   ExternalLink,
   FileText,
@@ -12,8 +11,8 @@ import {
   RotateCcw,
   Search,
   Send,
+  Sparkles,
   X,
-  Zap,
 } from 'lucide-react';
 import {
   PIPELINE_STAGES,
@@ -63,23 +62,38 @@ function openPrintableHtml(htmlContent) {
   }, 250);
 }
 
-function formatAgentBriefMarkdown(items, jobsByUid) {
+function formatPrepareOrder(items, jobsByUid) {
+  const n = items.length;
   const lines = [
-    `Traite ces ${items.length} offre${items.length > 1 ? 's' : ''} sélectionnée${items.length > 1 ? 's' : ''} dans NewLife avec newlife-apply :`,
+    `Prépare ${n === 1 ? 'ce dossier' : `ces ${n} dossiers`} NewLife (CV PDF 1 page A4 + lettre de motivation + mémo) depuis Firestore avec newlife-apply et renvoie-${n === 1 ? 'le' : 'les'} dans la Web App pour vérification :`,
     '',
   ];
   items.forEach((it, idx) => {
     const job = buildJobProxy(it, jobsByUid);
     const loc = formatLocation(job.location);
-    const meta = [job.company, loc, job.compensation].filter(Boolean).join(' · ');
-    const urg = it.urgent ? ' [URGENT]' : '';
-    lines.push(`${idx + 1}. **${job.title}**${urg} — ${meta} (${job.chance_pct ?? 0} %)`);
+    const meta = [job.company, loc].filter(Boolean).join(' · ');
+    lines.push(`${idx + 1}. **${job.title}** — ${meta}`);
     if (job.url && job.url !== '#') {
       lines.push(`   - Lien : ${job.url}`);
     }
     if (it.notes && it.notes.trim()) {
       lines.push(`   - Consigne : ${it.notes.trim()}`);
     }
+  });
+  return lines.join('\n');
+}
+
+function formatSubmitOrder(items, jobsByUid) {
+  const n = items.length;
+  const lines = [
+    `Postule maintenant à ${n === 1 ? 'cette offre validée' : `ces ${n} offres validées`} (status: approved) depuis Firestore avec newlife-apply :`,
+    '',
+  ];
+  items.forEach((it, idx) => {
+    const job = buildJobProxy(it, jobsByUid);
+    const loc = formatLocation(job.location);
+    const meta = [job.company, loc].filter(Boolean).join(' · ');
+    lines.push(`${idx + 1}. **${job.title}** — ${meta}`);
   });
   return lines.join('\n');
 }
@@ -152,10 +166,10 @@ function ReviewRow({ item, job, onOpenDetail, onApprove, onRequestRevision, onRe
   const loc = formatLocation(job.location);
   const langLabel = pack.lang ? (pack.lang === 'en' ? 'EN · sans photo' : 'FR · avec photo') : '';
 
-  async function handleApprove(urgentMode) {
+  async function handleApprove() {
     setSubmitting(true);
     try {
-      await onApprove(job, { coverLetter: letterDraft, urgent: urgentMode });
+      await onApprove(job, { coverLetter: letterDraft });
     } finally {
       setSubmitting(false);
     }
@@ -269,7 +283,7 @@ function ReviewRow({ item, job, onOpenDetail, onApprove, onRequestRevision, onRe
             value={letterDraft}
             maxLength={6000}
             onChange={(e) => setLetterDraft(e.target.value)}
-            placeholder="Lettre de motivation générée par Neon…"
+            placeholder="Lettre de motivation…"
             aria-label="Lettre de motivation"
           />
         )}
@@ -292,24 +306,14 @@ function ReviewRow({ item, job, onOpenDetail, onApprove, onRequestRevision, onRe
           type="button"
           className="btn-accent"
           disabled={submitting}
-          onClick={() => handleApprove(false)}
+          onClick={handleApprove}
         >
           <CheckCircle2 size={15} />
-          <span>Valider · 18h</span>
+          <span>Valider pour envoi</span>
         </button>
         <button
           type="button"
-          className="btn-urgent"
-          disabled={submitting}
-          onClick={() => handleApprove(true)}
-          title="Envoyer par Antigravity Neon sous 15 min sans attendre 18h"
-        >
-          <Zap size={14} />
-          <span>Urgent ≤ 15 min</span>
-        </button>
-        <button
-          type="button"
-          className="btn-secondary review-retouch-btn"
+          className="btn-secondary"
           disabled={submitting}
           onClick={() => onRequestRevision(job)}
         >
@@ -321,12 +325,11 @@ function ReviewRow({ item, job, onOpenDetail, onApprove, onRequestRevision, onRe
   );
 }
 
-function AgentQueueRow({
+function SelectedOfferRow({
   item,
   job,
   onOpenDetail,
   onSaveNotes,
-  onToggleUrgent,
   onMarkApplied,
   onRemove,
 }) {
@@ -343,8 +346,6 @@ function AgentQueueRow({
   }, [item.notes]);
 
   const isDirty = draftNote.trim() !== savedNote;
-  const isApproved = item.status === 'approved';
-  const isUrgent = Boolean(item.urgent);
   const loc = formatLocation(job.location);
 
   async function handleSaveNote(e) {
@@ -352,10 +353,10 @@ function AgentQueueRow({
     setSavingNote(true);
     try {
       await onSaveNotes(job, {
-        status: item.status || 'to_apply',
+        status: 'to_apply',
         notes: draftNote.trim().slice(0, 4000),
         appliedAt: item.appliedAt || '',
-        urgent: isUrgent,
+        urgent: false,
       });
     } finally {
       setSavingNote(false);
@@ -363,7 +364,7 @@ function AgentQueueRow({
   }
 
   return (
-    <article className={`queue-row ${isUrgent ? 'is-urgent' : ''}`}>
+    <article className="queue-row">
       <div className="row-head-line">
         <div className="row-title-block">
           <button
@@ -397,24 +398,12 @@ function AgentQueueRow({
         )}
       </div>
 
-      <div className="queue-status-line">
-        <span className={`queue-stage-tag ${isApproved ? 'is-approved' : ''}`}>
-          <span className={`status-dot ${isApproved ? 'success' : 'queued'}`} />
-          <span>{isApproved ? 'Envoi validé' : 'Préparation CV/LM'}</span>
-        </span>
-        <span className="fact-sep" aria-hidden="true">·</span>
-        <span className={`queue-cadence ${isUrgent ? 'is-urgent' : ''}`}>
-          {isUrgent ? <Zap size={12} /> : <Clock size={12} />}
-          <span>{isUrgent ? 'Urgent ≤ 15 min' : 'Lot 18h00'}</span>
-        </span>
-      </div>
-
       {noteOpen && (
         <form className="queue-note-form" onSubmit={handleSaveNote}>
           <input
             type="text"
             className="queue-note-input"
-            placeholder="Consigne pour Neon (angle technique, dispo…)"
+            placeholder="Consigne optionnelle (angle technique, dispo…)"
             value={draftNote}
             maxLength={4000}
             onChange={(e) => setDraftNote(e.target.value)}
@@ -432,29 +421,12 @@ function AgentQueueRow({
         <div className="queue-bar-left">
           <button
             type="button"
-            className={`btn-urgent-toggle ${isUrgent ? 'is-active' : ''}`}
-            aria-pressed={isUrgent}
-            onClick={() => onToggleUrgent(job)}
-            title={
-              isUrgent
-                ? 'Revenir au lot de 18h00'
-                : 'Traiter sous 15 min par Antigravity Neon'
-            }
-          >
-            <Zap size={14} />
-            <span>Urgent</span>
-          </button>
-
-          <button
-            type="button"
             className={`btn-secondary queue-compact-btn ${savedNote ? 'is-filter-active' : ''}`}
             aria-expanded={noteOpen}
-            aria-label={savedNote ? 'Modifier la consigne' : 'Ajouter une consigne'}
-            title={savedNote ? 'Modifier la consigne' : 'Ajouter une consigne'}
             onClick={() => setNoteOpen((v) => !v)}
           >
             <MessageSquare size={14} />
-            <span className="hide-xs">Consigne</span>
+            <span>Consigne</span>
           </button>
         </div>
 
@@ -463,7 +435,7 @@ function AgentQueueRow({
             type="button"
             className="btn-secondary queue-compact-btn"
             onClick={() => onMarkApplied(job)}
-            title="Passer en Postulé"
+            title="Marquer comme déjà postulé"
           >
             <CheckCircle2 size={14} />
             <span>Postulé</span>
@@ -484,8 +456,8 @@ function AgentQueueRow({
             type="button"
             className="icon-act-btn is-hide"
             onClick={() => onRemove(job)}
-            title="Retirer de la file"
-            aria-label="Retirer de la file"
+            title="Retirer de la sélection"
+            aria-label="Retirer de la sélection"
           >
             <X size={16} />
           </button>
@@ -502,26 +474,23 @@ export default function PipelineView({
   onSignIn,
   onStatusChange,
   onSavePipelineAndNotes,
-  onToggleUrgent,
   onApproveApplication,
+  onApproveAllApplications,
   onOpenDetail,
   onSwitchToOffers,
   onNotify,
 }) {
   const [stageFilter, setStageFilter] = useState('all');
   const [queryText, setQueryText] = useState('');
-  const [copied, setCopied] = useState(false);
+  const [copiedAction, setCopiedAction] = useState(''); // '' | 'prepare' | 'submit'
+  const [approvingAll, setApprovingAll] = useState(false);
   const [expandedArchiveUid, setExpandedArchiveUid] = useState('');
 
   const allTracked = useMemo(
     () =>
       Object.values(interactions)
         .filter((it) => it && it.status && it.status !== 'none')
-        .sort((a, b) => {
-          const urgDiff = Number(Boolean(b.urgent)) - Number(Boolean(a.urgent));
-          if (urgDiff !== 0) return urgDiff;
-          return String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
-        }),
+        .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))),
     [interactions]
   );
 
@@ -530,13 +499,18 @@ export default function PipelineView({
     [allTracked]
   );
 
+  const selectedItems = useMemo(
+    () => allTracked.filter((it) => it.status === 'to_apply'),
+    [allTracked]
+  );
+
   const reviewItems = useMemo(
     () => allTracked.filter((it) => it.status === 'review'),
     [allTracked]
   );
 
-  const agentQueue = useMemo(
-    () => allTracked.filter((it) => it.status === 'to_apply' || it.status === 'approved'),
+  const approvedItems = useMemo(
+    () => allTracked.filter((it) => it.status === 'approved'),
     [allTracked]
   );
 
@@ -574,8 +548,8 @@ export default function PipelineView({
       <div className="state-box">
         <p className="state-title">Connecte-toi pour gérer tes candidatures</p>
         <p className="state-desc">
-          Préparation quotidienne à 18h00 ou mode Urgent sous 15 min, validation CV/lettre et suivi
-          des envois.
+          Sélectionne tes offres en session, prépare les CV et lettres avec Antigravity, vérifie,
+          puis lance les envois.
         </p>
         <button type="button" className="btn-accent" onClick={onSignIn}>
           Se connecter avec Google
@@ -584,22 +558,47 @@ export default function PipelineView({
     );
   }
 
-  async function handleCopyBrief() {
-    if (agentQueue.length === 0) return;
-    const text = formatAgentBriefMarkdown(agentQueue, jobsByUid);
+  async function handlePrepareSession() {
+    if (selectedItems.length === 0) return;
+    const text = formatPrepareOrder(selectedItems, jobsByUid);
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(true);
-      onNotify?.('Brief copié');
-      setTimeout(() => setCopied(false), 2600);
+      setCopiedAction('prepare');
+      onNotify?.('Ordre copié — colle-le dans Antigravity');
+      setTimeout(() => setCopiedAction((cur) => (cur === 'prepare' ? '' : cur)), 8000);
     } catch {
-      onNotify?.('Presse-papiers indisponible');
+      onNotify?.('Presse-papiers indisponible sur ce navigateur');
+    }
+  }
+
+  async function handleSubmitSession() {
+    if (approvedItems.length === 0) return;
+    const text = formatSubmitOrder(approvedItems, jobsByUid);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedAction('submit');
+      onNotify?.('Ordre d’envoi copié — colle-le dans Antigravity');
+      setTimeout(() => setCopiedAction((cur) => (cur === 'submit' ? '' : cur)), 8000);
+    } catch {
+      onNotify?.('Presse-papiers indisponible sur ce navigateur');
+    }
+  }
+
+  async function handleApproveAll() {
+    if (reviewItems.length === 0 || !onApproveAllApplications) return;
+    setApprovingAll(true);
+    try {
+      await onApproveAllApplications(
+        reviewItems.map((it) => ({ item: it, job: buildJobProxy(it, jobsByUid) }))
+      );
+    } finally {
+      setApprovingAll(false);
     }
   }
 
   return (
     <div className="pipeline-stack">
-      {/* Section 1: Blocked auto-submits (flat hairline sheet, no nested cards) */}
+      {/* Blocked auto-submits */}
       {manualSubmitItems.length > 0 && (
         <section role="alert" aria-label="Dépôt manuel requis">
           <div className="sheet sheet-danger">
@@ -697,15 +696,136 @@ export default function PipelineView({
         </section>
       )}
 
-      {/* Section 2: 2-step validation (CV & Cover letter) */}
+      {/* Step 3: Validated & Ready to Apply (shown on top when ready so user taps Postuler immediately) */}
+      {approvedItems.length > 0 && (
+        <section aria-label="Prêts à postuler">
+          <div className="agent-queue-head">
+            <div className="agent-queue-title-row">
+              <Send size={15} className="accent-icon" />
+              <h3 className="agent-queue-title">Prêts à postuler</h3>
+              <span className="nav-count is-accent">{approvedItems.length}</span>
+            </div>
+          </div>
+
+          <div className="sheet">
+            <div className="session-action-bar">
+              <button
+                type="button"
+                className="btn-accent session-cta-btn"
+                onClick={handleSubmitSession}
+              >
+                {copiedAction === 'submit' ? <Check size={15} /> : <Send size={15} />}
+                <span>
+                  {copiedAction === 'submit'
+                    ? 'Ordre copié — colle-le dans Antigravity'
+                    : approvedItems.length === 1
+                    ? 'Postuler à cette offre'
+                    : `Postuler à ces ${approvedItems.length} offres`}
+                </span>
+              </button>
+              {copiedAction === 'submit' && (
+                <p className="session-hint">
+                  Colle le message dans Antigravity pour lancer l’envoi automatique.
+                </p>
+              )}
+            </div>
+
+            {approvedItems.map((it) => {
+              const jobProxy = buildJobProxy(it, jobsByUid);
+              const loc = formatLocation(jobProxy.location);
+              const pack = it.applicationPack || {};
+              return (
+                <article key={it.jobUid} className="queue-row">
+                  <div className="row-head-line">
+                    <div className="row-title-block">
+                      <button
+                        type="button"
+                        className="offer-title-btn queue-row-title"
+                        onClick={() => onOpenDetail(jobProxy)}
+                      >
+                        {jobProxy.title}
+                      </button>
+                      <div className="offer-facts row-facts">
+                        <span className="fact-company">{jobProxy.company}</span>
+                        {loc && (
+                          <>
+                            <span className="fact-sep" aria-hidden="true">·</span>
+                            <span>{loc}</span>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                    <span className="token status-pill status-approved">Validé</span>
+                  </div>
+
+                  <div className="queue-bar">
+                    <div className="queue-bar-left">
+                      {pack.cvHtml && (
+                        <button
+                          type="button"
+                          className="btn-secondary queue-compact-btn"
+                          onClick={() => openPrintableHtml(pack.cvHtml)}
+                        >
+                          <Printer size={14} />
+                          <span>CV PDF</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="btn-secondary queue-compact-btn"
+                        onClick={() => onStatusChange(jobProxy, 'review')}
+                      >
+                        <RotateCcw size={14} />
+                        <span>Revoir</span>
+                      </button>
+                    </div>
+                    <div className="queue-bar-right">
+                      <button
+                        type="button"
+                        className="btn-secondary queue-compact-btn"
+                        onClick={() => onStatusChange(jobProxy, 'applied')}
+                      >
+                        <CheckCircle2 size={14} />
+                        <span>Postulé</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="icon-act-btn is-hide"
+                        onClick={() => onStatusChange(jobProxy, 'none')}
+                        title="Retirer"
+                        aria-label="Retirer"
+                      >
+                        <X size={16} />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Step 2: Review prepared CV & Cover letters */}
       {reviewItems.length > 0 && (
-        <section aria-label="Dossiers à valider">
+        <section aria-label="CV et lettres à vérifier">
           <div className="agent-queue-head">
             <div className="agent-queue-title-row">
               <FileText size={16} className="accent-icon" />
-              <h3 className="agent-queue-title">À valider avant envoi</h3>
+              <h3 className="agent-queue-title">CV &amp; lettres à vérifier</h3>
               <span className="nav-count is-accent">{reviewItems.length}</span>
             </div>
+            {reviewItems.length > 1 && (
+              <button
+                type="button"
+                className="btn-secondary queue-brief-btn"
+                disabled={approvingAll}
+                onClick={handleApproveAll}
+              >
+                <CheckCircle2 size={14} />
+                <span>{approvingAll ? 'Validation…' : 'Tout valider'}</span>
+              </button>
+            )}
           </div>
 
           <div className="sheet">
@@ -727,28 +847,22 @@ export default function PipelineView({
         </section>
       )}
 
-      {/* Section 3: Agent Queue */}
-      <section aria-label="File agent">
+      {/* Step 1: Selected offers -> Prepare CV & Cover Letters */}
+      <section aria-label="Offres sélectionnées">
         <div className="agent-queue-head">
           <div className="agent-queue-title-row">
-            <Send size={15} className="accent-icon" />
-            <h3 className="agent-queue-title">File agent</h3>
-            <span className="nav-count is-accent">{agentQueue.length}</span>
+            <Sparkles size={15} className="accent-icon" />
+            <h3 className="agent-queue-title">À préparer</h3>
+            <span className="nav-count is-accent">{selectedItems.length}</span>
           </div>
-
-          {agentQueue.length > 0 && (
-            <button type="button" className="btn-secondary queue-brief-btn" onClick={handleCopyBrief}>
-              {copied ? <Check size={14} /> : <Copy size={14} />}
-              <span>{copied ? 'Copié' : 'Copier le brief'}</span>
-            </button>
-          )}
         </div>
 
-        {agentQueue.length === 0 ? (
+        {selectedItems.length === 0 ? (
           <div className="state-box state-box-compact">
-            <p className="state-title">Aucune offre en attente</p>
+            <p className="state-title">Aucune offre sélectionnée</p>
             <p className="state-desc">
-              Sélectionne « Postuler » sur une offre pour la préparer à 18h00 ou en mode Urgent.
+              Sélectionne les offres qui t’intéressent depuis le catalogue, puis appuie sur «
+              Préparer CV &amp; lettres ».
             </p>
             <button type="button" className="btn-secondary" onClick={onSwitchToOffers}>
               Parcourir les offres
@@ -756,16 +870,37 @@ export default function PipelineView({
           </div>
         ) : (
           <div className="sheet">
-            {agentQueue.map((it) => {
+            <div className="session-action-bar">
+              <button
+                type="button"
+                className="btn-accent session-cta-btn"
+                onClick={handlePrepareSession}
+              >
+                {copiedAction === 'prepare' ? <Check size={15} /> : <Sparkles size={15} />}
+                <span>
+                  {copiedAction === 'prepare'
+                    ? 'Ordre copié — colle-le dans Antigravity'
+                    : selectedItems.length === 1
+                    ? 'Préparer CV & lettre (1)'
+                    : `Préparer CV & lettres (${selectedItems.length})`}
+                </span>
+              </button>
+              {copiedAction === 'prepare' && (
+                <p className="session-hint">
+                  Colle le message dans Antigravity : tes CV et lettres apparaîtront juste au-dessus.
+                </p>
+              )}
+            </div>
+
+            {selectedItems.map((it) => {
               const jobProxy = buildJobProxy(it, jobsByUid);
               return (
-                <AgentQueueRow
+                <SelectedOfferRow
                   key={it.jobUid}
                   item={it}
                   job={jobProxy}
                   onOpenDetail={onOpenDetail}
                   onSaveNotes={onSavePipelineAndNotes}
-                  onToggleUrgent={onToggleUrgent}
                   onMarkApplied={(j) => onStatusChange(j, 'applied')}
                   onRemove={(j) => onStatusChange(j, 'none')}
                 />
@@ -775,7 +910,7 @@ export default function PipelineView({
         )}
       </section>
 
-      {/* Section 4: Tracked & Sent Applications */}
+      {/* Tracked & Sent Applications */}
       <section aria-label="Suivi des candidatures">
         <div className="sent-head">
           <h3 className="section-heading">Suivi</h3>
@@ -881,9 +1016,9 @@ export default function PipelineView({
                           value={it.status}
                           onChange={(e) => onStatusChange(jobProxy, e.target.value)}
                         >
-                          <option value="to_apply">Préparation</option>
-                          <option value="review">À valider</option>
-                          <option value="approved">Envoi validé</option>
+                          <option value="to_apply">Sélectionnée</option>
+                          <option value="review">À vérifier</option>
+                          <option value="approved">Prêt à postuler</option>
                           <option value="manual_submit">À déposer</option>
                           <option value="applied">Postulé</option>
                           <option value="interview">Entretien</option>

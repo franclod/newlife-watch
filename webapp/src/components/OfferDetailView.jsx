@@ -559,9 +559,9 @@ export default function OfferDetailView({
                   onChange={(e) => setStatus(e.target.value)}
                 >
                   <option value="none">Aucun statut</option>
-                  <option value="to_apply">Préparation (file agent)</option>
-                  <option value="review">À valider</option>
-                  <option value="approved">Envoi validé</option>
+                  <option value="to_apply">Sélectionnée (onglet Agent)</option>
+                  <option value="review">À vérifier</option>
+                  <option value="approved">Prêt à postuler</option>
                   <option value="manual_submit">À déposer manuellement</option>
                   <option value="applied">Postulé</option>
                   <option value="interview">Entretien</option>

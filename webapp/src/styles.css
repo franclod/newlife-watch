@@ -1345,10 +1345,33 @@ textarea:focus-visible {
   flex-wrap: wrap;
 }
 
-/* Status tokens & urgent controls */
+/* Session primary action bar (Préparer / Postuler) */
+.session-action-bar {
+  padding: 14px 22px;
+  background: var(--surface-hover);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.session-cta-btn {
+  width: 100%;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.session-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-align: center;
+}
+
+/* Status tokens */
 .token.status-review,
-.token.status-manual_submit,
-.token.token-urgent {
+.token.status-manual_submit {
   background: var(--caution-soft);
   border: 1px solid var(--caution-line);
   color: var(--caution);
@@ -1361,39 +1384,6 @@ textarea:focus-visible {
   color: var(--accent);
 }
 
-.btn-urgent,
-.btn-urgent-toggle {
-  border: 1px solid var(--caution-line);
-  background: var(--caution-soft);
-  color: var(--caution);
-  border-radius: var(--radius-sm);
-  padding: 7px 12px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  white-space: nowrap;
-  transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
-}
-
-@media (hover: hover) {
-  .btn-urgent:hover,
-  .btn-urgent-toggle:hover {
-    background: var(--caution);
-    border-color: var(--caution);
-    color: #ffffff;
-  }
-}
-
-.btn-urgent-toggle.is-active {
-  background: var(--caution);
-  border-color: var(--caution);
-  color: #ffffff;
-}
-
 /* Agent Queue Row */
 .queue-row {
   padding: 18px 22px;
@@ -1404,36 +1394,6 @@ textarea:focus-visible {
 
 .queue-row + .queue-row {
   border-top: 1px solid var(--line);
-}
-
-.queue-row.is-urgent {
-  background: #fffdf8;
-}
-
-.queue-status-line {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-  font-size: 0.81rem;
-  color: var(--ink-secondary);
-}
-
-.queue-stage-tag,
-.queue-cadence {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.queue-stage-tag.is-approved {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.queue-cadence.is-urgent {
-  color: var(--caution);
-  font-weight: 600;
 }
 
 .queue-note-form {
@@ -2369,8 +2329,9 @@ textarea:focus-visible {
   .manual-row {
     padding: 15px 15px;
   }
-  .sheet-banner {
-    padding: 12px 15px;
+  .sheet-banner,
+  .session-action-bar {
+    padding: 13px 15px;
   }
   .archive-drawer {
     padding: 0 15px 15px;
@@ -2418,24 +2379,20 @@ textarea:focus-visible {
   }
   .review-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.5fr 1fr;
     gap: 8px;
   }
   .review-actions > button {
     min-height: 44px;
     padding: 8px 10px;
-    font-size: 0.83rem;
-  }
-  .review-retouch-btn {
-    grid-column: 1 / -1;
-    min-height: 40px;
+    font-size: 0.84rem;
   }
 
   /* Agent page: Queue row action bar */
   .queue-bar {
     flex-wrap: wrap;
     row-gap: 8px;
-    padding-top: 4px;
+    padding-top: 8px;
     border-top: 1px solid var(--line);
     margin-top: 2px;
   }
@@ -2443,8 +2400,7 @@ textarea:focus-visible {
   .queue-bar-right {
     gap: 6px;
   }
-  .queue-compact-btn,
-  .btn-urgent-toggle {
+  .queue-compact-btn {
     min-height: 38px;
     padding: 6px 10px;
     font-size: 0.81rem;

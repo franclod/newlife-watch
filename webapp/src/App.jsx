@@ -378,38 +378,22 @@ export default function App() {
     const nextStatus = currentlyQueued ? 'none' : 'to_apply';
     const ok = await upsertInteraction(job, {
       status: nextStatus,
-      urgent: currentlyQueued ? false : Boolean(interactions[job.uid]?.urgent),
+      urgent: false,
     });
     if (ok) {
       if (currentlyQueued) {
-        showToast('Retirée de la file de candidature');
+        showToast('Retirée de la sélection');
       } else {
-        showToast(
-          'Ajoutée au lot 18h (ou active Urgent dans Candidatures)',
-          'Voir',
-          () => switchTab('pipeline')
-        );
+        showToast('Ajoutée à l’onglet Agent', 'Voir', () => switchTab('pipeline'));
       }
     }
   }
 
-  async function handleToggleUrgent(job) {
-    const nextUrgent = !interactions[job.uid]?.urgent;
-    const ok = await upsertInteraction(job, { urgent: nextUrgent });
-    if (ok) {
-      showToast(
-        nextUrgent
-          ? 'Mode Urgent activé : passage Neon sous 15 min'
-          : 'Urgence désactivée : retour sur le lot de 18h00'
-      );
-    }
-  }
-
-  async function handleApproveApplication(job, { coverLetter, urgent = false }) {
+  async function handleApproveApplication(job, { coverLetter }) {
     const existingPack = interactions[job.uid]?.applicationPack || {};
     const ok = await upsertInteraction(job, {
       status: 'approved',
-      urgent: Boolean(urgent),
+      urgent: false,
       applicationPack: {
         ...existingPack,
         coverLetter: String(coverLetter ?? existingPack.coverLetter ?? '').slice(0, 6000),
@@ -417,11 +401,26 @@ export default function App() {
       },
     });
     if (ok) {
-      showToast(
-        urgent
-          ? 'Validée en mode Urgent : envoi auto sous 15 min'
-          : 'Validée : envoi auto prévu à 18h00'
-      );
+      showToast('Dossier validé — prêt à postuler');
+    }
+  }
+
+  async function handleApproveAllApplications(entries) {
+    let count = 0;
+    for (const { item, job } of entries) {
+      const existingPack = item.applicationPack || {};
+      const ok = await upsertInteraction(job, {
+        status: 'approved',
+        urgent: false,
+        applicationPack: {
+          ...existingPack,
+          approvedAt: new Date().toISOString(),
+        },
+      });
+      if (ok) count += 1;
+    }
+    if (count > 0) {
+      showToast(`${count} dossier${count > 1 ? 's' : ''} validé${count > 1 ? 's' : ''} — prêts à postuler`);
     }
   }
 
@@ -759,7 +758,7 @@ export default function App() {
     },
     pipeline: {
       title: 'Candidatures',
-      sub: 'Lot quotidien à 18h00 · Urgent sous 15 min.',
+      sub: 'Sélectionne, prépare tes CV & lettres, vérifie puis postule.',
     },
     favorites: {
       title: 'Favoris',
@@ -1323,8 +1322,8 @@ export default function App() {
                   onSignIn={ensureSignedIn}
                   onStatusChange={handleStatusChange}
                   onSavePipelineAndNotes={handleSavePipelineAndNotes}
-                  onToggleUrgent={handleToggleUrgent}
                   onApproveApplication={handleApproveApplication}
+                  onApproveAllApplications={handleApproveAllApplications}
                   onOpenDetail={openOfferDetail}
                   onSwitchToOffers={() => switchTab('offers')}
                   onNotify={(msg) => showToast(msg)}

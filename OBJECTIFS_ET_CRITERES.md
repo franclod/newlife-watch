@@ -87,12 +87,10 @@ La veille (`newlife-watch`) reste **100 % lucide et honnête** pour évaluer la 
   - **CV PDF 1 page A4 strictement ATS-friendly** (généré en FR ou EN selon la langue de l'offre ; photo incluse en français, retirée automatiquement en anglais / V.I.E / international).
   - **Lettre de motivation courte** (250–350 mots, 3–4 paragraphes, style direct sans clichés IA, exportée en PDF assorti + texte copiable).
   - **Archivage systématique** : chaque CV/lettre modifié est nommé explicitement par entreprise/poste et enregistré dans les fichiers privés du projet avec un tableau de suivi reliant chaque offre à son CV exact.
-- **Validation en 2 temps, cadence 18h00 & mode Urgent** :
-  - **Canal unique** : tout passe directement par la **Web App NewLife**.
-  - **Modèle haut de gamme (Antigravity `pro` / Gemini Neon)** : une tâche planifiée Antigravity s'exécute **tous les jours à 18h00 (heure de Paris)** en lisant la base privée Firestore (`newlife-watch-db`).
-  - **Étape 1 (Préparation)** : pour chaque offre marquée `Candidater` dans la Web App, Antigravity (Neon) génère le CV PDF 1 page A4, la lettre de motivation et le mémo d'entretien, puis les affiche dans la Web App au statut `À valider`.
-  - **Étape 2 (Envoi après validation)** : une fois que l'utilisateur valide le CV et la lettre dans la Web App, Antigravity soumet la candidature dans le navigateur sur les ATS ouverts sans login/CAPTCHA (Ashby, Lever, Greenhouse, Teamtailor, Recruitee, Taleez, Workable, SmartRecruiters) ; sur les portails protégés par compte/login ou CAPTCHA (WTTJ, Business France V.I.E, France Travail), il livre le dossier complet prêt à déposer en 1 minute.
-  - **Mode Urgent (bouton `Urgent`)** : permet de marquer une offre comme prioritaire (`urgent: true` dans Firestore) pour un traitement Neon sous **15 min** (de 8h à 22h heure de Paris) sans attendre 18h00.
+- **Workflow par session 100 % à la demande (sans déclencheur fixe à 18h00)** :
+  - **Canal unique** : tout passe directement par la **Web App NewLife** (`https://newlife-jobs.cloud.run`).
+  - **Étape 1 (Sélection & Préparation)** : l'utilisateur sélectionne les offres de sa session dans le catalogue, ouvre l'onglet **Agent**, puis clique sur **« Préparer CV & lettres (N) »** (copie un court ordre à coller dans Antigravity). Antigravity génère les CV PDF 1 page A4, lettres de motivation et mémos d'entretien, puis les renvoie dans la Web App au statut `À vérifier` (`review`).
+  - **Étape 2 (Vérification & Envoi)** : l'utilisateur relit et valide chaque dossier dans la Web App (`Prêt à postuler` / `approved`), puis clique sur **« Postuler à ces N offres »** (copie l'ordre d'envoi à coller dans Antigravity). Antigravity soumet sur les ATS ouverts sans login/CAPTCHA (Ashby, Lever, Greenhouse, Teamtailor, Recruitee, Taleez, Workable, SmartRecruiters) ; sur les portails protégés par compte/login ou CAPTCHA (WTTJ, Business France V.I.E, France Travail), il bascule l'offre en `Dépôt manuel requis` (`manual_submit`) avec CV et lettre prêts.
 
 ---
 
@@ -113,5 +111,10 @@ La veille (`newlife-watch`) reste **100 % lucide et honnête** pour évaluer la 
   - **Resserrage du curseur à 90 % honnête / 10 % valorisation ATS** : aucune norme non pratiquée ni outil inventé afin que chaque ligne du CV soit 100 % défendable en entretien technique.
 - **2026-12-29 (Nettoyage complet du code hérité)** :
   - Suppression définitive de tous les anciens scripts de notification, de l'ancienne page statique dans `docs/` et des workflows/options associés : seul subsiste le pipeline Web App (`watch.py`, `sources/classifier.py`, `webapp/`).
+- **2026-12-29 (Refonte mobile iPhone, `impeccable-distill` par défaut & sessions 100 % à la demande)** :
+  - Refonte complète du rendu iPhone (page Agent, Offres, Fiche offre) selon `impeccable-distill` + `impeccable` (zéro cartes imbriquées, aperçu CV A4 mis à l'échelle, champs 16 px anti-zoom iOS, cibles tactiles 40–44 px, safe areas).
+  - Activation de `impeccable-distill` par défaut pour toutes les évolutions UI dans `AGENTS.md`.
+  - **Suppression du créneau quotidien de 18h00 et du mode Urgent** : passage au mode **sessions 100 % à la demande** (`Sélection` → **Préparer CV & lettres** → `Vérification` → **Postuler**) via ordre copié en 1 clic vers Antigravity.
+  - Attribution du domaine personnalisé `https://newlife-jobs.cloud.run`.
 
 
