@@ -1,3 +1,4 @@
+import { approvalStatus, inTracking } from './applicationFlow';
 import React, { lazy, Suspense, useLayoutEffect, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import {
@@ -178,7 +179,10 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  function switchTab(tabId) {
+  const [pipelinePage, setPipelinePage] = useState('files');
+
+  function switchTab(tabId, page = 'files') {
+    if (tabId === 'pipeline') setPipelinePage(page);
     if (selectedJob && tabId === activeTab) return closeOffer();
     if (selectedJob && window.history.state?.newlifeOffer) window.history.back();
     listY.current = 0;
@@ -380,6 +384,14 @@ export default function App() {
       showToast('Cette candidature est introuvable. Recharge la page.');
       return false;
     }
+    if (patch.status === 'applied' && existing?.status !== 'applied') {
+      if (!window.confirm(
+        `${job.company} — ${job.title}\n\nLe portail ou un e-mail confirme-t-il le dépôt ? OK enregistre ta déclaration dans le suivi. Aucun document ne sera envoyé. En cas de doute, annule.`
+      )) return false;
+      patch = { ...patch, appliedAt: patch.appliedAt || new Date().toISOString().slice(0, 10) };
+    } else if (['none', 'to_apply', 'review', 'approved', 'manual_submit'].includes(patch.status)) {
+      patch = { ...patch, appliedAt: '' };
+    }
     if (patch.favorite !== undefined) {
       try {
         const token = await activeUser.getIdToken();
@@ -490,7 +502,7 @@ export default function App() {
   async function handleToggleAgentQueue(job) {
     const currentStatus = interactions[job.uid]?.status || 'none';
     if (currentStatus !== 'none' && currentStatus !== 'to_apply') {
-      switchTab('pipeline');
+      switchTab('pipeline', inTracking(currentStatus) ? 'tracking' : 'files');
       return;
     }
     const currentlyQueued = currentStatus === 'to_apply';
@@ -503,7 +515,7 @@ export default function App() {
       if (currentlyQueued) {
         showToast('Retirée de la sélection');
       } else {
-        showToast('Ajoutée à l’onglet Agent', 'Voir', () => switchTab('pipeline'));
+        showToast('Offre sélectionnée pour préparation', 'Voir', () => switchTab('pipeline'));
       }
     }
   }
@@ -511,7 +523,7 @@ export default function App() {
   async function handleApproveApplication(job, { coverLetter }) {
     const existingPack = interactions[job.uid]?.applicationPack || {};
     const ok = await upsertInteraction(job, {
-      status: 'approved',
+      status: approvalStatus(job),
       urgent: false,
       applicationPack: {
         ...existingPack,
@@ -520,7 +532,8 @@ export default function App() {
       },
     });
     if (ok) {
-      showToast('Dossier validé — prêt à postuler');
+      showToast('Dossier validé. Dépôt à effectuer en haut de page.');
+      window.scrollTo(0, 0);
     }
   }
 
@@ -529,7 +542,7 @@ export default function App() {
     for (const { item, job, coverLetter } of entries) {
       const existingPack = item.applicationPack || {};
       const ok = await upsertInteraction(job, {
-        status: 'approved',
+        status: approvalStatus(job),
         urgent: false,
         applicationPack: {
           ...existingPack,
@@ -542,7 +555,8 @@ export default function App() {
     if (count < entries.length) {
       showToast(`${count} sur ${entries.length} dossiers validés. Vérifie les dossiers restants.`);
     } else if (count > 0) {
-      showToast(`${count} dossier${count > 1 ? 's' : ''} validé${count > 1 ? 's' : ''} — prêts à postuler`);
+      showToast(`${count} dossier${count > 1 ? 's' : ''} validé${count > 1 ? 's' : ''} — aucun envoi effectué`);
+      window.scrollTo(0, 0);
     }
   }
 
@@ -567,18 +581,14 @@ export default function App() {
   }
 
   async function handleStatusChange(job, nextStatus) {
-    const appliedAt =
-      nextStatus === 'applied' && !interactions[job.uid]?.appliedAt
-        ? new Date().toISOString().slice(0, 10)
-        : interactions[job.uid]?.appliedAt || '';
     const resetUrgent = !['to_apply', 'review', 'approved'].includes(nextStatus);
     const ok = await upsertInteraction(job, {
       status: nextStatus,
-      appliedAt,
       ...(resetUrgent ? { urgent: false } : {}),
     });
     if (ok) {
       showToast(
+        nextStatus === 'applied' ? 'Dépôt déclaré dans Suivi' :
         nextStatus === 'none' ? 'Offre retirée du suivi' : 'Statut de candidature mis à jour'
       );
     }
@@ -887,7 +897,7 @@ export default function App() {
     },
     pipeline: {
       title: 'Candidatures',
-      sub: 'Sélectionne, prépare tes CV & lettres, vérifie puis postule.',
+      sub: 'Valider un dossier prépare le dépôt. Aucun envoi automatique.',
     },
     favorites: {
       title: 'Favoris',
@@ -1491,6 +1501,8 @@ export default function App() {
 
               {activeTab === 'pipeline' && (
                 <PipelineView
+                  page={pipelinePage}
+                  setPage={setPipelinePage}
                   key={user?.uid || 'guest'}
                   user={user}
                   jobsByUid={jobsByUid}

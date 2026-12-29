@@ -232,7 +232,7 @@ export default function OfferDetailView({
             ) : (
               <>
                 <Send size={14} />
-                <span>{tracked ? 'Voir le suivi' : 'Postuler'}</span>
+                <span>{tracked ? 'Voir le suivi' : 'Sélectionner'}</span>
               </>
             )}
           </button>}
@@ -578,11 +578,11 @@ export default function OfferDetailView({
                   onChange={(e) => setStatus(e.target.value)}
                 >
                   <option value="none">Aucun statut</option>
-                  <option value="to_apply">Sélectionnée (onglet Agent)</option>
+                  <option value="to_apply">Sélectionnée</option>
                   <option value="review">À vérifier</option>
                   <option value="approved">Prêt à postuler</option>
                   <option value="manual_submit">À déposer manuellement</option>
-                  <option value="applied">Postulé</option>
+                  <option value="applied">Postulé (déclaré)</option>
                   <option value="interview">Entretien</option>
                   <option value="offer">Offre reçue</option>
                   <option value="rejected">Refusé / clos</option>
