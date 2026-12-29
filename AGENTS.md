@@ -36,3 +36,20 @@
   - The user runs application sessions on demand from the Web App (`https://newlife-jobs.cloud.run`): selects offers in the catalog → opens the **Agent** tab → taps **Préparer CV & lettres (N)** (copies a short command to paste into Antigravity) → Antigravity prepares 1-page A4 ATS PDF CVs (90% factual / 10% ATS framing — never inventing standards or unpracticed tools, FR with photo / EN without photo) + cover letters + interview prep memos and writes `status: "review"` + `applicationPack` to Firestore (`newlife-watch-db`) → user verifies and approves in the Web App (`status: "approved"`) → user taps **Postuler à ces N offres** (copies the submit command to paste into Antigravity) → Antigravity submits on open ATS portals (or marks `manual_submit` if login/CAPTCHA blocks).
   - **2-step validation invariant**: Never submit an application on an ATS without explicit user validation of the tailored CV and cover letter first.
 
+## 5. Multi-Agent Collaboration Protocol (Antigravity + Codex)
+When both **Antigravity** and **OpenAI Codex** (or a local editor) work on `franclod/newlife-watch` in parallel, follow these strict Git guardrails so neither agent overwrites the other:
+- **Single source of truth**: GitHub (`franclod/newlife-watch`) is the only synchronization channel. Always run `git fetch origin` before starting any task.
+- **Branch isolation (never push concurrent work directly to `main`)**:
+  - Codex creates feature branches named `codex/<short-topic>` from `origin/main` (`git checkout -b codex/<topic> origin/main`).
+  - Antigravity creates feature branches named `antigravity/<short-topic>` from `origin/main` (`git checkout -b antigravity/<topic> origin/main`).
+  - Never force-push `main` or another agent's branch.
+- **File ownership boundaries when running in parallel**:
+  - Keep parallel tasks on disjoint folders whenever possible (e.g., Agent A owns `webapp/src/` while Agent B owns `sources/`, `watch.py`, and `tests/`).
+  - Never hand-edit auto-generated catalog files (`docs/jobs.json`, `state/*`, `webapp/seed/jobs.json`) inside feature branches; GitHub Actions updates them on `main`.
+- **Mandatory verification before pushing / opening a PR**:
+  - Python changes: `python3 -m pytest -q`
+  - Web App changes: `cd webapp && npm run build && npm run lint:rules`
+  - Zero PII verification (Section 1): private CV/profile files live in a separate sibling folder outside Git.
+- **Clean merge & single deployment owner**:
+  - Merge feature branches into `main` via GitHub Pull Request (rebase/update against `origin/main` first if `main` moved).
+  - Deployments to Google Cloud Run and Firestore rules releases happen only from a clean `main` branch (never concurrently from two unmerged feature branches).
