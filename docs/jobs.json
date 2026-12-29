@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T18:03:59.354032+00:00",
+  "generated_at": "2026-12-29T15:55:21.745637+00:00",
   "count": 60,
   "stats": {
     "by_track": {
@@ -1417,14 +1417,14 @@
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
-      "uid": "startups:adzuna:fr:5993407239",
+      "uid": "startups:adzuna:fr:6024472316",
       "track": "startups",
       "track_label": "🇫🇷 France",
       "source": "Adzuna (FR)",
-      "title": "Automaticien GTB F/H",
+      "title": "Automaticien GTB (H/F)",
       "company": "METIGA",
       "company_tag": "PME / Entreprise FR",
-      "location": "Bordeaux, Gironde (FR)",
+      "location": "Gironde, Nouvelle-Aquitaine (FR)",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "🔌 Automatisme Industriel / PLC & Armoires",
       "domain_keys": [
@@ -1434,17 +1434,17 @@
         "#AutomatismePLC",
         "#France"
       ],
-      "url": "https://www.adzuna.fr/details/5993407239?utm_medium=api&utm_source=db9e6c86",
+      "url": "https://www.adzuna.fr/details/6024472316?utm_medium=api&utm_source=db9e6c86",
       "score": 60,
-      "chance_pct": 75,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ Expérience appréciée en automates PLC et mise en service",
-        "✓ Localisation à Bordeaux",
-        "⚠️ Poste axé sur la GTB tertiaire/industrielle"
+        "✓ Compétences en automatisme industriel et mise en service",
+        "✓ Localisation dans le Sud-Ouest recherchée",
+        "⚠️ Demande 3 ans d'expérience minimum (légèrement au-dessus du profil junior)"
       ],
-      "summary_fr": "Programmation d'automates, architectures GTB et mise en service sur site.",
+      "summary_fr": "Programmation d'automates, architectures GTB et mise en service sur site industriel.",
       "ai_verified": true,
-      "compensation": "35 k€/an",
+      "compensation": "33–40 k€/an",
       "remote": false,
       "duration_or_contract": "permanent",
       "matched_keywords": [
@@ -1453,7 +1453,7 @@
       ],
       "warnings": [],
       "desc_chars": 500,
-      "first_seen": "2026-12-27T14:29:12.704009+00:00"
+      "first_seen": "2026-12-29T15:55:21.745603+00:00"
     },
     {
       "uid": "startups:adzuna:fr:5988021086",

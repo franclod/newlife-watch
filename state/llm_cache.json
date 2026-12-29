@@ -4932,5 +4932,94 @@
       "✓ Solides compétences techniques en électronique et embarqué",
       "⚠️ Profil académique / enseignement (demande un goût prononcé pour la pédagogie)"
     ]
+  },
+  "startups:adzuna:fr:6010100872": {
+    "fp": "7ebacea1da88e4dc",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de lois de commande et régulation sous MATLAB/Simulink pour l'aéronautique.",
+    "fit_reasons": [
+      "✓ CV : Model Based Design et MATLAB/Simulink",
+      "⚠️ Société de conseil en ingénierie / prestation externe"
+    ]
+  },
+  "startups:adzuna:fr:5946405843": {
+    "fp": "f5f382bc811462f9",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "power",
+    "summary_fr": "Conception de cartes électroniques de puissance, routage PCB et validation de convertisseurs.",
+    "fit_reasons": [
+      "✓ CV : Électronique de puissance et convertisseurs",
+      "⚠️ Société de conseil en ingénierie / prestation"
+    ]
+  },
+  "startups:adzuna:fr:5993292704": {
+    "fp": "868e35e57ac0d7da",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Développement de fonctions numériques programmables et IP sur FPGA pour le spatial.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / SoC",
+      "⚠️ Société de conseil en ingénierie / prestation"
+    ]
+  },
+  "startups:adzuna:fr:5990384170": {
+    "fp": "2d233453225d8610",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Développement VHDL d'algorithmes de traitement du signal sur SoC AMD Zynq.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / Traitement du signal",
+      "⚠️ Société de conseil en ingénierie / prestation"
+    ]
+  },
+  "startups:adzuna:fr:5993276864": {
+    "fp": "c0de6cc441bf6047",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Conception, codage VHDL, synthèse et vérification de FPGA pour la défense et le spatial.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA / VHDL / Vérification RTL",
+      "⚠️ Société de conseil en ingénierie / prestation"
+    ]
+  },
+  "startups:adzuna:fr:5984698991": {
+    "fp": "911bf26b2705453b",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Conception logicielle C++ et Qt pour des systèmes robotisés embarqués.",
+    "fit_reasons": [
+      "✓ CV : Bases en C/C++ et programmation embarquée",
+      "⚠️ Société de conseil en ingénierie / prestation"
+    ]
+  },
+  "startups:adzuna:fr:5890002565": {
+    "fp": "82690b02e3931779",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Poste de conseil en ingénierie chez un prestataire externe, non conforme aux critères du profil.",
+    "fit_reasons": [
+      "⚠️ Société de conseil en ingénierie (ESN/presta), exclu selon les critères",
+      "✓ Compétences en systèmes embarqués proches du profil"
+    ]
+  },
+  "startups:adzuna:fr:6024472316": {
+    "fp": "e50b12edc3eaff64",
+    "keep": true,
+    "chance_pct": 72,
+    "domain_key": "plc_islands",
+    "summary_fr": "Programmation d'automates, architectures GTB et mise en service sur site industriel.",
+    "fit_reasons": [
+      "✓ Compétences en automatisme industriel et mise en service",
+      "✓ Localisation dans le Sud-Ouest recherchée",
+      "⚠️ Demande 3 ans d'expérience minimum (légèrement au-dessus du profil junior)"
+    ]
   }
 }
