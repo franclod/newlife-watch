@@ -128,6 +128,11 @@ export default function OfferCard({
         ))}
       </div>
 
+      {(job.availability?.expired || job.archived) && (
+        <div className="offer-warning">
+          {job.availability?.expired ? `Expirée · ${job.availability.reason}` : 'Hors catalogue · disponibilité à vérifier'}
+        </div>
+      )}
       {job.summary_fr && <p className="offer-summary">{job.summary_fr}</p>}
 
       {warningText && (
@@ -197,7 +202,7 @@ export default function OfferCard({
         </div>
 
         <div className="actions-right">
-          {status !== 'none' && !isQueuedForAgent ? (
+          {job.availability?.expired && status === 'none' ? null : status !== 'none' && !isQueuedForAgent ? (
             <button
               type="button"
               className={`token status-pill status-${status}`}

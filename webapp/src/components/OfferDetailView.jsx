@@ -218,7 +218,7 @@ export default function OfferDetailView({
             </a>
           )}
 
-          <button
+          {(!job.availability?.expired || liveStatus !== 'none') && <button
             type="button"
             className={isQueuedForAgent ? 'btn-accent is-queued-btn' : 'btn-accent'}
             aria-pressed={tracked ? undefined : isQueuedForAgent}
@@ -235,10 +235,14 @@ export default function OfferDetailView({
                 <span>{tracked ? 'Voir le suivi' : 'Postuler'}</span>
               </>
             )}
-          </button>
+          </button>}
         </div>
       </div>
 
+      {(job.archived || job.availability?.expired) && (
+        <p className="offer-warning">{job.availability?.expired
+          ? `Offre expirée · ${job.availability.reason}` : 'Offre hors catalogue · disponibilité à vérifier sur le site source'}</p>
+      )}
       <div className="brief-grid">
         <article className="brief-main">
           <header className="brief-header">

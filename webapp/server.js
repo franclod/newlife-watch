@@ -1,3 +1,4 @@
+import { registerFavorites, inspectOldest } from './lifecycle.js';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -216,7 +217,7 @@ async function syncCatalogToFirestore({ force = false } = {}) {
     const jobs = payload.jobs.filter((j) => j && j.uid);
     const activeIds = new Set();
 
-    const existingSnap = await db.collection('jobs').select('uid').get();
+    const existingSnap = await db.collection('jobs').select('uid', 'url', 'availability').get();
     const needsJobWrite =
       force ||
       dbIsEmpty ||
@@ -240,6 +241,8 @@ async function syncCatalogToFirestore({ force = false } = {}) {
 
       for (const docSnap of existingSnap.docs) {
         if (!activeIds.has(docSnap.id)) {
+          ops.push({ type: 'set', ref: db.collection('jobArchive').doc(docSnap.id),
+            data: { ...docSnap.data(), removedAt: syncedAt } });
           ops.push({ type: 'delete', ref: docSnap.ref });
         }
       }
@@ -684,6 +687,8 @@ async function verifyBearerUser(req, res, next) {
 
 const app = express();
 app.use(express.json({ limit: '1mb' }));
+registerFavorites(app, db, verifyBearerUser, jobDocId);
+let lastInspection = 0;
 
 app.get('/api/health', (_req, res) => {
   res.json({
@@ -730,7 +735,7 @@ app.get('/api/jobs/:docId/details', async (req, res) => {
       patch.aiBriefFr = aiBrief;
     }
     if (Object.keys(patch).length > 0) {
-      await ref.set(patch, { merge: true }).catch(() => {});
+      await ref.update(patch).catch(() => {});
     }
 
     return res.json({
@@ -751,12 +756,16 @@ app.get('/api/watch/status', async (_req, res) => {
       console.error('Auto sync error:', err.message);
     });
 
+    const inspect = Date.now() - lastInspection > 5 * 60000;
+    if (inspect) lastInspection = Date.now();
     const [metaSnap, ghRuns] = await Promise.all([
       db.collection('watchMeta').doc('latest').get(),
       fetchJsonSafe(
         `https://api.github.com/repos/${GH_REPO}/actions/runs?per_page=8`,
         7000
       ).catch(() => null),
+      inspect && db.collection('jobs').select('url', 'availability').get()
+        .then(snap => inspectOldest(snap.docs)).catch(() => {}),
     ]);
 
     const recentWorkflows = Array.isArray(ghRuns?.workflow_runs)
@@ -943,6 +952,17 @@ app.get('/api/agent-queue', verifyBearerUser, async (req, res) => {
 
 // Serve static built frontend
 const distDir = path.join(__dirname, 'dist');
+app.use('/assets', (req, res, next) => {
+  res.vary('Accept-Encoding');
+  if (/^\/[\w.-]+\.(js|css)$/.test(req.path) && req.headers['accept-encoding'] &&
+      req.acceptsEncodings('gzip', 'identity') === 'gzip' &&
+      fs.existsSync(path.join(distDir, 'assets', req.path + '.gz'))) {
+    res.type(path.extname(req.path));
+    res.set('Content-Encoding', 'gzip');
+    req.url = req.path + '.gz';
+  }
+  next();
+}, express.static(path.join(distDir, 'assets'), { immutable: true, maxAge: '1y' }));
 app.use(express.static(distDir));
 app.get('*', (_req, res) => {
   const indexFile = path.join(distDir, 'index.html');

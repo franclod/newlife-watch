@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useLayoutEffect, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import {
   collection,
@@ -41,10 +41,10 @@ import {
   stripLeadingSymbols,
 } from './constants.js';
 import OfferCard from './components/OfferCard.jsx';
-import OfferDetailView from './components/OfferDetailView.jsx';
-import PipelineView from './components/PipelineView.jsx';
-import AnalyticsAIView from './components/AnalyticsAIView.jsx';
-import WatchControlView from './components/WatchControlView.jsx';
+const OfferDetailView = lazy(() => import('./components/OfferDetailView.jsx'));
+const PipelineView = lazy(() => import('./components/PipelineView.jsx'));
+const AnalyticsAIView = lazy(() => import('./components/AnalyticsAIView.jsx'));
+const WatchControlView = lazy(() => import('./components/WatchControlView.jsx'));
 
 const NAV_ITEMS = [
   { id: 'offers', label: 'Offres', mobileLabel: 'Offres', icon: Compass },
@@ -112,6 +112,7 @@ export default function App() {
   const [selectedDomains, setSelectedDomains] = useState([]);
   const [selectedTracks, setSelectedTracks] = useState([]);
   const [remoteOnly, setRemoteOnly] = useState(false);
+  const [includeExpired, setIncludeExpired] = useState(false);
   const [salaryOnly, setSalaryOnly] = useState(false);
   const [likedOnly, setLikedOnly] = useState(false);
 
@@ -122,12 +123,66 @@ export default function App() {
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
 
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [history, setHistory] = useState(null);
+  const [historyError, setHistoryError] = useState(false);
+  const [historyVersion, setHistoryVersion] = useState(0);
+  const listY = useRef(0);
+
+  useEffect(() => {
+    if (!user || activeTab !== 'favorites') return;
+    const controller = new AbortController();
+    setHistoryError(false);
+    user.getIdToken().then(token => fetch(historyOpen ? '/api/favorites?log=1' : '/api/favorites', {
+      headers: { Authorization: `Bearer ${token}` }, signal: controller.signal,
+    })).then(response => {
+      if (!response.ok) throw Error();
+      return response.json();
+    }).then(data => {
+      if (!controller.signal.aborted) setHistory(data);
+    }).catch(() => {
+      if (!controller.signal.aborted) setHistoryError(true);
+    });
+    return () => controller.abort();
+  }, [activeTab, user, historyVersion, historyOpen]);
+
+  useLayoutEffect(() => {
+    if (selectedJob) window.scrollTo(0, 0);
+    else window.scrollTo(0, listY.current);
+  }, [selectedJob, activeTab]);
+
+  useEffect(() => {
+    function back() {
+      setSelectedJob(null);
+    }
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    window.addEventListener('popstate', back);
+    return () => {
+      window.history.scrollRestoration = previous;
+      window.removeEventListener('popstate', back);
+    };
+  }, []);
+
+  function closeOffer() {
+    if (window.history.state?.newlifeOffer) window.history.back();
+    else setSelectedJob(null);
+  }
+
   function openOfferDetail(job) {
+    if (!selectedJob) {
+      listY.current = window.scrollY;
+      window.history.pushState({ newlifeOffer: true }, '');
+    }
     setSelectedJob(job);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function switchTab(tabId) {
+    if (selectedJob && tabId === activeTab) return closeOffer();
+    if (selectedJob && window.history.state?.newlifeOffer) window.history.back();
+    listY.current = 0;
+    setHistoryOpen(false);
     setSelectedJob(null);
     setActiveTab(tabId);
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -206,6 +261,8 @@ export default function App() {
       setUser(currentUser);
       setAuthReady(true);
 
+      setHistory(null);
+      setHistoryOpen(false);
       setInteractions({});
       setWatchRuns([]);
       setUserSettings(null);
@@ -322,6 +379,23 @@ export default function App() {
     if (!existing && !job._docId) {
       showToast('Cette candidature est introuvable. Recharge la page.');
       return false;
+    }
+    if (patch.favorite !== undefined) {
+      try {
+        const token = await activeUser.getIdToken();
+        const response = await fetch('/api/favorites', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jobUid: job.uid, interactionId: existing?.id,
+            favorite: patch.favorite, hidden: patch.hidden }),
+        });
+        if (!response.ok) throw Error();
+        setHistoryVersion(n => n + 1);
+        return true;
+      } catch (error) {
+        reportFirestoreError(error, true);
+        return false;
+      }
     }
     const interactionId = existing?.id || `${activeUser.uid}_${job._docId}`;
     const ref = doc(db, 'jobInteractions', interactionId);
@@ -656,11 +730,11 @@ export default function App() {
 
   const visibleCatalog = useMemo(() => {
     return jobs.filter((j) => {
-      if (interactions[j.uid]?.hidden) return false;
+      if (interactions[j.uid]?.hidden || (!includeExpired && j.availability?.expired)) return false;
       if (allowedTracksSet && !allowedTracksSet.has(j.track)) return false;
       return true;
     });
-  }, [jobs, interactions, allowedTracksSet]);
+  }, [jobs, interactions, allowedTracksSet, includeExpired]);
 
   const matchCount = useMemo(
     () => visibleCatalog.filter((j) => (j.chance_pct || 0) >= matchMin).length,
@@ -747,10 +821,16 @@ export default function App() {
   ]);
 
   const favoriteList = useMemo(() => {
-    return jobs
-      .filter((j) => interactions[j.uid]?.favorite)
-      .sort((a, b) => (b.chance_pct || 0) - (a.chance_pct || 0) || b.score - a.score);
-  }, [jobs, interactions]);
+    return Object.values(interactions).filter(it => it.favorite).map(it =>
+      jobsByUid.get(it.jobUid) || {
+        uid: it.jobUid, title: it.jobTitle, company: it.jobCompany,
+        location: it.jobLocation, track: it.jobTrack, zone: it.jobZone,
+        chance_pct: it.jobChancePct, url: it.jobUrl, archived: true,
+        availability: history?.archived?.[it.jobUid],
+      }
+    ).sort((a,b) => Number(!!a.availability?.expired) - Number(!!b.availability?.expired)
+      || (b.chance_pct || 0) - (a.chance_pct || 0));
+  }, [jobsByUid, interactions, history]);
 
   const hiddenCount = useMemo(
     () => Object.values(interactions).filter((it) => it.hidden).length,
@@ -787,6 +867,7 @@ export default function App() {
     setSelectedTracks([]);
     setRemoteOnly(false);
     setSalaryOnly(false);
+    setIncludeExpired(false);
     setLikedOnly(false);
   }
 
@@ -796,6 +877,7 @@ export default function App() {
     selectedTracks.length +
     (remoteOnly ? 1 : 0) +
     (salaryOnly ? 1 : 0) +
+    (includeExpired ? 1 : 0) +
     (likedOnly ? 1 : 0);
 
   const pageMeta = {
@@ -1054,6 +1136,7 @@ export default function App() {
         </header>
 
         <main className="content-wrap">
+          <Suspense fallback={<p role="status">Chargement…</p>}>
           {liveSelectedJob ? (
             <OfferDetailView
               key={`${user?.uid || 'guest'}:${liveSelectedJob.uid}`}
@@ -1061,7 +1144,7 @@ export default function App() {
               interaction={interactions[liveSelectedJob.uid]}
               currentIndex={selectedIndex}
               totalCount={activeOfferList.length}
-              onBack={() => setSelectedJob(null)}
+              onBack={closeOffer}
               onPrev={() => {
                 if (selectedIndex > 0) openOfferDetail(activeOfferList[selectedIndex - 1]);
               }}
@@ -1324,6 +1407,14 @@ export default function App() {
                           >
                             Aimées
                           </button>
+                          <button
+                            type="button"
+                            className="pill-btn"
+                            aria-pressed={includeExpired}
+                            onClick={() => setIncludeExpired(v => !v)}
+                          >
+                            Inclure les expirées
+                          </button>
                         </div>
                       </div>
                       {(activeFilterCount > 0 || search.trim()) && (
@@ -1349,7 +1440,17 @@ export default function App() {
 
               {activeTab === 'favorites' && (
                 <>
-                  {hiddenCount > 0 && (
+                  {user && (
+                    <div className="segmented favorite-tabs">
+                      <button className="pill-btn" aria-pressed={!historyOpen} onClick={() => setHistoryOpen(false)}>
+                        Enregistrées ({favoriteList.length})
+                      </button>
+                      <button className="pill-btn" aria-pressed={historyOpen} onClick={() => setHistoryOpen(true)}>
+                        Historique
+                      </button>
+                    </div>
+                  )}
+                  {!historyOpen && hiddenCount > 0 && (
                     <div className="controls-bar">
                       <span className="meta-note">
                         {favoriteList.length} favori{favoriteList.length > 1 ? 's' : ''}
@@ -1359,7 +1460,32 @@ export default function App() {
                       </button>
                     </div>
                   )}
-                  {renderOfferList(favoriteList)}
+                  {historyError && <p role="alert">Historique indisponible. <button className="btn-ghost"
+                    onClick={() => setHistoryVersion(n => n+1)}>Réessayer</button></p>}
+                  {!historyOpen ? renderOfferList(favoriteList) : (
+                    <div className="sheet">
+                      {!history && !historyError && <p className="offer">Chargement…</p>}
+                      {history?.events?.map(event => (
+                        <article key={event.id} className="offer">
+                          <div className="meta-note">{event.at
+                            ? `${event.favorite ? 'Ajoutée' : 'Retirée'} · ${new Date(event.at).toLocaleString('fr-FR')}`
+                            : 'Déjà enregistrée · date inconnue'}</div>
+                          <button className="offer-title-btn" onClick={() => openOfferDetail(jobsByUid.get(event.jobUid) || {
+                            uid: event.jobUid, title: event.title, company: event.company, url: event.url,
+                            location: event.location, archived: true, availability: history.archived?.[event.jobUid],
+                          })}>{event.title}</button>
+                          <div className="offer-facts">{event.company} · {event.location}</div>
+                        </article>
+                      ))}
+                      {history && favoriteList.filter(job => !history.events?.some(e => e.jobUid === job.uid))
+                        .map(job => <article className="offer" key={job.uid}>
+                          <div className="meta-note">Déjà enregistrée · date inconnue</div>
+                          <button className="offer-title-btn" onClick={() => openOfferDetail(job)}>{job.title}</button>
+                          <div className="offer-facts">{job.company}</div>
+                        </article>)}
+                      {history && !history.events?.length && !favoriteList.length && <p className="offer">Aucun mouvement enregistré.</p>}
+                    </div>
+                  )}
                 </>
               )}
 
@@ -1411,6 +1537,7 @@ export default function App() {
               )}
             </>
           )}
+          </Suspense>
         </main>
       </div>
 
