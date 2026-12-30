@@ -5021,5 +5021,53 @@
       "✓ Localisation dans le Sud-Ouest recherchée",
       "⚠️ Demande 3 ans d'expérience minimum (légèrement au-dessus du profil junior)"
     ]
+  },
+  "startups:adzuna:fr:6020338823": {
+    "fp": "36b22fc01656348d",
+    "keep": true,
+    "chance_pct": 75,
+    "domain_key": "embedded",
+    "summary_fr": "Développement et optimisation de modules FPGA en SystemVerilog pour des systèmes d'imagerie médicale.",
+    "fit_reasons": [
+      "✓ Domaine visé : FPGA et systèmes embarqués",
+      "✓ Équipe à taille humaine et dynamique",
+      "⚠️ Manque d'expérience professionnelle directe en FPGA (projet de reconversion)"
+    ]
+  },
+  "startups:adzuna:fr:5937272202": {
+    "fp": "50513667c63ca101",
+    "keep": false,
+    "chance_pct": 30,
+    "domain_key": "embedded",
+    "summary_fr": "Pilotage technique et conception d'équipements électroniques et FPGA pour l'industrie spatiale.",
+    "fit_reasons": [
+      "⚠️ Poste d'Architecte / Responsable technique trop senior pour un profil 0-2 ans",
+      "✓ Localisation attractive dans le Sud de la France",
+      "✓ Intérêt marqué pour le domaine spatial"
+    ]
+  },
+  "startups:adzuna:fr:6021445961": {
+    "fp": "8ea1e700626b9c57",
+    "keep": false,
+    "chance_pct": 40,
+    "domain_key": "embedded",
+    "summary_fr": "Conception et maintenance de systèmes électroniques embarqués pour divers secteurs industriels.",
+    "fit_reasons": [
+      "⚠️ Entreprise relevant du conseil en ingénierie / prestation (filtrée selon les consignes)",
+      "✓ Localisation dans le Sud de la France",
+      "✓ Compétences en systèmes embarqués"
+    ]
+  },
+  "startups:adzuna:fr:6025679366": {
+    "fp": "991fd352a8280b84",
+    "keep": true,
+    "chance_pct": 82,
+    "domain_key": "plc_islands",
+    "summary_fr": "Programmation d'automates, architecture GTB et mise en service sur des projets tertiaires et industriels.",
+    "fit_reasons": [
+      "✓ Parfait accord avec les compétences en automatisme industriel et mise en service",
+      "✓ Localisation idéale dans le Sud-Ouest (Bordeaux)",
+      "✓ Entreprise à taille humaine"
+    ]
   }
 }
