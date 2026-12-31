@@ -4729,14 +4729,13 @@
     ]
   },
   "startups:adzuna:fr:5974613197": {
-    "fp": "5e2bf396cee8a074",
+    "fp": "476d2880bb83d1a6",
     "keep": false,
-    "chance_pct": 40,
+    "chance_pct": 12,
     "domain_key": "plc_islands",
-    "summary_fr": "Réalisation d'études et de suivis de conception en contrôle-commande électrique pour le nucléaire.",
+    "summary_fr": "Études de contrôle-commande électrique et automatismes pour installations nucléaires.",
     "fit_reasons": [
-      "✓ CV : contrôle-commande",
-      "⚠️ Poste lié au secteur nucléaire avec fortes contraintes documentaires"
+      "⚠️ Olys Engineering est une société de conseil et ingénierie"
     ]
   },
   "startups:adzuna:fr:5986040465": {
@@ -5068,6 +5067,92 @@
       "✓ Parfait accord avec les compétences en automatisme industriel et mise en service",
       "✓ Localisation idéale dans le Sud-Ouest (Bordeaux)",
       "✓ Entreprise à taille humaine"
+    ]
+  },
+  "startups:adzuna:fr:6025678804": {
+    "fp": "718ffb411b25b9f8",
+    "keep": false,
+    "chance_pct": 12,
+    "domain_key": "auto_simulink",
+    "summary_fr": "Développement de fonctions de contrôle-commande automobile par modélisation Simulink.",
+    "fit_reasons": [
+      "⚠️ ELSYS Design est une société de conseil en ingénierie/prestation",
+      "⚠️ Exige un profil confirmé"
+    ]
+  },
+  "startups:adzuna:fr:5992847241": {
+    "fp": "c193c1c3f8909fbf",
+    "keep": false,
+    "chance_pct": 12,
+    "domain_key": "power",
+    "summary_fr": "Conception de systèmes électroniques embarqués et de puissance pour divers secteurs.",
+    "fit_reasons": [
+      "⚠️ ELSYS Design est une société de conseil en ingénierie/prestation"
+    ]
+  },
+  "startups:adzuna:fr:6015377312": {
+    "fp": "f2cc83e2438cb7b7",
+    "keep": false,
+    "chance_pct": 12,
+    "domain_key": "plc_islands",
+    "summary_fr": "Services d'ingénierie et management de projets de contrôle-commande SCADA pour l'énergie.",
+    "fit_reasons": [
+      "⚠️ ARNEST est une société de conseil et services en ingénierie (type ESN/cabinet)"
+    ]
+  },
+  "startups:adzuna:fr:5993405520": {
+    "fp": "ac969789f03ecba5",
+    "keep": false,
+    "chance_pct": 12,
+    "domain_key": "embedded",
+    "summary_fr": "Conception et spécification de solutions systèmes radar et RF pour la défense.",
+    "fit_reasons": [
+      "⚠️ SERMA Ingénierie est une société de conseil et prestation en ingénierie"
+    ]
+  },
+  "startups:adzuna:fr:5994042570": {
+    "fp": "cdabf6d8933a70e3",
+    "keep": true,
+    "chance_pct": 78,
+    "domain_key": "energy",
+    "summary_fr": "Gestion technique et financière de projets de stockage d'énergie et énergies renouvelables.",
+    "fit_reasons": [
+      "✓ PME technologique dynamique dans le secteur de l'énergie et stockage",
+      "✓ Localisation à Toulouse (Occitanie)",
+      "✓ CV : compétences en systèmes électriques et énergie"
+    ]
+  },
+  "startups:adzuna:fr:5963947285": {
+    "fp": "8c906760a0ebf8b2",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Conception de systèmes électroniques numériques pour des applications de défense et systèmes terrestres.",
+    "fit_reasons": [
+      "⚠️ Offre publiée par un grand groupe de défense (KNDS) et non une startup",
+      "⚠️ Intitulé senior/architecte mal adapté au niveau junior"
+    ]
+  },
+  "startups:adzuna:fr:6017621999": {
+    "fp": "47c103bebb533b3a",
+    "keep": false,
+    "chance_pct": 15,
+    "domain_key": "embedded",
+    "summary_fr": "Leadership technique sur des projets de logiciels embarqués pour imageurs dans divers secteurs industriels.",
+    "fit_reasons": [
+      "⚠️ Société de conseil en ingénierie (Serma) formellement exclue par les règles",
+      "⚠️ Poste de 'leader technique' inadapté pour un profil junior (0-2 ans)"
+    ]
+  },
+  "startups:adzuna:fr:5890003088": {
+    "fp": "6a6008d75262aa37",
+    "keep": false,
+    "chance_pct": 12,
+    "domain_key": "embedded",
+    "summary_fr": "Développement de logiciels embarqués bas niveau et intégration d'OS temps réel.",
+    "fit_reasons": [
+      "⚠️ Poste réservé exclusivement aux demandeurs d'emploi en reconversion professionnelle",
+      "⚠️ Entreprise de formation/prestation non conforme aux critères"
     ]
   }
 }

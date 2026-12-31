@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-30T15:28:04.317006+00:00",
+  "generated_at": "2026-12-31T15:37:31.998799+00:00",
   "count": 60,
   "stats": {
     "by_track": {
@@ -16,7 +16,7 @@
       "🌏 Asie & Océanie": 4,
       "🏝️ Îles françaises & ZNI": 2
     },
-    "top_match_70_plus": 45,
+    "top_match_70_plus": 44,
     "ai_verified": 60
   },
   "jobs": [
@@ -1688,45 +1688,6 @@
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
-      "uid": "startups:adzuna:fr:6020338823",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Fpga - Domaine de la Santé H/F",
-      "company": "BlueDocker",
-      "company_tag": "PME / Entreprise FR",
-      "location": "Grenoble, Isère (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/6020338823?utm_medium=api&utm_source=db9e6c86",
-      "score": 54,
-      "chance_pct": 75,
-      "fit_reasons": [
-        "✓ Domaine visé : FPGA et systèmes embarqués",
-        "✓ Équipe à taille humaine et dynamique",
-        "⚠️ Manque d'expérience professionnelle directe en FPGA (projet de reconversion)"
-      ],
-      "summary_fr": "Développement et optimisation de modules FPGA en SystemVerilog pour des systèmes d'imagerie médicale.",
-      "ai_verified": true,
-      "compensation": "40–70 k€/an",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "firmware",
-        "fpga"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-30T15:28:04.316975+00:00"
-    },
-    {
       "uid": "vie:249367",
       "track": "vie",
       "track_label": "🌍 V.I.E",
@@ -2031,6 +1992,44 @@
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
+      "uid": "startups:adzuna:fr:5957214978",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Adzuna (FR)",
+      "title": "Enseignant-Chercheur en Électronique & Systèmes Embarqués F/H",
+      "company": "ESME",
+      "company_tag": "PME / Entreprise FR",
+      "location": "Talence, Bordeaux (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
+      "domain_keys": [
+        "embedded"
+      ],
+      "hashtags": [
+        "#Embarque",
+        "#France"
+      ],
+      "url": "https://www.adzuna.fr/details/5957214978?utm_medium=api&utm_source=db9e6c86",
+      "score": 52,
+      "chance_pct": 55,
+      "fit_reasons": [
+        "✓ Localisation idéale près de Bordeaux",
+        "✓ Solides compétences techniques en électronique et embarqué",
+        "⚠️ Profil académique / enseignement (demande un goût prononcé pour la pédagogie)"
+      ],
+      "summary_fr": "Enseignement et recherche en électronique et systèmes embarqués en école d'ingénieurs près de Bordeaux.",
+      "ai_verified": true,
+      "compensation": "42–45 k€/an",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "systemes embarques"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-28T18:03:59.353995+00:00"
+    },
+    {
       "uid": "startups:tt:delair:8787636",
       "track": "startups",
       "track_label": "🇫🇷 France",
@@ -2223,6 +2222,44 @@
       "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
+      "uid": "startups:adzuna:fr:5994042570",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Adzuna (FR)",
+      "title": "Chef de Projets Stockage d'Énergie H/F",
+      "company": "Entech",
+      "company_tag": "PME / Entreprise FR",
+      "location": "Toulouse, Haute-Garonne (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
+      "domain_keys": [
+        "energy"
+      ],
+      "hashtags": [
+        "#EnergieBESS",
+        "#France"
+      ],
+      "url": "https://www.adzuna.fr/details/5994042570?utm_medium=api&utm_source=db9e6c86",
+      "score": 46,
+      "chance_pct": 78,
+      "fit_reasons": [
+        "✓ PME technologique dynamique dans le secteur de l'énergie et stockage",
+        "✓ Localisation à Toulouse (Occitanie)",
+        "✓ CV : compétences en systèmes électriques et énergie"
+      ],
+      "summary_fr": "Gestion technique et financière de projets de stockage d'énergie et énergies renouvelables.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "full_time",
+      "matched_keywords": [
+        "stockage d'energie"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2026-12-31T15:37:31.998758+00:00"
+    },
+    {
       "uid": "vie:247506",
       "track": "vie",
       "track_label": "🌍 V.I.E",
@@ -2336,45 +2373,6 @@
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
-      "uid": "startups:adzuna:fr:5765900813",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Ingénieur Electronique - Industrialisation",
-      "company": "Tekever",
-      "company_tag": "PME / Entreprise FR",
-      "location": "Haute-Garonne, Occitanie (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "💻 Systèmes Embarqués & Firmware",
-      "domain_keys": [
-        "embedded",
-        "power"
-      ],
-      "hashtags": [
-        "#Embarque",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5765900813?utm_medium=api&utm_source=db9e6c86",
-      "score": 38,
-      "chance_pct": 72,
-      "fit_reasons": [
-        "✓ CV : formation solide en électronique et systèmes de puissance",
-        "✓ Localisation : poste basé en Haute-Garonne",
-        "⚠️ Demande de la conception PCB et industrialisation hardware"
-      ],
-      "summary_fr": "Référent technique électronique pour l'industrialisation et la production de systèmes embarqués pour UAV.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "",
-      "matched_keywords": [
-        "pcb"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-27T14:22:32.270857+00:00"
-    },
-    {
       "uid": "startups:adzuna:fr:6001372646",
       "track": "startups",
       "track_label": "🇫🇷 France",
@@ -2391,7 +2389,7 @@
       "hashtags": [
         "#France"
       ],
-      "url": "https://www.adzuna.fr/land/ad/6001372646?se=RIH9iWUE8hGRdehcR2n-aA&utm_medium=api&utm_source=db9e6c86&v=3D70ED24C15702E2480038C00C9466B0204DBB6C",
+      "url": "https://www.adzuna.fr/details/6001372646?utm_medium=api&utm_source=db9e6c86",
       "score": 37,
       "chance_pct": 78,
       "fit_reasons": [
