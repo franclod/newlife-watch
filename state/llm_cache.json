@@ -5154,5 +5154,132 @@
       "⚠️ Poste réservé exclusivement aux demandeurs d'emploi en reconversion professionnelle",
       "⚠️ Entreprise de formation/prestation non conforme aux critères"
     ]
+  },
+  "startups:adzuna:fr:6028083420": {
+    "fp": "395193428f1bada9",
+    "keep": false,
+    "chance_pct": 12,
+    "domain_key": "power",
+    "summary_fr": "Poste en conseil en ingénierie (ESN).",
+    "fit_reasons": [
+      "⚠️ Entreprise de prestation / ESN (Prime Engineering)"
+    ]
+  },
+  "startups:adzuna:fr:6028081204": {
+    "fp": "291850ea3c3ba1ec",
+    "keep": false,
+    "chance_pct": 12,
+    "domain_key": "power",
+    "summary_fr": "Poste de prestation en électronique de puissance.",
+    "fit_reasons": [
+      "⚠️ Offre émanant d'une société de conseil en ingénierie (Innova Solutions)"
+    ]
+  },
+  "startups:adzuna:fr:5997911183": {
+    "fp": "adb2a32f8a5ab1d8",
+    "keep": true,
+    "chance_pct": 72,
+    "domain_key": "power",
+    "summary_fr": "Conception de cartes de puissance et de convertisseurs (PFC, DC/DC), du schéma au prototype.",
+    "fit_reasons": [
+      "✓ CV : solide bagage en électronique de puissance et convertisseurs",
+      "⚠️ Demande du routage PCB multicouche avancé"
+    ]
+  },
+  "startups:adzuna:fr:6005742022": {
+    "fp": "c331c8acf72ce7bc",
+    "keep": false,
+    "chance_pct": 12,
+    "domain_key": "embedded",
+    "summary_fr": "Poste en ESN pour systèmes embarqués critiques.",
+    "fit_reasons": [
+      "⚠️ Société de conseil et prestation (Médiane Benelux)"
+    ]
+  },
+  "startups:adzuna:fr:6017702586": {
+    "fp": "ca9f8e55b2c245c7",
+    "keep": false,
+    "chance_pct": 12,
+    "domain_key": "embedded",
+    "summary_fr": "Poste en ingénierie et conseil en systèmes embarqués.",
+    "fit_reasons": [
+      "⚠️ Société de conseil en ingénierie (Médiane Système)"
+    ]
+  },
+  "startups:adzuna:fr:6023627124": {
+    "fp": "b65ad48638115d90",
+    "keep": false,
+    "chance_pct": 12,
+    "domain_key": "embedded",
+    "summary_fr": "Développement logiciel embarqué en ESN.",
+    "fit_reasons": [
+      "⚠️ Société de conseil et prestation (Médiane Système)"
+    ]
+  },
+  "startups:adzuna:fr:5989052473": {
+    "fp": "d7ee069226814af7",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "power",
+    "summary_fr": "Pilotage de projets d'ingénierie électrique et stockage d'énergie haute tension.",
+    "fit_reasons": [
+      "⚠️ Poste senior exigeant de reprendre et diriger un service technique",
+      "⚠️ Écart d'expérience trop important pour un profil junior (0-2 ans)"
+    ]
+  },
+  "startups:adzuna:fr:6028080571": {
+    "fp": "02bc207b466e2261",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "embedded",
+    "summary_fr": "Assemblage et câblage manuel de cartes électroniques pour systèmes critiques.",
+    "fit_reasons": [
+      "⚠️ Entreprise de conseil en ingénierie et prestation",
+      "⚠️ Poste technicien/opérateur de câblage inadapté pour un diplôme d'ingénieur"
+    ]
+  },
+  "startups:adzuna:fr:6028078509": {
+    "fp": "49fb1fadbacbbbcb",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "embedded",
+    "summary_fr": "Sélection, qualification et analyse de fiabilité des composants électroniques embarqués.",
+    "fit_reasons": [
+      "⚠️ Entreprise de conseil en ingénierie et prestation technique",
+      "⚠️ Profil orienté validation de composants hors cœur de cible de la commande moteur"
+    ]
+  },
+  "startups:adzuna:fr:6028078992": {
+    "fp": "1c3c9236508c4637",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "power",
+    "summary_fr": "Conception, dimensionnement et simulation d'équipements électrotechniques navals.",
+    "fit_reasons": [
+      "⚠️ Entreprise de conseil en ingénierie et prestation technique",
+      "⚠️ Activité de prestation externe (SSII/ingénierie)"
+    ]
+  },
+  "startups:adzuna:fr:5993406178": {
+    "fp": "1acc746915aa149c",
+    "keep": false,
+    "chance_pct": 25,
+    "domain_key": "embedded",
+    "summary_fr": "Conception, intégration et validation de cartes et architectures électroniques pour la défense.",
+    "fit_reasons": [
+      "⚠️ Entreprise de conseil en ingénierie et prestation (SERMA Ingénierie)",
+      "⚠️ Société de prestation classée hors cible"
+    ]
+  },
+  "startups:adzuna:fr:6011221651": {
+    "fp": "58f3b308e4a1dfea",
+    "keep": false,
+    "chance_pct": 20,
+    "domain_key": "embedded",
+    "summary_fr": "Assemblage et câblage de composants électroniques pour des systèmes de drones.",
+    "fit_reasons": [
+      "⚠️ Agence d'intérim / placement (Actual)",
+      "⚠️ Poste de technicien câbleur sans lien avec l'ingénierie R&D"
+    ]
   }
 }

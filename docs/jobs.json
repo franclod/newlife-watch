@@ -1,23 +1,23 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T15:37:31.998799+00:00",
-  "count": 60,
+  "generated_at": "2027-01-01T15:58:53.585470+00:00",
+  "count": 59,
   "stats": {
     "by_track": {
       "islands": 1,
       "startups": 48,
-      "vie": 11
+      "vie": 10
     },
     "by_zone": {
       "🇪🇺 Europe & Institutions": 2,
       "🇫🇷 France (Métropole)": 48,
       "🌍 Afrique, Moyen-Orient & Autres": 2,
       "🌎 Amérique du Nord": 2,
-      "🌏 Asie & Océanie": 4,
+      "🌏 Asie & Océanie": 3,
       "🏝️ Îles françaises & ZNI": 2
     },
     "top_match_70_plus": 44,
-    "ai_verified": 60
+    "ai_verified": 59
   },
   "jobs": [
     {
@@ -1152,6 +1152,47 @@
       "first_seen": "2026-12-18T07:01:05.427551+00:00"
     },
     {
+      "uid": "startups:adzuna:fr:5997911183",
+      "track": "startups",
+      "track_label": "🇫🇷 France",
+      "source": "Adzuna (FR)",
+      "title": "CONCEPTEUR ELECTRONIQUE DE PUISSANCE F/H",
+      "company": "SOLIDULTRA",
+      "company_tag": "PME / Entreprise FR",
+      "location": "Massy, Palaiseau (FR)",
+      "zone": "🇫🇷 France (Métropole)",
+      "primary_domain": "⚡ Électronique de Puissance & Convertisseurs",
+      "domain_keys": [
+        "embedded",
+        "power"
+      ],
+      "hashtags": [
+        "#ElectroniqueDePuissance",
+        "#Embarque",
+        "#France"
+      ],
+      "url": "https://www.adzuna.fr/details/5997911183?utm_medium=api&utm_source=db9e6c86",
+      "score": 70,
+      "chance_pct": 72,
+      "fit_reasons": [
+        "✓ CV : solide bagage en électronique de puissance et convertisseurs",
+        "⚠️ Demande du routage PCB multicouche avancé"
+      ],
+      "summary_fr": "Conception de cartes de puissance et de convertisseurs (PFC, DC/DC), du schéma au prototype.",
+      "ai_verified": true,
+      "compensation": "",
+      "remote": false,
+      "duration_or_contract": "permanent",
+      "matched_keywords": [
+        "electronique de puissance",
+        "dc/dc",
+        "pcb"
+      ],
+      "warnings": [],
+      "desc_chars": 500,
+      "first_seen": "2027-01-01T15:58:53.585379+00:00"
+    },
+    {
       "uid": "startups:ashby:harmattan-ai:e5cb09fb-a003-4084-8939-e2c0581584e3",
       "track": "startups",
       "track_label": "🇫🇷 France",
@@ -1608,48 +1649,6 @@
       "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
-      "uid": "vie:247439",
-      "track": "vie",
-      "track_label": "🌍 V.I.E",
-      "source": "Business France",
-      "title": "VIE – CONSEILLER TECHNIQUE EN CONSTRUCTION – 12 À 24 MOIS F/H (H/F)",
-      "company": "GAZTRANSPORT ET TECHNIGAZ",
-      "company_tag": "PME / Scale-up (246p)",
-      "location": "SHANGHAI, CHINE",
-      "zone": "🌏 Asie & Océanie",
-      "primary_domain": "📐 Modélisation & R&D Physique",
-      "domain_keys": [
-        "energy",
-        "modeling"
-      ],
-      "hashtags": [
-        "#ModelisationRD",
-        "#EnergieBESS",
-        "#VIE",
-        "#AsieOceanie"
-      ],
-      "url": "https://mon-vie-via.businessfrance.fr/offres/247439",
-      "score": 58,
-      "chance_pct": 65,
-      "fit_reasons": [
-        "✓ CV : formation d'ingénieur en génie électrique et énergétique",
-        "✓ Mission de terrain internationale sur des technologies énergétiques innovantes"
-      ],
-      "summary_fr": "Assistance technique, inspection et supervision de la construction de cuves de transport de GNL.",
-      "ai_verified": true,
-      "compensation": "3 004 €/mois",
-      "remote": false,
-      "duration_or_contract": "V.I.E 24 mois",
-      "matched_keywords": [
-        "modelisation",
-        "hydrogene",
-        "mise en service"
-      ],
-      "warnings": [],
-      "desc_chars": 6005,
-      "first_seen": "2026-12-22T15:15:02.049223+00:00"
-    },
-    {
       "uid": "vie:249363",
       "track": "vie",
       "track_label": "🌍 V.I.E",
@@ -2068,14 +2067,14 @@
       "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
-      "uid": "startups:adzuna:fr:6005739629",
+      "uid": "startups:adzuna:fr:5977161900",
       "track": "startups",
       "track_label": "🇫🇷 France",
       "source": "Adzuna (FR)",
-      "title": "Ingénieur architecture logiciel embarqué F/H",
-      "company": "X721 FRANCE",
+      "title": "Ingénieur logiciel embarqué F/H",
+      "company": "SPACEBEL SAS",
       "company_tag": "PME / Entreprise FR",
-      "location": "Mérignac, Bordeaux (FR)",
+      "location": "Labège;, Castanet-Tolosan (FR)",
       "zone": "🇫🇷 France (Métropole)",
       "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
@@ -2085,17 +2084,17 @@
         "#Embarque",
         "#France"
       ],
-      "url": "https://www.adzuna.fr/details/6005739629?utm_medium=api&utm_source=db9e6c86",
+      "url": "https://www.adzuna.fr/details/5977161900?utm_medium=api&utm_source=db9e6c86",
       "score": 48,
-      "chance_pct": 82,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ PME technologique dynamique dans le Sud de la France",
-        "✓ CV : compétences en C/C++, Python et systèmes embarqués",
-        "✓ Adéquation forte avec le profil orienté R&D"
+        "✓ Localisation attractive à Toulouse (Sud de la France)",
+        "✓ Profil junior compatible avec le poste",
+        "✓ Solides bases en C/C++ et systèmes embarqués"
       ],
-      "summary_fr": "Conception et architecture logicielle embarquée pour un drone stratosphérique innovant.",
+      "summary_fr": "Développement de logiciel embarqué pour des applications spatiales au sein d'une équipe technique à Toulouse.",
       "ai_verified": true,
-      "compensation": "38 k€/an",
+      "compensation": "",
       "remote": false,
       "duration_or_contract": "permanent",
       "matched_keywords": [
@@ -2103,7 +2102,7 @@
       ],
       "warnings": [],
       "desc_chars": 500,
-      "first_seen": "2026-12-27T14:29:12.704009+00:00"
+      "first_seen": "2026-12-28T18:03:59.353995+00:00"
     },
     {
       "uid": "startups:ashby:harmattan-ai:96d3169b-40a2-4832-87a9-2b44ed53f911",
@@ -2222,44 +2221,6 @@
       "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
-      "uid": "startups:adzuna:fr:5994042570",
-      "track": "startups",
-      "track_label": "🇫🇷 France",
-      "source": "Adzuna (FR)",
-      "title": "Chef de Projets Stockage d'Énergie H/F",
-      "company": "Entech",
-      "company_tag": "PME / Entreprise FR",
-      "location": "Toulouse, Haute-Garonne (FR)",
-      "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "🔋 Énergie, BESS, Hydrogène & E-Mobilité",
-      "domain_keys": [
-        "energy"
-      ],
-      "hashtags": [
-        "#EnergieBESS",
-        "#France"
-      ],
-      "url": "https://www.adzuna.fr/details/5994042570?utm_medium=api&utm_source=db9e6c86",
-      "score": 46,
-      "chance_pct": 78,
-      "fit_reasons": [
-        "✓ PME technologique dynamique dans le secteur de l'énergie et stockage",
-        "✓ Localisation à Toulouse (Occitanie)",
-        "✓ CV : compétences en systèmes électriques et énergie"
-      ],
-      "summary_fr": "Gestion technique et financière de projets de stockage d'énergie et énergies renouvelables.",
-      "ai_verified": true,
-      "compensation": "",
-      "remote": false,
-      "duration_or_contract": "full_time",
-      "matched_keywords": [
-        "stockage d'energie"
-      ],
-      "warnings": [],
-      "desc_chars": 500,
-      "first_seen": "2026-12-31T15:37:31.998758+00:00"
-    },
-    {
       "uid": "vie:247506",
       "track": "vie",
       "track_label": "🌍 V.I.E",
@@ -2373,41 +2334,43 @@
       "first_seen": "2026-12-27T10:50:28.616479+00:00"
     },
     {
-      "uid": "startups:adzuna:fr:6001372646",
+      "uid": "startups:adzuna:fr:5765900813",
       "track": "startups",
       "track_label": "🇫🇷 France",
       "source": "Adzuna (FR)",
-      "title": "Ingénieur Conception Électronique & Logiciels Embarqués – IoT (H/F) (CDI)",
-      "company": "Co-Efficience",
+      "title": "Ingénieur Electronique - Industrialisation",
+      "company": "Tekever",
       "company_tag": "PME / Entreprise FR",
-      "location": "Hérault, Occitanie (FR)",
+      "location": "Haute-Garonne, Occitanie (FR)",
       "zone": "🇫🇷 France (Métropole)",
-      "primary_domain": "📐 Modélisation & R&D Physique",
+      "primary_domain": "💻 Systèmes Embarqués & Firmware",
       "domain_keys": [
-        "embedded"
+        "embedded",
+        "power"
       ],
       "hashtags": [
+        "#Embarque",
         "#France"
       ],
-      "url": "https://www.adzuna.fr/details/6001372646?utm_medium=api&utm_source=db9e6c86",
-      "score": 37,
-      "chance_pct": 78,
+      "url": "https://www.adzuna.fr/details/5765900813?utm_medium=api&utm_source=db9e6c86",
+      "score": 38,
+      "chance_pct": 72,
       "fit_reasons": [
-        "✓ CV : compétences en électronique et C/C++",
-        "✓ Localisation : Occitanie",
-        "✓ Poste au sein d'une structure à taille humaine"
+        "✓ CV : formation solide en électronique et systèmes de puissance",
+        "✓ Localisation : poste basé en Haute-Garonne",
+        "⚠️ Demande de la conception PCB et industrialisation hardware"
       ],
-      "summary_fr": "Conception d'objets connectés IoT, associant électronique hardware et développement de logiciels embarqués.",
+      "summary_fr": "Référent technique électronique pour l'industrialisation et la production de systèmes embarqués pour UAV.",
       "ai_verified": true,
       "compensation": "",
       "remote": false,
-      "duration_or_contract": "permanent",
+      "duration_or_contract": "",
       "matched_keywords": [
-        "hardware"
+        "pcb"
       ],
       "warnings": [],
       "desc_chars": 500,
-      "first_seen": "2026-12-27T14:29:12.704009+00:00"
+      "first_seen": "2026-12-27T14:22:32.270857+00:00"
     },
     {
       "uid": "startups:wttj:6b906787-14e0-45df-9ef6-ca37921de593",
